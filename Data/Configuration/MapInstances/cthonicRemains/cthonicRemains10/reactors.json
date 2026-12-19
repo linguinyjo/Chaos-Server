@@ -29,7 +29,7 @@
     ],
     "scriptVars": {
       "warp": {
-        "destination": "cthonicRemains9:(4, 69)"
+        "destination": "cthonicRemains9:(3, 65)"
       }
     },
     "shouldBlockPathfinding": true,

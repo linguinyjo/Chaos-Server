@@ -1,19 +1,16 @@
 using Chaos.DarkAges.Definitions;
 using Chaos.Models.Data;
-using Chaos.Scripting.Components.EffectComponents;
 using Chaos.Scripting.EffectScripts.Abstractions;
 using Chaos.Time;
 using Chaos.Time.Abstractions;
 
 namespace Chaos.Scripting.EffectScripts.PoisonEffects;
 
-public class PoisonEffect : ContinuousAnimationEffectBase,
-    NonOverwritableEffectComponent.INonOverwritableEffectComponentOptions
+/** Percent based damage effect */
+public class PoisonEffect : ContinuousAnimationEffectBase
 {
-    private const int DamagePerTick = 60;
-
     /// <inheritdoc />
-    protected override TimeSpan Duration { get; set; } = TimeSpan.FromSeconds(15);
+    protected override TimeSpan Duration { get; set; } = TimeSpan.FromMinutes(1);
 
     /// <inheritdoc />
     protected override Animation Animation { get; } = new()
@@ -28,28 +25,26 @@ public class PoisonEffect : ContinuousAnimationEffectBase,
     /// <inheritdoc />
     protected override IIntervalTimer Interval { get; } = new IntervalTimer(TimeSpan.FromMilliseconds(1000));
 
-    public List<string> ConflictingEffectNames { get; init; } =
-    [
-        "beag poison",
-        "poison",
-        "mor poison"
-    ];
-
     /// <inheritdoc />
     public override byte Icon => 35;
 
     /// <inheritdoc />
-    public override string Name => "poison";
+    public override string Name => "Poison";
 
     /// <inheritdoc />
     protected override void OnIntervalElapsed()
     {
         if (AislingSubject?.IsAdmin == true) return;
 
-        if (Subject.StatSheet.CurrentHp <= DamagePerTick)
+        if (Subject.StatSheet.CurrentHp <= 1) return;
+        var damagePerTick = (int)(Subject.StatSheet.EffectiveMaximumHp * 0.03);
+        if (Subject.StatSheet.CurrentHp <= damagePerTick)
+        {
+            Subject.StatSheet.SetHp(1);
             return;
+        }
 
-        if (Subject.StatSheet.TrySubtractHp(DamagePerTick))
+        if (Subject.StatSheet.TrySubtractHp(damagePerTick))
             AislingSubject?.Client.SendAttributes(StatUpdateType.Vitality);
     }
 }

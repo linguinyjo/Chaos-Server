@@ -6,8 +6,8 @@
     "intervalVariancePct": 10,
     "extraLootTableKeys": [
     ],
-    "maxAmount": 6,
-    "maxPerSpawn": 6,
+    "maxAmount": 8,
+    "maxPerSpawn": 8,
     "monsterTemplateKey": "dholelarva5"
   },
   {
@@ -16,8 +16,8 @@
     "intervalSecs": 500,
     "intervalVariancePct": 10,
     "extraLootTableKeys": [],
-    "maxAmount": 8,
-    "maxPerSpawn": 8,
+    "maxAmount": 12,
+    "maxPerSpawn": 12,
     "monsterTemplateKey": "nagetierdieter5"
   },
   {
@@ -26,8 +26,8 @@
     "intervalSecs": 500,
     "intervalVariancePct": 10,
     "extraLootTableKeys": [],
-    "maxAmount": 10,
-    "maxPerSpawn": 10,
+    "maxAmount": 12,
+    "maxPerSpawn": 12,
     "monsterTemplateKey": "scarletbeetle5"
   },
   {
@@ -36,8 +36,8 @@
     "intervalSecs": 500,
     "intervalVariancePct": 10,
     "extraLootTableKeys": [],
-    "maxAmount": 15,
-    "maxPerSpawn": 15,
+    "maxAmount": 12,
+    "maxPerSpawn": 12,
     "monsterTemplateKey": "qualgeist5"
   }
 ]

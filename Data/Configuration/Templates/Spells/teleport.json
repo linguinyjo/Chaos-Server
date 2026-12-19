@@ -27,7 +27,7 @@
     "scriptVars": {
         "teleport": {
             "dialogKey": "teleport_menu",
-            "PctManaCost": 1
+            "PctManaCost": 100
         }
     },
     "templateKey": "teleport"

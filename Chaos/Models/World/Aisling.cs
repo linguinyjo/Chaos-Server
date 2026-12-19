@@ -522,7 +522,7 @@ public sealed class Aisling : Creature, IScripted<IAislingScript>, IDialogSource
             BaseClass.Assassin or BaseClass.Archer => BaseClass.Rogue,
             BaseClass.Elementalist or BaseClass.Enchanter => BaseClass.Wizard,
             BaseClass.Bishop or BaseClass.Bard => BaseClass.Priest,
-            BaseClass.Druid or BaseClass.Brawler => BaseClass.Monk,
+            BaseClass.Druid or BaseClass.Disciple => BaseClass.Monk,
             BaseClass.Peasant or BaseClass.Warrior or BaseClass.Rogue or
                 BaseClass.Wizard or BaseClass.Priest or BaseClass.Monk or
                 BaseClass.Diacht => cls, // Core classes are their own root

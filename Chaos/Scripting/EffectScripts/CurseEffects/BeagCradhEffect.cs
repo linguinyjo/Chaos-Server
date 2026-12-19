@@ -24,6 +24,7 @@ public class BeagCradhEffect : EffectBase,
         "Beag Cradh",
         "Cradh",
         "Mor Cradh",
+        "Ard Cradh",
         "Not So Bad Curse"
     ];
 

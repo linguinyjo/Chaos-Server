@@ -28,5 +28,5 @@
             "filter": "hostileOnly, aliveOnly, othersOnly"
         }
     },
-    "templateKey": "pounce"
+    "templateKey": "monsterPounce"
 }

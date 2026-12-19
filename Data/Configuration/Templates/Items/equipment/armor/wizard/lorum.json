@@ -1,29 +1,31 @@
 {
-    "buyCost": 75000,
-    "category": "Armor M",
-    "color": "Default",
-    "isDyable": true,
-    "displaySprite": 16,
-    "equipmentType": "Armor",
-    "gender": "Male",
-    "maxDurability": 5000,
-    "maxStacks": 1,
-    "modifiers": {
-        "ac": -12,
-        "maximumMp": 300
-    },
-    "class": "wizard",
-    "pantsColor": "Black",
-    "level": 41,
-    "levelCircle": 3,
-    "sellValue": 37500,
-    "weight": 6,
-    "description": "Class: Male Wizard\nLevel: 41\nAc -12, 300 Mana",
-    "name": "Lorum",
-    "panelSprite": 111,
-    "scriptKeys": ["Equipment"],
-    "scriptVars": {
-        "equipment": {}
-    },
-    "templateKey": "Lorum"
+  "buyCost": 75000,
+  "category": "Armor M",
+  "color": "Default",
+  "isDyable": true,
+  "displaySprite": 16,
+  "equipmentType": "Armor",
+  "gender": "Male",
+  "maxDurability": 5000,
+  "maxStacks": 1,
+  "modifiers": {
+    "ac": -24,
+    "maximumMp": 150
+  },
+  "class": "wizard",
+  "pantsColor": "Black",
+  "level": 41,
+  "levelCircle": 3,
+  "sellValue": 37500,
+  "weight": 6,
+  "description": "Class: Male Wizard\nLevel: 41\nAc -24, 150 Mana",
+  "name": "Lorum",
+  "panelSprite": 111,
+  "scriptKeys": [
+    "Equipment"
+  ],
+  "scriptVars": {
+    "equipment": {}
+  },
+  "templateKey": "Lorum"
 }

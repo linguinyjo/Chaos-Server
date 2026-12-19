@@ -708,7 +708,7 @@ public enum BaseClass : byte
     Bishop = 13,
     Bard = 14,
     Druid = 15,
-    Brawler = 16,
+    Disciple = 16,
 }
 
 /// <summary>

@@ -36,6 +36,7 @@ public abstract class Creature : NamedEntity, IAffected, IScripted<ICreatureScri
     public readonly string[] EnchantedEffects = ["beag seun", "seun", "mor seun", "ard seun"];
     public readonly string[] FrozenEffects = ["suain"];
     public readonly string[] SleepEffects = ["beag pramh", "pramh", "mor pramh", "ard pramh"];
+    public readonly string[] PoisonEffects = ["beag puinsein", "puinsein", "mor puinsein", "ard puinsein"];
 
     protected Creature(
         string name,
@@ -111,6 +112,8 @@ public abstract class Creature : NamedEntity, IAffected, IScripted<ICreatureScri
     }
 
     public bool IsFrozen() => FrozenEffects.Any(effect => Effects.Contains(effect));
+    public bool IsPoisoned() => PoisonEffects.Any(effect => Effects.Contains(effect));
+
 
     public bool IsEnchanted() => EnchantedEffects.Any(effect => Effects.Contains(effect));
 

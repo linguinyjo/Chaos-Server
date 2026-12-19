@@ -16,10 +16,10 @@
   ],
   "spellIntervalMs": 15000,
   "spellTemplateKeys": [
-    "mor_sal",
-    "mor_athar",
-    "mor_creag",
-    "mor_srad",
+    "ard_sal",
+    "ard_sal",
+    "ard_creag",
+    "ard_srad",
     "mor_cradh",
     "puinsein"
   ],
@@ -35,7 +35,8 @@
     "dex": 30,
     "int": 48,
     "str": 50,
-    "wis": 48
+    "wis": 48,
+    "regen": 5
   },
   "templateKey": "scarletbeetle10",
   "type": "Normal",

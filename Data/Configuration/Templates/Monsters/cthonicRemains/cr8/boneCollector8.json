@@ -16,12 +16,11 @@
   ],
   "spellIntervalMs": 15000,
   "spellTemplateKeys": [
-    "mor_sal",
-    "mor_athar",
-    "mor_creag",
-    "mor_srad",
-    "mor_cradh",
-    "dall"
+    "ard_sal",
+    "ard_sal",
+    "ard_creag",
+    "ard_srad",
+    "mor_cradh"
   ],
   "sprite": 169,
   "statSheet": {
@@ -35,7 +34,8 @@
     "dex": 30,
     "int": 48,
     "str": 50,
-    "wis": 48
+    "wis": 48,
+    "regen": 5
   },
   "templateKey": "bonecollector8",
   "type": "Normal",

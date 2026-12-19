@@ -1,0 +1,52 @@
+{
+  "isAssail": false,
+  "description": "Flying kick for moderate damage",
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 0,
+    "requiredStats": {
+      "str": 12,
+      "int": 4,
+      "wis": 8,
+      "con": 28,
+      "dex": 8
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "level": 41,
+  "levelsUp": true,
+  "name": "Flying Kick 1",
+  "panelSprite": 2,
+  "cooldownMs": 8000,
+  "class": "disciple",
+  "scriptKeys": [
+    "pounce",
+    "damage"
+  ],
+  "scriptVars": {
+    "pounce": {
+      "range": 2,
+      "shape": "front",
+      "exclusionRange": 0,
+      "filter": "hostileOnly, aliveOnly, othersOnly",
+      "distance": 2,
+      "withAmbush": false
+    },
+    "damage": {
+      "bodyAnimation": "Kick",
+      "sound": 54,
+      "damageStat": "con",
+      "range": 2,
+      "singleTarget": true,
+      "shape": "front",
+      "exclusionRange": 0,
+      "damageStatMultiplier": 5,
+      "baseDamage": 75,
+      "filter": "hostileOnly, aliveOnly, othersOnly",
+      "PAtkMultiplier": 25,
+      "levelUpRate": "slow"
+    }
+  },
+  "templateKey": "flyingKick1"
+}

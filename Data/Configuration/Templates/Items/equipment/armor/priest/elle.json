@@ -1,29 +1,31 @@
 {
-    "buyCost": 75000,
-    "category": "Armor F",
-    "color": "Default",
-    "isDyable": true,
-    "displaySprite": 15,
-    "equipmentType": "Armor",
-    "gender": "Female",
-    "maxDurability": 5000,
-    "maxStacks": 1,
-    "modifiers": {
-        "ac": -26,
-        "maximumMp": 300
-    },
-    "class": "priest",
-    "pantsColor": "Black",
-    "level": 41,
-    "levelCircle": 3,
-    "sellValue": 37500,
-    "weight": 4,
-    "description": "Class: Female Priest\nLevel: 41\nAc -26\n300 Mana",
-    "name": "Elle",
-    "panelSprite": 129,
-    "scriptKeys": ["Equipment"],
-    "scriptVars": {
-        "equipment": {}
-    },
-    "templateKey": "elle"
+  "buyCost": 75000,
+  "category": "Armor F",
+  "color": "Default",
+  "isDyable": true,
+  "displaySprite": 15,
+  "equipmentType": "Armor",
+  "gender": "Female",
+  "maxDurability": 5000,
+  "maxStacks": 1,
+  "modifiers": {
+    "ac": -26,
+    "maximumMp": 150
+  },
+  "class": "priest",
+  "pantsColor": "Black",
+  "level": 41,
+  "levelCircle": 3,
+  "sellValue": 37500,
+  "weight": 4,
+  "description": "Class: Female Priest\nLevel: 41\nAc -26\n150 Mana",
+  "name": "Elle",
+  "panelSprite": 129,
+  "scriptKeys": [
+    "Equipment"
+  ],
+  "scriptVars": {
+    "equipment": {}
+  },
+  "templateKey": "elle"
 }

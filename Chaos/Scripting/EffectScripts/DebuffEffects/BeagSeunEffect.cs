@@ -53,7 +53,9 @@ public class BeagSeunEffect : EffectBase,
     /// <inheritdoc />
     public List<string> ConflictingEffectNames { get; init; } =
     [
-        "Beag Seun"
+        "Beag Seun",
+        "Seun",
+        "Mor Seun"
     ];
 
     /// <inheritdoc />

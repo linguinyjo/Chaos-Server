@@ -7,13 +7,13 @@ using Chaos.Time.Abstractions;
 
 namespace Chaos.Scripting.EffectScripts.PoisonEffects;
 
-public class BeagPoisonEffect : ContinuousAnimationEffectBase,
+public class MorPuinseinEffect : ContinuousAnimationEffectBase,
     NonOverwritableEffectComponent.INonOverwritableEffectComponentOptions
 {
-    private const int DamagePerTick = 30;
+    private const int DamagePerTick = 200;
 
     /// <inheritdoc />
-    protected override TimeSpan Duration { get; set; } = TimeSpan.FromSeconds(8);
+    protected override TimeSpan Duration { get; set; } = TimeSpan.FromSeconds(24);
 
     /// <inheritdoc />
     protected override Animation Animation { get; } = new()
@@ -30,16 +30,16 @@ public class BeagPoisonEffect : ContinuousAnimationEffectBase,
 
     public List<string> ConflictingEffectNames { get; init; } =
     [
-        "beag poison",
-        "poison",
-        "mor poison"
+        "beag puinsein",
+        "puinsein",
+        "mor puinsein"
     ];
 
     /// <inheritdoc />
     public override byte Icon => 35;
 
     /// <inheritdoc />
-    public override string Name => "beag poison";
+    public override string Name => "mor poison";
 
     /// <inheritdoc />
     protected override void OnIntervalElapsed()

@@ -1,0 +1,37 @@
+{
+  "isAssail": false,
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 0,
+    "requiredStats": {
+      "str": 18,
+      "int": 6,
+      "wis": 8,
+      "con": 22,
+      "dex": 11
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "description": "A punch which inflicts pramh on the target",
+  "level": 44,
+  "levelsUp": true,
+  "name": "Sleeping Fist",
+  "class": "monk",
+  "panelSprite": 90,
+  "cooldownMs": 32000,
+  "scriptKeys": [
+    "applyEffect"
+  ],
+  "scriptVars": {
+    "applyEffect": {
+      "exclusionRange": 0,
+      "range": 1,
+      "shape": "front",
+      "effectKey": "beagPramh",
+      "filter": "hostileOnly, aliveOnly",
+      "levelUpRate": "fast"
+    }
+  },
+  "templateKey": "sleepingFist"
+}

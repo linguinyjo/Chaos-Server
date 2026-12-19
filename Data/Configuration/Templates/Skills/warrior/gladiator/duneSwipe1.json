@@ -26,7 +26,7 @@
             "bodyAnimation": "assail",
             "sound": 45,
             "damageStat": "str",
-            "range": 1,
+            "range": 2,
             "shape": "allAround",
             "exclusionRange": 0,
             "damageStatMultiplier": 10,

@@ -1,0 +1,45 @@
+{
+    "isAssail": false,
+    "learningRequirements": {
+        "itemRequirements": [],
+        "requiredGold": 25000,
+        "requiredStats": {
+            "con": 5,
+            "dex": 8,
+            "int": 3,
+            "str": 24,
+            "wis": 3
+        },
+        "prerequisiteSkills": [],
+        "prerequisiteSpells": []
+    },
+    "description": "Deals damage to enemies infront of you. (3 tile range).\n\nGold required: 50000\nItems required: \nLocation: Mileth Combat Skill Master",
+    "level": 55,
+    "levelsUp": true,
+    "name": "Eagle Strike",
+    "class": "disciple",
+    "panelSprite": 58,
+    "cooldownMs": 22000,
+    "scriptKeys": ["damage"],
+    "scriptVars": {
+        "damage": {
+            "bodyAnimation": "punch",
+            "sound": 5,
+            "animation": {
+                "targetAnimation": 186,
+                "animationSpeed": 100
+            },
+            "damageStat": "str",
+            "range": 3,
+            "shape": "front",
+            "singleTarget": false,
+            "exclusionRange": 0,
+            "damageStatMultiplier": 8,
+            "baseDamage": 100,
+            "filter": "hostileOnly, aliveOnly, othersOnly",
+            "PAtkMultiplier": 50,
+            "levelUpRate": "medium"
+        }
+    },
+    "templateKey": "eagleStrike"
+}

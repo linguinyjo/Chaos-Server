@@ -32,7 +32,7 @@
       "healStatMultiplier": 8,
       "manaCost": 400,
       "sound": 8,
-      "baseHeal": 600,
+      "baseHeal": 800,
       "healStat": "wis",
       "magicAttackMultiplier": 8,
       "range": 8,

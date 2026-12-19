@@ -1,19 +1,25 @@
 {
   "spellType": "Targeted",
-  "description": "Applies a poison effect to your target.",
-  "level": 10,
-  "name": "Poison",
+  "castLines": 2,
+  "description": "",
+  "name": "puinsein",
+  "spellCategory": "Debuff",
   "panelSprite": 35,
   "scriptKeys": [
     "applyEffect"
   ],
   "scriptVars": {
     "applyEffect": {
+      "manaCost": 100,
       "bodyAnimation": "handsup",
+      "range": 10,
       "sound": 8,
-      "range": 2,
       "effectKey": "puinsein",
-      "filter": "hostileOnly, aliveOnly"
+      "filter": "hostileOnly, aliveOnly",
+      "animation": {
+        "targetAnimation": 25,
+        "animationSpeed": 100
+      }
     }
   },
   "templateKey": "puinsein"

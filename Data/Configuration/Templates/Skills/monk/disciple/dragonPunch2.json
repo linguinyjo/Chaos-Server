@@ -1,0 +1,40 @@
+{
+    "isAssail": false,
+    "learningRequirements": {
+        "itemRequirements": [],
+        "requiredGold": 25000,
+        "requiredStats": {
+            "con": 22,
+            "dex": 8,
+            "int": 3,
+            "str": 13,
+            "wis": 3
+        },
+        "prerequisiteSkills": [],
+        "prerequisiteSpells": []
+    },
+    "description": "A powerful punch in the direction your facing\n\nGold required: 5000\nItems required: \nLocation: Mileth Combat Skill Master",
+    "level": 71,
+    "levelsUp": true,
+    "name": "Dragon Punch 2",
+    "class": "disciple",
+    "panelSprite": 97,
+    "cooldownMs": 8000,
+    "scriptKeys": ["damage"],
+    "scriptVars": {
+        "damage": {
+            "bodyAnimation": "punch",
+            "sound": 55,
+            "damageStat": "con",
+            "range": 1,
+            "shape": "front",
+            "exclusionRange": 0,
+            "damageStatMultiplier": 8,
+            "baseDamage": 200,
+            "filter": "hostileOnly, aliveOnly, othersOnly",
+            "PAtkMultiplier": 30,
+            "levelUpRate": "medium"
+        }
+    },
+    "templateKey": "dragonPunch2"
+}

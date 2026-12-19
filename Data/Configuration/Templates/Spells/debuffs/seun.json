@@ -26,7 +26,7 @@
   ],
   "scriptVars": {
     "applyEffect": {
-      "manaCost": 150,
+      "manaCost": 450,
       "bodyAnimation": "priestcast",
       "sound": 94,
       "animation": {

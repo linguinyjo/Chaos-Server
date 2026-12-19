@@ -6,8 +6,8 @@
     "intervalVariancePct": 10,
     "extraLootTableKeys": [
     ],
-    "maxAmount": 13,
-    "maxPerSpawn": 13,
+    "maxAmount": 20,
+    "maxPerSpawn": 20,
     "monsterTemplateKey": "boneCollector10"
   },
   {
@@ -16,8 +16,8 @@
     "intervalSecs": 500,
     "intervalVariancePct": 10,
     "extraLootTableKeys": [],
-    "maxAmount": 13,
-    "maxPerSpawn": 13,
+    "maxAmount": 24,
+    "maxPerSpawn": 24,
     "monsterTemplateKey": "mummy10"
   },
   {
@@ -26,8 +26,8 @@
     "intervalSecs": 500,
     "intervalVariancePct": 10,
     "extraLootTableKeys": [],
-    "maxAmount": 6,
-    "maxPerSpawn": 6,
+    "maxAmount": 16,
+    "maxPerSpawn": 16,
     "monsterTemplateKey": "scarletbeetle10"
   },
   {
@@ -36,8 +36,8 @@
     "intervalSecs": 500,
     "intervalVariancePct": 10,
     "extraLootTableKeys": [],
-    "maxAmount": 12,
-    "maxPerSpawn": 12,
+    "maxAmount": 20,
+    "maxPerSpawn": 20,
     "monsterTemplateKey": "qualgeist10"
   }
 ]

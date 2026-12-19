@@ -54,8 +54,8 @@ public sealed class OranBeatha2Effect : ContinuousAnimationEffectBase,
     public IApplyHealScript ApplyHealScript { get; init; } = FunctionalScripts.ApplyHealing.ApplyHealScript.Create();
     public int? BaseHeal { get; init; } = 150;
     public Stat? HealStat { get; init; } = Stat.WIS;
-    public decimal? HealStatMultiplier { get; init; } = 5;
-    public decimal? MagicAttackMultiplier { get; init; } = 5;
+    public decimal? HealStatMultiplier { get; init; } = 4;
+    public decimal? MagicAttackMultiplier { get; init; } = 2;
     public decimal? PctHpHeal { get; init; }
     public string? AbilityTemplateKey { get; init; }
     public List<string> ConflictingEffectNames { get; init; } = ["oran_beatha_1", "oran_beatha_2"];

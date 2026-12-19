@@ -36,6 +36,7 @@
     "int": 48,
     "str": 45,
     "wis": 48,
+    "regen": 5,
     "magicResistance": 10
   },
   "templateKey": "qualgeist3",

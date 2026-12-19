@@ -26,7 +26,7 @@ public struct DamageAbilityComponent : IComponent
             context.SourceAisling,
             options.AbilityTemplateKey,
             options.IsSpell);
-
+        
         foreach (var target in targets)
         {
             var baseDamage = CalculateDamage(context.Source, target, options, abilityDamageMultiplier);
@@ -69,12 +69,21 @@ public struct DamageAbilityComponent : IComponent
         finalDamage = CalculateHpDamage(source, finalDamage, components);
         finalDamage = ApplyStatDamage(source, finalDamage, components);
         finalDamage = ApplyWeaponDamage(source, finalDamage, components);
+        finalDamage = ApplySkillPctModifier(source, finalDamage);
         finalDamage = ApplyAbilityMultiplier(finalDamage, abilityDamageMultiplier);
         finalDamage = ApplyDamageModifier(source, finalDamage);
         finalDamage = ApplyDirectionalDamage(source, target, components, finalDamage);
         finalDamage = ApplyDamageReduction(target, finalDamage);
 
         return finalDamage;
+    }
+
+    private static int ApplySkillPctModifier(Creature source, int currentDamage)
+    {
+        if (source.StatSheet.SkillDamagePctMod <= 0) return currentDamage;
+
+        var dmgMultiplier = 1 + (source.StatSheet.SkillDamagePctMod / 100.0);
+        return Convert.ToInt32(currentDamage * dmgMultiplier);
     }
 
     /// <summary>

@@ -1,28 +1,30 @@
 {
-    "buyCost": 75000,
-    "category": "Armor M",
-    "color": "Default",
-    "isDyable": true,
-    "displaySprite": 14,
-    "equipmentType": "Armor",
-    "gender": "Male",
-    "maxDurability": 10000,
-    "maxStacks": 1,
-    "modifiers": {
-        "ac": -30
-    },
-    "class": "rogue",
-    "pantsColor": "default",
-    "level": 41,
-    "levelCircle": 3,
-    "sellValue": 37500,
-    "weight": 6,
-    "description": "Class: Male Rogue\nLevel: 41\nAc -30",
-    "name": "Paluten",
-    "panelSprite": 109,
-    "scriptKeys": ["Equipment"],
-    "scriptVars": {
-        "equipment": {}
-    },
-    "templateKey": "paluten"
+  "buyCost": 75000,
+  "category": "Armor M",
+  "color": "Default",
+  "isDyable": true,
+  "displaySprite": 14,
+  "equipmentType": "Armor",
+  "gender": "Male",
+  "maxDurability": 10000,
+  "maxStacks": 1,
+  "modifiers": {
+    "ac": -21
+  },
+  "class": "rogue",
+  "pantsColor": "default",
+  "level": 41,
+  "levelCircle": 3,
+  "sellValue": 37500,
+  "weight": 6,
+  "description": "Class: Male Rogue\nLevel: 41\nAc -21",
+  "name": "Paluten",
+  "panelSprite": 109,
+  "scriptKeys": [
+    "Equipment"
+  ],
+  "scriptVars": {
+    "equipment": {}
+  },
+  "templateKey": "paluten"
 }

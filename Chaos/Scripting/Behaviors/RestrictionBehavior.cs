@@ -9,9 +9,9 @@ namespace Chaos.Scripting.Behaviors;
 public class RestrictionBehavior
 {
     private readonly List<string> _playerNoMoveConditions = ["skulled", "beagpramh", "pramh", "morpramh", "ardpramh", 
-        "suain"];
+        "suain", "graspingroots"];
     private readonly List<string> _monsterNoMoveConditions = ["skulled", "beagpramh", "pramh", "morpramh", "ardpramh", "suain",
-        "beagdall", "dall", "mordall", "arddall"];
+        "beagdall", "dall", "mordall", "arddall", "graspingroots"];
     private readonly List<string> _monsterNoTurnConditions = ["skulled", "beagpramh", "pramh", "morpramh", "ardpramh", 
         "suain"];
 

@@ -36,14 +36,14 @@ public class DefaultExperienceFormula : IExperienceFormula
         => group.Count switch
         {
             1 => 0,
-            2 => 0.20m,
-            3 => 0.30m,
-            4 => 0.35m,
-            5 => 0.40m,
-            6 => 0.50m,
-            7 => 0.60m,
-            8 => 0.70m,
-            9 => 0.80m,
+            2 => 0.30m,
+            3 => 0.40m,
+            4 => 0.50m,
+            5 => 0.60m,
+            6 => 0.70m,
+            7 => 0.80m,
+            8 => 0.80m,
+            9 => 0.90m,
             _ => 0.95m
         };
 

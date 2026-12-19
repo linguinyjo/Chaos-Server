@@ -35,7 +35,8 @@
     "dex": 30,
     "int": 48,
     "str": 50,
-    "wis": 48
+    "wis": 48,
+    "regen": 5
   },
   "templateKey": "dholelarva3",
   "type": "Normal",
