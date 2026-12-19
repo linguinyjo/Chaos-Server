@@ -77,6 +77,8 @@ Classes: Champion/Gladiator, Assassin/Archer, Elementalist/Enchanter, Bishop/Bar
 4. Run the one-town recording test.
 5. Work zone by zone, starting with the level 50-59 gap.
 
+- **Later: a game launcher** that downloads our custom client files, patches in updates and starts the game pointed at our server. Not a task for now (owner, 2026-12-19). Needed before players can see custom art such as the rogue bow frames. Spark (the current launcher, C# source available) could be a starting point; check its licence first.
+
 ## Design decisions (from discussion, 2026-12-19)
 
 - Some areas should require a group. Deep East Woodlands and PC (assumed to mean Pravat Caves) should need at least 2 players.
