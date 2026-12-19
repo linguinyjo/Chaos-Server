@@ -60,8 +60,10 @@ Classes: Champion/Gladiator, Assassin/Archer, Elementalist/Enchanter, Bishop/Bar
 
 ## Rogue bows
 
-- **Cause of the missing animation:** `DynamicBodyAnimationAbilityComponent` played `JumpAttack`, a warrior animation that rogue armour has no art for. The rogue armours in use (male and female sprites 4, 9, 14, 24, 267) all have complete bow frames.
-- **Fix:** changed to `BowShot` on 2026-12-19 (uncommitted, compiles). **Needs an in-game check**, especially female armours 4, 9 and 14, whose separate arm layer has no art for the basic bow shot.
+- **How attack art works:** each armour sprite has its own frames per animation set in the client's khan archives (`mu###e.epf` for male armour; `b` priest, `c` warrior, `d` monk, `e` rogue, `f` wizard). Bow Shot is frames 8-15 of `e`. If the armour's frames are blank, the attack doesn't show. Check the armour's own `u` file: the `i` files with the same number are different outfits.
+- **Tested in game (2026-12-19):** after changing `JumpAttack` to `BowShot`, the bow animates in Quilas (267) only. Sprites 4, 9, 14 and 24 have stab frames but blank bow frames, for both male and female. An earlier note here that they were complete was wrong.
+- **Sprites with full bow frames (male and female):** 267, 278-281, 293, 308-311, 330, 331, 337, 341, 348-352, 360-362, 364-366, 369-374, 378, 381, 382, 386.
+- **To decide:** use those sprites for armour meant for bow users, or add the missing frames to the client.
 - **Still open:** `rogueAssail` has range 1, so a bow only hits the adjacent tile. Only one bow exists (Wooden Bow, level 11).
 
 ## Suggested order
