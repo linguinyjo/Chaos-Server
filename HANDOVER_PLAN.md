@@ -98,7 +98,7 @@ Classes: Champion/Gladiator, Assassin/Archer, Elementalist/Enchanter, Bishop/Bar
 
 - After the reset to 3 in every stat, 100 HP and 50 MP, are the kept abilities usable and strong enough? Check mana costs and stat scaling in the simulator.
 - Piet Dungeon 7 leads to `pietDungeon8`, which doesn't exist. Build it, or remove the exit?
-- Porte Forest 2-L has three exits at (26-28, 0) that point outside 3-C. They look like leftovers copied from 2-C. Remove them?
+- Porte Forest 2-L: removed on 2026-12-19. Its three stray exits at (26-28, 0) left a test character stuck on a black screen. The server does not check that a warp destination is inside the map, so the content checker should.
 - Three files exist twice, and only one of each is used: `snowSecret`, `twoHandedAttack` (level 1 test version and level 71 Gladiator version) and `poison`. Which should stay?
 - Target hours for 1-50 and 1-99 (owner unsure). Rough current estimate for solo 1-50 without quests: about 6,200 kills.
 - Which classes should solo well, and which should rely on groups?
