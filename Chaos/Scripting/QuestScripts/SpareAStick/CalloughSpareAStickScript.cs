@@ -40,8 +40,8 @@ public class CalloughSpareAStickScript:  DialogScriptBase
                     source.Inventory.RemoveQuantityByTemplateKey("treeBranch", 6);
                     var stick = ItemFactory.Create("stick");
                     var woodenShield = ItemFactory.Create("woodenShield");
-                    source.Inventory.TryAddToNextSlot(stick);
-                    source.Inventory.TryAddToNextSlot(woodenShield);
+                    source.GiveItemOrSendToBank(stick);
+                    source.GiveItemOrSendToBank(woodenShield);
                     SpareAStickQuestHelper.CompleteQuest(source);
                 }
                 else

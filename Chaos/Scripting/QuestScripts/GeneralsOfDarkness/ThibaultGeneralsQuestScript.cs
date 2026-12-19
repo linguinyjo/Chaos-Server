@@ -48,8 +48,8 @@ public class ThibaultGeneralsQuestScript: DialogScriptBase
                     ews.Count = 2;
                     eas.Count = 3;
 
-                    source.Inventory.TryAddToNextSlot(ews);
-                    source.Inventory.TryAddToNextSlot(eas);
+                    source.GiveItemOrSendToBank(ews);
+                    source.GiveItemOrSendToBank(eas);
 
                     GeneralsOfDarknessQuestHelper.CompleteQuest(source);
                     Subject.Reply(

@@ -39,7 +39,7 @@ public class PuinseinEffect : ContinuousAnimationEffectBase,
     public override byte Icon => 35;
 
     /// <inheritdoc />
-    public override string Name => "poison";
+    public override string Name => "puinsein";
 
     /// <inheritdoc />
     protected override void OnIntervalElapsed()
