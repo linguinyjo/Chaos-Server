@@ -529,8 +529,13 @@ public sealed class QuestService(
                     || !IntegerRandomizer.RollChance(item.DropChancePct))
                     continue;
 
-                if (!player.Inventory.TryAddToNextSlot(ItemFactory.Create(item.Item)))
-                    player.SendOrangeBarMessage("You have no room for a quest item");
+                var drop = ItemFactory.Create(item.Item);
+                var name = drop.DisplayName;
+
+                player.SendOrangeBarMessage(
+                    player.Inventory.TryAddToNextSlot(drop)
+                        ? $"{name}: {player.Inventory.CountOfByTemplateKey(item.Item)}/{item.Count}"
+                        : $"You have no room for {name}");
             }
 
         foreach ((var quest, var step) in GetActiveSteps(player, QuestStepType.Kill))

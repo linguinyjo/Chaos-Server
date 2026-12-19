@@ -9,13 +9,17 @@ namespace Chaos.Quests.Tests;
 /// <summary>
 ///     Tests the quests of the game itself
 /// </summary>
+/// <remarks>
+///     Apart from the check of all quest files, this uses a copy of the quest as it was when it was converted, so that the
+///     quest can be changed without breaking these tests
+/// </remarks>
 [NotInParallel]
 public sealed class GeneralsOfDarknessTests
 {
     private static QuestWorld World = null!;
 
     [Before(Class)]
-    public static void CreateWorld() => World = new QuestWorld();
+    public static void CreateWorld() => World = new QuestWorld(Path.Combine(System.AppContext.BaseDirectory, "Original"));
 
     [After(Class)]
     public static void DisposeWorld() => World.Dispose();
@@ -25,7 +29,8 @@ public sealed class GeneralsOfDarknessTests
     [Test]
     public void AllQuestFiles_ShouldHaveNoProblems()
     {
-        var registry = World.Get<QuestRegistry>();
+        using var world = new QuestWorld();
+        var registry = world.Get<QuestRegistry>();
 
         registry.Problems
                 .Should()
@@ -46,9 +51,17 @@ public sealed class GeneralsOfDarknessTests
               .Should()
               .Equal(ReadRecording("generalsOfDarkness.dialogs.txt"));
 
+        //the scripted version didn't tell players that they got a quest item
+        string[] newMessages = ["Goblin Armor: ", "Goblin Chief Heart: ", "Grimlock Queen Heart: "];
+
         player.Events
+              .Where(message => !newMessages.Any(message.StartsWith))
               .Should()
               .Equal(ReadRecording("generalsOfDarkness.events.txt"));
+
+        player.Events
+              .Should()
+              .ContainInOrder("Goblin Armor: 1/50", "Goblin Armor: 49/50", "Goblin Armor: 50/50");
     }
 
     [Test]

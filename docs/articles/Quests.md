@@ -78,7 +78,8 @@ quest straight away.
 ## Kills and groups
 
 A kill belongs to whoever did the most damage, like experience and loot. It counts for every member of their group on the same
-map. Quest items from `droppedBy` go straight into the bag of each player that still needs them.
+map. Quest items from `droppedBy` go straight into the bag of each player that still needs them, with a
+message such as "Goblin Armor: 12/50".
 
 ## Mistakes
 

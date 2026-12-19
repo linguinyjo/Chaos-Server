@@ -6,7 +6,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <None Update="generalsOfDarkness.*.txt">
+        <None Update="generalsOfDarkness.*.txt;Original/*.json">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
     </ItemGroup>
