@@ -102,6 +102,7 @@ public sealed class DugonTests
     [Arguments("whiteDugon")]
     [Arguments("greenDugon")]
     [Arguments("blueDugon")]
+    [Arguments("yellowDugon")]
     public void Dugon_ShouldBeEarned(string questKey)
     {
         var trial = CreateTrial(questKey);
@@ -150,6 +151,7 @@ public sealed class DugonTests
     [Arguments("whiteDugon")]
     [Arguments("greenDugon")]
     [Arguments("blueDugon")]
+    [Arguments("yellowDugon")]
     public void WrongAnswer_ShouldNotMoveThePlayerOn(string questKey)
     {
         var trial = CreateTrial(questKey);
@@ -183,6 +185,7 @@ public sealed class DugonTests
     [Arguments("whiteDugon")]
     [Arguments("greenDugon")]
     [Arguments("blueDugon")]
+    [Arguments("yellowDugon")]
     public void RunningOutOfTime_ShouldFail(string questKey)
     {
         var trial = CreateTrial(questKey);
@@ -206,6 +209,7 @@ public sealed class DugonTests
     [Arguments("whiteDugon")]
     [Arguments("greenDugon")]
     [Arguments("blueDugon")]
+    [Arguments("yellowDugon")]
     public void Dugon_ShouldOnlyBeOfferedToMonksWhoAreReady(string questKey)
     {
         CreateTrial(questKey).IsOffered.Should().BeTrue();

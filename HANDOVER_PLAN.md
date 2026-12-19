@@ -75,8 +75,8 @@ Classes: Champion/Gladiator, Assassin/Archer, Elementalist/Enchanter, Bishop/Bar
 
 1. Commit the current work.
 2. Fix the bugs (including advanced class selection) and broken references, and add a content checker that runs on every change.
-3. Build a reusable, data-driven quest system and convert one existing quest to prove it. Done: one file per quest in `Data/Configuration/Quests`, explained in `docs/articles/Quests.md`. Generals of Darkness is converted and matches a recording of the scripted version. Next: build one new quest, then convert the others gradually. The White, Green and Blue Dugon quests are converted too. They could not be finished before, because Kyros stopped offering them once started.
-   - Later Dugons (44 and up) still have to be designed. Ideas for what the monk says, after "Sabonim, I understand ...": Yellow (awareness) "the clarity of mind", Purple (synthesis) "the unity of body and spirit", Brown (endurance) "the strength of patience", Red (power) "the fire within", Black (harmony) "the endless journey". The Yellow Dugon item and `yellowGrove` already exist.
+3. Build a reusable, data-driven quest system and convert one existing quest to prove it. Done: one file per quest in `Data/Configuration/Quests`, explained in `docs/articles/Quests.md`. Generals of Darkness is converted and matches a recording of the scripted version. Next: build one new quest, then convert the others gradually. The White, Green and Blue Dugon quests are converted too, and the Yellow Dugon (44, Brawlfish) is new. The old ones could not be finished before, because Kyros stopped offering them once started.
+   - Later Dugons (55 and up) still have to be designed. Ideas for what the monk says, after "Sabonim, I understand ...": Purple (synthesis) "the unity of body and spirit", Brown (endurance) "the strength of patience", Red (power) "the fire within", Black (harmony) "the endless journey". Suggested for Purple: the Karlopos Kraken. They also need an item and a grove.
 4. Run the one-town recording test.
 5. Work zone by zone, starting with the level 50-59 gap.
 
