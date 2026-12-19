@@ -1,0 +1,99 @@
+# Chaos-Server handover: review summary and plan
+
+Review date: 2026-12-19. Branch: `merge-in-chaos-latest-v2` at `7c92ea65`, plus uncommitted work.
+Status: **draft, under discussion. Nothing below has been started.**
+
+Scope: structure, combat/progression code, one quest end to end, uncommitted code changes, and automated checks over all game data. Not a line-by-line review.
+
+## Current state
+
+- **Build:** 0 errors. Server started cleanly on a copy of the data. No client login was tested.
+- **Tests:** 2,592 of 2,595 pass.
+  - 2 failures in `Chaos.Time.Tests`: the tests predate the game calendar origin moving to 2024.
+  - 1 timing test in `Chaos.Common.Tests` (`FifoSemaphoreSlim`), possibly flaky.
+- **Upstream:** contains everything in Sichii's `develop` as of the last fetch (latest commit 2025-12-23).
+- **Other folders:** `Chaos-website` is a small early site, `Chaos-data` is a partial data copy from March 2025, `Chaos-release` is a build plus data.
+
+| Content | Amount |
+|---|---|
+| Maps set up | 205 of 2,218 available |
+| Maps with monsters | 76 |
+| NPCs placed | 82 |
+| Warps and other trigger tiles | 1,542 |
+| Monsters | 172, only 1 in levels 50-59 |
+| Items | 208, very few in the 20s and 30s or above 50 |
+| Dialogs | 394 |
+| Quest lines | 12 |
+
+## Mapping from video
+
+Pictures alone are unreliable: 577 maps are exact duplicates of another map. The client saves each map it downloads as `maps/lod<MapId>.map`, so it can supply the ID.
+
+1. Copy the client and empty the copy's `maps` folder.
+2. Run a small script that logs each new map file and its arrival time.
+3. Record while walking around, then match the log to the video.
+
+- **Gives:** map IDs, names, warp coordinates on both sides, NPC positions, readable dialog.
+- **Does not give:** drop rates, monster stats, spawn timers, hidden quest conditions, unclicked dialog branches.
+- **Recording:** native resolution, coordinates visible, pause on both sides of each warp, click through every dialog. Needs `ffmpeg` installed to extract frames.
+- **Untested against the official server.** Start with a 5-10 minute recording of one town.
+
+## Known problems
+
+- **Uncommitted work:** 146 changed or new files.
+- **Quest cost:** each quest has its own C# classes, with some dialog text in code.
+- **Broken content:** 37 references to things that don't exist, e.g. 20 belts sold by Alexios, 10 loot entries (`leatherSaphireGauntlet`, `centepedeGland`), Piet Dungeon 7 -> missing `pietDungeon8`, and 3 out-of-bounds warps from `porteForest2L` to `porteForest3C`. Content loads lazily, so startup does not report these.
+- **Content lookup is by filename**, not by the key inside the file. About 18 files have an internal key that differs from their filename.
+- **Bugs found by reading the code (not reproduced in game):**
+  - Claw Fist's 50% bonus applies twice to skills (about 2.25x): once in `DamageAbilityComponent`, again in `DefaultDamageFormula`.
+  - `PoisonEffect` and `PuinseinEffect` share the name "poison" (case-insensitive), so they overwrite each other.
+  - Some quests, e.g. Spare a Stick, take items and complete even when the inventory is too full for the reward.
+- **No tests** for quests, combat or content.
+- **vorlof.com:** lists monsters, drops, vendors and quests. No map IDs on the few pages checked. `robots.txt` blocks AI crawlers including Claude's, so ask the owner before collecting data in bulk.
+- **Official content:** check the game's terms on recording and reuse, especially before running publicly.
+- **Playtesting and balance** stay with the project owner.
+
+## Advanced classes: current state
+
+Classes: Champion/Gladiator, Assassin/Archer, Elementalist/Enchanter, Bishop/Bard, Druid/Disciple.
+
+- **Works on paper:** temple NPCs offer advancement at level 50; stats and level reset to 1; up to 10 unspent points carry over.
+- **Broken:** the dialogs store an old `AdvClass` number, but abilities and the trainer check `BaseClass`. A new Druid stays a Monk and cannot learn Druid abilities. (Found by reading the code, not reproduced in game.)
+- **Offer is easy to miss:** it needs level exactly 50, and `appsettings.json` sets `BaseClassMaxLevel` to 99, so a player can level past it.
+- **No quest:** it is only a conversation.
+- **Archer** has no dialog. "Brawler" is still used in Disciple dialog.
+- **Abilities:** Elementalist 21, Champion 12, Gladiator 11, Bard 10, Enchanter 10, Bishop 8, Disciple 7, Druid 2, Assassin 0, Archer 0. Only one is learned after level 71.
+
+## Rogue bows
+
+- **Cause of the missing animation:** `DynamicBodyAnimationAbilityComponent` played `JumpAttack`, a warrior animation that rogue armour has no art for. The rogue armours in use (male and female sprites 4, 9, 14, 24, 267) all have complete bow frames.
+- **Fix:** changed to `BowShot` on 2026-12-19 (uncommitted, compiles). **Needs an in-game check**, especially female armours 4, 9 and 14, whose separate arm layer has no art for the basic bow shot.
+- **Still open:** `rogueAssail` has range 1, so a bow only hits the adjacent tile. Only one bow exists (Wooden Bow, level 11).
+
+## Suggested order
+
+1. Commit the current work.
+2. Fix the bugs (including advanced class selection) and broken references, and add a content checker that runs on every change.
+3. Build a reusable, data-driven quest system and convert one existing quest to prove it.
+4. Run the one-town recording test.
+5. Work zone by zone, starting with the level 50-59 gap.
+
+## Design decisions (from discussion, 2026-12-19)
+
+- Some areas should require a group. Deep East Woodlands and PC (assumed to mean Pravat Caves) should need at least 2 players.
+- The Mileth Crypt should be more solo friendly.
+- Classes should not all solo equally well.
+- Group areas are gated by danger (monster damage, poisons, other spells), not by a hard player-count rule.
+- Keep a group experience penalty so soloing doesn't feel terrible, but soften it. Proposed: each player's share goes up by 10 points, i.e. 2: 80%, 3: 70%, 4: 60%, 5: 50%, 6: 40%, 7: 35%, 8: 30%, 9: 20%. Applied 2026-12-19 in `DefaultExperienceFormula.cs` (uncommitted). `MaxGroupSize` is 8, so the 9+ values are unused.
+- Progression: base class 1-50, then a quest to pick an advanced class, restart at level 1, then level to 99.
+- Players keep their base-class abilities after advancing (a Druid is still partly a Monk).
+- The second 1-50 should be much quicker. The extra strength comes from already having all the base class's 1-50 abilities, not from a separate stat bonus.
+- First advanced class to build: Assassin. Rogues have been neglected. Rough role agreed (high single-target damage from behind or hiding, fragile), but **do not design it yet**: the owner has Google Docs with design choices to share later.
+- Balance simulator: built on the server's own formulas, after the bug fixes in step 2.
+
+## Open questions
+
+- After the reset to 3 in every stat, 100 HP and 50 MP, are the kept abilities usable and strong enough? Check mana costs and stat scaling in the simulator.
+- Should equipped gear go to the bank on advancing? It currently drops on the temple floor.
+- Target hours for 1-50 and 1-99 (owner unsure). Rough current estimate for solo 1-50 without quests: about 6,200 kills.
+- Which classes should solo well, and which should rely on groups?
