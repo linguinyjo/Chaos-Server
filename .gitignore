@@ -279,3 +279,6 @@ docs/schemas/
 # Task files
 tasks.json
 tasks/ 
+
+# Local backups (contain player data)
+/saved-backups/

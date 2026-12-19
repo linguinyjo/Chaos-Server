@@ -2,7 +2,7 @@
   "nextDialogKey": "Close",
   "scriptKeys": [],
   "scriptVars": {},
-  "templateKey": "grimlock_alliance_2",
+  "templateKey": "grimlock_i_want_to_help",
   "text": "Your help would be greatly appreciated Aisling. I will reward you for every {=sconix stone{=a that you bring to me.",
   "type": "Normal"
 }

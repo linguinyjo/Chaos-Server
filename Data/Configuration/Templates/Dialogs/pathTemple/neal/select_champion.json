@@ -6,7 +6,7 @@
   ],
   "scriptVars": {
     "secondClassChange": {
-      "class": 2
+      "class": 7
     }
   },
   "templateKey": "select_champion",

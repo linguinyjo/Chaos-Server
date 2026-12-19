@@ -109,9 +109,9 @@ public sealed record UserStatSheet : StatSheet
             _advClass = AdvClass.None
         };
 
-    public void PerformClassAdvancement(AdvClass advClass, int stats)
+    public void PerformClassAdvancement(BaseClass advancedClass, int stats)
     {
-        SetAdvClass(advClass);
+        SetBaseClass(advancedClass);
         SetLevel(1);
         _str = 3;
         _int = 3;

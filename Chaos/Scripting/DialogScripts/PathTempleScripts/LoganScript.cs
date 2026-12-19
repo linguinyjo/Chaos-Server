@@ -31,7 +31,7 @@ public class LoganScript : DialogScriptBase
 
         Subject.AddOption("Tell me about the path of the wizard", "logan_wizard_info");
 
-        if (source.UserStatSheet.Level == 50 && isWizard)
+        if (source.CanAdvanceClass && isWizard)
         {
             Subject.AddOption("I want to dedicate myself to the path", "logan_advanced_class");
         }

@@ -37,7 +37,7 @@
     "wis": 48,
     "regen": 5
   },
-  "templateKey": "bonecollector6",
+  "templateKey": "boneCollector9",
   "type": "Normal",
   "wanderIntervalMs": 1500
 }
