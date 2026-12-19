@@ -23,7 +23,7 @@
     "scriptVars": {
         "equipment": {},
         "setelement": {
-            "defenseElement": "sea"
+            "defenseElement": "water"
         }
     },
     "templateKey": "jeweledSeaBelt"

@@ -1,7 +1,7 @@
 # Chaos-Server handover: review summary and plan
 
 Review date: 2026-12-19. Branch: `merge-in-chaos-latest-v2` at `7c92ea65`, plus uncommitted work.
-Status: **draft, under discussion. Nothing below has been started.**
+Status: steps 1 and 2 are done on the local `handover` branch (2026-12-19), except the automated content checker and the decisions listed under open questions. In-game checks are still needed.
 
 Scope: structure, combat/progression code, one quest end to end, uncommitted code changes, and automated checks over all game data. Not a line-by-line review.
 
@@ -40,14 +40,10 @@ Pictures alone are unreliable: 577 maps are exact duplicates of another map. The
 
 ## Known problems
 
-- **Uncommitted work:** 146 changed or new files.
 - **Quest cost:** each quest has its own C# classes, with some dialog text in code.
-- **Broken content:** 37 references to things that don't exist, e.g. 20 belts sold by Alexios, 10 loot entries (`leatherSaphireGauntlet`, `centepedeGland`), Piet Dungeon 7 -> missing `pietDungeon8`, and 3 out-of-bounds warps from `porteForest2L` to `porteForest3C`. Content loads lazily, so startup does not report these.
-- **Content lookup is by filename**, not by the key inside the file. About 18 files have an internal key that differs from their filename.
-- **Bugs found by reading the code (not reproduced in game):**
-  - Claw Fist's 50% bonus applies twice to skills (about 2.25x): once in `DamageAbilityComponent`, again in `DefaultDamageFormula`.
-  - `PoisonEffect` and `PuinseinEffect` share the name "poison" (case-insensitive), so they overwrite each other.
-  - Some quests, e.g. Spare a Stick, take items and complete even when the inventory is too full for the reward.
+- **Broken content:** fixed, apart from the open questions below. Correction to the first review: Alexios *bought* (not sold) 12 belts and 8 necklaces that don't exist, and that stopped the Undine armour shop from loading. All 205 maps now load.
+- **Content lookup is by filename**, not by the key inside the file. 18 mismatched keys were fixed; keep the two identical.
+- **Fixed bugs:** Claw Fist's double bonus, `Puinsein` and `Poison` overwriting each other, and rewards lost with a full inventory in Spare a Stick and Generals of Darkness (they now go to the bank).
 - **No tests** for quests, combat or content.
 - **vorlof.com:** lists monsters, drops, vendors and quests. No map IDs on the few pages checked. `robots.txt` blocks AI crawlers including Claude's, so ask the owner before collecting data in bulk.
 - **Official content:** check the game's terms on recording and reuse, especially before running publicly.
@@ -57,11 +53,9 @@ Pictures alone are unreliable: 577 maps are exact duplicates of another map. The
 
 Classes: Champion/Gladiator, Assassin/Archer, Elementalist/Enchanter, Bishop/Bard, Druid/Disciple.
 
-- **Works on paper:** temple NPCs offer advancement at level 50; stats and level reset to 1; up to 10 unspent points carry over.
-- **Broken:** the dialogs store an old `AdvClass` number, but abilities and the trainer check `BaseClass`. A new Druid stays a Monk and cannot learn Druid abilities. (Found by reading the code, not reproduced in game.)
-- **Offer is easy to miss:** it needs level exactly 50, and `appsettings.json` sets `BaseClassMaxLevel` to 99, so a player can level past it.
+- **Fixed:** choosing a class now sets the class that abilities, trainers and gear check. The offer appears at level 50 or above, base classes cap at 50, and worn gear goes to the bank. Stats and level reset to 1 and up to 10 unspent points carry over.
 - **No quest:** it is only a conversation.
-- **Archer** has no dialog. "Brawler" is still used in Disciple dialog.
+- **Archer** has no dialog. Assassin can be picked but has no abilities yet.
 - **Abilities:** Elementalist 21, Champion 12, Gladiator 11, Bard 10, Enchanter 10, Bishop 8, Disciple 7, Druid 2, Assassin 0, Archer 0. Only one is learned after level 71.
 
 ## Rogue bows
@@ -94,6 +88,8 @@ Classes: Champion/Gladiator, Assassin/Archer, Elementalist/Enchanter, Bishop/Bar
 ## Open questions
 
 - After the reset to 3 in every stat, 100 HP and 50 MP, are the kept abilities usable and strong enough? Check mana costs and stat scaling in the simulator.
-- Should equipped gear go to the bank on advancing? It currently drops on the temple floor.
+- Piet Dungeon 7 leads to `pietDungeon8`, which doesn't exist. Build it, or remove the exit?
+- Porte Forest 2-L has three exits at (26-28, 0) that point outside 3-C. They look like leftovers copied from 2-C. Remove them?
+- Three files exist twice, and only one of each is used: `snowSecret`, `twoHandedAttack` (level 1 test version and level 71 Gladiator version) and `poison`. Which should stay?
 - Target hours for 1-50 and 1-99 (owner unsure). Rough current estimate for solo 1-50 without quests: about 6,200 kills.
 - Which classes should solo well, and which should rely on groups?
