@@ -13,7 +13,7 @@
       "singleTarget": true,
       "shape": "none",
       "maxTriggers": 1,
-      "effectKey": "beagPoison",
+      "effectKey": "beagPuinsein",
       "filter": "hostileOnly, aliveOnly, othersOnly"
     }
   },
