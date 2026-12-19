@@ -181,6 +181,23 @@ public enum QuestStepType
 public sealed record QuestStepSchema
 {
     /// <summary>
+    ///     Kill and Visit: the number of an animation to show on the player when the step is completed
+    /// </summary>
+    public ushort? Animation { get; set; }
+
+    /// <summary>
+    ///     Kill: defaults to true
+    ///     <br />
+    ///     If false, a kill only counts for the player who did the most damage, and not for the rest of their group
+    /// </summary>
+    public bool SharedWithGroup { get; set; } = true;
+
+    /// <summary>
+    ///     Kill and Visit: the number of the sound to play when the step is completed, if it shouldn't be the usual one
+    /// </summary>
+    public byte? Sound { get; set; }
+
+    /// <summary>
     ///     What the player can answer to the last page. If empty, the step is completed when the last page is shown
     /// </summary>
     public List<QuestChoiceSchema> Choices { get; set; } = [];
@@ -472,6 +489,14 @@ public sealed record QuestFailureSchema
     /// </summary>
     [JsonRequired]
     public string Text { get; set; } = null!;
+
+    /// <summary>
+    ///     Defaults to WaitText
+    ///     <br />
+    ///     If specified, what the npc says instead of WaitText while the player is waiting to try a step again, rather than the
+    ///     whole quest
+    /// </summary>
+    public string? StepWaitText { get; set; }
 
     /// <summary>
     ///     What the npc says while the player is still waiting to try again

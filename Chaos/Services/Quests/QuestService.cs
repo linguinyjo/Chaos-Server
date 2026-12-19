@@ -5,6 +5,7 @@ using Chaos.Common.Utilities;
 using Chaos.DarkAges.Definitions;
 using Chaos.Extensions.Common;
 using Chaos.Models.Abstractions;
+using Chaos.Models.Data;
 using Chaos.Models.Legend;
 using Chaos.Models.Menu;
 using Chaos.Models.World;
@@ -335,7 +336,7 @@ public sealed class QuestService(
                 return Say(quest.Data.Failure!.Text, QuestChoiceOutcome.Restart);
 
             if (IsCoolingDown(player, quest))
-                return Say(quest.Data.Failure!.WaitText);
+                return Say(quest.Data.Failure!.StepWaitText ?? quest.Data.Failure.WaitText);
         }
 
         var isGoalMet = step.Type switch
@@ -516,10 +517,10 @@ public sealed class QuestService(
 
         foreach (var player in killer.Group?.ToArray() ?? [killer])
             if (ReferenceEquals(player.MapInstance, map))
-                OnMonsterKilled(player, monster.Template.TemplateKey);
+                OnMonsterKilled(player, monster.Template.TemplateKey, ReferenceEquals(player, killer));
     }
 
-    private void OnMonsterKilled(Aisling player, string monsterKey)
+    private void OnMonsterKilled(Aisling player, string monsterKey, bool isKiller)
     {
         foreach ((_, var step) in GetActiveSteps(player, QuestStepType.Bring))
             foreach (var item in step.Items)
@@ -540,6 +541,9 @@ public sealed class QuestService(
 
         foreach ((var quest, var step) in GetActiveSteps(player, QuestStepType.Kill))
         {
+            if (!step.SharedWithGroup && !isKiller)
+                continue;
+
             foreach (var goal in step.Monsters)
             {
                 var key = KillKey(quest, step, goal);
@@ -595,7 +599,15 @@ public sealed class QuestService(
         if (step.Message is not null)
             player.SendOrangeBarMessage(step.Message);
 
-        player.Client.SendSound(STEP_COMPLETED_SOUND, false);
+        player.Client.SendSound(step.Sound ?? STEP_COMPLETED_SOUND, false);
+
+        if (step.Animation.HasValue)
+            player.Animate(
+                new Animation
+                {
+                    AnimationSpeed = 150,
+                    TargetAnimation = step.Animation.Value
+                });
     }
     #endregion
 }

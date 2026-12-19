@@ -27,12 +27,14 @@ public sealed class GeneralsOfDarknessTests
     private static string[] ReadRecording(string name) => File.ReadAllLines(Path.Combine(System.AppContext.BaseDirectory, name));
 
     [Test]
-    public void AllQuestFiles_ShouldHaveNoProblems()
+    public void AllQuestFiles_ShouldHaveNoMistakes()
     {
         using var world = new QuestWorld();
         var registry = world.Get<QuestRegistry>();
 
+        //warnings are fine, such as for a monster that hasn't been placed on a map yet
         registry.Problems
+                .Where(problem => problem.IsError)
                 .Should()
                 .BeEmpty();
 

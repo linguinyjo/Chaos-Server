@@ -271,6 +271,9 @@ public sealed class QuestChecker
             CheckUnused(step.Map is not null, "map", step.Type == QuestStepType.Visit);
             CheckUnused(step.Tiles.Count > 0, "tiles", step.Type == QuestStepType.Visit);
             CheckUnused(step.Message is not null, "message", step.Type is QuestStepType.Kill or QuestStepType.Visit);
+            CheckUnused(step.Sound.HasValue, "sound", step.Type is QuestStepType.Kill or QuestStepType.Visit);
+            CheckUnused(step.Animation.HasValue, "animation", step.Type is QuestStepType.Kill or QuestStepType.Visit);
+            CheckUnused(!step.SharedWithGroup, "sharedWithGroup", step.Type == QuestStepType.Kill);
 
             switch (step.Type)
             {

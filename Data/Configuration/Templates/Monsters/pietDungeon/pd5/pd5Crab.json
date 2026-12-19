@@ -5,7 +5,7 @@
     "name": "Crab",
     "aggroRange": 10,
     "lootTableKeys": ["pdCrabs"],
-    "scriptKeys": ["default", "SetRandomElement", "GreenDugonCrabOnKill"],
+    "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],

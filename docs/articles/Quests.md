@@ -53,6 +53,8 @@ Steps are done in order. The player moves to the next one as soon as a step is c
 | `Say`    | Says something out loud near an npc                          | `npc`, `pages`, `phrases`             |
 | `Custom` | Anything else, completed by code (see [below](#custom-code)) |                                       |
 
+`Kill` and `Visit` steps can also have their own `sound` and `animation`.
+
 Any step can also have `reminders`, which are what npcs say while the step isn't finished, and `rewards` of its own.
 
 ## Conversations
@@ -73,12 +75,13 @@ quest straight away.
 ## Failing
 
 `failure` sets how long players have to wait after failing, and what npcs say. It is needed if any choice uses `Fail` or
-`Restart`, or if any step has a `timeLimitMinutes`. Running out of time restarts the quest.
+`Restart`, or if any step has a `timeLimitMinutes`. Running out of time restarts the quest. Use `stepWaitText` if npcs should
+say something else to players who only have to retry a step.
 
 ## Kills and groups
 
 A kill belongs to whoever did the most damage, like experience and loot. It counts for every member of their group on the same
-map. Quest items from `droppedBy` go straight into the bag of each player that still needs them, with a
+map, unless the step has `"sharedWithGroup": false`. Quest items from `droppedBy` go straight into the bag of each player that still needs them, with a
 message such as "Goblin Armor: 12/50".
 
 ## Mistakes

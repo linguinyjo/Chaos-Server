@@ -5,7 +5,7 @@
     "moveIntervalMs": 1500,
     "name": "Crab",
     "lootTableKeys": ["pdCrabs"],
-    "scriptKeys": ["default", "SetRandomElement", "GreenDugonCrabOnKill"],
+    "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],
