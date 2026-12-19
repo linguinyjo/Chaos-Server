@@ -6,7 +6,7 @@
   ],
   "scriptVars": {
     "secondClassChange": {
-      "class": 10
+      "class": 9
     }
   },
   "templateKey": "select_assassin",

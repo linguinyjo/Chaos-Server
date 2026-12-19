@@ -6,7 +6,7 @@
   ],
   "scriptVars": {
     "secondClassChange": {
-      "class": 9
+      "class": 15
     }
   },
   "templateKey": "select_druid",

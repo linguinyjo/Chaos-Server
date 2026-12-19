@@ -31,7 +31,7 @@ public class ErinScript : DialogScriptBase
 
         Subject.AddOption("Tell me about the path of the priest", "erin_priest_info");
 
-        if (source.UserStatSheet.Level == 50 && isPriest)
+        if (source.CanAdvanceClass && isPriest)
         {
             Subject.AddOption("I want to dedicate myself to the path", "erin_advanced_class");
         }

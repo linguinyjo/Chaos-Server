@@ -1092,13 +1092,13 @@ public sealed class WorldServer : ServerBase<IChaosWorldClient>, IWorldServer<IC
                     if (target.Group is not null)
                         foreach (var member in target.Group)
                         {
-                            if (member.UserStatSheet.BaseClass == BaseClass.Diacht)
+                            if (member.RootClass == BaseClass.Diacht)
                                 continue;
 
-                            classCounts[(int)member.UserStatSheet.BaseClass]++;
+                            classCounts[(int)member.RootClass]++;
                         }
-                    else if (target.UserStatSheet.BaseClass != BaseClass.Diacht)
-                        classCounts[(int)target.UserStatSheet.BaseClass]++;
+                    else if (target.RootClass != BaseClass.Diacht)
+                        classCounts[(int)target.RootClass]++;
 
                     var groupBoxInfo = new DisplayGroupBoxInfo
                     {

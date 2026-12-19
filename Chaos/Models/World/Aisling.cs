@@ -514,7 +514,33 @@ public sealed class Aisling : Creature, IScripted<IAislingScript>, IDialogSource
         return UserStatSheet.BaseClass == @class || GetRootClass(UserStatSheet.BaseClass) == @class;
     }
 
-    private static BaseClass GetRootClass(BaseClass cls)
+    /// <summary>
+    ///     The base class this aisling's current class belongs to. (e.g. Monk for a Druid)
+    /// </summary>
+    public BaseClass RootClass => GetRootClass(UserStatSheet.BaseClass);
+
+    /// <summary>
+    ///     Whether or not this aisling has chosen an advanced class
+    /// </summary>
+    public bool HasAdvancedClass => RootClass != UserStatSheet.BaseClass;
+
+    /// <summary>
+    ///     The highest level this aisling can reach with their current class
+    /// </summary>
+    public int MaxLevel
+        => HasAdvancedClass || (UserStatSheet.BaseClass == BaseClass.Diacht)
+            ? WorldOptions.Instance.AdvancedClassMaxLevel
+            : WorldOptions.Instance.BaseClassMaxLevel;
+
+    /// <summary>
+    ///     Whether or not this aisling is ready to choose an advanced class
+    /// </summary>
+    public bool CanAdvanceClass
+        => !HasAdvancedClass
+           && UserStatSheet.BaseClass is not (BaseClass.Peasant or BaseClass.Diacht)
+           && (UserStatSheet.Level >= WorldOptions.Instance.BaseClassMaxLevel);
+
+    public static BaseClass GetRootClass(BaseClass cls)
     {
         return cls switch
         {
@@ -717,6 +743,16 @@ public sealed class Aisling : Creature, IScripted<IAislingScript>, IDialogSource
     public override void ShowTo(Aisling aisling) => aisling.Client.SendDisplayAisling(this);
 
     public Location GetCurrentLocation() => new(MapInstance.Name, X, Y);
+
+    /// <summary>
+    ///     Removes all equipped items and deposits them in the bank
+    /// </summary>
+    public void BankAllEquipment()
+    {
+        foreach (var equipped in Equipment.ToList())
+            if (Equipment.TryGetRemove(equipped.Slot, out var item))
+                Bank.Deposit(item);
+    }
 
     public void TryDropAllEquipment()
     {

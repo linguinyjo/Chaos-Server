@@ -6,10 +6,10 @@
   ],
   "scriptVars": {
     "secondClassChange": {
-      "class": 4
+      "class": 16
     }
   },
-  "templateKey": "select_brawler",
-  "text": "Congratulations on becoming a Brawler.",
+  "templateKey": "select_disciple",
+  "text": "Congratulations on becoming a Disciple.",
   "type": "Normal"
 }

@@ -31,7 +31,7 @@ public class NealScript : DialogScriptBase
 
         Subject.AddOption("Tell me about the path of the warrior", "neal_warrior_info");
 
-        if (source.UserStatSheet.Level == 50 && isWarrior)
+        if (source.CanAdvanceClass && isWarrior)
         {
             Subject.AddOption("I want to dedicate myself to the path", "neal_advanced_class");
         }

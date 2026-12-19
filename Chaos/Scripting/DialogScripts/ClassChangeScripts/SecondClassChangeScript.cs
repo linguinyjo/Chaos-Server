@@ -41,17 +41,24 @@ public class SecondClassChangeScript : ConfigurableDialogScriptBase
     /// <inheritdoc />
     public override void OnDisplaying(Aisling source)
     {
+        var advancedClass = (BaseClass)Class;
+
+        if (!source.CanAdvanceClass
+            || (advancedClass == source.UserStatSheet.BaseClass)
+            || (Aisling.GetRootClass(advancedClass) != source.UserStatSheet.BaseClass))
+            Subject.Reply(source, "You are not ready to walk this path.", "close");
     }
 
     public override void OnDisplayed(Aisling source)
     {
-        var advClass = (AdvClass)Class;
+        var advancedClass = (BaseClass)Class;
         var statsToCarryOver = Math.Min(source.UserStatSheet.UnspentPoints, 10);
-        source.TryDropAllEquipment();
-        source.UserStatSheet.PerformClassAdvancement(advClass, statsToCarryOver);
-        source.Refresh();
+        source.BankAllEquipment();
+        source.UserStatSheet.PerformClassAdvancement(advancedClass, statsToCarryOver);
+        source.Client.SendUserId();
+        source.Refresh(true);
         var legendMark = new LegendMark(
-            $"Dedicated to the path of the {advClass}",
+            $"Dedicated to the path of the {advancedClass}",
             "choosingAClass",
             MarkIcon.Victory,
             MarkColor.Blue,

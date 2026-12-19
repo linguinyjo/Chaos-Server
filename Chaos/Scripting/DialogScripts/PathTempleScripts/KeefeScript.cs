@@ -31,7 +31,7 @@ public class KeefeScript : DialogScriptBase
 
         Subject.AddOption("Tell me about the path of the rogue", "keefe_rogue_info");
 
-        if (source.UserStatSheet.Level == 50 && isRogue)
+        if (source.CanAdvanceClass && isRogue)
         {
             Subject.AddOption("I want to dedicate myself to the path", "keefe_advanced_class");
         }
