@@ -43,7 +43,7 @@ Pictures alone are unreliable: 577 maps are exact duplicates of another map. The
 - **Quest cost:** each quest has its own C# classes, with some dialog text in code.
 - **Broken content:** fixed, apart from the open questions below. Correction to the first review: Alexios *bought* (not sold) 12 belts and 8 necklaces that don't exist, and that stopped the Undine armour shop from loading. All 205 maps now load.
 - **Content lookup is by filename**, not by the key inside the file. 18 mismatched keys were fixed; keep the two identical.
-- **Fixed bugs:** Claw Fist's double bonus, `Puinsein` and `Poison` overwriting each other, and rewards lost with a full inventory in Spare a Stick and Generals of Darkness (they now go to the bank).
+- **Fixed bugs:** Claw Fist's double bonus, `Puinsein` and `Poison` overwriting each other. Spare a Stick and Generals of Darkness rewards now go to the bank if they would put the player over the weight limit. They were not being lost before, because handing in the quest items always freed enough slots.
 - **No tests** for quests, combat or content.
 - **vorlof.com:** lists monsters, drops, vendors and quests. No map IDs on the few pages checked. `robots.txt` blocks AI crawlers including Claude's, so ask the owner before collecting data in bulk.
 - **Official content:** check the game's terms on recording and reuse, especially before running publicly.
