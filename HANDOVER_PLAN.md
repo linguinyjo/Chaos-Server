@@ -1,7 +1,7 @@
 # Chaos-Server handover: review summary and plan
 
 Review date: 2026-12-19. Branch: `merge-in-chaos-latest-v2` at `7c92ea65`, plus uncommitted work.
-Status: steps 1 and 2 are done on the local `handover` branch (2026-12-19), except the automated content checker and the decisions listed under open questions. In-game checks are still needed.
+Status: steps 1 and 2 are done and merged (2026-12-19), except a content checker for anything other than quests and the decisions listed under open questions. Step 3 is done on the `quest-engine` branch, and still needs an in-game check.
 
 Scope: structure, combat/progression code, one quest end to end, uncommitted code changes, and automated checks over all game data. Not a line-by-line review.
 
@@ -75,7 +75,7 @@ Classes: Champion/Gladiator, Assassin/Archer, Elementalist/Enchanter, Bishop/Bar
 
 1. Commit the current work.
 2. Fix the bugs (including advanced class selection) and broken references, and add a content checker that runs on every change.
-3. Build a reusable, data-driven quest system and convert one existing quest to prove it.
+3. Build a reusable, data-driven quest system and convert one existing quest to prove it. Done: one file per quest in `Data/Configuration/Quests`, explained in `docs/articles/Quests.md`. Generals of Darkness is converted and matches a recording of the scripted version. Next: build one new quest, then convert the others gradually. The Dugon quests (one every 11 levels) fit the same steps: timed kill, question on a tile, spoken phrase.
 4. Run the one-town recording test.
 5. Work zone by zone, starting with the level 50-59 gap.
 
@@ -87,7 +87,7 @@ Classes: Champion/Gladiator, Assassin/Archer, Elementalist/Enchanter, Bishop/Bar
 - The Mileth Crypt should be more solo friendly.
 - Classes should not all solo equally well.
 - Group areas are gated by danger (monster damage, poisons, other spells), not by a hard player-count rule.
-- Keep a group experience penalty so soloing doesn't feel terrible, but soften it. Proposed: each player's share goes up by 10 points, i.e. 2: 80%, 3: 70%, 4: 60%, 5: 50%, 6: 40%, 7: 35%, 8: 30%, 9: 20%. Applied 2026-12-19 in `DefaultExperienceFormula.cs` (uncommitted). `MaxGroupSize` is 8, so the 9+ values are unused.
+- Keep a group experience penalty so soloing doesn't feel terrible, but soften it. Proposed: each player's share goes up by 10 points, i.e. 2: 80%, 3: 70%, 4: 60%, 5: 50%, 6: 40%, 7: 35%, 8: 30%, 9: 20%. Applied 2026-12-19 in `DefaultExperienceFormula.cs`. `MaxGroupSize` is 8, so the 9+ values are unused.
 - Progression: base class 1-50, then a quest to pick an advanced class, restart at level 1, then level to 99.
 - Players keep their base-class abilities after advancing (a Druid is still partly a Monk).
 - The second 1-50 should be much quicker. The extra strength comes from already having all the base class's 1-50 abilities, not from a separate stat bonus.

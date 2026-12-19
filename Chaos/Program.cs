@@ -25,6 +25,7 @@ using Chaos.Scripting.EffectScripts.Abstractions;
 using Chaos.Scripting.FunctionalScripts.Abstractions;
 using Chaos.Services.Other;
 using Chaos.Services.Other.Abstractions;
+using Chaos.Services.Quests;
 using Chaos.Services.Servers.Options;
 using Chaos.Services.Storage;
 using Chaos.Services.Storage.Abstractions;
@@ -139,6 +140,10 @@ static void ConfigureApp(WebApplication app)
            .Value;
     _ = app.Services.GetRequiredService<IScriptRegistry>();
 
+    //this has to happen before any map is loaded, so that the quests get attached to the npcs, monsters and tiles on it
+    app.Services.GetRequiredService<QuestLoader>()
+       .Load();
+
     if (IsSiteEnabled(app.Configuration))
     {
         app.UseDeveloperExceptionPage();
@@ -183,6 +188,7 @@ static void ConfigureServices(WebApplicationBuilder builder)
     builder.Services.AddScripting();
     builder.Services.AddFunctionalScriptRegistry();
     builder.Services.AddWorldFactories();
+    builder.Services.AddQuests();
     builder.Services.AddTypeMapper();
     builder.Services.AddSingleton<IStockService, IHostedService, StockService>();
 

@@ -7,12 +7,7 @@
     "minGoldDrop": 15000,
     "name": "Grimlock Queen",
     "lootTableKeys": ["pravatGrimlockQueens"],
-    "scriptKeys": ["default", "SetRandomElement", "GeneralOnKill"],
-    "scriptVars": {
-        "GeneralOnKill": {
-            "itemTemplateKey": "grimlockQueenHeart"
-        }
-    },
+    "scriptKeys": ["default", "SetRandomElement"],
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],
     "spellIntervalMs": 8000,

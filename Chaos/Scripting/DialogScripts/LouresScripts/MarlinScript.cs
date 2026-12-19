@@ -2,7 +2,6 @@ using Chaos.Models.Menu;
 using Chaos.Models.World;
 using Chaos.Scripting.DialogScripts.Abstractions;
 using Chaos.Scripting.QuestScripts.FromTheHeart;
-using Chaos.Scripting.QuestScripts.GeneralsOfDarkness;
 using Chaos.Services.Factories.Abstractions;
 using Chaos.Storage.Abstractions;
 

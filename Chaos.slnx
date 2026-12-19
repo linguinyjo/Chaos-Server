@@ -73,6 +73,7 @@
         <Project Path="Tests/Chaos.NLog.Logging.Tests/Chaos.NLog.Logging.Tests.csproj"/>
         <Project Path="Tests/Chaos.Packets.Tests/Chaos.Packets.Tests.csproj"/>
         <Project Path="Tests/Chaos.Pathfinding.Tests/Chaos.Pathfinding.Tests.csproj"/>
+        <Project Path="Tests/Chaos.Quests.Tests/Chaos.Quests.Tests.csproj"/>
         <Project Path="Tests/Chaos.Scripting.Abstractions.Tests/Chaos.Scripting.Abstractions.Tests.csproj"/>
         <Project Path="Tests/Chaos.Security.Tests/Chaos.Security.Tests.csproj"/>
         <Project Path="Tests/Chaos.Storage.Abstractions.Tests/Chaos.Storage.Abstractions.Tests.csproj"/>

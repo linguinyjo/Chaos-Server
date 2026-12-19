@@ -1,0 +1,189 @@
+{
+  "templateKey": "generalsOfDarkness",
+  "title": "Generals of Darkness",
+  "requires": {
+    "minLevel": 21,
+    "maxLevel": 49
+  },
+  "start": {
+    "npc": "thibault",
+    "pages": [
+      "Ah, you have come to volunteer your service to the province of Loures? I am Knight Thibault, and Loures needs aid from those who are willing, now more than ever.",
+      "The people here are harried day and night by goblins and grimlocks. Our defenses are stretched thin, and its only a matter of time before they overrun us.",
+      "The task is a dangerous one. Many of our soldiers have already been slain in battle. Are you willing to lend your aid to the people of Loures?"
+    ],
+    "choices": [
+      {
+        "text": "Certainly",
+        "outcome": "Continue",
+        "pages": [
+          "Excellent. There's no time to waste.\nFirst, seek out Lieutenant Edric on the front lines. Hes holding down the eastern woodland, but is in dire need of reinforcements. Go to him at once."
+        ]
+      },
+      {
+        "text": "This sounds far too dangerous",
+        "outcome": "Stop",
+        "pages": [
+          "You insult us with your cowardice, aisling. We will deal with this problem on our own. Leave now."
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "meetEdric",
+      "type": "Talk",
+      "npc": "edric",
+      "pages": [
+        "So, Thibault sent you, eh? Good! These goblins swarm faster than we can fell them.",
+        "Their numbers are endless. Every time we drive them back, they come crawling forward again. If we are to have any hope of holding this line, we need to thin their ranks.",
+        "We need to slow their numbers and show those filthy creatures we mean business. Are you ready to enter the battle?"
+      ],
+      "choices": [
+        {
+          "text": "I am ready",
+          "outcome": "Continue",
+          "pages": [
+            "Good. Return to me with {=s50 Goblin Armor{=a. Any of the goblin in the area should drop them. This will show the scum that Loures will not fall so easily!"
+          ]
+        },
+        {
+          "text": "I need more time to prepare",
+          "outcome": "Stop",
+          "pages": [
+            "Do not take too long. I fear we will be overun with goblins very soon..."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "bringGoblinArmor",
+      "type": "Bring",
+      "npc": "edric",
+      "items": [
+        {
+          "item": "goblinArmor",
+          "count": 50,
+          "droppedBy": [
+            "ew6GoblinSoldier",
+            "ew7GoblinSoldier",
+            "ew8GoblinSoldier",
+            "ew8GoblinWarrior",
+            "ew9GoblinSoldier",
+            "ew9GoblinWarrior",
+            "ew10GoblinSoldier",
+            "ew10GoblinWarrior",
+            "ew11GoblinSoldier",
+            "ew11GoblinWarrior",
+            "ew12GoblinSoldier",
+            "ew12GoblinWarrior",
+            "ew13GoblinSoldier",
+            "ew13GoblinWarrior",
+            "ew13GoblinGuard"
+          ]
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "edric",
+          "text": "Bring me {=s50 Goblin Armor{=a. And be quick about it aisling, we dont have much time."
+        }
+      ],
+      "pages": [
+        "Well done! This armor will serve as both a warning and a testament to our strength",
+        "But I fear this is only a small victory. The goblins have retreated deeper into their dens, likely preparing to strike again. Meanwhile, reports of grimlocks creeping about the Pravat Caves grow by the day.",
+        "Your next task is to investigate the Pravat Caves. We've lost too many scouts in there already. We need to know what foul deeds the grimlocks are plotting. Once you have scouted it out, report back to me."
+      ]
+    },
+    {
+      "key": "scoutPravat",
+      "type": "Visit",
+      "map": "pravatHearth",
+      "tiles": ["(14, 10)", "(15, 10)", "(16, 10)", "(17, 10)", "(18, 10)", "(19, 10)", "(20, 10)"],
+      "message": "Successfully scouted the Pravat Caves",
+      "reminders": [
+        {
+          "npc": "edric",
+          "text": "Come back to me when you have finished scouting the Pravat Caves. We need to know what the Grimlocks are planning so we can decide on our next move."
+        }
+      ]
+    },
+    {
+      "key": "reportToEdric",
+      "type": "Talk",
+      "npc": "edric",
+      "pages": [
+        "Ah, you've returned from your scouting mission?",
+        "So, the grimlocks have indeed taken over the hearth chamber... troubling news. The Queen herself must be lurking nearby gathering her forces.",
+        "Thibault must know of this immediately. Return to him in Loures with your findings. May the gods watch over you, friend."
+      ]
+    },
+    {
+      "key": "reportToThibault",
+      "type": "Talk",
+      "npc": "thibault",
+      "reminders": [
+        {
+          "npc": "edric",
+          "text": "You must return to Thibault at once. He must know what the Grimlocks are planning..."
+        }
+      ],
+      "pages": [
+        "So its true. The grimlocks and goblins are more organized than we feared. This madness will not end until we cut off the head of the serpent. The leaders of these wretched hordes must be slain.",
+        "Here is your final task, brave warrior. Gather all your allies and seek out the Goblin Chief and the Grimlock Queen. They command these fiends, and until they are dealt with, Loures will never know peace.",
+        "Bring me proof of their defeat, and you will have the gratitude of an entire city."
+      ]
+    },
+    {
+      "key": "slayTheGenerals",
+      "type": "Bring",
+      "npc": "thibault",
+      "items": [
+        {
+          "item": "goblinChiefHeart",
+          "droppedBy": ["ew13GoblinChief"]
+        },
+        {
+          "item": "grimlockQueenHeart",
+          "droppedBy": ["hearthGrimlockQueen"]
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "thibault",
+          "text": "The generals still breathe... and while they do, Loures is plagued with the fear of ruin. Return to me when you have the proof of their demise."
+        }
+      ],
+      "pages": [
+        "I can hardly believe it... the chief and the queen, both slain!",
+        "You have done what our finest could not. Loures will sing your name for generations to come. Because of you, our people can sleep soundly once again."
+      ]
+    }
+  ],
+  "rewards": {
+    "experience": 300000,
+    "items": {
+      "enchantWeaponScroll2nd": 2,
+      "enchantArmorScroll2nd": 3
+    },
+    "legendMark": {
+      "key": "GeneralsOfDarkness",
+      "text": "Champion of Loures, slayed the generals of darkness",
+      "icon": "Victory",
+      "color": "Blue"
+    }
+  },
+  "importProgress": {
+    "enum": "GeneralsOfDarknessQuestStatus",
+    "stages": {
+      "Started": "meetEdric",
+      "SpokenToEdric": "bringGoblinArmor",
+      "GatheredTheArmor": "scoutPravat",
+      "ScoutMissionAccepted": "scoutPravat",
+      "ScoutedTheHearth": "reportToEdric",
+      "ReturnedToEdric": "reportToThibault",
+      "SlayTheGenerals": "slayTheGenerals",
+      "Completed": "completed"
+    }
+  }
+}

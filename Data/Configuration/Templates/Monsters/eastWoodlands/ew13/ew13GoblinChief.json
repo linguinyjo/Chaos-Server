@@ -7,12 +7,7 @@
     "minGoldDrop": 10000,
     "name": "Goblin Chief",
     "lootTableKeys": ["ew13GoblinChiefs"],
-    "scriptKeys": ["default", "SetRandomElement", "GeneralOnKill"],
-    "scriptVars": {
-        "GeneralOnKill": {
-            "itemTemplateKey": "goblinChiefHeart"
-        }
-    },
+    "scriptKeys": ["default", "SetRandomElement"],
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail", "Assault", "beag_suain"],
     "spellIntervalMs": 8000,

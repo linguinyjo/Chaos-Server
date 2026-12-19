@@ -42,6 +42,7 @@ using Chaos.Services.Factories.Abstractions;
 using Chaos.Services.MapperProfiles;
 using Chaos.Services.Other;
 using Chaos.Services.Other.Abstractions;
+using Chaos.Services.Quests;
 using Chaos.Services.Servers;
 using Chaos.Services.Servers.Options;
 using Chaos.Services.Storage;
@@ -180,6 +181,16 @@ public static class ServiceCollectionExtensions
 
             services.AddOptionsFromConfig<LoginOptions>(ConfigKeys.Options.Key);
             services.AddSingleton<ILoginServer<IChaosLoginClient>, IHostedService, LoginServer>();
+        }
+
+        public void AddQuests()
+        {
+            services.AddOptionsFromConfig<QuestOptions>(ConfigKeys.Options.Key);
+            services.ConfigureOptions<DirectoryBoundOptionsConfigurer<QuestOptions>>();
+            services.AddSingleton<QuestChecker>();
+            services.AddSingleton<QuestRegistry>();
+            services.AddSingleton<QuestLoader>();
+            services.AddSingleton<QuestService>();
         }
 
         public void AddScripting()

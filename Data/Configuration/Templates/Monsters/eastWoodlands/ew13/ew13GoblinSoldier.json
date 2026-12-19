@@ -7,7 +7,7 @@
     "minGoldDrop": 250,
     "name": "Goblin Soldier",
     "lootTableKeys": ["ew10GoblinSoldiers"],
-    "scriptKeys": ["default", "SetRandomElement","GoblinArmorDrop"],
+    "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],
