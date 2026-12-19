@@ -50,19 +50,38 @@ Already there: using a scroll from the bag enchants the item in the first slot. 
 
 Each main town has its own dye for each type of armour. Players take the armour to an NPC in that town and pay to have it dyed.
 
-Already there: items can have a colour, which is saved and shown in their name. Nothing in the game lets players change it. 75 items are marked as dyeable, but the setting is misspelled (`isDyable`, the server expects `isDyeable`), so it is ignored.
+How it works (checked in the game files on 2026-12-19): a dyed armour is a different picture, not a tint. Each classic armour has four dyed versions, each with its own inventory icon and its own worn sprite.
 
-- [ ] Owner: copy in the dye table from vorlof.com. The site asks Claude not to read it automatically
+- **Icons:** 367-486, in sets of four. 367-426 are the men's armours and 427-486 the women's.
+- **Worn sprites:** 43-102, in sets of four, with separate pictures for men and women. Newer armours have sets elsewhere, such as Quilas (267) with 278-281 and Bardocle (24) with 127-130.
+- **The two are not in the same order.** Example, Culotte (worn 13, icon 108):
+
+| Dye | Icon | Worn |
+|---|---|---|
+| Grey and fire | 387 | 62 |
+| Green | 388 | 59 |
+| Red | 389 | 60 |
+| Black | 390 | 61 |
+
+- The server already saves an icon and a worn sprite for each item, so dyeing can change those two numbers. No extra item files are needed, and players don't need new client files.
+- Of the 35 armours in the game, Earth Garb has no dyed versions, and the men's Kasmanium Armor still needs checking.
+- The colour setting on items (`isDyable`) is something else and isn't needed for this. It is misspelled (the server expects `isDyeable`) and has no effect. Leave it.
+
+To do:
+
+- [ ] Make the full table: armour, dye, icon, worn sprite
+- [ ] Owner: which town gives which dye for each armour. There are four dyes per armour, so probably four towns
 - [ ] Decide how it works: pay the NPC to dye the item directly, or buy a dye and use it
-- [ ] Decide the price, and whether a dye can be removed
-- [ ] List the colour of each town for each type of armour: Mileth, Rucesion, Loures, Piet, Oren, and the others (Abel, Suomi, Tagor, Undine)
-- [ ] Fix the misspelled setting, and check which items should be dyeable (it is also on rings and earrings)
+- [ ] Decide the price, whether armour can be dyed again, and whether a dye can be removed
+- [ ] Decide what happens with Earth Garb
 - [ ] Choose a dye NPC in each town and build the conversation
-- [ ] Check in game that the colours show correctly on every armour, for men and women
+- [ ] Show the dye in the item's name, such as "Green Culotte"
+- [ ] Attack animations: the dyed rogue armours need the bow frames drawn too, like the undyed ones. Check the punch and kick lists for the dyed monk armours
+- [ ] Check in game that every dye shows correctly, for men and women
 - [ ] Automated tests
 
 ## Suggested order
 
 1. **Enchanting:** smallest, most of it exists.
-2. **Dyes:** once the colour table is in. It can reuse the conversation for the item in the first slot.
+2. **Dyes:** once the owner has said which town gives which dye. It can reuse the conversation for the item in the first slot.
 3. **Classes:** the biggest. One class at a time, starting with Assassin, once the designs are shared.
