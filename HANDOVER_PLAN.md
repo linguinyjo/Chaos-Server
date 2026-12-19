@@ -62,8 +62,10 @@ Classes: Champion/Gladiator, Assassin/Archer, Elementalist/Enchanter, Bishop/Bar
 
 - **How attack art works:** each armour sprite has its own frames per animation set in the client's khan archives (`mu###e.epf` for male armour; `b` priest, `c` warrior, `d` monk, `e` rogue, `f` wizard). Bow Shot is frames 8-15 of `e`. If the armour's frames are blank, the attack doesn't show. Check the armour's own `u` file: the `i` files with the same number are different outfits.
 - **Tested in game (2026-12-19):** after changing `JumpAttack` to `BowShot`, the bow animates in Quilas (267) only. Sprites 4, 9, 14 and 24 have stab frames but blank bow frames, for both male and female. An earlier note here that they were complete was wrong.
-- **Sprites with full bow frames (male and female):** 267, 278-281, 293, 308-311, 330, 331, 337, 341, 348-352, 360-362, 364-366, 369-374, 378, 381, 382, 386.
-- **To decide:** use those sprites for armour meant for bow users, or add the missing frames to the client.
+- **An attack needs two things in the client:** the frames, and the armour's number in that attack's row of `skill_e.tbl` in `legend.dat` (`skill_i.tbl` is the same for overcoats, sprite 1000+). Row 14 is Bow Shot (`e` frames 8-15), row 15 Heavy Bow Shot (16-27), row 16 Volley (28-35). Rows 3-5 are the monk attacks (kick, punch, heavy kick).
+- **Sprites with bow frames that are also listed for bows:** 267, 278-281, 293, 308-311, 330, 331, 337, 348-352, 369-373. Others (341, 360-362, 364-366, 374, 378, 381, 382, 386) have the frames but are not listed.
+- **Adding bows to the classic rogue armours:** draw the missing frames for sprites 4, 9, 14 (male and female) and 24 (male), put them in the `khan` archives, and add 4, 9, 14 and 24 to rows 14-16. All players then need the changed `khan` files and `legend.dat`.
+- **Earth Garb (230)** has punch frames but is missing from rows 3-5, so it can't punch or kick. It used sprite 8 before, which is listed. Not changed yet.
 - **Still open:** `rogueAssail` has range 1, so a bow only hits the adjacent tile. Only one bow exists (Wooden Bow, level 11).
 
 ## Suggested order
