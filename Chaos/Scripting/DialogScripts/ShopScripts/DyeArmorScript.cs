@@ -11,17 +11,16 @@ using Chaos.Scripting.DialogScripts.Abstractions;
 namespace Chaos.Scripting.DialogScripts.ShopScripts;
 
 /// <summary>
-///     Dyes the armor in the first inventory slot with the dye of a town, or takes its dye off. The town is set on the
-///     merchant, as "dyeArmor": { "town": "Mileth" } in its scriptVars
+///     Dyes the armor in the first inventory slot with the dye of a town. The town is set on the merchant,
+///     as "dyeArmor": { "town": "Mileth" } in its scriptVars
 /// </summary>
 public class DyeArmorScript : ConfigurableDialogScriptBase
 {
+    private const byte DYE_OPTION = 1;
     private const byte SLOT = 1;
     private readonly ILogger<DyeArmorScript> Logger;
     private ulong OfferedItemId;
     private int Price;
-    private int? DyeOption;
-    private int? RemoveOption;
 
     #region ScriptVars
     /// <summary>
@@ -52,11 +51,16 @@ public class DyeArmorScript : ConfigurableDialogScriptBase
             return;
         }
 
-        var canDye = item.Template.Dyes.ContainsKey(Town) && !Town.EqualsI(item.Dye ?? string.Empty);
-
-        if (!canDye && item.Dye is null)
+        if (!item.Template.Dyes.ContainsKey(Town))
         {
             Subject.Reply(source, $"I have no {Town} dye for your {item.DisplayName}.", "top");
+
+            return;
+        }
+
+        if (Town.EqualsI(item.Dye ?? string.Empty))
+        {
+            Subject.Reply(source, $"Your {item.DisplayName} already has the colors of {Town}.", "top");
 
             return;
         }
@@ -64,25 +68,13 @@ public class DyeArmorScript : ConfigurableDialogScriptBase
         OfferedItemId = item.UniqueId;
         Price = Math.Max(1, (int)((long)item.Template.BuyCost * PricePercent / 100));
         Subject.InjectTextParameters(item.DisplayName, Price.ToString("N0"));
-
-        if (canDye)
-        {
-            Subject.InsertOption(0, $"Dye it in the colors of {Town}", "close");
-            DyeOption = 1;
-        }
-
-        if (item.Dye is not null)
-        {
-            var index = canDye ? 1 : 0;
-            Subject.InsertOption(index, "Take the dye off", "close");
-            RemoveOption = index + 1;
-        }
+        Subject.InsertOption(0, $"Dye it in the colors of {Town}", "close");
     }
 
     /// <inheritdoc />
     public override void OnNext(Aisling source, byte? optionIndex = null)
     {
-        if (optionIndex is null || ((optionIndex != DyeOption) && (optionIndex != RemoveOption)))
+        if (optionIndex != DYE_OPTION)
             return;
 
         var item = source.Inventory[SLOT];
@@ -102,13 +94,13 @@ public class DyeArmorScript : ConfigurableDialogScriptBase
             return;
         }
 
-        ChangeDye(source, item, optionIndex == DyeOption ? Town : null);
+        Dye(source, item);
     }
 
-    private void ChangeDye(Aisling source, Item item, string? dye)
+    private void Dye(Aisling source, Item item)
     {
         var oldName = item.DisplayName;
-        item.Dye = dye;
+        item.Dye = Town;
         source.Inventory.Update(SLOT);
 
         Logger.WithTopics(Topics.Entities.Aisling, Topics.Entities.Item, Topics.Entities.Gold, Topics.Actions.Update)

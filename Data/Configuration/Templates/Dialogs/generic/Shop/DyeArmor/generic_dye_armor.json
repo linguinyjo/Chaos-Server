@@ -14,6 +14,6 @@
     }
   },
   "templateKey": "generic_dye_armor",
-  "text": "That {ItemName} is fine work. I charge {Price} gold to change its color. What shall it be?",
+  "text": "That {ItemName} is fine work. I charge {Price} gold to dye it. Shall I?",
   "type": "Menu"
 }

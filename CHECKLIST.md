@@ -72,7 +72,7 @@ Done on the `armor-dyes` branch:
 
 - [x] Make the full table: armour, town, icon, worn sprite
 - [x] Tailors dye the armour in the first inventory slot for 10% of its shop price: Brody (Mileth), Huberto (Rucesion), Lowell (Loures), Valdemar (Suomi) and Octavio (Oren)
-- [x] Armour can be dyed again, and a dye can be taken off, for the same price
+- [x] Armour can be dyed again for the same price. A dye can't be taken off (owner's decision)
 - [x] Oren's versions are a dye, so the stats stay the same
 - [x] Show the dye in the item's name, such as "Mileth Culotte"
 - [x] Earth Garb has its plain look back (103 / 8)

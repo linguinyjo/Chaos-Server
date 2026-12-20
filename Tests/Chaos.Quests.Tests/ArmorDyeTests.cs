@@ -23,7 +23,6 @@ namespace Chaos.Quests.Tests;
 public sealed class ArmorDyeTests
 {
     private const string NO_THANKS = "No thanks";
-    private const string REMOVE = "Take the dye off";
     private static QuestWorld World = null!;
 
     [Before(Class)]
@@ -84,19 +83,20 @@ public sealed class ArmorDyeTests
     {
         var (player, tailor) = Visit(tailorKey, "culotte");
         Ask(player, tailor);
-        player.LastDialog.Should().Contain("Culotte").And.Contain("450 gold").And.NotContain(REMOVE);
+        player.LastDialog.Should().Contain("Culotte").And.Contain("450 gold");
         player.Pick(DyeOption(town));
 
         ShouldLookLike(Armor(player), $"{town} Culotte", icon, worn);
         player.Aisling.Gold.Should().Be(100_000 - 450);
 
-        //the same dye isn't offered twice
+        //the same dye isn't sold twice
         Ask(player, tailor);
-        player.LastDialog.Should().Contain(REMOVE).And.NotContain(DyeOption(town));
+        player.LastDialog.Should().Contain("already has the colors").And.NotContain(DyeOption(town));
+        player.Aisling.Gold.Should().Be(100_000 - 450);
     }
 
     [Test]
-    public void DyedArmorShouldBeDyedAgainOrRestored()
+    public void DyedArmorShouldBeDyedAgain()
     {
         var (player, brody) = Visit("brody", "culotte");
         Ask(player, brody);
@@ -107,10 +107,9 @@ public sealed class ArmorDyeTests
         player.Pick(DyeOption("Rucesion"));
         ShouldLookLike(Armor(player), "Rucesion Culotte", 390, 61);
 
-        //any tailor can take off the dye of another town
         Ask(player, brody);
-        player.Pick(REMOVE);
-        ShouldLookLike(Armor(player), "Culotte", 108, 13);
+        player.Pick(DyeOption("Mileth"));
+        ShouldLookLike(Armor(player), "Mileth Culotte", 388, 59);
         player.Aisling.Gold.Should().Be(100_000 - 3 * 450);
     }
 
@@ -145,18 +144,13 @@ public sealed class ArmorDyeTests
     {
         var (player, tailor) = Visit("brody", "culotte");
         Armor(player).AddScript<EnchantArmor1Script>();
-        var enchanted = Armor(player).DisplayName;
-        enchanted.Should().Be("+1 Culotte");
+        Armor(player).DisplayName.Should().Be("+1 Culotte");
         var ac = Armor(player).Modifiers.Ac;
 
         Ask(player, tailor);
         player.Pick(DyeOption("Mileth"));
         ShouldLookLike(Armor(player), "+1 Mileth Culotte", 388, 59);
         Armor(player).Modifiers.Ac.Should().Be(ac);
-
-        Ask(player, tailor);
-        player.Pick(REMOVE);
-        Armor(player).DisplayName.Should().Be(enchanted);
     }
 
     [Test]
