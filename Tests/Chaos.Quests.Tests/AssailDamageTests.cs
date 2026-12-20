@@ -33,20 +33,27 @@ public sealed class AssailDamageTests
     /// <summary>
     ///     The damage of a single swing with a Stilla, which has 160 physical attack
     /// </summary>
-    private static (int Attack, int Damage) Swing(int enchantLevel, string skillKey = "assail", byte? skillLevel = null)
+    private static (int Attack, int Damage) Swing(
+        int enchantLevel,
+        string skillKey = "assail",
+        byte? skillLevel = null,
+        int playerLevel = 50,
+        string monsterKey = "common_rat",
+        int extraStrength = 0)
     {
         var map = World.CreateMap();
-        var aisling = World.CreatePlayer(map, 50).Aisling;
+        var aisling = World.CreatePlayer(map, playerLevel).Aisling;
         var stilla = World.Get<IItemFactory>().Create("stilla");
 
         for (var i = 0; i < enchantLevel; i++)
             ItemEnchanter.AddLevel(stilla);
 
         aisling.UserStatSheet.AddBonus(stilla.Modifiers);
+        aisling.UserStatSheet.AddBonus(new Attributes { Str = extraStrength });
         aisling.UserStatSheet.SetHp(100);
         aisling.Direction = Direction.Right;
 
-        var monster = World.Get<IMonsterFactory>().Create("common_rat", map, new Point(aisling.X + 1, aisling.Y));
+        var monster = World.Get<IMonsterFactory>().Create(monsterKey, map, new Point(aisling.X + 1, aisling.Y));
         monster.Direction = Direction.Left;
         map.SimpleAdd(monster);
         monster.StatSheet.AddBonus(new Attributes { MaximumHp = 100_000 });
@@ -99,5 +106,64 @@ public sealed class AssailDamageTests
 
         //other skills didn't change
         SkillLevellingConfig.GetSkillRequiredUses(1, AbilityLevellingRate.Fast, false).Should().Be(51);
+    }
+
+    [Test]
+    [Arguments(10, 15)]
+    [Arguments(41, 61.5)]
+    [Arguments(45, 68.5)]
+    [Arguments(60, 94.75)]
+    [Arguments(71, 114)]
+    [Arguments(81, 134)]
+    public void AccuracyNeededShouldRiseInBands(int monsterLevel, double expected)
+        => AssailAccuracy.AccuracyNeeded(monsterLevel).Should().Be((decimal)expected);
+
+    [Test]
+    //a level 41 warrior with 28 Dex + Hit in Karlopos (level 45)
+    [Arguments(41, 28, 0, 45, 90.5)]
+    [Arguments(41, 3, 0, 45, 65.5)]
+    //Hit counts the same as Dex
+    [Arguments(41, 24, 4, 45, 90.5)]
+    [Arguments(60, 35, 0, 60, 90.25)]
+    [Arguments(60, 25, 0, 60, 80.25)]
+    //never above 100, and no floor
+    [Arguments(99, 99, 0, 1, 100)]
+    [Arguments(50, 3, 0, 81, 9)]
+    [Arguments(1, 3, 0, 81, 0)]
+    public void HitChanceShouldFollowTheTable(int level, int dex, int hit, int monsterLevel, double expected)
+        => AssailAccuracy.HitChance(level, dex, hit, monsterLevel).Should().Be((decimal)expected);
+
+    [Test]
+    public void DexNeededShouldNeverFallAsYouLevel()
+    {
+        var needed = Enumerable.Range(1, 99)
+                               .Select(level => AssailAccuracy.AccuracyNeeded(level) - level)
+                               .ToList();
+
+        needed.Should().BeInAscendingOrder();
+    }
+
+    [Test]
+    public void AssailsShouldMissMonstersFarAboveYou()
+    {
+        //a level 1 has no chance against a level 81 monster
+        for (var i = 0; i < 20; i++)
+            Swing(0, skillLevel: 1, playerLevel: 1, monsterKey: "mummy10").Damage.Should().Be(0);
+    }
+
+    [Test]
+    public void OtherSkillsShouldNotMiss()
+        => Swing(0, "crasher", 1, playerLevel: 1, monsterKey: "mummy10").Damage.Should().BePositive();
+
+    [Test]
+    public void StrengthShouldRaiseAssailWeaponDamageByOnePercentAPoint()
+    {
+        var without = Swing(0, skillLevel: 1).Damage;
+        var with = Swing(0, skillLevel: 1, extraStrength: 40).Damage;
+
+        //each point adds 0.5 flat damage and 1% of the Stilla's 160 attack (it was 0.5%)
+        //the rat's 100 AC doubles damage and no element against no element is x0.75, so x1.5 in all
+        var expected = 40 * (0.5 + 0.01 * 160) * 1.5;
+        ((double)(with - without)).Should().BeApproximately(expected, 4);
     }
 }
