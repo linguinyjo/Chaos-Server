@@ -64,18 +64,20 @@ How it works (checked in the game files on 2026-12-19): a dyed armour is a diffe
 | Black | 390 | 61 |
 
 - The server already saves an icon and a worn sprite for each item, so dyeing can change those two numbers. No extra item files are needed, and players don't need new client files.
-- Of the 35 armours in the game, Earth Garb has no dyed versions, and the men's Kasmanium Armor still needs checking.
+- The full table of armour, town, icon and worn sprite is in `docs/armorDyes.md`. Four towns have dyes: Mileth, Rucesion, Loures and Suomi. Oren has its own separate design for most armours.
+- 32 of the 35 armours have all four town dyes. Men's Kasmanium Armor, Lyrical and Quilas don't.
 - The colour setting on items (`isDyable`) is something else and isn't needed for this. It is misspelled (the server expects `isDyeable`) and has no effect. Leave it.
 
 To do:
 
-- [ ] Make the full table: armour, dye, icon, worn sprite
-- [ ] Owner: which town gives which dye for each armour. There are four dyes per armour, so probably four towns
-- [ ] Decide how it works: pay the NPC to dye the item directly, or buy a dye and use it
+- [x] Make the full table: armour, town, icon, worn sprite
+- [x] Decide how it works: pay the NPC in the town to dye the armour in the first inventory slot
+- [ ] Decide whether Oren's versions are sold as separate armours (as on da-wizard.com) or given as a dye
 - [ ] Decide the price, whether armour can be dyed again, and whether a dye can be removed
-- [ ] Decide what happens with Earth Garb
+- [ ] Change Earth Garb back to its plain look (103 / 8); the server uses the Oren version now
+- [ ] Decide what to do with Kasmanium Armor, Lyrical and Quilas, which have no town dyes
 - [ ] Choose a dye NPC in each town and build the conversation
-- [ ] Show the dye in the item's name, such as "Green Culotte"
+- [ ] Show the dye in the item's name, such as "Mileth Culotte"
 - [ ] Attack animations: the dyed rogue armours need the bow frames drawn too, like the undyed ones. Check the punch and kick lists for the dyed monk armours
 - [ ] Check in game that every dye shows correctly, for men and women
 - [ ] Automated tests
@@ -83,5 +85,5 @@ To do:
 ## Suggested order
 
 1. **Enchanting:** smallest, most of it exists.
-2. **Dyes:** once the owner has said which town gives which dye. It can reuse the conversation for the item in the first slot.
+2. **Dyes:** the sprite table is ready. It can reuse the conversation for the item in the first slot.
 3. **Classes:** the biggest. One class at a time, starting with Assassin, once the designs are shared.
