@@ -16,7 +16,7 @@ using Moq;
 namespace Chaos.Quests.Tests;
 
 /// <summary>
-///     Has items enchanted by Dar
+///     Has items enchanted by Cian
 /// </summary>
 [NotInParallel]
 public sealed class EnchantItemTests
@@ -44,7 +44,7 @@ public sealed class EnchantItemTests
     [After(Class)]
     public static void DisposeWorld() => World.Dispose();
 
-    private static (TestPlayer Player, Merchant Dar) Visit(
+    private static (TestPlayer Player, Merchant Cian) Visit(
         string? itemKey,
         string? scrollKey,
         int level = 0,
@@ -53,8 +53,8 @@ public sealed class EnchantItemTests
     {
         var map = World.CreateMap();
         var player = World.CreatePlayer(map);
-        var dar = World.CreateNpc(map, "dar");
-        map.SimpleAdd(dar);
+        var cian = World.CreateNpc(map, "cian");
+        map.SimpleAdd(cian);
         player.Aisling.Gold = gold;
         player.Aisling.UserStatSheet.SetMaxWeight(1000);
 
@@ -70,14 +70,14 @@ public sealed class EnchantItemTests
         if (scrollKey is not null)
             player.Give(scrollKey, scrolls);
 
-        return (player, dar);
+        return (player, cian);
     }
 
     private static Item? First(TestPlayer player) => player.Aisling.Inventory[1];
 
-    private static void Ask(TestPlayer player, Merchant dar)
+    private static void Ask(TestPlayer player, Merchant cian)
     {
-        player.Click(dar);
+        player.Click(cian);
         player.Pick("Enchant Item");
     }
 
@@ -95,8 +95,8 @@ public sealed class EnchantItemTests
             _     => itemKey
         };
 
-        var (player, dar) = Visit(itemKey, scrollKey);
-        Ask(player, dar);
+        var (player, cian) = Visit(itemKey, scrollKey);
+        Ask(player, cian);
         player.LastDialog.Should().Contain($"to +1 for {price:N0} gold").And.NotContain("fail");
         player.Pick("Enchant it");
 
@@ -110,8 +110,8 @@ public sealed class EnchantItemTests
     {
         for (var i = 0; i < 25; i++)
         {
-            var (player, dar) = Visit("culotte", ARMOR_SCROLL);
-            Ask(player, dar);
+            var (player, cian) = Visit("culotte", ARMOR_SCROLL);
+            Ask(player, cian);
 
             for (var level = 1; level <= 4; level++)
             {
@@ -119,7 +119,7 @@ public sealed class EnchantItemTests
                 player.Pick("Enchant it");
                 First(player)!.Prefix.Should().Be($"+{level}");
 
-                //dar offers the next level right away
+                //cian offers the next level right away
                 player.Next();
             }
 
@@ -137,8 +137,8 @@ public sealed class EnchantItemTests
 
         for (var i = 0; i < ATTEMPTS; i++)
         {
-            var (player, dar) = Visit(itemKey ?? Weapon2, scrollKey, 4);
-            Ask(player, dar);
+            var (player, cian) = Visit(itemKey ?? Weapon2, scrollKey, 4);
+            Ask(player, cian);
             player.Pick("Enchant it");
             player.Count(scrollKey).Should().Be(9);
             player.Aisling.Gold.Should().BeLessThan(GOLD);
@@ -179,8 +179,8 @@ public sealed class EnchantItemTests
             for (var i = 0; i < 200; i++)
             {
                 other.Events.Clear();
-                var (player, dar) = Visit("culotte", ARMOR_SCROLL, level);
-                Ask(player, dar);
+                var (player, cian) = Visit("culotte", ARMOR_SCROLL, level);
+                Ask(player, cian);
                 player.Pick("Enchant it");
 
                 if (First(player) is null)
@@ -207,23 +207,23 @@ public sealed class EnchantItemTests
     }
 
     [Test]
-    public void DarShouldExplainWhatIsMissing()
+    public void CianShouldExplainWhatIsMissing()
     {
-        var (player, dar) = Visit(null, null);
-        Ask(player, dar);
+        var (player, cian) = Visit(null, null);
+        Ask(player, cian);
         player.LastDialog.Should().Contain("first inventory slot");
 
         //armor of the first circle doesn't have a scroll yet
-        (player, dar) = Visit("dobok", ARMOR_SCROLL);
-        Ask(player, dar);
+        (player, cian) = Visit("dobok", ARMOR_SCROLL);
+        Ask(player, cian);
         player.LastDialog.Should().Contain("no scroll");
 
-        (player, dar) = Visit("culotte", WEAPON_SCROLL);
-        Ask(player, dar);
+        (player, cian) = Visit("culotte", WEAPON_SCROLL);
+        Ask(player, cian);
         player.LastDialog.Should().Contain("Circle 2 Armor Scroll").And.Contain("2,500 gold");
 
-        (player, dar) = Visit("culotte", ARMOR_SCROLL, 16);
-        Ask(player, dar);
+        (player, cian) = Visit("culotte", ARMOR_SCROLL, 16);
+        Ask(player, cian);
         player.LastDialog.Should().Contain("can't get any stronger");
         player.Count(ARMOR_SCROLL).Should().Be(10);
     }
@@ -231,8 +231,8 @@ public sealed class EnchantItemTests
     [Test]
     public void NothingShouldBeTakenWithoutEnoughGold()
     {
-        var (player, dar) = Visit("culotte", ARMOR_SCROLL, gold: 2_499);
-        Ask(player, dar);
+        var (player, cian) = Visit("culotte", ARMOR_SCROLL, gold: 2_499);
+        Ask(player, cian);
         player.Pick("Enchant it");
         player.LastDialog.Should().Contain("enough gold");
         player.Aisling.Gold.Should().Be(2_499);
@@ -243,16 +243,16 @@ public sealed class EnchantItemTests
     [Test]
     public void NothingShouldBeTakenWhenItemsWereMoved()
     {
-        var (player, dar) = Visit("culotte", ARMOR_SCROLL);
+        var (player, cian) = Visit("culotte", ARMOR_SCROLL);
         player.Give("earthGarb");
-        Ask(player, dar);
+        Ask(player, cian);
         player.Aisling.Inventory.TrySwap(1, 3).Should().BeTrue();
         player.Pick("Enchant it");
         player.LastDialog.Should().Contain("isn't what you showed me");
 
         //the scroll could be gone as well
-        (player, dar) = Visit("culotte", ARMOR_SCROLL, scrolls: 1);
-        Ask(player, dar);
+        (player, cian) = Visit("culotte", ARMOR_SCROLL, scrolls: 1);
+        Ask(player, cian);
         player.Drop(ARMOR_SCROLL, 1);
         player.Pick("Enchant it");
         player.Aisling.Gold.Should().Be(GOLD);
@@ -264,7 +264,7 @@ public sealed class EnchantItemTests
     {
         var (player, _) = Visit("culotte", ARMOR_SCROLL);
         player.Aisling.Inventory[2]!.Use(player.Aisling);
-        player.Events.Should().ContainSingle().Which.Should().Contain("Dar");
+        player.Events.Should().ContainSingle().Which.Should().Contain("Cian");
         player.Count(ARMOR_SCROLL).Should().Be(10);
         First(player)!.DisplayName.Should().Be("Culotte");
     }
@@ -289,7 +289,7 @@ public sealed class EnchantItemTests
     [Arguments(12, "+12 Culotte")]
     public void RemovingEnchantsShouldKeepTheLevel(int level, string name)
     {
-        var (player, dar) = Visit("culotte", null, level);
+        var (player, cian) = Visit("culotte", null, level);
 
         RemoveEnchants("Yes please");
         player.LastDialog.Should().Contain("nothing for me to remove");
@@ -312,9 +312,27 @@ public sealed class EnchantItemTests
 
         void RemoveEnchants(string answer)
         {
-            player.Click(dar);
+            player.Click(cian);
             player.Pick("Remove Enchants");
             player.Pick(answer);
         }
+    }
+
+    [Test]
+    public void CianShouldExplainEnchanting()
+    {
+        var (player, cian) = Visit(null, null);
+        player.Click(cian);
+        player.Pick("About Enchanting");
+        player.LastDialog.Should().Contain("+1 up to +16");
+        player.Next();
+        player.LastDialog.Should().Contain("first inventory slot");
+        player.Next();
+        player.LastDialog.Should().Contain("shatter").And.NotContain("%");
+
+        //back to the start
+        player.Next();
+        player.Pick("Enchant Item");
+        player.LastDialog.Should().Contain("first inventory slot");
     }
 }

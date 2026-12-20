@@ -15,14 +15,6 @@
     {
       "dialogKey": "generic_forgetspell_initial",
       "optionText": "Forget Spell"
-    },
-    {
-      "dialogKey": "dar_enchant_item",
-      "optionText": "Enchant Item"
-    },
-    {
-      "dialogKey": "generic_remove_enchants",
-      "optionText": "Remove Enchants"
     }
   ],
   "scriptKeys": ["dar"],

@@ -45,7 +45,7 @@
       ]
     }
   },
-  "templateKey": "dar_enchant_item",
+  "templateKey": "cian_enchant_item",
   "text": "I can enchant your {ItemName} to +{Level} for {Price} gold and your scroll. {Risk}",
   "type": "Menu"
 }

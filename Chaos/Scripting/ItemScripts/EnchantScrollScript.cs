@@ -12,5 +12,5 @@ namespace Chaos.Scripting.ItemScripts;
 public class EnchantScrollScript(Item subject) : ItemScriptBase(subject)
 {
     /// <inheritdoc />
-    public override void OnUse(Aisling source) => source.SendOrangeBarMessage("Take this scroll to Dar in Mileth to enchant an item");
+    public override void OnUse(Aisling source) => source.SendOrangeBarMessage("Take this scroll to Cian in Mileth to enchant an item");
 }

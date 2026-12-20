@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "cian_about_enchanting_c",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "cian_about_enchanting_b",
+  "text": "Put the item in your first inventory slot and bring me gold and the right scroll. The circle of the scroll has to match the item. Armor scrolls also work on shields, gauntlets, greaves and boots.",
+  "type": "Normal"
+}

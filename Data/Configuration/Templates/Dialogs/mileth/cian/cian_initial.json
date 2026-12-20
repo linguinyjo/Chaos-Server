@@ -9,6 +9,18 @@
       "optionText": "Sell"
     },
     {
+      "dialogKey": "cian_enchant_item",
+      "optionText": "Enchant Item"
+    },
+    {
+      "dialogKey": "generic_remove_enchants",
+      "optionText": "Remove Enchants"
+    },
+    {
+      "dialogKey": "cian_about_enchanting_a",
+      "optionText": "About Enchanting"
+    },
+    {
       "dialogKey": "a_little_bit_of_that_initial",
       "optionText": "A little bit of that"
     }

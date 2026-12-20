@@ -33,9 +33,9 @@ Already there: the Path Temple lets players at the right level pick a class and 
 
 ## 2. Enchanting at an NPC
 
-Dar in Mileth enchants the item in the first inventory slot for a scroll and gold. Scrolls don't work from the bag any more.
+Cian, in the magic shop in Mileth, enchants the item in the first inventory slot for a scroll and gold. Scrolls don't work from the bag any more.
 
-How it works: the scrolls, prices, chances and the level from which it's announced are in `Templates/Dialogs/mileth/dar/dar_enchant_item.json`. The limits (never fails up to +4, highest level +16) are in `ItemEnchanter.cs`.
+How it works: the scrolls, prices, chances and the level from which it's announced are in `Templates/Dialogs/mileth/cian/cian_enchant_item.json`. The limits (never fails up to +4, highest level +16) are in `ItemEnchanter.cs`.
 
 | Circle | Levels | Armour | Weapon |
 |---|---|---|---|
@@ -44,12 +44,13 @@ How it works: the scrolls, prices, chances and the level from which it's announc
 
 Done on the `npc-enchanting` branch:
 
-- [x] Dar shows the price, warns that the item can shatter (without saying the chance), and asks before going ahead
+- [x] Cian shows the price, warns that the item can shatter (without saying the chance), and asks before going ahead
 - [x] The chances are unchanged: never fails up to +4, then 66% for weapons and 60% for armour, and a failure destroys the item
 - [x] Reaching +10 or higher is announced to everyone online
 - [x] Scrolls don't work straight from the bag
 - [x] Items at +16 are refused
-- [x] Dar's enchant removal keeps the +level. It only removes other enchantments, such as elements, and takes effect straight away
+- [x] Cian's enchant removal keeps the +level. It only removes other enchantments, such as elements, and takes effect straight away
+- [x] "About Enchanting" explains how it works
 - [x] Automated tests (`EnchantItemTests`)
 
 To do:
