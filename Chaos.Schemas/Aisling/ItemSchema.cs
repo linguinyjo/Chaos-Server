@@ -49,6 +49,13 @@ public sealed record ItemSchema : PanelEntitySchema
     public ushort? DisplaySprite { get; set; }
 
     /// <summary>
+    ///     Defaults to null
+    ///     <br />
+    ///     If specified, the town whose dye this item has
+    /// </summary>
+    public string? Dye { get; set; }
+
+    /// <summary>
     ///     The text of the notepad attached to this item
     /// </summary>
     public string? NotepadText { get; set; }
@@ -68,6 +75,11 @@ public sealed record ItemSchema : PanelEntitySchema
     ///     The sprite to display for this item in the panel if it's different than what is specified by it's template
     /// </summary>
     public ushort? PanelSprite { get; set; }
+
+    /// <summary>
+    ///     The color of the item's pants
+    /// </summary>
+    public DisplayColor? PantsColor { get; set; }
 
     /// <summary>
     ///     If specified, the prefix of the item

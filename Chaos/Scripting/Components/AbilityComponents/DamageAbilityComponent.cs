@@ -1,21 +1,15 @@
 #region
 
-using Chaos.Common.Utilities;
 using Chaos.DarkAges.Definitions;
 using Chaos.Extensions.Geometry;
-using Chaos.Geometry.Abstractions.Definitions;
 using Chaos.Models.Data;
 using Chaos.Models.World;
 using Chaos.Models.World.Abstractions;
 using Chaos.Scripting.Components.Abstractions;
 using Chaos.Scripting.Components.Execution;
 using Chaos.Scripting.FunctionalScripts.Abstractions;
-using Chaos.Scripting.MonsterScripts;
-using Chaos.Scripting.MonsterScripts.Abstractions;
-using Microsoft.Extensions.Options;
 
 #endregion
-
 
 namespace Chaos.Scripting.Components.AbilityComponents;
 
@@ -32,7 +26,7 @@ public struct DamageAbilityComponent : IComponent
             context.SourceAisling,
             options.AbilityTemplateKey,
             options.IsSpell);
-
+        
         foreach (var target in targets)
         {
             var baseDamage = CalculateDamage(context.Source, target, options, abilityDamageMultiplier);
@@ -91,9 +85,9 @@ public struct DamageAbilityComponent : IComponent
         if (!components.PctHpDamage.HasValue) return currentDamage;
         if (components.PctHpDamage.HasValue)
         {
-            currentDamage += MathEx.GetPercentOf<int>(
-                source.StatSheet.CurrentHp,
-                (decimal)components.PctHpDamage);
+            currentDamage += (int)(
+                source.StatSheet.CurrentHp * ((decimal)components.PctHpDamage / 100m)
+            );
         }
 
         return currentDamage;
@@ -179,6 +173,7 @@ public struct DamageAbilityComponent : IComponent
         if (components.IsSpell is true) return finalDamage;
         if (source.Direction == target.Direction)
         {
+            // TODO Assassin maybe 1.75x or 2.0x?
             return Convert.ToInt32(finalDamage * 1.5);
         }
 

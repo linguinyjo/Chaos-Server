@@ -1,21 +1,22 @@
+#region
+
 using Chaos.DarkAges.Definitions;
 using Chaos.Definitions;
 using Chaos.Models.Data;
 using Chaos.Models.Panel;
-using Chaos.Models.World;
 using Chaos.Models.World.Abstractions;
-using Chaos.Scripting.Abstractions;
 using Chaos.Scripting.Components.AbilityComponents;
 using Chaos.Scripting.Components.Execution;
 using Chaos.Scripting.FunctionalScripts.Abstractions;
 using Chaos.Scripting.FunctionalScripts.ApplyDamage;
 using Chaos.Scripting.SpellScripts.Abstractions;
 
+#endregion
+
 namespace Chaos.Scripting.SpellScripts;
 
 public class TauntScript : ConfigurableSpellScriptBase,
-    GenericAbilityComponent<Monster>.IAbilityComponentOptions,
-    DamageAbilityComponent.IDamageComponentOptions,
+    GenericAbilityComponent<Creature>.IAbilityComponentOptions,
     TauntAbilityComponent.ITauntComponentOptions,
     AbilityLevellingAbilityComponent.IAbilityLevellingComponentOptions
 {
@@ -23,10 +24,11 @@ public class TauntScript : ConfigurableSpellScriptBase,
     public TauntScript(Spell subject)
         : base(subject)
     {
-        ApplyDamageScript = ApplyAttackDamageScript.Create();
-        SourceScript = this;
+        AbilityTemplateKey = subject.Template.TemplateKey;
         IsSpell = true;
     }
+
+    public string? AbilityTemplateKey { get; init; }
 
     /// <inheritdoc />
     public override void OnUse(SpellContext context)
@@ -38,19 +40,22 @@ public class TauntScript : ConfigurableSpellScriptBase,
     #region ScriptVars
 
     /// <inheritdoc />
+    public bool ShouldNotBreakHide { get; init; }
+
+    /// <inheritdoc />
     public AoeShape Shape { get; init; }
 
     /// <inheritdoc />
     public bool SingleTarget { get; init; }
 
     /// <inheritdoc />
+    public int? ExclusionRange { get; init; }
+
+    /// <inheritdoc />
     public TargetFilter Filter { get; init; }
 
     /// <inheritdoc />
     public int Range { get; init; }
-
-    /// <inheritdoc />
-    public int? ExclusionRange { get; init; }
 
     /// <inheritdoc />
     public bool MustHaveTargets { get; init; }
@@ -73,8 +78,6 @@ public class TauntScript : ConfigurableSpellScriptBase,
     /// <inheritdoc />
     public bool AnimatePoints { get; init; }
 
-    public IApplyDamageScript ApplyDamageScript { get; init; }
-
     /// <inheritdoc />
     public int? BaseDamage { get; init; }
 
@@ -90,19 +93,9 @@ public class TauntScript : ConfigurableSpellScriptBase,
     /// <inheritdoc />
     public decimal? PctHpDamage { get; init; }
 
-    public IScript SourceScript { get; init; }
+    /// <inheritdoc />
     public decimal? PAtkMultiplier { get; init; }
 
-    /// <inheritdoc />
-    public int? ManaCost { get; init; }
-
-    /// <inheritdoc />
-    public decimal PctManaCost { get; init; }
-
-    /// <inheritdoc />
-    public bool ShouldNotBreakHide { get; init; }
-
-    /// <inheritdoc />
     public bool? UseMatk { get; init; }
 
     /// <inheritdoc />
@@ -111,12 +104,16 @@ public class TauntScript : ConfigurableSpellScriptBase,
     /// <inheritdoc />
     public AbilityLevellingRate? LevelUpRate { get; init; }
 
-    public string? AbilityTemplateKey { get; init; }
     public bool? IsSpell { get; init; }
 
     /// <inheritdoc />
-    public bool CanResist { get; init; }
+    public int? ManaCost { get; init; }
 
+    /// <inheritdoc />
+    public decimal PctManaCost { get; init; }
+
+    /// <inheritdoc />
+    public bool CanResist { get; init; }
     /// <inheritdoc />
     public int Enmity { get; init; }
 

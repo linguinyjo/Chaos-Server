@@ -42,6 +42,28 @@ public sealed class Item : PanelEntityBase, IScripted<IItemScript>, IDialogSourc
         set => NameComposer.SetCustomName(value);
     }
 
+    /// <summary>
+    ///     The town whose dye this item has, or null if it isn't dyed. Dyeing an item changes its sprites and its name
+    /// </summary>
+    public string? Dye
+    {
+        get => NameComposer.Dye;
+        set
+        {
+            var sprite = Template.ItemSprite;
+
+            //a dye that this item doesn't have (anymore) is the same as no dye
+            if (value is not null && !Template.Dyes.TryGetValue(value, out sprite))
+            {
+                value = null;
+                sprite = Template.ItemSprite;
+            }
+
+            ItemSprite = new ItemSprite(sprite!.PanelSprite, sprite.DisplaySprite);
+            NameComposer.SetDye(value);
+        }
+    }
+
     public ItemSprite ItemSprite { get; set; }
     public int Level { get; set; }
     
@@ -51,6 +73,7 @@ public sealed class Item : PanelEntityBase, IScripted<IItemScript>, IDialogSourc
     public string? NotepadText { get; set; }
     public bool NoTrade { get; set; }
     public bool? OvercoatUsesArmorSprites { get; set; }
+    public DisplayColor PantsColor { get; set; }
 
     public string? Prefix
     {
@@ -91,6 +114,7 @@ public sealed class Item : PanelEntityBase, IScripted<IItemScript>, IDialogSourc
         Template = template;
         NameComposer = new NameComposer(template.Name, template.IsDyeable);
         Color = template.Color;
+        PantsColor = template.PantsColor;
         Count = 1;
         CurrentDurability = template.MaxDurability;
         Modifiers = template.Modifiers is null ? new Attributes() : ShallowCopy<Attributes>.Create(template.Modifiers);

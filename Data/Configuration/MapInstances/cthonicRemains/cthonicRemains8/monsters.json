@@ -1,2 +1,45 @@
 [
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 500,
+    "intervalVariancePct": 10,
+    "extraLootTableKeys": [
+    ],
+    "maxAmount": 20,
+    "maxPerSpawn": 20,
+    "monsterTemplateKey": "boneCollector8"
+  },
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 500,
+    "intervalVariancePct": 10,
+    "extraLootTableKeys": [],
+    "maxAmount": 18,
+    "maxPerSpawn": 18,
+    "monsterTemplateKey": "mummy8"
+  },
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 500,
+    "intervalVariancePct": 10,
+    "extraLootTableKeys": [],
+    "maxAmount": 14,
+    "maxPerSpawn": 14,
+    "monsterTemplateKey": "scarletbeetle8"
+  },
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 500,
+    "intervalVariancePct": 10,
+    "extraLootTableKeys": [],
+    "maxAmount": 20,
+    "maxPerSpawn": 20,
+    "monsterTemplateKey": "qualgeist8"
+  }
 ]
+
+

@@ -47,6 +47,7 @@ namespace Chaos;
 [JsonSerializable(typeof(MapTemplateSchema))]
 [JsonSerializable(typeof(MerchantTemplateSchema))]
 [JsonSerializable(typeof(MonsterTemplateSchema))]
+[JsonSerializable(typeof(QuestSchema))]
 [JsonSerializable(typeof(ReactorTileTemplateSchema))]
 [JsonSerializable(typeof(SkillTemplateSchema))]
 [JsonSerializable(typeof(SpellTemplateSchema))]

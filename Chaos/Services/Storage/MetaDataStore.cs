@@ -202,7 +202,7 @@ public class MetaDataStore : IMetaDataStore
 
         foreach (var template in itemTemplateCache)
         {
-            var node = new ItemMetaNode(template.Name)
+            var baseNode = new ItemMetaNode(template.Name)
             {
                 Level = template.Level,
                 Class = template.Class ?? BaseClass.Peasant,
@@ -211,45 +211,58 @@ public class MetaDataStore : IMetaDataStore
                 Category = template.Category,
             };
 
-            //add basic node
-            itemMetaNodes.AddNode(node);
+            //a dyed item has the same details, but another name
+            var nodes = template.Dyes
+                                .Keys
+                                .Select(
+                                    dye => baseNode with
+                                    {
+                                        Name = $"{dye} {baseNode.Name}"
+                                    })
+                                .Prepend(baseNode);
 
-            if (template.IsDyeable)
-                foreach (var color in Enum.GetNames<DisplayColor>())
-                    itemMetaNodes.AddNode(
-                        node with
-                        {
-                            Name = $"{color} {node.Name}"
-                        });
+            foreach (var node in nodes)
+            {
+                //add basic node
+                itemMetaNodes.AddNode(node);
 
-            if (!template.IsModifiable)
-                continue;
+                if (template.IsDyeable)
+                    foreach (var color in Enum.GetNames<DisplayColor>())
+                        itemMetaNodes.AddNode(
+                            node with
+                            {
+                                Name = $"{color} {node.Name}"
+                            });
 
-            var prefixMutations = Options.PrefixMutators.SelectMany(mutator => mutator.Mutate(node, template));
+                if (!template.IsModifiable)
+                    continue;
 
-            var suffixMutations = Options.SuffixMutators.SelectMany(mutator => mutator.Mutate(node, template));
+                var prefixMutations = Options.PrefixMutators.SelectMany(mutator => mutator.Mutate(node, template));
 
-            var prefixAndSuffixMutations = Options.PrefixMutators
-                                                  .SelectMany(mutator => mutator.Mutate(node, template))
-                                                  .SelectMany(
-                                                      mutated => Options.SuffixMutators.SelectMany(
-                                                          mutator => mutator.Mutate(mutated, template)))
-                                                  .ToList();
+                var suffixMutations = Options.SuffixMutators.SelectMany(mutator => mutator.Mutate(node, template));
 
-            var allMutations = prefixMutations.Concat(suffixMutations)
-                                              .Concat(prefixAndSuffixMutations);
+                var prefixAndSuffixMutations = Options.PrefixMutators
+                                                      .SelectMany(mutator => mutator.Mutate(node, template))
+                                                      .SelectMany(
+                                                          mutated => Options.SuffixMutators.SelectMany(
+                                                              mutator => mutator.Mutate(mutated, template)))
+                                                      .ToList();
 
-            if (template.IsDyeable)
-                allMutations = allMutations.SelectMany(
-                    mutated => Enum.GetNames<DisplayColor>()
-                                   .Select(
-                                       colorName => mutated with
-                                       {
-                                           Name = $"{colorName} {mutated.Name}"
-                                       }));
+                var allMutations = prefixMutations.Concat(suffixMutations)
+                                                  .Concat(prefixAndSuffixMutations);
 
-            foreach (var mutation in allMutations.DistinctBy(n => n.Name))
-                itemMetaNodes.AddNode(mutation);
+                if (template.IsDyeable)
+                    allMutations = allMutations.SelectMany(
+                        mutated => Enum.GetNames<DisplayColor>()
+                                       .Select(
+                                           colorName => mutated with
+                                           {
+                                               Name = $"{colorName} {mutated.Name}"
+                                           }));
+
+                foreach (var mutation in allMutations.DistinctBy(n => n.Name))
+                    itemMetaNodes.AddNode(mutation);
+            }
         }
 
         foreach (var itemMetaData in itemMetaNodes.Split())

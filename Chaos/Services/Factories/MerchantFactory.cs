@@ -4,8 +4,10 @@ using Chaos.Geometry.Abstractions;
 using Chaos.Models.Templates;
 using Chaos.Models.World;
 using Chaos.Scripting.Abstractions;
+using Chaos.Scripting.QuestScripts.Engine;
 using Chaos.Services.Factories.Abstractions;
 using Chaos.Services.Other.Abstractions;
+using Chaos.Services.Quests;
 using Chaos.Storage.Abstractions;
 #endregion
 
@@ -18,10 +20,12 @@ public sealed class MerchantFactory(
     IItemFactory itemFactory,
     ISkillFactory skillFactory,
     ISpellFactory spellFactory,
-    IStockService stockService) : IMerchantFactory
+    IStockService stockService,
+    QuestRegistry questRegistry) : IMerchantFactory
 {
     private readonly IItemFactory ItemFactory = itemFactory;
     private readonly ILoggerFactory LoggerFactory = loggerFactory;
+    private readonly QuestRegistry QuestRegistry = questRegistry;
     private readonly IScriptProvider ScriptProvider = scriptProvider;
     private readonly ISimpleCache SimpleCache = simpleCache;
     private readonly ISkillFactory SkillFactory = skillFactory;
@@ -37,6 +41,10 @@ public sealed class MerchantFactory(
     {
         extraScriptKeys ??= [];
         var template = SimpleCache.Get<MerchantTemplate>(templateKey);
+
+        if (QuestRegistry.IsListeningNpc(template.TemplateKey))
+            extraScriptKeys = [.. extraScriptKeys, ScriptBase.GetScriptKey(typeof(QuestListenerScript))];
+
         var logger = LoggerFactory.CreateLogger<Merchant>();
 
         var merchant = new Merchant(

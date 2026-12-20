@@ -32,11 +32,8 @@ public class DefaultLevelUpScript : ScriptBase, ILevelUpScript
         aisling.UserStatSheet.AddLevel();
         aisling.UserStatSheet.GivePoints(2);
 
-        var maxLevel = aisling.UserStatSheet.AdvClass != AdvClass.None 
-            ? WorldOptions.Instance.AdvancedClassMaxLevel 
-            : WorldOptions.Instance.BaseClassMaxLevel;
-        
-        // aisling.UserStatSheet.AdvClass
+        var maxLevel = aisling.MaxLevel;
+
         if (aisling.UserStatSheet.Level < maxLevel)
         {
             var newTnl = LevelUpFormula.CalculateTnl(aisling); 

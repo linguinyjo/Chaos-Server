@@ -30,18 +30,46 @@ public class CastingScript : MonsterScriptBase
         if (Target is not { IsAlive: true } || !ShouldUseSpell || !Target.WithinRange(Subject))
             return;
 
-        Spells.ShuffleInPlace();
+        // Spells.ShuffleInPlace();
 
-        var spell = Spells
+        var eligibleSpells = Spells
             .Where(spell =>
-                Subject.CanUse(spell, Target, null, out _) && !EffectAlreadyOnTarget(spell, Target) &&
-                IsNonElemental(spell.Template.Name) ||
-                SpellMatchesElement(spell.Template.Name, Monster.StatSheet.OffenseElement)
-            ).PickRandomWeightedSingle(1);
-        if (spell is null || !Subject.TryUseSpell(spell, Target.Id)) return;
+                Subject.CanUse(spell, Target, null, out _) && 
+                !EffectAlreadyOnTarget(spell, Target) &&
+                (IsNonElemental(spell.Template.Name) ||
+                 SpellMatchesElement(spell.Template.Name, Monster.StatSheet.OffenseElement))
+            )
+            .Select(spell => new KeyValuePair<Spell, int>(
+                spell, 
+                GetSpellWeight(spell.Template.Name, Monster.StatSheet.OffenseElement)))
+            .ToList();
+
+        if (eligibleSpells.Count == 0 || eligibleSpells.Sum(x => x.Value) <= 0)
+            return;
+
+        var spell = eligibleSpells.PickRandomWeighted();
+    
+        if (!Subject.TryUseSpell(spell, Target.Id)) 
+            return;
+        
         Subject.WanderTimer.Reset();
         Subject.MoveTimer.Reset();
         Subject.SkillTimer.Reset();
+    }
+
+    /** Assign weights to spells - elemental spells get higher weight */
+    private static int GetSpellWeight(string spellName, Element element)
+    {
+        // Matching elemental spells get highest weight
+        if (SpellMatchesElement(spellName, element))
+            return 4;
+    
+        // Non-elemental spells (utility/debuffs) get lower weight
+        if (IsNonElemental(spellName))
+            return 1;
+    
+        // Non-matching elemental spells get no weight (won't be selected)
+        return 0;
     }
 
     /** If the spell is an effect and the target already has that effect filter it out */

@@ -1,13 +1,12 @@
 {
-  "nextDialogKey": "close",
   "options": [
     {
       "dialogKey": "druid_description",
       "optionText": "Tell me more about the Druid"
     },
     {
-      "dialogKey": "brawler_description",
-      "optionText": "Tell me more about the Brawler"
+      "dialogKey": "Disciple_description",
+      "optionText": "Tell me more about the Disciple"
     },
     {
       "dialogKey": "donnan_advanced_class_proceed",
@@ -17,6 +16,6 @@
   "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "donnan_advanced_class",
-  "text": "So you are stronger now, you can become a brawler or a druid.",
-  "type": "Normal"
+  "text": "So you are stronger now, you can become a disciple or a druid.",
+  "type": "Menu"
 }

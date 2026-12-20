@@ -29,12 +29,12 @@
         "targetAnimation": 4,
         "animationSpeed": 150
       },
-      "healStatMultiplier": 3,
-      "manaCost": 100,
+      "healStatMultiplier": 4,
+      "manaCost": 125,
       "sound": 8,
-      "baseHeal": 600,
+      "baseHeal": 400,
       "healStat": "wis",
-      "magicAttackMultiplier": 3,
+      "magicAttackMultiplier": 4,
       "range": 8,
       "filter": "aliveOnly",
       "levelUpRate": "veryfast"

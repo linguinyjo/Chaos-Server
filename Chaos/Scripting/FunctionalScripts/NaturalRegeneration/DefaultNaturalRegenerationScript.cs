@@ -28,7 +28,7 @@ public class DefaultNaturalRegenerationScript : ScriptBase, INaturalRegeneration
         var hpToRegen = RegenFormula.CalculateHealthRegen(creature);
         var mpToRegen = RegenFormula.CalculateManaRegen(creature);
 
-        if (hpToRegen != 0)
+        if (hpToRegen != 0 && !creature.IsPoisoned())
             creature.StatSheet.AddHp(hpToRegen);
 
         if (mpToRegen != 0)

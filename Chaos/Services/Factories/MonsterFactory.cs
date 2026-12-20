@@ -4,7 +4,9 @@ using Chaos.Geometry.Abstractions;
 using Chaos.Models.Templates;
 using Chaos.Models.World;
 using Chaos.Scripting.Abstractions;
+using Chaos.Scripting.QuestScripts.Engine;
 using Chaos.Services.Factories.Abstractions;
+using Chaos.Services.Quests;
 using Chaos.Storage.Abstractions;
 #endregion
 
@@ -15,9 +17,11 @@ public sealed class MonsterFactory(
     IScriptProvider scriptProvider,
     ILoggerFactory loggerFactory,
     ISkillFactory skillFactory,
-    ISpellFactory spellFactory) : IMonsterFactory
+    ISpellFactory spellFactory,
+    QuestRegistry questRegistry) : IMonsterFactory
 {
     private readonly ILoggerFactory LoggerFactory = loggerFactory;
+    private readonly QuestRegistry QuestRegistry = questRegistry;
     private readonly IScriptProvider ScriptProvider = scriptProvider;
     private readonly ISimpleCache SimpleCache = simpleCache;
     private readonly ISkillFactory SkillFactory = skillFactory;
@@ -32,6 +36,10 @@ public sealed class MonsterFactory(
     {
         extraScriptKeys ??= [];
         var template = SimpleCache.Get<MonsterTemplate>(templateKey);
+
+        if (QuestRegistry.InvolvesMonster(template.TemplateKey))
+            extraScriptKeys = [.. extraScriptKeys, ScriptBase.GetScriptKey(typeof(QuestMonsterScript))];
+
         var logger = LoggerFactory.CreateLogger<Monster>();
 
         var monster = new Monster(

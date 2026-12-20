@@ -1,0 +1,155 @@
+{
+  "templateKey": "yellowDugon",
+  "title": "Yellow Dugon",
+  "requires": {
+    "minLevel": 44,
+    "classes": [
+      "Monk"
+    ],
+    "completedQuests": [
+      "blueDugon"
+    ]
+  },
+  "start": {
+    "npc": "kyros",
+    "pages": [
+      "Are you ready to begin your training for the yellow dugon, young monk?"
+    ],
+    "choices": [
+      {
+        "text": "Yes, I am ready",
+        "outcome": "Continue",
+        "pages": [
+          "Excellent. Let's begin. To obtain the Yellow Dugon, you must prove that your eyes are as sharp as your fists.",
+          "Go out and slay a brawlfish. It strikes at whatever moves without thinking. Watch it closely, and do not make the same mistake. You will find them in the deepest parts of the Piet Dungeon.",
+          "I am only giving you a short time to complete this task young monk. Take too long and you will fail. Return to me when it is done."
+        ]
+      },
+      {
+        "text": "I need more time to prepare",
+        "outcome": "Stop"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "killBrawlfish",
+      "type": "Kill",
+      "timeLimitMinutes": 30,
+      "sharedWithGroup": false,
+      "monsters": [
+        {
+          "name": "Brawlfish",
+          "count": 1,
+          "anyOf": [
+            "pd6Brawlfish",
+            "pd7Brawlfish"
+          ]
+        }
+      ],
+      "message": "You feel the presence of your sabonim watching over you",
+      "sound": 47,
+      "animation": 22,
+      "reminders": [
+        {
+          "npc": "kyros",
+          "text": "You still have time. Go out and kill a brawlfish and then return to me."
+        }
+      ]
+    },
+    {
+      "key": "returnToKyros",
+      "type": "Talk",
+      "npc": "kyros",
+      "pages": [
+        "Well done. You have proved yourself worthy in combat.",
+        "Yet a monk who sees only their opponent is still half blind. To see clearly, you must first quiet what moves within you.",
+        "Go now and enter the Sapphire Stream. Find wisdom from the sacred waters that lie within.",
+        "When you have found clarity, return to me and say what I need to hear. If you perform this meditation correctly, you will understand what to do."
+      ]
+    },
+    {
+      "key": "meditate",
+      "type": "Visit",
+      "map": "sapphireStream",
+      "tiles": [
+        "(1, 13)"
+      ],
+      "reminders": [
+        {
+          "npc": "kyros",
+          "text": "Go now and enter the Sapphire Stream. You must perform your meditation if you want to train in the martial arts."
+        }
+      ],
+      "pages": [
+        "*A profound sense of peace washes over you. The gentle flow of the sacred waters seems to whisper ancient wisdom...*",
+        "A voice drifts through your stillness:\n\n\"Stir the pond and the moon is broken into a hundred pieces.\nLeave it be, and the moon returns.\"\n\nWhat lets the water hold the moon?"
+      ],
+      "choices": [
+        {
+          "text": "Courage",
+          "outcome": "Fail",
+          "pages": [
+            "Nothing happens and you feel a rising sense of doubt..."
+          ]
+        },
+        {
+          "text": "Clarity",
+          "outcome": "Continue",
+          "pages": [
+            "*The waters shimmer with approval, and you hear a resounding voice from students past*\n\"Sabonim, I understand the clarity of mind\""
+          ]
+        },
+        {
+          "text": "Strength",
+          "outcome": "Fail",
+          "pages": [
+            "Nothing happens and you feel a rising sense of doubt..."
+          ]
+        },
+        {
+          "text": "Patience",
+          "outcome": "Fail",
+          "pages": [
+            "Nothing happens and you feel a rising sense of doubt..."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sayWhatYouLearned",
+      "type": "Say",
+      "npc": "kyros",
+      "phrases": [
+        "Sabonim, I understand the clarity of mind"
+      ],
+      "reminders": [
+        {
+          "npc": "kyros",
+          "text": "Have you completed your meditation?"
+        }
+      ],
+      "pages": [
+        "Well done. The Yellow Dugon is worn by those who see things as they are. Keep your mind as clear as these waters, and little will catch you unprepared.",
+        "Return to me when you have put this lesson into effect and we will continue your training."
+      ]
+    }
+  ],
+  "failure": {
+    "cooldownMinutes": 1440,
+    "text": "You failed this task, young monk. Do not be disheartened. Return to me after you have contemplated your failure, and then maybe I will allow you to try again.",
+    "waitText": "You need to spend more time reflecting on your previous failure. Once you have done this, I will allow you to try the test once more.",
+    "stepWaitText": "Hmmm, you did not find the wisdom required. Ponder on your failings for a while and then you may try again."
+  },
+  "rewards": {
+    "items": {
+      "yellowDugon": 1
+    },
+    "legendMark": {
+      "key": "dugon",
+      "text": "Earned the Yellow Dugon",
+      "icon": "Victory",
+      "color": "White"
+    }
+  }
+}

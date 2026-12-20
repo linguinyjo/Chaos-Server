@@ -1,0 +1,59 @@
+Edric: The goblins are swarming this area, aisling. Go no further. Consider yourself warned.
+Thibault: You stand before the almighty King Bruce of Loures. Kneel and show your respect, Aisling. <Close> <Generals of Darkness>
+Thibault: Ah, you have come to volunteer your service to the province of Loures? I am Knight Thibault, and Loures needs aid from those who are willing, now more than ever.
+Thibault: The people here are harried day and night by goblins and grimlocks. Our defenses are stretched thin, and its only a matter of time before they overrun us.
+Thibault: The task is a dangerous one. Many of our soldiers have already been slain in battle. Are you willing to lend your aid to the people of Loures? <Certainly> <This sounds far too dangerous>
+Thibault: You insult us with your cowardice, aisling. We will deal with this problem on our own. Leave now.
+[closed]
+Thibault: You stand before the almighty King Bruce of Loures. Kneel and show your respect, Aisling. <Close> <Generals of Darkness>
+Thibault: Ah, you have come to volunteer your service to the province of Loures? I am Knight Thibault, and Loures needs aid from those who are willing, now more than ever.
+Thibault: The people here are harried day and night by goblins and grimlocks. Our defenses are stretched thin, and its only a matter of time before they overrun us.
+Thibault: The task is a dangerous one. Many of our soldiers have already been slain in battle. Are you willing to lend your aid to the people of Loures? <Certainly> <This sounds far too dangerous>
+Thibault: Excellent. There's no time to waste.\nFirst, seek out Lieutenant Edric on the front lines. Hes holding down the eastern woodland, but is in dire need of reinforcements. Go to him at once.
+[closed]
+Thibault: You stand before the almighty King Bruce of Loures. Kneel and show your respect, Aisling. <Close>
+Edric: So, Thibault sent you, eh? Good! These goblins swarm faster than we can fell them.
+Edric: Their numbers are endless. Every time we drive them back, they come crawling forward again. If we are to have any hope of holding this line, we need to thin their ranks.
+Edric: We need to slow their numbers and show those filthy creatures we mean business. Are you ready to enter the battle? <I am ready> <I need more time to prepare>
+Edric: Do not take too long. I fear we will be overun with goblins very soon...
+[closed]
+Edric: So, Thibault sent you, eh? Good! These goblins swarm faster than we can fell them.
+Edric: Their numbers are endless. Every time we drive them back, they come crawling forward again. If we are to have any hope of holding this line, we need to thin their ranks.
+Edric: We need to slow their numbers and show those filthy creatures we mean business. Are you ready to enter the battle? <I am ready> <I need more time to prepare>
+Edric: Good. Return to me with {=s50 Goblin Armor{=a. Any of the goblin in the area should drop them. This will show the scum that Loures will not fall so easily!
+[closed]
+Edric: Bring me {=s50 Goblin Armor{=a. And be quick about it aisling, we dont have much time.
+[closed]
+Edric: Bring me {=s50 Goblin Armor{=a. And be quick about it aisling, we dont have much time.
+[closed]
+Edric: Well done! This armor will serve as both a warning and a testament to our strength
+Edric: But I fear this is only a small victory. The goblins have retreated deeper into their dens, likely preparing to strike again. Meanwhile, reports of grimlocks creeping about the Pravat Caves grow by the day.
+Edric: Your next task is to investigate the Pravat Caves. We've lost too many scouts in there already. We need to know what foul deeds the grimlocks are plotting. Once you have scouted it out, report back to me.
+[closed]
+Edric: Come back to me when you have finished scouting the Pravat Caves. We need to know what the Grimlocks are planning so we can decide on our next move.
+[closed]
+Thibault: You stand before the almighty King Bruce of Loures. Kneel and show your respect, Aisling. <Close>
+Edric: Ah, you've returned from your scouting mission?
+Edric: So, the grimlocks have indeed taken over the hearth chamber... troubling news. The Queen herself must be lurking nearby gathering her forces.
+Edric: Thibault must know of this immediately. Return to him in Loures with your findings. May the gods watch over you, friend.
+[closed]
+Edric: You must return to Thibault at once. He must know what the Grimlocks are planning...
+[closed]
+Thibault: You stand before the almighty King Bruce of Loures. Kneel and show your respect, Aisling. <Close> <Generals of Darkness>
+Thibault: So its true. The grimlocks and goblins are more organized than we feared. This madness will not end until we cut off the head of the serpent. The leaders of these wretched hordes must be slain.
+Thibault: Here is your final task, brave warrior. Gather all your allies and seek out the Goblin Chief and the Grimlock Queen. They command these fiends, and until they are dealt with, Loures will never know peace.
+Thibault: Bring me proof of their defeat, and you will have the gratitude of an entire city.
+[closed]
+Thibault: You stand before the almighty King Bruce of Loures. Kneel and show your respect, Aisling. <Close> <Generals of Darkness>
+Thibault: The generals still breathe... and while they do, Loures is plagued with the fear of ruin. Return to me when you have the proof of their demise.
+[closed]
+Edric: The goblins are swarming this area, aisling. Go no further. Consider yourself warned.
+Thibault: You stand before the almighty King Bruce of Loures. Kneel and show your respect, Aisling. <Close> <Generals of Darkness>
+Thibault: The generals still breathe... and while they do, Loures is plagued with the fear of ruin. Return to me when you have the proof of their demise.
+[closed]
+Thibault: You stand before the almighty King Bruce of Loures. Kneel and show your respect, Aisling. <Close> <Generals of Darkness>
+Thibault: I can hardly believe it... the chief and the queen, both slain!
+Thibault: You have done what our finest could not. Loures will sing your name for generations to come. Because of you, our people can sleep soundly once again.
+[closed]
+Thibault: You stand before the almighty King Bruce of Loures. Kneel and show your respect, Aisling. <Close>
+Edric: The goblins are swarming this area, aisling. Go no further. Consider yourself warned.

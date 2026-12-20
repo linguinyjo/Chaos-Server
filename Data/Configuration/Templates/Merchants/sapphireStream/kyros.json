@@ -4,7 +4,7 @@
     "name": "Kyros",
     "restockIntervalHrs": 1,
     "restockPCt": 100,
-    "scriptKeys": ["showdialog", "defaultBehaviors", "WhiteDugonVerbal", "GreenDugonVerbal", "BlueDugonVerbal"],
+    "scriptKeys": ["showdialog", "defaultBehaviors"],
     "scriptVars": {
         "showdialog": {
             "dialogKey": "kyros_initial"

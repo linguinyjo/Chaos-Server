@@ -17,5 +17,5 @@
       "filter": "hostileOnly, aliveOnly, othersOnly"
     }
   },
-  "templateKey": "blind_trap"
+  "templateKey": "blind_snare"
 }

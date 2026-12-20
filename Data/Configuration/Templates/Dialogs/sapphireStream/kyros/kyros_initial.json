@@ -5,7 +5,7 @@
       "optionText": "What is this place?"
     }
   ],
-  "scriptKeys": ["kyros"],
+  "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "kyros_initial",
   "text": "Welcome to the Sapphire Stream young aisling. What brings you here today?",

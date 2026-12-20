@@ -1,0 +1,638 @@
+#region
+using System.Globalization;
+using Chaos.Collections;
+using Chaos.Common.Utilities;
+using Chaos.DarkAges.Definitions;
+using Chaos.Extensions.Common;
+using Chaos.Models.Abstractions;
+using Chaos.Models.Data;
+using Chaos.Models.Legend;
+using Chaos.Models.Menu;
+using Chaos.Models.World;
+using Chaos.NLog.Logging.Definitions;
+using Chaos.NLog.Logging.Extensions;
+using Chaos.Schemas.Templates;
+using Chaos.Scripting.DialogScripts;
+using Chaos.Scripting.QuestScripts.Engine;
+using Chaos.Services.Factories.Abstractions;
+using Chaos.Storage.Abstractions;
+using Chaos.Time;
+using Chaos.Utilities;
+#endregion
+
+namespace Chaos.Services.Quests;
+
+/// <summary>
+///     Runs the quests: keeps track of how far players are, decides what npcs say to them, and gives them their rewards
+/// </summary>
+/// <remarks>
+///     Progress is stored in the player's trackers. The current stage of a quest is the key of a step,
+///     <see cref="Quest.NOT_STARTED" /> or <see cref="Quest.COMPLETED" />
+/// </remarks>
+public sealed class QuestService(
+    QuestRegistry registry,
+    IDialogFactory dialogFactory,
+    IItemFactory itemFactory,
+    ISkillFactory skillFactory,
+    ISpellFactory spellFactory,
+    ISimpleCache cache,
+    ILogger<QuestService> logger)
+{
+    private const string DEADLINE = "deadline";
+    private const string REPEAT_AT = "repeatAt";
+    private const string RETRY_AT = "retryAt";
+    private const string WAIT_UNTIL = "waitUntil";
+    private const byte STEP_COMPLETED_SOUND = 29;
+
+    private readonly ISimpleCache Cache = cache;
+    private readonly IDialogFactory DialogFactory = dialogFactory;
+    private readonly IItemFactory ItemFactory = itemFactory;
+    private readonly ILogger<QuestService> Logger = logger;
+    private readonly QuestRegistry Registry = registry;
+    private readonly ISkillFactory SkillFactory = skillFactory;
+    private readonly ISpellFactory SpellFactory = spellFactory;
+
+    #region Progress
+    private static string StageKey(Quest quest) => $"quest.{quest.Key}";
+    private static string TimeKey(Quest quest, string name) => $"quest.{quest.Key}.{name}";
+    private static string KillKey(Quest quest, QuestStepSchema step, QuestMonsterSchema goal) => $"quest.{quest.Key}.{step.Key}.{goal.Name}";
+
+    /// <summary>
+    ///     How far a player is in a quest
+    /// </summary>
+    public string GetStage(Aisling player, Quest quest)
+    {
+        if (player.Trackers.Tags.TryGetValue(StageKey(quest), out var stage))
+        {
+            if (stage.EqualsI(Quest.COMPLETED) || stage.EqualsI(Quest.NOT_STARTED) || quest.GetStep(stage) is not null)
+                return stage;
+
+            Logger.LogWarning(
+                "Aisling {@AislingName} is at step {@Step} of quest {@Quest}, which no longer exists. They have to start again",
+                player.Name,
+                stage,
+                quest.Key);
+
+            SetStage(player, quest, Quest.NOT_STARTED);
+
+            return Quest.NOT_STARTED;
+        }
+
+        //carry over progress from the scripted version of this quest
+        if (quest.ImportEnum is not null
+            && player.Trackers.Enums.TryGetValue(quest.ImportEnum, out var oldStage)
+            && quest.Data.ImportProgress!.Stages.TryGetValue(oldStage.ToString(), out var importedStage))
+        {
+            SetStage(player, quest, importedStage);
+
+            return importedStage;
+        }
+
+        return Quest.NOT_STARTED;
+    }
+
+    private static void SetStage(Aisling player, Quest quest, string stage)
+    {
+        foreach (var name in (string[])[DEADLINE, REPEAT_AT, RETRY_AT, WAIT_UNTIL])
+            player.Trackers.Tags.TryRemove(TimeKey(quest, name), out _);
+
+        foreach (var step in quest.Data.Steps)
+            foreach (var goal in step.Monsters)
+                player.Trackers.Counters.Remove(KillKey(quest, step, goal), out _);
+
+        player.Trackers.Tags[StageKey(quest)] = stage;
+
+        if (quest.GetStep(stage) is not { } newStep)
+            return;
+
+        if (newStep.TimeLimitMinutes.HasValue)
+            SetTime(
+                player,
+                quest,
+                DEADLINE,
+                newStep.TimeLimitMinutes.Value);
+
+        if (newStep.WaitMinutes.HasValue)
+            SetTime(
+                player,
+                quest,
+                WAIT_UNTIL,
+                newStep.WaitMinutes.Value);
+    }
+
+    private static DateTime? GetTime(Aisling player, Quest quest, string name)
+        => player.Trackers.Tags.TryGetValue(TimeKey(quest, name), out var value)
+            ? DateTime.Parse(value, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind)
+            : null;
+
+    private static void SetTime(
+        Aisling player,
+        Quest quest,
+        string name,
+        int minutesFromNow)
+        => player.Trackers.Tags[TimeKey(quest, name)] = DateTime.UtcNow
+                                                                .AddMinutes(minutesFromNow)
+                                                                .ToString("O", CultureInfo.InvariantCulture);
+
+    private static bool IsOutOfTime(Aisling player, Quest quest) => GetTime(player, quest, DEADLINE) <= DateTime.UtcNow;
+
+    private static bool IsCoolingDown(Aisling player, Quest quest) => GetTime(player, quest, RETRY_AT) > DateTime.UtcNow;
+
+    private bool CanStart(Aisling player, Quest quest)
+    {
+        var stage = GetStage(player, quest);
+
+        if (quest.GetStep(stage) is not null)
+            return false;
+
+        if (stage.EqualsI(Quest.COMPLETED)
+            && (quest.Data.RepeatAfterMinutes is null || (GetTime(player, quest, REPEAT_AT) > DateTime.UtcNow)))
+            return false;
+
+        var requires = quest.Data.Requires;
+        var level = player.UserStatSheet.Level;
+
+        return (level >= (requires.MinLevel ?? 0))
+               && (level <= (requires.MaxLevel ?? int.MaxValue))
+               && ((requires.Classes.Count == 0) || requires.Classes.Any(player.HasClass))
+               && requires.CompletedQuests.All(key => HasCompleted(player, key))
+               && (quest.Hook?.CanStart(player) ?? true);
+    }
+
+    /// <summary>
+    ///     Whether or not a player has completed a quest
+    /// </summary>
+    public bool HasCompleted(Aisling player, string questKey)
+        => Registry.TryGetQuest(questKey, out var quest)
+           && GetStage(player, quest)
+               .EqualsI(Quest.COMPLETED);
+
+    /// <summary>
+    ///     Starts a quest, if the player meets its requirements
+    /// </summary>
+    public bool Start(Aisling player, Quest quest)
+    {
+        if (!CanStart(player, quest) || IsCoolingDown(player, quest))
+            return false;
+
+        SetStage(player, quest, quest.Data.Steps[0].Key);
+
+        return true;
+    }
+
+    /// <summary>
+    ///     Completes a step, if that is the step the player is at. Takes the items the step asked for, gives the rewards, and
+    ///     moves the player to the next step or completes the quest
+    /// </summary>
+    /// <returns>
+    ///     Whether or not the step was completed
+    /// </returns>
+    public bool CompleteStep(Aisling player, Quest quest, string stepKey)
+    {
+        if (quest.GetStep(stepKey) is not { } step
+            || !GetStage(player, quest)
+                .EqualsI(step.Key)
+            || IsOutOfTime(player, quest)
+            || IsCoolingDown(player, quest)
+            || !HasItems(player, step))
+            return false;
+
+        foreach (var item in step.Items)
+            player.Inventory.RemoveQuantityByTemplateKey(item.Item, item.Count);
+
+        var nextStage = quest.GetNextStage(step.Key);
+        SetStage(player, quest, nextStage);
+        GiveRewards(player, step.Rewards);
+        quest.Hook?.OnStepCompleted(player, step);
+
+        if (nextStage == Quest.COMPLETED)
+            Complete(player, quest);
+
+        return true;
+    }
+
+    private void Complete(Aisling player, Quest quest)
+    {
+        if (quest.Data.RepeatAfterMinutes.HasValue)
+            SetTime(
+                player,
+                quest,
+                REPEAT_AT,
+                quest.Data.RepeatAfterMinutes.Value);
+
+        GiveRewards(player, quest.Data.Rewards);
+        player.SendMajorQuestCompletedAnimation();
+        quest.Hook?.OnCompleted(player);
+
+        Logger.WithTopics(Topics.Entities.Aisling, Topics.Entities.Quest)
+              .WithProperty(player)
+              .LogInformation("Aisling {@AislingName} completed quest {@Quest}", player.Name, quest.Key);
+    }
+
+    private static bool HasItems(Aisling player, QuestStepSchema step)
+        => step.Items.All(item => player.Inventory.HasCountByTemplateKey(item.Item, item.Count));
+
+    private void GiveRewards(Aisling player, QuestRewardsSchema? rewards)
+    {
+        if (rewards is null)
+            return;
+
+        foreach ((var itemKey, var count) in rewards.Items)
+        {
+            var item = ItemFactory.Create(itemKey);
+            item.Count = count;
+            player.GiveItemOrSendToBank(item);
+        }
+
+        if ((rewards.Gold > 0) && !player.TryGiveGold(rewards.Gold))
+        {
+            player.Bank.AddGold((uint)rewards.Gold);
+            player.SendOrangeBarMessage($"{rewards.Gold} gold was sent to your bank");
+        }
+
+        foreach (var skillKey in rewards.Skills.Where(key => !player.SkillBook.ContainsByTemplateKey(key)))
+            if (ComplexActionHelper.LearnSkill(player, SkillFactory.Create(skillKey)) != ComplexActionHelper.LearnSkillResult.Success)
+                LogNoRoom("skill", skillKey);
+
+        foreach (var spellKey in rewards.Spells.Where(key => !player.SpellBook.ContainsByTemplateKey(key)))
+        {
+            var spell = SpellFactory.Create(spellKey);
+
+            if (ComplexActionHelper.LearnSpell(player, spell, spell.Template.SpellCategory) != ComplexActionHelper.LearnSpellResult.Success)
+                LogNoRoom("spell", spellKey);
+        }
+
+        if (rewards.LegendMark is { } mark)
+            player.Legend.AddUnique(
+                new LegendMark(
+                    mark.Text,
+                    mark.Key,
+                    mark.Icon,
+                    mark.Color,
+                    1,
+                    GameTime.Now));
+
+        if (rewards.Experience > 0)
+            player.GiveExperience(rewards.Experience);
+
+        if (rewards.Teleport is { } teleport)
+            player.TraverseMap(Cache.Get<MapInstance>(teleport.Map), new Point(teleport.X, teleport.Y));
+
+        return;
+
+        void LogNoRoom(string kind, string key)
+        {
+            player.SendOrangeBarMessage($"You have no room to learn a new {kind}");
+
+            Logger.LogWarning(
+                "Aisling {@AislingName} had no room for the {@Kind} {@Key} they earned from a quest",
+                player.Name,
+                kind,
+                key);
+        }
+    }
+    #endregion
+
+    #region Conversations
+    /// <summary>
+    ///     Everything an npc currently has to say to a player about quests
+    /// </summary>
+    public List<QuestTalk> GetTalks(Aisling player, string npcKey)
+        => Registry.Quests
+                   .Select(quest => GetTalk(player, quest, npcKey))
+                   .OfType<QuestTalk>()
+                   .ToList();
+
+    private QuestTalk? GetTalk(Aisling player, Quest quest, string npcKey)
+    {
+        var stage = GetStage(player, quest);
+        var start = quest.Data.Start;
+        var offersQuest = start.Npc.EqualsI(npcKey);
+
+        if (quest.GetStep(stage) is not { } step)
+        {
+            if (!offersQuest || !CanStart(player, quest))
+                return null;
+
+            return IsCoolingDown(player, quest)
+                ? Say(quest.Data.Failure!.WaitText)
+                : new QuestTalk(
+                    quest,
+                    stage,
+                    start.Pages,
+                    start.Choices,
+                    QuestChoiceOutcome.Continue);
+        }
+
+        var isStepNpc = npcKey.EqualsI(step.Npc);
+
+        var reminder = step.Reminders
+                           .FirstOrDefault(reminder => reminder.Npc.EqualsI(npcKey))
+                           ?.Text;
+
+        if (offersQuest || isStepNpc || reminder is not null)
+        {
+            if (IsOutOfTime(player, quest))
+                return Say(quest.Data.Failure!.Text, QuestChoiceOutcome.Restart);
+
+            if (IsCoolingDown(player, quest))
+                return Say(quest.Data.Failure!.StepWaitText ?? quest.Data.Failure.WaitText);
+        }
+
+        var isGoalMet = step.Type switch
+        {
+            QuestStepType.Talk  => true,
+            QuestStepType.Bring => HasItems(player, step),
+            QuestStepType.Wait  => !(GetTime(player, quest, WAIT_UNTIL) > DateTime.UtcNow),
+            _                   => false
+        };
+
+        if (isStepNpc && isGoalMet)
+            return ForStep(quest, step);
+
+        return reminder is null ? null : Say(reminder);
+
+        QuestTalk Say(string text, QuestChoiceOutcome outcome = QuestChoiceOutcome.Stop)
+            => new(
+                quest,
+                stage,
+                [text],
+                [],
+                outcome);
+    }
+
+    private static QuestTalk ForStep(Quest quest, QuestStepSchema step)
+        => new(
+            quest,
+            step.Key,
+            step.Pages,
+            step.Choices,
+            QuestChoiceOutcome.Continue);
+
+    /// <summary>
+    ///     Shows a page of a conversation. If it is the last page, the outcome of the conversation takes effect
+    /// </summary>
+    public void ShowPage(
+        Aisling player,
+        IDialogSourceEntity source,
+        QuestTalk talk,
+        int pageIndex = 0)
+    {
+        var isLastPage = pageIndex == (talk.Pages.Count - 1);
+        var hasChoices = isLastPage && (talk.Choices.Count > 0);
+
+        if (isLastPage && !hasChoices && !TryApplyOutcome(player, source, talk))
+            return;
+
+        var dialog = new Dialog(
+            source,
+            DialogFactory,
+            hasChoices ? ChaosDialogType.Menu : ChaosDialogType.Normal,
+            talk.Pages[pageIndex])
+        {
+            NextDialogKey = "close"
+        };
+
+        if (hasChoices)
+            dialog.AddOptions(talk.Choices.Select(choice => (choice.Text, "close")));
+
+        if (!isLastPage || hasChoices)
+            ((CompositeDialogScript)dialog.Script).Add(
+                new QuestPageScript(
+                    dialog,
+                    this,
+                    talk,
+                    pageIndex));
+
+        dialog.Display(player);
+    }
+
+    /// <summary>
+    ///     Continues a conversation after the player picked one of the choices
+    /// </summary>
+    public void Choose(
+        Aisling player,
+        IDialogSourceEntity source,
+        QuestTalk talk,
+        QuestChoiceSchema choice)
+    {
+        var reply = talk with
+        {
+            Pages = choice.Pages,
+            Choices = [],
+            Outcome = choice.Outcome
+        };
+
+        //without a reply the dialog just closes
+        if (reply.Pages.Count == 0)
+            TryApplyOutcome(player, source, reply);
+        else
+            ShowPage(player, source, reply);
+    }
+
+    private bool TryApplyOutcome(Aisling player, IDialogSourceEntity source, QuestTalk talk)
+    {
+        var quest = talk.Quest;
+
+        if (talk.Outcome == QuestChoiceOutcome.Stop)
+            return true;
+
+        //something else may have changed the quest while this conversation was open
+        if (GetStage(player, quest)
+            .EqualsI(talk.Stage))
+            switch (talk.Outcome)
+            {
+                case QuestChoiceOutcome.Continue:
+                    var succeeded = quest.GetStep(talk.Stage) is null
+                        ? Start(player, quest)
+                        : CompleteStep(player, quest, talk.Stage);
+
+                    if (succeeded)
+                        return true;
+
+                    break;
+
+                case QuestChoiceOutcome.Fail:
+                    SetTime(
+                        player,
+                        quest,
+                        RETRY_AT,
+                        quest.Data.Failure!.CooldownMinutes);
+
+                    return true;
+
+                case QuestChoiceOutcome.Restart:
+                    SetStage(player, quest, Quest.NOT_STARTED);
+
+                    SetTime(
+                        player,
+                        quest,
+                        RETRY_AT,
+                        quest.Data.Failure!.CooldownMinutes);
+
+                    return true;
+            }
+
+        //for example, the player dropped the items they were asked to bring. say what the npc would say now instead
+        if (source is Merchant merchant
+            && GetTalk(player, quest, merchant.Template.TemplateKey) is { Outcome: QuestChoiceOutcome.Stop } current)
+            ShowPage(player, source, current);
+        else
+            player.ActiveDialog
+                  .Get()
+                  ?.Close(player);
+
+        return false;
+    }
+    #endregion
+
+    #region Events
+    private IEnumerable<(Quest Quest, QuestStepSchema Step)> GetActiveSteps(Aisling player, QuestStepType type)
+        => Registry.Quests
+                   .Select(quest => (quest, step: quest.GetStep(GetStage(player, quest))))
+                   .Where(active => (active.step?.Type == type)
+                                    && !IsOutOfTime(player, active.quest)
+                                    && !IsCoolingDown(player, active.quest))
+                   .Select(active => (active.quest, active.step!))
+                   .ToList();
+
+    /// <summary>
+    ///     Called when a monster that is part of a quest dies
+    /// </summary>
+    /// <remarks>
+    ///     The kill belongs to whoever did the most damage, just like experience and loot. Their group shares it, as long as
+    ///     they are on the same map
+    /// </remarks>
+    public void OnMonsterKilled(Monster monster)
+    {
+        var map = monster.MapInstance;
+
+        var killer = monster.Contribution
+                            .OrderByDescending(kvp => kvp.Value)
+                            .Select(kvp => map.TryGetEntity<Aisling>(kvp.Key, out var aisling) ? aisling : null)
+                            .FirstOrDefault(aisling => aisling is not null);
+
+        if (killer is null)
+            return;
+
+        foreach (var player in killer.Group?.ToArray() ?? [killer])
+            if (ReferenceEquals(player.MapInstance, map))
+                OnMonsterKilled(player, monster.Template.TemplateKey, ReferenceEquals(player, killer));
+    }
+
+    private void OnMonsterKilled(Aisling player, string monsterKey, bool isKiller)
+    {
+        foreach ((_, var step) in GetActiveSteps(player, QuestStepType.Bring))
+            foreach (var item in step.Items)
+            {
+                if (!item.DroppedBy.ContainsI(monsterKey)
+                    || player.Inventory.HasCountByTemplateKey(item.Item, item.Count)
+                    || !IntegerRandomizer.RollChance(item.DropChancePct))
+                    continue;
+
+                var drop = ItemFactory.Create(item.Item);
+                var name = drop.DisplayName;
+
+                player.SendOrangeBarMessage(
+                    player.Inventory.TryAddToNextSlot(drop)
+                        ? $"{name}: {player.Inventory.CountOfByTemplateKey(item.Item)}/{item.Count}"
+                        : $"You have no room for {name}");
+            }
+
+        foreach ((var quest, var step) in GetActiveSteps(player, QuestStepType.Kill))
+        {
+            if (!step.SharedWithGroup && !isKiller)
+                continue;
+
+            foreach (var goal in step.Monsters)
+            {
+                var key = KillKey(quest, step, goal);
+
+                if (!goal.AnyOf.ContainsI(monsterKey) || player.Trackers.Counters.CounterGreaterThanOrEqualTo(key, goal.Count))
+                    continue;
+
+                var kills = player.Trackers.Counters.AddOrIncrement(key);
+                player.SendOrangeBarMessage($"{goal.Name}: {kills}/{goal.Count}");
+            }
+
+            if (step.Monsters.All(goal => player.Trackers.Counters.CounterGreaterThanOrEqualTo(KillKey(quest, step, goal), goal.Count)))
+                CompleteWithMessage(player, quest, step);
+        }
+    }
+
+    /// <summary>
+    ///     Called when a player says something near an npc that is part of a quest
+    /// </summary>
+    public void OnSpoken(Aisling player, Merchant npc, string message)
+    {
+        foreach ((var quest, var step) in GetActiveSteps(player, QuestStepType.Say))
+            if (npc.Template.TemplateKey.EqualsI(step.Npc) && quest.MatchesPhrase(step, message))
+            {
+                ShowPage(player, npc, ForStep(quest, step));
+
+                return;
+            }
+    }
+
+    /// <summary>
+    ///     Called when a player walks onto a tile that is part of a quest
+    /// </summary>
+    public void OnWalkedOn(Aisling player, string mapInstanceId, Point point)
+    {
+        foreach ((var quest, var step) in GetActiveSteps(player, QuestStepType.Visit))
+        {
+            if (!mapInstanceId.EqualsI(step.Map!) || !step.Tiles.Contains(point))
+                continue;
+
+            if (step.Pages.Count == 0)
+                CompleteWithMessage(player, quest, step);
+            else
+                ShowPage(player, player, ForStep(quest, step));
+        }
+    }
+
+    private void CompleteWithMessage(Aisling player, Quest quest, QuestStepSchema step)
+    {
+        if (!CompleteStep(player, quest, step.Key))
+            return;
+
+        if (step.Message is not null)
+            player.SendOrangeBarMessage(step.Message);
+
+        player.Client.SendSound(step.Sound ?? STEP_COMPLETED_SOUND, false);
+
+        if (step.Animation.HasValue)
+            player.Animate(
+                new Animation
+                {
+                    AnimationSpeed = 150,
+                    TargetAnimation = step.Animation.Value
+                });
+    }
+    #endregion
+}
+
+/// <summary>
+///     Something an npc has to say about a quest
+/// </summary>
+/// <param name="Quest">
+///     The quest it is about
+/// </param>
+/// <param name="Stage">
+///     The stage the player was at when the conversation started
+/// </param>
+/// <param name="Pages">
+///     What is said, one entry per dialog window
+/// </param>
+/// <param name="Choices">
+///     What the player can answer to the last page
+/// </param>
+/// <param name="Outcome">
+///     If there are no choices, what happens when the last page is shown
+/// </param>
+public sealed record QuestTalk(
+    Quest Quest,
+    string Stage,
+    IReadOnlyList<string> Pages,
+    IReadOnlyList<QuestChoiceSchema> Choices,
+    QuestChoiceOutcome Outcome);

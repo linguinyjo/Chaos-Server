@@ -7,6 +7,10 @@
     {
       "dialogKey": "generic_sellshop_initial",
       "optionText": "Sell"
+    },
+    {
+      "dialogKey": "generic_dye_armor",
+      "optionText": "Dye Armor"
     }
   ],
   "scriptKeys": [],

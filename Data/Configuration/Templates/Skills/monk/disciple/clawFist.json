@@ -1,0 +1,40 @@
+{
+    "isAssail": false,
+    "learningRequirements": {
+        "itemRequirements": [],
+        "requiredGold": 0,
+        "requiredStats": {
+            "str": 12,
+            "int": 10,
+            "wis": 8,
+            "con": 4,
+            "dex": 18
+        },
+        "prerequisiteSkills": [],
+        "prerequisiteSpells": []
+    },
+    "description": "brown dugon",
+    "level": 66,
+    "levelsUp": true,
+    "name": "Claw Fist",
+    "class": "disciple",
+    "panelSprite": 59,
+    "cooldownMs": 120000,
+    "scriptKeys": ["applyEffect"],
+    "scriptVars": {
+        "applyEffect": {
+            "bodyAnimation": "punch",
+            "range": 0,
+            "shape": "front",
+            "effectKey": "clawFist",
+            "singleTarget": true,
+            "animation": {
+                "targetAnimation": 54,
+                "animationSpeed": 150
+            },
+            "filter": "selfOnly, aliveOnly",
+            "levelUpRate": "fast"
+        }
+    },
+    "templateKey": "clawFist"
+}

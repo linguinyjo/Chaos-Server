@@ -1,0 +1,15 @@
+{
+  "nextDialogKey": "close",
+  "options": [],
+  "scriptKeys": [
+    "secondClassChange"
+  ],
+  "scriptVars": {
+    "secondClassChange": {
+      "class": 16
+    }
+  },
+  "templateKey": "select_disciple",
+  "text": "Congratulations on becoming a Disciple.",
+  "type": "Normal"
+}

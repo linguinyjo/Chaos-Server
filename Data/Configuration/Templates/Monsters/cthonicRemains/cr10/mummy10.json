@@ -1,7 +1,7 @@
 {
   "assailIntervalMs": 1500,
-  "expReward": 6592,
-  "moveIntervalMs": 1500,
+  "expReward": 199253,
+  "moveIntervalMs": 1100,
   "aggroRange": 12,
   "name": "Mummy",
   "lootTableKeys": [],
@@ -12,32 +12,36 @@
   "scriptVars": {},
   "skillIntervalMs": 1500,
   "skillTemplateKeys": [
-    "Assail"
+    "Assail",
+    "duneSwipe1"
   ],
-  "spellIntervalMs": 15000,
+  "spellIntervalMs": 12000,
   "spellTemplateKeys": [
-    "sal",
-    "athar",
-    "creag",
-    "srad",
-    "cradh",
-    "puinsein"
+    "ard_sal",
+    "ard_sal",
+    "ard_creag",
+    "ard_srad",
+    "mor_cradh",
+    "suain",
+    "dall"
   ],
   "sprite": 188,
   "statSheet": {
-    "level": 82,
-    "ac": 15,
-    "maximumHp": 7100,
+    "level": 81,
+    "ac": -54,
+    "maximumHp": 55000,
     "maximumMp": 5000,
-    "physicalAttack": 100,
-    "magicAttack": 70,
-    "con": 20,
-    "dex": 20,
-    "int": 48,
-    "str": 50,
-    "wis": 48
+    "physicalAttack": 550,
+    "magicAttack": 550,
+    "con": 50,
+    "dex": 45,
+    "int": 80,
+    "str": 85,
+    "wis": 33,
+    "magicResistance": 20,
+    "regen": 8
   },
   "templateKey": "mummy10",
   "type": "Normal",
-  "wanderIntervalMs": 1500
+  "wanderIntervalMs": 1100
 }

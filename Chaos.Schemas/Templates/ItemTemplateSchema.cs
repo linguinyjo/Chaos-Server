@@ -64,6 +64,13 @@ public sealed record ItemTemplateSchema : PanelEntityTemplateSchema
     public Gender? Gender { get; set; }
 
     /// <summary>
+    ///     Defaults to null
+    ///     <br />
+    ///     The dyes that this item can get from tailors, by the name of their town. Each dye has its own sprites
+    /// </summary>
+    public Dictionary<string, ItemDyeSchema>? Dyes { get; set; }
+
+    /// <summary>
     ///     Whether or not the item can be dyed. This determines whether a color change applied to an item persists through
     ///     serialization and deserialization. Town dyes on pre-99 armor is not dye, theyre completely different sprites.
     /// </summary>
@@ -121,7 +128,7 @@ public sealed record ItemTemplateSchema : PanelEntityTemplateSchema
     ///     <br />
     ///     If specified, this armor will have pants, and they will be this color
     /// </summary>
-    public DisplayColor? PantsColor { get; set; }
+    public DisplayColor PantsColor { get; set; }
 
     /// <summary>
     ///     Whether or not the item can be banked

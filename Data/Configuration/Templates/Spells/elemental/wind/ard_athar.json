@@ -1,0 +1,48 @@
+{
+    "learningRequirements": {
+        "itemRequirements": [],
+        "requiredStats": {
+            "con": 5,
+            "dex": 13,
+            "int": 7,
+            "str": 4,
+            "wis": 18
+        },
+        "requiredGold": 50000,
+        "prerequisiteSkills": [],
+        "prerequisiteSpells": []
+    },
+    "spellType": "Targeted",
+    "class": "Elementalist",
+    "description": "Deals moderate water damage to target.\n\nGold required: 5000\nItems required: \nLocation: Mileth Black Magic Master",
+    "level": 41,
+    "castLines": 3,
+    "name": "ard athar",
+    "levelsUp": true,
+    "spellCategory": "Damage",
+    "panelSprite": 44,
+    "scriptKeys": ["damage"],
+    "scriptVars": {
+        "damage": {
+            "bodyAnimation": "wizardCast",
+            "animatePoints": true,
+            "range": 12,
+            "element": "wind",
+            "damageStat": "int",
+            "manaCost": 450,
+            "sound": 78,
+            "filter": "hostileOnly, aliveOnly, othersOnly",
+            "minSoundIntervalMs": 900,
+            "baseDamage": 750,
+            "damageStatMultiplier": 10,
+            "animation": {
+                "targetAnimation": 17,
+                "animationSpeed": 150
+            },
+            "useMatk": true,
+            "canResist": true,
+            "levelUpRate": "medium"
+        }
+    },
+    "templateKey": "ard_athar"
+}

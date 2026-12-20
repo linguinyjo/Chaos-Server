@@ -72,9 +72,7 @@ public class DefaultExperienceDistributionScript(ILogger<DefaultExperienceDistri
             .WithProperty(aisling)
             .LogInformation("Aisling {@AislingName} has gained {Amount:N0} experience", aisling.Name, amount);
 
-        var maxLevel = aisling.UserStatSheet.AdvClass != AdvClass.None
-            ? WorldOptions.Instance.AdvancedClassMaxLevel
-            : WorldOptions.Instance.BaseClassMaxLevel;
+        var maxLevel = aisling.MaxLevel;
 
         while (amount > 0)
 

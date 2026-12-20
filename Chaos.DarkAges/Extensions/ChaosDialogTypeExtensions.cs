@@ -1,5 +1,7 @@
 #region
+
 using Chaos.DarkAges.Definitions;
+
 #endregion
 
 namespace Chaos.DarkAges.Extensions;
@@ -22,17 +24,19 @@ public static class ChaosDialogTypeExtensions
     ///     </c>
     /// </returns>
     public static DialogType? ToDialogType(this ChaosDialogType value)
-        => value switch
+    {
+        return value switch
         {
-            ChaosDialogType.Normal          => DialogType.Normal,
-            ChaosDialogType.DialogMenu      => DialogType.DialogMenu,
+            ChaosDialogType.Normal => DialogType.Normal,
+            ChaosDialogType.DialogMenu => DialogType.DialogMenu,
             ChaosDialogType.DialogTextEntry => DialogType.TextEntry,
-            ChaosDialogType.Speak           => DialogType.Speak,
-            ChaosDialogType.CreatureMenu    => DialogType.CreatureMenu,
-            ChaosDialogType.Protected       => DialogType.Protected,
-            ChaosDialogType.CloseDialog     => DialogType.CloseDialog,
-            _                               => null
+            ChaosDialogType.Speak => DialogType.Speak,
+            ChaosDialogType.CreatureMenu => DialogType.CreatureMenu,
+            ChaosDialogType.Protected => DialogType.Protected,
+            ChaosDialogType.CloseDialog => DialogType.CloseDialog,
+            _ => null
         };
+    }
 
     /// <summary>
     ///     Converts a <see cref="ChaosDialogType" /> to a <see cref="MenuType" />
@@ -47,18 +51,20 @@ public static class ChaosDialogTypeExtensions
     ///     </c>
     /// </returns>
     public static MenuType? ToMenuType(this ChaosDialogType value)
-        => value switch
+    {
+        return value switch
         {
-            ChaosDialogType.Menu                  => MenuType.Menu,
-            ChaosDialogType.MenuWithArgs          => MenuType.MenuWithArgs,
-            ChaosDialogType.MenuTextEntry         => MenuType.TextEntry,
+            ChaosDialogType.Menu => MenuType.Menu,
+            ChaosDialogType.MenuWithArgs => MenuType.MenuWithArgs,
+            ChaosDialogType.MenuTextEntry => MenuType.TextEntry,
             ChaosDialogType.MenuTextEntryWithArgs => MenuType.TextEntryWithArgs,
-            ChaosDialogType.ShowItems             => MenuType.ShowItems,
-            ChaosDialogType.ShowPlayerItems       => MenuType.ShowPlayerItems,
-            ChaosDialogType.ShowSpells            => MenuType.ShowSpells,
-            ChaosDialogType.ShowSkills            => MenuType.ShowSkills,
-            ChaosDialogType.ShowPlayerSpells      => MenuType.ShowPlayerSpells,
-            ChaosDialogType.ShowPlayerSkills      => MenuType.ShowPlayerSkills,
-            _                                     => null
+            ChaosDialogType.ShowItems => MenuType.ShowItems,
+            ChaosDialogType.ShowPlayerItems => MenuType.ShowPlayerItems,
+            ChaosDialogType.ShowSpells => MenuType.ShowSpells,
+            ChaosDialogType.ShowSkills => MenuType.ShowSkills,
+            ChaosDialogType.ShowPlayerSpells => MenuType.ShowPlayerSpells,
+            ChaosDialogType.ShowPlayerSkills => MenuType.ShowPlayerSkills,
+            _ => null
         };
+    }
 }

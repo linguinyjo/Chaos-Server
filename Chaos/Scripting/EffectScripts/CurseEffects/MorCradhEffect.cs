@@ -17,9 +17,10 @@ public class MorCradhEffect : EffectBase,
     SoundAbilityComponent.ISoundComponentOptions
 {
     private const int AcDeduction = 40;
-
+    private const int MrDeduction = 10;
+    
     /// <inheritdoc />
-    protected override TimeSpan Duration { get; set; } = TimeSpan.FromMinutes(2);
+    protected override TimeSpan Duration { get; set; } = TimeSpan.FromMinutes(6);
 
     /// <inheritdoc />
     public int? ExclusionRange { get; init; }
@@ -55,6 +56,7 @@ public class MorCradhEffect : EffectBase,
         "Beag Cradh",
         "Cradh",
         "Mor Cradh",
+        "Ard Cradh",
         "Not So Bad Curse"
     ];
 
@@ -67,6 +69,7 @@ public class MorCradhEffect : EffectBase,
     public override void OnTerminated()
     {
         Subject.StatSheet.AddBonus(new Attributes { Ac = -AcDeduction });
+        Subject.StatSheet.AddBonus(new Attributes { MagicResistance = MrDeduction });
         AislingSubject?.Client.SendAttributes(StatUpdateType.Full);
     }
 
@@ -74,6 +77,8 @@ public class MorCradhEffect : EffectBase,
     public override void OnApplied()
     {
         Subject.StatSheet.SubtractBonus(new Attributes { Ac = -AcDeduction });
+        Subject.StatSheet.SubtractBonus(new Attributes { MagicResistance = MrDeduction });
+
         AislingSubject?.Client.SendAttributes(StatUpdateType.Full);
     }
 

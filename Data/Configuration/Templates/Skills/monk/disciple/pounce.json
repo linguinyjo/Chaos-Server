@@ -1,0 +1,44 @@
+{
+  "isAssail": false,
+  "description": "Charge to your foe and deal minor damage",
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 0,
+    "requiredStats": {
+      "str": 42,
+      "int": 5,
+      "wis": 8,
+      "con": 61,
+      "dex": 24
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "level": 71,
+  "levelsUp": true,
+  "name": "Pounce",
+  "panelSprite": 88,
+  "cooldownMs": 32000,
+  "class": "disciple",
+  "scriptKeys": [
+    "ambush",
+    "damage"
+  ],
+  "scriptVars": {
+    "damage": {
+      "bodyAnimation": "kick",
+      "sound": 55,
+      "damageStat": "con",
+      "range": 4,
+      "singleTarget": true,
+      "shape": "front",
+      "exclusionRange": 0,
+      "damageStatMultiplier": 5,
+      "baseDamage": 75,
+      "filter": "hostileOnly, aliveOnly, othersOnly",
+      "PAtkMultiplier": 50,
+      "levelUpRate": "slow"
+    }
+  },
+  "templateKey": "pounce"
+}

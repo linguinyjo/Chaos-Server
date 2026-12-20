@@ -1,0 +1,21 @@
+{
+  "options": [
+    {
+      "dialogKey": "generic_buyShop_initial",
+      "optionText": "Buy"
+    },
+    {
+      "dialogKey": "generic_sellshop_initial",
+      "optionText": "Sell"
+    },
+    {
+      "dialogKey": "generic_dye_armor",
+      "optionText": "Dye Armor"
+    }
+  ],
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "lowell_initial",
+  "text": "Finest armor in the kingdom, fit for the royal guard. What do you need?",
+  "type": "Menu"
+}

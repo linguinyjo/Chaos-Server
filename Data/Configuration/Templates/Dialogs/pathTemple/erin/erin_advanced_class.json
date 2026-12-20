@@ -1,5 +1,4 @@
 {
-  "nextDialogKey": "close",
   "options": [
     {
       "dialogKey": "bard_description",
@@ -18,5 +17,5 @@
   "scriptVars": {},
   "templateKey": "erin_advanced_class",
   "text": "So you are stronger now, you can become a bard or a bishop",
-  "type": "Normal"
+  "type": "Menu"
 }

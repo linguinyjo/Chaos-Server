@@ -62,6 +62,13 @@ public sealed class ItemMapperProfile(ISimpleCache simpleCache, IScriptProvider 
         if (obj.Color.HasValue)
             item.Color = obj.Color.Value;
 
+        if (obj.PantsColor.HasValue)
+            item.PantsColor = obj.PantsColor.Value;
+
+        //has to be before the sprites, because a dye changes them
+        if (obj.Dye is not null)
+            item.Dye = obj.Dye;
+
         if (obj.PanelSprite.HasValue)
             item.ItemSprite.PanelSprite = obj.PanelSprite.Value;
 
@@ -97,13 +104,26 @@ public sealed class ItemMapperProfile(ISimpleCache simpleCache, IScriptProvider 
                                  .Except(obj.Template.ScriptKeys)
                                  .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
+        //the sprites of a dye come from the template
+        var baseSprite = obj.Dye is null ? obj.Template.ItemSprite : obj.Template.Dyes[obj.Dye];
+
         var ret = new ItemSchema
         {
+            AccountBound = obj.AccountBound == obj.Template.AccountBound ? null : obj.AccountBound,
+            OvercoatUsesArmorSprites = obj.OvercoatUsesArmorSprites == obj.Template.OvercoatUsesArmorSprites
+                ? null
+                : obj.OvercoatUsesArmorSprites,
+            ArmorUsesOvercoatSprites = obj.ArmorUsesOvercoatSprites == obj.Template.ArmorUsesOvercoatSprites
+                ? null
+                : obj.ArmorUsesOvercoatSprites,
+            NoTrade = obj.NoTrade == obj.Template.NoTrade ? null : obj.NoTrade,
+            PreventBanking = obj.PreventBanking == obj.Template.PreventBanking ? null : obj.PreventBanking,
             UniqueId = obj.UniqueId,
             ElapsedMs = obj.Elapsed.HasValue ? Convert.ToInt32(obj.Elapsed.Value.TotalMilliseconds) : null,
             ScriptKeys = extraScriptKeys.Count != 0 ? extraScriptKeys : null,
             TemplateKey = obj.Template.TemplateKey,
             Color = obj.Template.Color == obj.Color ? null : obj.Color,
+            PantsColor = obj.Template.PantsColor == obj.PantsColor ? null : obj.PantsColor,
             Count = obj.Count,
             CurrentDurability = obj.CurrentDurability,
             Slot = obj.Slot,
@@ -111,8 +131,9 @@ public sealed class ItemMapperProfile(ISimpleCache simpleCache, IScriptProvider 
             Suffix = obj.Suffix,
             CustomNameOverride = obj.CustomNameOverride,
             Weight = obj.Weight == obj.Template.Weight ? null : obj.Weight,
-            PanelSprite = obj.ItemSprite.PanelSprite == obj.Template.ItemSprite.PanelSprite ? null : obj.ItemSprite.PanelSprite,
-            DisplaySprite = obj.ItemSprite.DisplaySprite == obj.Template.ItemSprite.DisplaySprite ? null : obj.ItemSprite.DisplaySprite,
+            Dye = obj.Dye,
+            PanelSprite = obj.ItemSprite.PanelSprite == baseSprite.PanelSprite ? null : obj.ItemSprite.PanelSprite,
+            DisplaySprite = obj.ItemSprite.DisplaySprite == baseSprite.DisplaySprite ? null : obj.ItemSprite.DisplaySprite,
             NotepadText = obj.NotepadText
         };
 
@@ -180,6 +201,11 @@ public sealed class ItemMapperProfile(ISimpleCache simpleCache, IScriptProvider 
                 StringComparer.OrdinalIgnoreCase),
             Description = obj.Description,
             IsDyeable = obj.IsDyeable,
+            Dyes = obj.Dyes?.ToDictionary(
+                       kvp => kvp.Key,
+                       kvp => new ItemSprite(kvp.Value.PanelSprite, kvp.Value.DisplaySprite),
+                       StringComparer.OrdinalIgnoreCase)
+                   ?? new Dictionary<string, ItemSprite>(),
             IsModifiable = obj.IsModifiable,
             Level = obj.Level,
             AbilityLevel = obj.AbilityLevel,

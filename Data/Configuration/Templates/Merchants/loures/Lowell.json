@@ -38,8 +38,11 @@
     "restockPCt": 100,
     "scriptKeys": ["showdialog", "verbalShop", "defaultBehaviors"],
     "scriptVars": {
+        "dyeArmor": {
+          "town": "Loures"
+        },
         "showdialog": {
-            "dialogKey": "vidar_initial"
+            "dialogKey": "lowell_initial"
         }
     },
     "skillsToTeach": [],

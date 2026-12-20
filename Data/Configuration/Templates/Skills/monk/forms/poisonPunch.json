@@ -38,7 +38,7 @@
             "exclusionRange": 0,
             "range": 1,
             "shape": "front",
-            "effectKey": "puinsein",
+            "effectKey": "poison",
             "animation": {
                 "targetAnimation": 196,
                 "animationSpeed": 150

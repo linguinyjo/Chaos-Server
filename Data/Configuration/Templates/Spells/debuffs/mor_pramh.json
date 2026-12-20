@@ -29,7 +29,7 @@
       "bodyAnimation": "handsup",
       "range": 10,
       "sound": 8,
-      "effectKey": "mor_pramh",
+      "effectKey": "morPramh",
       "filter": "hostileOnly, aliveOnly"
     }
   },

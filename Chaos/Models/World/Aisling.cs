@@ -514,7 +514,33 @@ public sealed class Aisling : Creature, IScripted<IAislingScript>, IDialogSource
         return UserStatSheet.BaseClass == @class || GetRootClass(UserStatSheet.BaseClass) == @class;
     }
 
-    private static BaseClass GetRootClass(BaseClass cls)
+    /// <summary>
+    ///     The base class this aisling's current class belongs to. (e.g. Monk for a Druid)
+    /// </summary>
+    public BaseClass RootClass => GetRootClass(UserStatSheet.BaseClass);
+
+    /// <summary>
+    ///     Whether or not this aisling has chosen an advanced class
+    /// </summary>
+    public bool HasAdvancedClass => RootClass != UserStatSheet.BaseClass;
+
+    /// <summary>
+    ///     The highest level this aisling can reach with their current class
+    /// </summary>
+    public int MaxLevel
+        => HasAdvancedClass || (UserStatSheet.BaseClass == BaseClass.Diacht)
+            ? WorldOptions.Instance.AdvancedClassMaxLevel
+            : WorldOptions.Instance.BaseClassMaxLevel;
+
+    /// <summary>
+    ///     Whether or not this aisling is ready to choose an advanced class
+    /// </summary>
+    public bool CanAdvanceClass
+        => !HasAdvancedClass
+           && UserStatSheet.BaseClass is not (BaseClass.Peasant or BaseClass.Diacht)
+           && (UserStatSheet.Level >= WorldOptions.Instance.BaseClassMaxLevel);
+
+    public static BaseClass GetRootClass(BaseClass cls)
     {
         return cls switch
         {
@@ -522,7 +548,7 @@ public sealed class Aisling : Creature, IScripted<IAislingScript>, IDialogSource
             BaseClass.Assassin or BaseClass.Archer => BaseClass.Rogue,
             BaseClass.Elementalist or BaseClass.Enchanter => BaseClass.Wizard,
             BaseClass.Bishop or BaseClass.Bard => BaseClass.Priest,
-            BaseClass.Druid or BaseClass.Brawler => BaseClass.Monk,
+            BaseClass.Druid or BaseClass.Disciple => BaseClass.Monk,
             BaseClass.Peasant or BaseClass.Warrior or BaseClass.Rogue or
                 BaseClass.Wizard or BaseClass.Priest or BaseClass.Monk or
                 BaseClass.Diacht => cls, // Core classes are their own root
@@ -717,6 +743,16 @@ public sealed class Aisling : Creature, IScripted<IAislingScript>, IDialogSource
     public override void ShowTo(Aisling aisling) => aisling.Client.SendDisplayAisling(this);
 
     public Location GetCurrentLocation() => new(MapInstance.Name, X, Y);
+
+    /// <summary>
+    ///     Removes all equipped items and deposits them in the bank
+    /// </summary>
+    public void BankAllEquipment()
+    {
+        foreach (var equipped in Equipment.ToList())
+            if (Equipment.TryGetRemove(equipped.Slot, out var item))
+                Bank.Deposit(item);
+    }
 
     public void TryDropAllEquipment()
     {
@@ -1090,7 +1126,9 @@ public sealed class Aisling : Creature, IScripted<IAislingScript>, IDialogSource
                 return false;
         }
 
+        if (HasSow(out var effect) && effect != null) Effects.Dispel(effect);
         skill.Use(context);
+
         Trackers.LastSkillUse = DateTime.UtcNow;
         Trackers.LastUsedSkill = skill;
 
@@ -1261,6 +1299,7 @@ public sealed class Aisling : Creature, IScripted<IAislingScript>, IDialogSource
             }
 
         foreach (var entity in currentlyObservable)
+        {
             if (!previouslyObservable.Contains(entity))
             {
                 if (entity.Equals(this))
@@ -1272,8 +1311,9 @@ public sealed class Aisling : Creature, IScripted<IAislingScript>, IDialogSource
                         entity.ShowTo(this);
 
                         break;
+
                     case Door door:
-                        doorsToSend.AddRange(door.GetCluster());
+                        doorsToSend.Add(door);
 
                         break;
                     default:
@@ -1284,6 +1324,10 @@ public sealed class Aisling : Creature, IScripted<IAislingScript>, IDialogSource
 
                 OnApproached(entity, refresh);
             }
+
+            if (entity is Door stillADoor && (stillADoor.ManhattanDistanceFrom(this) == 11))
+                doorsToSend.Add(stillADoor);
+        }
 
         Client.SendVisibleEntities(entitiesToSend);
         Client.SendDoors(doorsToSend);
@@ -1326,10 +1370,10 @@ public sealed class Aisling : Creature, IScripted<IAislingScript>, IDialogSource
         //otherwise, check if the point is walkable
         else if (!MapInstance.IsWalkable(
                      endPoint,
+                     this,
                      ignoreBlockingReactors,
                      ignoreWalls,
-                     ignoreCollision,
-                     Type))
+                     ignoreCollision))
         {
             Refresh(true);
 

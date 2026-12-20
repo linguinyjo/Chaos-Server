@@ -17,7 +17,6 @@ namespace Chaos.Scripting.SkillScripts;
 public class PounceScript : ConfigurableSkillScriptBase,
     GenericAbilityComponent<Creature>.IAbilityComponentOptions,
     PounceAbilityComponent.IPounceComponentOptions
-
 {
     /// <inheritdoc />
     public PounceScript(Skill subject)

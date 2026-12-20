@@ -31,7 +31,7 @@ public class DonnanScript : DialogScriptBase
 
         Subject.AddOption("Tell me about the path of the monk", "donnan_monk_info");
 
-        if (source.UserStatSheet.Level == 50 && isMonk)
+        if (source.CanAdvanceClass && isMonk)
         {
             Subject.AddOption("I want to dedicate myself to the path", "donnan_advanced_class");
         }

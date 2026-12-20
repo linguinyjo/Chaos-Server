@@ -1,6 +1,8 @@
 #region
+
 using System.Runtime.CompilerServices;
 using Microsoft.Extensions.Logging;
+
 #endregion
 
 namespace Chaos.NLog.Logging.Extensions;
@@ -36,7 +38,9 @@ public static class LoggerExtensions
     /// <param name="name">
     ///     The name of the property (this will be auto populated to the variable name you pass in if you leave it blank
     /// </param>
-    public static ILogger WithProperty(this ILogger logger, object value, [CallerArgumentExpression(nameof(value))] string name = "")
+    public static ILogger WithProperty(this ILogger logger, object value,
+        [CallerArgumentExpression(nameof(value))]
+        string name = "")
     {
         if (logger is not LogEvent logEvent)
             logEvent = new LogEvent(logger);

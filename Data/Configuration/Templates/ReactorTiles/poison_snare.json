@@ -17,5 +17,5 @@
       "filter": "hostileOnly, aliveOnly, othersOnly"
     }
   },
-  "templateKey": "poison_trap"
+  "templateKey": "poison_snare"
 }

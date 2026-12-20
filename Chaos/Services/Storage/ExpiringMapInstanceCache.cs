@@ -13,7 +13,10 @@ using Chaos.NLog.Logging.Definitions;
 using Chaos.NLog.Logging.Extensions;
 using Chaos.Pathfinding.Abstractions;
 using Chaos.Schemas.Content;
+using Chaos.Scripting.Abstractions;
+using Chaos.Scripting.QuestScripts.Engine;
 using Chaos.Services.Factories.Abstractions;
+using Chaos.Services.Quests;
 using Chaos.Services.Storage.Abstractions;
 using Chaos.Services.Storage.Options;
 using Chaos.Storage;
@@ -33,6 +36,7 @@ public sealed class ExpiringMapInstanceCache : ExpiringFileCache<MapInstance, Ma
     // ReSharper disable once NotAccessedField.Local
     private readonly Task PersistUsedMapsTask;
     private readonly PeriodicTimer PersistUsedMapsTimer;
+    private readonly QuestRegistry QuestRegistry;
     private readonly IReactorTileFactory ReactorTileFactory;
 
     /// <inheritdoc />
@@ -43,6 +47,7 @@ public sealed class ExpiringMapInstanceCache : ExpiringFileCache<MapInstance, Ma
         IMonsterFactory monsterFactory,
         IPathfindingService pathfindingService,
         IReactorTileFactory reactorTileFactory,
+        QuestRegistry questRegistry,
         IOptions<MapInstanceCacheOptions> options,
         ILogger<ExpiringMapInstanceCache> logger)
         : base(
@@ -55,6 +60,7 @@ public sealed class ExpiringMapInstanceCache : ExpiringFileCache<MapInstance, Ma
         MonsterFactory = monsterFactory;
         PathfindingService = pathfindingService;
         ReactorTileFactory = reactorTileFactory;
+        QuestRegistry = questRegistry;
         PersistUsedMapsTimer = new PeriodicTimer(TimeSpan.FromMinutes(5));
         PersistUsedMapsTask = PersistUsedMaps();
     }
@@ -197,6 +203,15 @@ public sealed class ExpiringMapInstanceCache : ExpiringFileCache<MapInstance, Ma
             mapInstance.SimpleAdd(reactor);
         }
 
+        foreach (var point in QuestRegistry.GetTiles(mapInstance.LoadedFromInstanceId))
+            mapInstance.SimpleAdd(
+                ReactorTileFactory.Create(
+                    mapInstance,
+                    point,
+                    false,
+                    [ScriptBase.GetScriptKey(typeof(QuestTileScript))],
+                    new Dictionary<string, IScriptVars>()));
+
         foreach (var merchantSpawn in merchantSpawnSchemas)
         {
             var merchant = MerchantFactory.Create(
@@ -205,7 +220,7 @@ public sealed class ExpiringMapInstanceCache : ExpiringFileCache<MapInstance, Ma
                 merchantSpawn.SpawnPoint,
                 merchantSpawn.ExtraScriptKeys);
 
-            var pathingBoundsBlacklist = merchantSpawn.PathingBounds?.GetOutline() ?? [];
+            var pathingBoundsBlacklist = merchantSpawn.PathingBounds is { } bounds ? bounds.GetOutline() : [];
 
             merchant.BlackList = merchantSpawn.BlackList
                                               .Concat(pathingBoundsBlacklist.OfType<IPoint>())

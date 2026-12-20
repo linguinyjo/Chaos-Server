@@ -1,29 +1,38 @@
 {
-    "buyCost": 75000,
-    "category": "Armor M",
-    "color": "Default",
-    "isDyable": true,
-    "displaySprite": 15,
-    "equipmentType": "Armor",
-    "gender": "Male",
-    "maxDurability": 5000,
-    "maxStacks": 1,
-    "modifiers": {
-        "ac": -26,
-        "maximumMp": 300
-    },
-    "class": "priest",
-    "pantsColor": "Black",
-    "level": 41,
-    "levelCircle": 3,
-    "sellValue": 37500,
-    "weight": 4,
-    "description": "Class: Male Priest\nLevel: 41\nAc -26\n300 Mana",
-    "name": "Mantle",
-    "panelSprite": 110,
-    "scriptKeys": ["Equipment"],
-    "scriptVars": {
-        "equipment": {}
-    },
-    "templateKey": "mantle"
+  "buyCost": 75000,
+  "category": "Armor M",
+  "color": "Default",
+  "isDyable": true,
+  "displaySprite": 15,
+  "dyes": {
+    "Mileth": { "panelSprite": 423, "displaySprite": 95 },
+    "Rucesion": { "panelSprite": 426, "displaySprite": 98 },
+    "Loures": { "panelSprite": 424, "displaySprite": 96 },
+    "Suomi": { "panelSprite": 425, "displaySprite": 97 },
+    "Oren": { "panelSprite": 1612, "displaySprite": 238 }
+  },
+  "equipmentType": "Armor",
+  "gender": "Male",
+  "maxDurability": 5000,
+  "maxStacks": 1,
+  "modifiers": {
+    "ac": -26,
+    "maximumMp": 150
+  },
+  "class": "priest",
+  "pantsColor": "Black",
+  "level": 41,
+  "levelCircle": 3,
+  "sellValue": 37500,
+  "weight": 4,
+  "description": "Class: Male Priest\nLevel: 41\nAc -26\n150 Mana",
+  "name": "Mantle",
+  "panelSprite": 110,
+  "scriptKeys": [
+    "Equipment"
+  ],
+  "scriptVars": {
+    "equipment": {}
+  },
+  "templateKey": "mantle"
 }

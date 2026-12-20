@@ -13,9 +13,6 @@ using static Chaos.Scripting.Components.EffectComponents.NonOverwritableEffectCo
 
 namespace Chaos.Scripting.EffectScripts.DamageOverTimeEffects;
 
-/// <summary>
-///  The healing power will be roughly half the equivalent level of ioc
-/// </summary>
 public sealed class CursedTune1Effect : ContinuousAnimationEffectBase,
     INonOverwritableEffectComponentOptions,
     DamageAbilityComponent.IDamageComponentOptions,
@@ -48,12 +45,11 @@ public sealed class CursedTune1Effect : ContinuousAnimationEffectBase,
     public int Range { get; init; } = 8;
     public AoeShape Shape { get; init; }
     public bool SingleTarget { get; init; } = true;
-
     public IApplyDamageScript ApplyDamageScript { get; init; }
     public int? BaseDamage { get; init; } = 50;
     public Stat? DamageStat { get; init; } = Stat.INT;
     public decimal? DamageStatMultiplier { get; init; } = 3;
-    public Element? Element { get; init; } = DarkAges.Definitions.Element.Earth;
+    public Element? Element { get; init; } = DarkAges.Definitions.Element.None;
     public decimal? PctHpDamage { get; init; }
     public decimal? PAtkMultiplier { get; init; }
     public bool? UseMatk { get; init; } = true;

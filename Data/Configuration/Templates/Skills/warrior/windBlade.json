@@ -37,7 +37,7 @@
             "damageStatMultiplier": 3,
             "baseDamage": 50,
             "filter": "hostileOnly, aliveOnly, othersOnly",
-            "PAtkMultiplier": 0,
+            "PAtkMultiplier": 1,
             "levelUpRate": "fast"
         }
     },

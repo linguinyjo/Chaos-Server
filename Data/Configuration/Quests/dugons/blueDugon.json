@@ -1,0 +1,167 @@
+{
+  "templateKey": "blueDugon",
+  "title": "Blue Dugon",
+  "requires": {
+    "minLevel": 33,
+    "classes": [
+      "Monk"
+    ],
+    "completedQuests": [
+      "greenDugon"
+    ]
+  },
+  "start": {
+    "npc": "kyros",
+    "pages": [
+      "Are ready to begin your training for the blue dugon, young monk?"
+    ],
+    "choices": [
+      {
+        "text": "Yes, I am ready",
+        "outcome": "Continue",
+        "pages": [
+          "Excellent. Let's begin. To obtain the Blue Dugon, you must prove a basic level of combat proficiency.",
+          "Go out and slay a turtle. Be warned, very few are able to kill this dangerous foe. You will find them around Piet Village, but proceed with care...",
+          "I am only giving you a short time to complete this task young monk. Take too long and you will fail. Return to me when it is done."
+        ]
+      },
+      {
+        "text": "I need more time to prepare",
+        "outcome": "Stop"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "killTurtle",
+      "type": "Kill",
+      "timeLimitMinutes": 30,
+      "sharedWithGroup": false,
+      "monsters": [
+        {
+          "name": "Turtle",
+          "count": 1,
+          "anyOf": [
+            "pd4Turtle",
+            "pd5Turtle",
+            "pd6Turtle",
+            "pd7Turtle"
+          ]
+        }
+      ],
+      "message": "You feel the presence of your sabonim watching over you",
+      "sound": 47,
+      "animation": 22,
+      "reminders": [
+        {
+          "npc": "kyros",
+          "text": "You still have time. Go out and kill a turtle and then return to me."
+        }
+      ]
+    },
+    {
+      "key": "returnToKyros",
+      "type": "Talk",
+      "npc": "kyros",
+      "pages": [
+        "Well done. You have proved yourself worthy in combat.",
+        "Yet the journey of the monk flows between two currents. The steady endurance of the body and the quiet depth of the spirit.",
+        "Go now and enter the Sapphire Stream. Find wisdom from the sacred waters that lie within.",
+        "When you have found clarity, return to me and say what I need to hear. If you perform this meditation correctly, you will understand what to do."
+      ]
+    },
+    {
+      "key": "meditate",
+      "type": "Visit",
+      "map": "sapphireStream",
+      "tiles": [
+        "(9, 1)"
+      ],
+      "reminders": [
+        {
+          "npc": "kyros",
+          "text": "Go now and enter the Sapphire Stream. You must perform your meditation if you want to train in the martial arts."
+        }
+      ],
+      "pages": [
+        "*A profound sense of peace washes over you. The gentle flow of the sacred waters seems to whisper ancient wisdom...*",
+        "A voice ripples through your thoughts:\n\n\"The river shapes the stone, relentless through the ages.\nIts quiet power ever persistent, driven by currents unseen.\"\n\nWhat guides the rivers journey?"
+      ],
+      "choices": [
+        {
+          "text": "Hope",
+          "outcome": "Fail",
+          "pages": [
+            "Nothing happens and you feel a rising sense of doubt..."
+          ]
+        },
+        {
+          "text": "Depth",
+          "outcome": "Fail",
+          "pages": [
+            "Nothing happens and you feel a rising sense of doubt..."
+          ]
+        },
+        {
+          "text": "Clarity",
+          "outcome": "Fail",
+          "pages": [
+            "Nothing happens and you feel a rising sense of doubt..."
+          ]
+        },
+        {
+          "text": "Endurance",
+          "outcome": "Continue",
+          "pages": [
+            "*The waters shimmer with approval, and you hear a resounding voice from students past*\n\"Sabonim, I understand how to flow like water\""
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sayWhatYouLearned",
+      "type": "Say",
+      "npc": "kyros",
+      "phrases": [
+        "Sabonim, I understand how to flow like water"
+      ],
+      "reminders": [
+        {
+          "npc": "kyros",
+          "text": "Have you completed your meditation?"
+        }
+      ],
+      "pages": [
+        "Well done. Achieving the Blue Dugon marks an important step on your path to mastering the martial arts.",
+        "Return to me when you have put this lesson into effect and we will continue your training."
+      ]
+    }
+  ],
+  "failure": {
+    "cooldownMinutes": 1440,
+    "text": "You failed this task, young monk. Do not be disheartened. Return to me after you have contemplated your failure, and then maybe I will allow you to try again.",
+    "waitText": "You need to spend more time reflecting on your previous failure. Once you have done this, I will allow you to try the test once more.",
+    "stepWaitText": "Hmmm, you did not find the wisdom required. Ponder on your failings for a while and then you may try again."
+  },
+  "rewards": {
+    "items": {
+      "blueDugon": 1
+    },
+    "legendMark": {
+      "key": "dugon",
+      "text": "Earned the Blue Dugon",
+      "icon": "Victory",
+      "color": "White"
+    }
+  },
+  "importProgress": {
+    "enum": "BlueDugonQuestStatus",
+    "stages": {
+      "Started": "killTurtle",
+      "KilledTurtle": "returnToKyros",
+      "ReturnedToSabonim": "meditate",
+      "MeditationCompleted": "sayWhatYouLearned",
+      "Completed": "completed"
+    }
+  }
+}

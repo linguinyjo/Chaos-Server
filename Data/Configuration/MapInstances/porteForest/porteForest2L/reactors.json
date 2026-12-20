@@ -92,37 +92,5 @@
         },
         "shouldBlockPathfinding": true,
         "source": "(69, 16)"
-    },
-
-    
-    {
-        "scriptKeys": ["warp"],
-        "scriptVars": {
-            "warp": {
-                "destination": "porteForest3C:(38, 68)"
-            }
-        },
-        "shouldBlockPathfinding": true,
-        "source": "(26, 0)"
-    },
-    {
-        "scriptKeys": ["warp"],
-        "scriptVars": {
-            "warp": {
-                "destination": "porteForest3C:(39, 68)"
-            }
-        },
-        "shouldBlockPathfinding": true,
-        "source": "(27, 0)"
-    },
-    {
-        "scriptKeys": ["warp"],
-        "scriptVars": {
-            "warp": {
-                "destination": "porteForest3C:(39, 68)"
-            }
-        },
-        "shouldBlockPathfinding": true,
-        "source": "(28, 0)"
     }
 ]

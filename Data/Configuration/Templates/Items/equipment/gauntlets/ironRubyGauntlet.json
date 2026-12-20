@@ -10,14 +10,15 @@
     "maxStacks": 1,
     "modifiers": {
         "ac": -2,
-        "int": 1
+        "int": 1,
+        "hit": 1
     },
     "class": "peasant",
     "level": 41,
     "levelCircle": 3,
     "sellValue": 50000,
     "weight": 3,
-    "description": "Class: All\nLevel: 41\nAc -2, Int 1",
+    "description": "Class: All\nLevel: 41\nAc -2, Int 1, hit 1",
     "name": "Iron Ruby Gauntlet",
     "panelSprite": 1799,
     "scriptKeys": ["Equipment"],

@@ -9,6 +9,7 @@ public sealed class NameComposer(string baseName, bool isDyeable = false)
     public DisplayColor Color { get; private set; }
     public string ComposedName { get; private set; } = baseName;
     public string? CustomName { get; private set; }
+    public string? Dye { get; private set; }
     public string? Prefix { get; private set; }
     public string? Suffix { get; private set; }
 
@@ -24,7 +25,7 @@ public sealed class NameComposer(string baseName, bool isDyeable = false)
             return;
         }
 
-        var resultName = BaseName;
+        var resultName = string.IsNullOrEmpty(Dye) ? BaseName : $"{Dye} {BaseName}";
 
         if (!string.IsNullOrEmpty(Prefix))
             resultName = $"{Prefix} {resultName}";
@@ -47,6 +48,12 @@ public sealed class NameComposer(string baseName, bool isDyeable = false)
     public void SetCustomName(string? customName)
     {
         CustomName = customName;
+        Recompose();
+    }
+
+    public void SetDye(string? dye)
+    {
+        Dye = dye;
         Recompose();
     }
 

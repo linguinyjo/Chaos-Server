@@ -18,12 +18,12 @@ public class SeunEffect : EffectBase,
     AnimationAbilityComponent.IAnimationComponentOptions,
     SoundAbilityComponent.ISoundComponentOptions
 {
-    private const int MaxLevel = 70;
-    private const int EnchanterEnmity = 1000;
+    private const int MaxLevel = 66;
+    private const int EnchanterEnmity = 10000;
     private Creature _source;
 
     /// <inheritdoc />
-    protected override TimeSpan Duration { get; set; } = TimeSpan.FromSeconds(45);
+    protected override TimeSpan Duration { get; set; } = TimeSpan.FromSeconds(40);
 
     /// <inheritdoc />
     public int? ExclusionRange { get; init; }
@@ -56,7 +56,9 @@ public class SeunEffect : EffectBase,
     /// <inheritdoc />
     public List<string> ConflictingEffectNames { get; init; } =
     [
-        "Beag Seun"
+        "Beag Seun",
+        "Seun",
+        "Mor Seun"
     ];
 
     /// <inheritdoc />

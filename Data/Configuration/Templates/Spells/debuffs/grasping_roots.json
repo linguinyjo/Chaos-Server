@@ -1,0 +1,40 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 100000,
+    "requiredStats": {
+      "con": 3,
+      "dex": 12,
+      "int": 28,
+      "str": 3,
+      "wis": 38
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "spellType": "Targeted",
+  "castLines": 3,
+  "description": "Roots the target in place\n\nGold required: 100000\nItems required: \nLocation: Mileth Black Magic Master",
+  "name": "grasping roots",
+  "level": 41,
+  "class": "druid",
+  "spellCategory": "Debuff",
+  "panelSprite": 163,
+  "scriptKeys": [
+    "applyEffect"
+  ],
+  "scriptVars": {
+    "applyEffect": {
+      "manaCost": 300,
+      "bodyAnimation": "handsup",
+      "range": 10,
+      "effectKey": "graspingRoots",
+      "filter": "hostileOnly, aliveOnly",
+      "animation": {
+        "targetAnimation": 57,
+        "animationSpeed": 100
+      }
+    }
+  },
+  "templateKey": "grasping_roots"
+}

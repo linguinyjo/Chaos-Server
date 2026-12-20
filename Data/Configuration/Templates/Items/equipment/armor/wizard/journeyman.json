@@ -1,29 +1,37 @@
 {
-    "buyCost": 7500,
-    "category": "Armor M",
-    "color": "Default",
-    "isDyable": true,
-    "displaySprite": 11,
-    "equipmentType": "Armor",
-    "gender": "Male",
-    "maxDurability": 5000,
-    "maxStacks": 1,
-    "modifiers": {
-        "ac": -9,
-        "maximumMp": 150
-    },
-    "class": "wizard",
-    "pantsColor": "Black",
-    "level": 11,
-    "levelCircle": 2,
-    "sellValue": 3750,
-    "weight": 6,
-    "description": "Class: Male Wizard\nLevel: 11\nAc -9, 150 Mana",
-    "name": "Journeyman",
-    "panelSprite": 106,
-    "scriptKeys": ["Equipment"],
-    "scriptVars": {
-        "equipment": {}
-    },
-    "templateKey": "journeyman"
+  "buyCost": 7500,
+  "category": "Armor M",
+  "color": "Default",
+  "isDyable": true,
+  "displaySprite": 11,
+  "dyes": {
+    "Mileth": { "panelSprite": 409, "displaySprite": 53 },
+    "Rucesion": { "panelSprite": 408, "displaySprite": 52 },
+    "Loures": { "panelSprite": 410, "displaySprite": 54 },
+    "Suomi": { "panelSprite": 407, "displaySprite": 51 },
+    "Oren": { "panelSprite": 1626, "displaySprite": 252 }
+  },
+  "equipmentType": "Armor",
+  "gender": "Male",
+  "maxDurability": 5000,
+  "maxStacks": 1,
+  "modifiers": {
+    "ac": -9
+  },
+  "class": "wizard",
+  "pantsColor": "Black",
+  "level": 11,
+  "levelCircle": 2,
+  "sellValue": 3750,
+  "weight": 6,
+  "description": "Class: Male Wizard\nLevel: 11\nAc -9",
+  "name": "Journeyman",
+  "panelSprite": 106,
+  "scriptKeys": [
+    "Equipment"
+  ],
+  "scriptVars": {
+    "equipment": {}
+  },
+  "templateKey": "journeyman"
 }

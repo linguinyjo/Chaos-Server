@@ -1,0 +1,48 @@
+{
+    "learningRequirements": {
+        "itemRequirements": [],
+        "requiredStats": {
+            "str": 7,
+            "int": 7,
+            "wis": 3,
+            "con": 20,
+            "dex": 3
+        },
+        "requiredGold": 50000,
+        "prerequisiteSkills": [],
+        "prerequisiteSpells": []
+    },
+    "spellType": "Targeted",
+    "class": "Elementalist",
+    "description": "Deals moderate earth damage to target.\n\nGold required: 5000\nItems required: \nLocation: Mileth Black Magic Master",
+    "level": 71,
+    "castLines": 3,
+    "levelsUp": true,
+    "name": "ard creag",
+    "spellCategory": "Damage",
+    "panelSprite": 36,
+    "scriptKeys": ["damage"],
+    "scriptVars": {
+        "damage": {
+            "bodyAnimation": "wizardCast",
+            "animatePoints": true,
+            "range": 12,
+            "element": "earth",
+            "damageStat": "int",
+            "manaCost": 450,
+            "sound": 76,
+            "filter": "hostileOnly, aliveOnly, othersOnly",
+            "minSoundIntervalMs": 900,
+            "baseDamage": 750,
+            "damageStatMultiplier": 10,
+            "animation": {
+                "targetAnimation": 31,
+                "animationSpeed": 150
+            },
+            "useMatk": true,
+            "canResist": true,
+            "levelUpRate": "medium"
+        }
+    },
+    "templateKey": "ard_creag"
+}

@@ -14,6 +14,9 @@
       </map>
     </option>
   </component>
+  <component name="AIDiffSettings">
+    <option name="showAIDiff" value="true" />
+  </component>
   <component name="AnalysisUIOptions">
     <option name="SCOPE_TYPE" value="3" />
   </component>
@@ -57,13 +60,25 @@
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
-  <component name="CMakeSettings">
+  <component name="CMakeProjectFlavorService">
+    <option name="flavorId" value="CMakePlainProjectFlavor" />
+  </component>
+  <component name="CMakeSettings" AUTO_RELOAD="true">
     <configurations />
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5428a732-04b4-4ad7-b61b-5764b5027982" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Chaos/Models/World/Abstractions/CreatureOld.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Chaos/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Chaos/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Chaos/Collections/Group.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Chaos/Collections/Group.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Chaos.DarkAges/Extensions/ChaosDialogTypeExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Chaos.DarkAges/Extensions/ChaosDialogTypeExtensions.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Chaos.DarkAges/Extensions/StringBuilderExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Chaos.DarkAges/Extensions/StringBuilderExtensions.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Chaos.NLog.Logging/Extensions/LoggerExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Chaos.NLog.Logging/Extensions/LoggerExtensions.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Chaos/Models/World/Abstractions/Creature.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Chaos/Models/World/Abstractions/Creature.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Chaos/Scripting/AislingScripts/DefaultAislingScript.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Chaos/Scripting/AislingScripts/DefaultAislingScript.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Chaos/Scripting/Components/AbilityComponents/DamageAbilityComponent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Chaos/Scripting/Components/AbilityComponents/DamageAbilityComponent.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Chaos/Scripting/Components/AbilityComponents/DamageSelfAbilityComponent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Chaos/Scripting/Components/AbilityComponents/DamageSelfAbilityComponent.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Chaos/Scripting/Components/AbilityComponents/HealAbilityComponent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Chaos/Scripting/Components/AbilityComponents/HealAbilityComponent.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Chaos/Scripting/Components/AbilityComponents/PounceAbilityComponent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Chaos/Scripting/Components/AbilityComponents/PounceAbilityComponent.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -81,6 +96,10 @@
   <component name="DpaMonitoringSettings">
     <option name="firstShow" value="false" />
   </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="44" />
+    <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
+  </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
@@ -94,14 +113,11 @@
     </option>
     <option name="SCHEME" value="Project" />
   </component>
-  <component name="Git.Merge.Settings">
-    <option name="BRANCH" value="upstream/develop" />
-  </component>
   <component name="Git.Settings">
     <option name="PUSH_AUTO_UPDATE" value="true" />
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="merge-in-chaos-latest-v2" />
+        <entry key="$PROJECT_DIR$" value="develop" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -119,39 +135,46 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/.claude/settings.local.json" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.Common.Abstractions/IInterlockedObject.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Chaos.Common/Collections/BigFlagsCollection.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.Common/Collections/FlagCollection.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.Common/Collections/Synchronized/SynchronizedHashSet.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.Common/Definitions/RegexCache.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.Common/Synchronization/InterlockedObject.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.Cryptography/Tables.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.DarkAges/Definitions/Enums.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Chaos.Extensions.Common/EnumExtensions.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Chaos.Extensions.Common/EnumerableExtensions.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Chaos.Extensions.Common/StringExtensions.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.Extensions.Geometry/CircleExtensions.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.Extensions.Geometry/LocationExtensions.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.Extensions.Geometry/PointExtensions.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.Geometry.Abstractions/Definitions/Enums.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.MetaData/Abstractions/IMetaNode.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Chaos.MetaData/ClassMetaData/AbilityMetaNodeCollection.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Chaos.MetaData/ItemMetadata/ItemMetaNode.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.MetaData/MetaNode.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.NLog.Logging/Definitions/Topics.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Chaos.Networking/Abstractions/ConnectedClientBase.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Chaos.Networking/Abstractions/SocketClientBase.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.Networking/Entities/Server/WorldListArgs.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Chaos.Networking/Extensions/SocketExtensions.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.Schemas/Data/ItemRequirementSchema.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.Schemas/Data/LootDropSchema.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Chaos.Schemas/Templates/ItemTemplateSchema.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.Scripting/ScriptProvider.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Chaos.Security/AccessManager.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.Storage.Abstractions/IEntityRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.Storage/EntityRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.Storage/ExpiringFileCache.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.Storage/StorageObject.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Chaos.Time/DeltaMonitor.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.Time/IntervalTimer.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.TypeMapper.Abstractions/ICloningService.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.TypeMapper.Abstractions/IMapperProfile.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos.TypeMapper.Abstractions/ITypeMapper.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Chaos/Collections/AggroList.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos/Collections/Exchange.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos/Collections/MapEntityCollection.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos/Collections/MapInstance.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Chaos/Definitions/BigFlags.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos/Messaging/ChannelListCommand.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos/Messaging/JoinChannelCommand.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos/Messaging/LeaveChannelCommand.cs" root0="FORCE_HIGHLIGHTING" />
@@ -161,27 +184,28 @@
     <setting file="file://$PROJECT_DIR$/Chaos/Models/World/ReactorTile.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos/Networking/ChaosWorldClient.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos/Program.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Chaos/Scripting/MapScripts/CompositeMapScript.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos/Scripting/MonsterScripts/AttackingScript.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Chaos/Scripting/MonsterScripts/CompositeMonsterScript.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos/Services/MapperProfiles/MapInstanceMapperProfile.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Chaos/Services/Servers/WorldServer.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Chaos/obj/Debug/net8.0/Chaos.Version.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Data/Configuration/MapData/lod10057.map" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Data/Configuration/MapData/lod10212.map" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Data/Configuration/MapData/lod4601.map" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Data/Configuration/MapData/lod8296.map" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Data/Configuration/MapData/lod8298.map" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Data/Configuration/MapData/lod8348.map" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Data/Configuration/MapData/lod992.map" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Data/Saved/Aislings/bobg/aisling.json" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Data/Saved/Aislings/bobh/aisling.json" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Data/Saved/Aislings/bobk/aisling.json" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Data/Saved/Aislings/bobl/aisling.json" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Chaos/Services/Storage/ExpiringMapTemplateCache.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Chaos/Utilities/ComplexActionHelper.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Chaos/Utilities/SequenceScripter/ScriptedSequence.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Chaos/Utilities/SequenceScripter/ThresholdAction.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Chaos/Utilities/WarningJsonTypeInfoResolver.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Chaos/appsettings.json" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Data/Configuration/MapData/lod2911.map" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Data/Configuration/MapData/lod449.map" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Data/Configuration/MapData/lod8030.map" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Data/Configuration/MapData/lod8329.map" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Data/Configuration/Templates/Spells/songs/oran_dionach_1.json" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Tests/Chaos.Common.Tests/ArgumentCollectionTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Tests/Chaos.Extensions.Geometry.Tests/DirectionExtensionsTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Tests/Chaos.Extensions.Geometry.Tests/LocationExtensionsTests.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Tests/Chaos.Extensions.Geometry.Tests/PointExtensionsTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Tests/Chaos.IO.Tests/DirectorySynchronizerTests.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Tests/Chaos.Messaging.Tests/CommandInterceptorTests.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Tests/Chaos.Testing.Infrastructure/Dummy.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Tools/ChaosTool/App.xaml" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Tools/ChaosTool/App.xaml.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Tools/ChaosTool/Controls/DialogTemplateControls/DialogTemplatePropertyEditor.xaml.cs" root0="FORCE_HIGHLIGHTING" />
@@ -189,41 +213,15 @@
     <setting file="file://$PROJECT_DIR$/Tools/ChaosTool/Controls/ItemTemplateControls/ItemTemplatePropertyEditor.xaml" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Tools/ChaosTool/Controls/ItemTemplateControls/ItemTemplatePropertyEditor.xaml.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Tools/ChaosTool/Controls/MapTemplateControls/MapTemplatePropertyEditor.xaml.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Tools/ChaosTool/Model/Tables/AislingRepository.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Tools/ChaosTool/Model/Tables/MapInstanceRepository.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Tools/ChaosTool/ViewModel/DocumentViewModel.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Tools/SchemaGenerator/Program.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$USER_HOME$/.nuget/packages/microsoft.net.test.sdk/17.9.0/build/netcoreapp3.1/Microsoft.NET.Test.Sdk.Program.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/2aade6beb02ea367fd97c4070a4198802fe61c03/src/coreclr/System.Private.CoreLib/src/System/Object.CoreCLR.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/2aade6beb02ea367fd97c4070a4198802fe61c03/src/coreclr/System.Private.CoreLib/src/System/Threading/Interlocked.CoreCLR.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/2aade6beb02ea367fd97c4070a4198802fe61c03/src/coreclr/System.Private.CoreLib/src/System/Type.CoreCLR.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/2aade6beb02ea367fd97c4070a4198802fe61c03/src/libraries/System.Collections.Concurrent/src/System/Collections/Concurrent/ConcurrentDictionary.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/2aade6beb02ea367fd97c4070a4198802fe61c03/src/libraries/System.Linq/src/System/Linq/OrderBy.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/2aade6beb02ea367fd97c4070a4198802fe61c03/src/libraries/System.Private.CoreLib/src/System/ArgumentNullException.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/2aade6beb02ea367fd97c4070a4198802fe61c03/src/libraries/System.Private.CoreLib/src/System/Collections/Generic/List.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/2aade6beb02ea367fd97c4070a4198802fe61c03/src/libraries/System.Private.CoreLib/src/System/Object.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/2aade6beb02ea367fd97c4070a4198802fe61c03/src/libraries/System.Private.CoreLib/src/System/Runtime/ExceptionServices/ExceptionDispatchInfo.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/2aade6beb02ea367fd97c4070a4198802fe61c03/src/libraries/System.Private.CoreLib/src/System/Runtime/InteropServices/CollectionsMarshal.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/2aade6beb02ea367fd97c4070a4198802fe61c03/src/libraries/System.Private.CoreLib/src/System/TimeSpan.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/2aade6beb02ea367fd97c4070a4198802fe61c03/src/libraries/System.Private.CoreLib/src/System/ValueTuple.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/9f4b1f5d664afdfc80e1508ab7ed099dff210fbd/src/libraries/Microsoft.Extensions.DependencyInjection.Abstractions/src/ServiceProviderServiceExtensions.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$USER_HOME$/AppData/Local/Temp/SourceGeneratedDocuments/80CEE4B563AA7FF5BD9BDB61/System.Text.RegularExpressions.Generator/System.Text.RegularExpressions.Generator.RegexGenerator/RegexGenerator.g.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/ILViewer/07d2fd94500f47509e4d049fecc3dde378a0/1b/1ae91cfc/02000002.il" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/0308d995074f4663b87ab86169c72b7d22920/ff/b53361ee/IOptions`1.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/07d2fd94500f47509e4d049fecc3dde378a0/7f/eeeeb50a/IServiceProvider.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/920903adda8f4ac68b6d836d830fb451848b0/db/0677ca50/Enumerable.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/b2b917c507d64d0980727dbdd83b6585c8f8a0/05/d0db2d50/IEnumerable`1.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/b2b917c507d64d0980727dbdd83b6585c8f8a0/28/606ffa43/IList`1.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/b2b917c507d64d0980727dbdd83b6585c8f8a0/d5/4c5e4014/IDictionary`2.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/b2b917c507d64d0980727dbdd83b6585c8f8a0/ff/c26cc9c2/IEquatable`1.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/e69a553cccf448fdbe6426d5eb8b604c13000/38/90efccf2/ObjectExtensions.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/f0ecc8b6d6544c14830867da7c45d7be1fc8a0/b2/1e036556/UniqueId.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/2854ce6d56c18d0d837d3a3ef9c4f2c7c77691fa3528c8394986ac7ce7719/StackFrameIterator.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/2c8e7ca976f350cba9836d5565dac56b11e0b56656fa786460eb1395857a6fa/ThrowHelper.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/387238ef9c8f8c6b1dccf4dcba4eed0e459454919b2e4b9cad11a5071789df/Dictionary.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/5a876eaa41b34484b8fcd5cb8827d6e27e1844a2709c7397f37df6ed403f/Enum.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/613493476d9451bbf35e618b8279fa5dacc0916d8067d3b47648bdcbc097beb/Byte.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/81cc2099363ff84f1614136d278beb5bed411454404ec1ec16856d72b0d434e9/LoggerExtensions.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/9f3e637c30e4ff62e3793652afb7beebace3f58f2c89a451ccdf7c221c4e6/Span.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/ca429a21c33085f75852201c3bd51fa8e65bf7d6ab5543339f23ad135f4c242/Math.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/e399fc861c188bd19ebde14346e2f5f2c1a54c1c0d6fbd5cbe05227afe6d/CollectionExtensions.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Tools/SchemaGenerator/SchemaGenerator.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/saved-backups/Data_backup_/Configuration/Templates/Items/song/pietSong.json" root0="SKIP_HIGHLIGHTING" />
+    <setting file="jar://$APPLICATION_HOME_DIR$/lib/modules/intellij.rider.jar!/schemas/msbuild/Microsoft.Build.Commontypes.xsd" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/674e8b4f88184873a15d74ce16710b8210710/2b/75b0c7ab/LogLevel.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/674e8b4f88184873a15d74ce16710b8210710/c2/96613db7/ILogger.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
@@ -256,16 +254,16 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    ".NET Launch Settings Profile.Chaos.executor": "Run",
     ".NET Project.Benchmarks.executor": "Run",
-    ".NET Project.Chaos.executor": "Debug",
+    ".NET Project.Chaos.executor": "Run",
     ".NET Project.ChaosTool.executor": "Debug",
     ".NET Project.ItemLevelPatch.executor": "Run",
-    ".NET Project.SchemaGenerator.executor": "Run",
+    ".NET Project.SchemaGenerator.executor": "Debug",
     ".NET Project.SeqConfigurator.executor": "Run",
     "54c0c070-a7bc-4bed-b39d-bc8f581e068c.executor": "Debug",
     "5cacdb9d-324b-4d7e-9eea-0604ac093b11.executor": "Debug",
     "67a2ddff-cb31-4aef-aec5-224d07a1c1d8.executor": "Debug",
+    "7b29db37-3d35-4db2-ab31-0781c9ebcf90.executor": "Debug",
     "86858d17-9592-45c9-b16f-227e8425ab45.executor": "Debug",
     "88ebbb62-3b48-4f36-88fd-bd8138606451.executor": "Debug",
     "ASKED_ADD_EXTERNAL_FILES": "true",
@@ -275,21 +273,24 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.cidr.known.project.marker": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.readMode.enableVisualFormatting": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "WebServerToolWindowFactoryState": "false",
-    "XThreadsFramesViewSplitterKey": "0.75555557",
+    "a91c9345-e540-4a6b-ae63-d6cde8762931.executor": "Debug",
     "c2afcbe5-0e59-4837-899f-c28ccc52a2d6.executor": "Debug",
     "c4624a35-7dc3-41a5-9b53-3f8f1f8317f0.executor": "Debug",
     "cidr.known.project.marker": "true",
+    "dd64a8b7-701d-4f62-bf9a-f2201898d16d.executor": "Debug",
     "dde2c854-b787-4b8f-97bd-cd545d332b2e.executor": "Debug",
     "ded3c7a5-9a9d-445e-8825-e30b079c3145.executor": "Debug",
     "e1a18812-12c1-4799-bd54-eba5d50eb555.executor": "Debug",
+    "e490b3b5-8569-45e9-b78c-cf9e0537656a.executor": "Debug",
     "edb1b382-81ae-4b94-a501-fae99ab1c6bf.executor": "Debug",
     "fc439a04-995e-4a7b-9c5d-88fa3c6ed18d.executor": "Debug",
-    "git-widget-placeholder": "merge-in-chaos-latest",
+    "git-widget-placeholder": "merge-in-chaos-latest-v2",
     "ignore.virus.scanning.warn.message": "true",
     "js.last.introduce.type": "LET",
     "lastPackageVersionDialogProperty": "true",
@@ -302,19 +303,22 @@
     "nodejs_package_manager_path": "npm",
     "rider.code.cleanup.on.save": "true",
     "rider.code.cleanup.on.save.profile": "Custom Cleanup",
-    "settings.editor.selected.configurable": "fileTemplates",
+    "settings.editor.selected.configurable": "SolutionBuilderGeneralOptionsPage",
     "settings.editor.splitter.proportion": "0.21536253",
     "ts.external.directory.path": "D:\\JetBrains\\apps\\Rider\\ch-0\\233.13135.100\\plugins\\javascript-impl\\jsLanguageServicesImpl\\external",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected=".NET Launch Settings Profile.Chaos">
+  <component name="RecapSpentCounter">
+    <option name="endsOfQuotaMs" value="1768327208615" />
+    <option name="spentUsd" value="0.119279005" />
+  </component>
+  <component name="RecapUselessUpdatesCounter">
+    <option name="suspendCountdown" value="0" />
+  </component>
+  <component name="RunManager" selected=".NET Project.Chaos">
     <configuration name="SeqConfiguratorPublish" type="DotNetFolderPublish" factoryName="Publish to folder">
-      <riderPublish configuration="Release" delete_existing_files="true" platform="Any CPU" target_folder="$PROJECT_DIR$/Tools/SeqConfigurator/bin/Release/net7.0/publish" target_framework="net7.0" uuid_high="-3565605415540145261" uuid_low="-5168491521234425180">
-        <runtimes>
-          <item value="Portable" />
-        </runtimes>
-      </riderPublish>
+      <riderPublish configuration="Release" delete_existing_files="true" platform="Any CPU" target_folder="$PROJECT_DIR$/Tools/SeqConfigurator/bin/Release/net7.0/publish" target_framework="net7.0" uuid_high="-3565605415540145261" uuid_low="-5168491521234425180" />
       <method v="2" />
     </configuration>
     <configuration name="Benchmarks" type="DotNetProject" factoryName=".NET Project">
@@ -1811,14 +1815,72 @@
       <workItem from="1755160737922" duration="57000" />
       <workItem from="1755160830282" duration="171000" />
       <workItem from="1755161075422" duration="3386000" />
-      <workItem from="1755187972013" duration="1093000" />
-      <workItem from="1755338105687" duration="1886000" />
-      <workItem from="1767877548179" duration="4408000" />
-      <workItem from="1768645795367" duration="7034000" />
-      <workItem from="1769011249266" duration="9758000" />
-      <workItem from="1769031466456" duration="4415000" />
-      <workItem from="1769077998023" duration="16035000" />
-      <workItem from="1769124193695" duration="2009000" />
+      <workItem from="1755187972013" duration="1513000" />
+      <workItem from="1755189552027" duration="4501000" />
+      <workItem from="1755234211638" duration="304000" />
+      <workItem from="1755234576095" duration="1483000" />
+      <workItem from="1755265259513" duration="814000" />
+      <workItem from="1755340571361" duration="115000" />
+      <workItem from="1755340915295" duration="62000" />
+      <workItem from="1755341001271" duration="75000" />
+      <workItem from="1755341145967" duration="531000" />
+      <workItem from="1755341694156" duration="48000" />
+      <workItem from="1755341918366" duration="10000" />
+      <workItem from="1755341940566" duration="76000" />
+      <workItem from="1755342894243" duration="34000" />
+      <workItem from="1755426079438" duration="2552000" />
+      <workItem from="1755557049446" duration="960000" />
+      <workItem from="1755641049680" duration="11382000" />
+      <workItem from="1755989333869" duration="5815000" />
+      <workItem from="1756236550353" duration="1965000" />
+      <workItem from="1756357250987" duration="84000" />
+      <workItem from="1756422564058" duration="69000" />
+      <workItem from="1756673181613" duration="5089000" />
+      <workItem from="1756861007431" duration="4500000" />
+      <workItem from="1760423626029" duration="3279000" />
+      <workItem from="1761161239433" duration="8839000" />
+      <workItem from="1761270434489" duration="999000" />
+      <workItem from="1761308570558" duration="21049000" />
+      <workItem from="1763038712383" duration="57000" />
+      <workItem from="1763039023381" duration="214000" />
+      <workItem from="1763039262529" duration="134000" />
+      <workItem from="1763039412566" duration="24000" />
+      <workItem from="1763039463723" duration="46000" />
+      <workItem from="1763039525190" duration="44000" />
+      <workItem from="1763039773187" duration="63000" />
+      <workItem from="1763039974703" duration="293000" />
+      <workItem from="1763040284894" duration="81000" />
+      <workItem from="1763040474713" duration="111000" />
+      <workItem from="1763040598581" duration="124000" />
+      <workItem from="1763042990648" duration="789000" />
+      <workItem from="1763043799457" duration="123000" />
+      <workItem from="1763043935858" duration="69000" />
+      <workItem from="1763044018916" duration="4850000" />
+      <workItem from="1763049508956" duration="2744000" />
+      <workItem from="1763073019006" duration="1792000" />
+      <workItem from="1763074838271" duration="1238000" />
+      <workItem from="1763076108626" duration="542000" />
+      <workItem from="1763076670169" duration="4972000" />
+      <workItem from="1763644984297" duration="763000" />
+      <workItem from="1763648502823" duration="48000" />
+      <workItem from="1763838695185" duration="1313000" />
+      <workItem from="1763840031947" duration="1798000" />
+      <workItem from="1763856842618" duration="518000" />
+      <workItem from="1764955828108" duration="361000" />
+      <workItem from="1765409393684" duration="2547000" />
+      <workItem from="1765808599264" duration="1635000" />
+      <workItem from="1765894275596" duration="1670000" />
+      <workItem from="1766183994576" duration="881000" />
+      <workItem from="1766184937639" duration="1645000" />
+      <workItem from="1766186623505" duration="182000" />
+      <workItem from="1766189111412" duration="89000" />
+      <workItem from="1766197693180" duration="2047000" />
+      <workItem from="1766210754663" duration="11247000" />
+      <workItem from="1766403098467" duration="6104000" />
+      <workItem from="1766466536161" duration="1646000" />
+      <workItem from="1769099415161" duration="915000" />
+      <workItem from="1769100354455" duration="282000" />
+      <workItem from="1769100988875" duration="2199000" />
     </task>
     <task id="LOCAL-00065" summary="healing&#10;- added IHealFormula and DefaultHealFormula&#10;- added IApplyHealScript and 2 variants&#10;- changed DefaultApplyDamageScript to ApplyAttackDamageScript&#10;- added ApplyNonAttackDamageScript variant&#10;- added HealComponent&#10;- added skill and spell HealScript&#10;- added OnHealed to all creature scripts&#10;- consumables now use non-alerting damage or heal functional scripts to apply their effect">
       <created>1678409128727</created>
@@ -2163,7 +2225,7 @@
       <option name="project" value="LOCAL" />
       <updated>1687476978684</updated>
     </task>
-    <option name="localTasksCounter" value="369" />
+    <option name="localTasksCounter" value="395" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -2259,32 +2321,32 @@
     <option name="CHECK_CODE_CLEANUP_BEFORE_PROJECT_COMMIT" value="true" />
     <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="diff hairstyle cap per gender" />
-    <MESSAGE value="PreventBanking&#10;- added PreventBanking to items&#10;- allowed NoTrade and AccountBound to be modified on the item&#10;- LoginIds are logged as part of the client/aisling transform" />
-    <MESSAGE value="fix verbalshopscript" />
-    <MESSAGE value="armor/overcoat feature&#10;- armors can now utilize overcoat sprites&#10;- overcoats can utilize armor sprites" />
-    <MESSAGE value="Ability stuff&#10;- also collection expressions stuff" />
-    <MESSAGE value="more ability stuff" />
-    <MESSAGE value="network monitoring" />
-    <MESSAGE value="aisling tags (trackers)" />
-    <MESSAGE value="better network stats" />
-    <MESSAGE value="ability checks" />
-    <MESSAGE value="fix board issues" />
-    <MESSAGE value="configureAwait" />
-    <MESSAGE value="nlog collection transformations" />
-    <MESSAGE value="interesting stuff" />
-    <MESSAGE value="SequenceScriptBuilder, Heartbeat&#10;- added some functionality to the sequenceScriptBuilder&#10;- implemented a routing to use the heartbeat packets&#10;- added a heartbeat interval to worldoptions" />
-    <MESSAGE value="package updates" />
-    <MESSAGE value="SequenceScripter, Cooldowns, misc&#10;- small rework to sequence scripter&#10;- cooldowns now support negative elapsed values, which fixes a bug when trying to set custom cooldown for abilities with no cooldown, or a cooldown shorter than the custom value you were trying to provide&#10;- added a new option to monsterSpawn that allows you to control whether monsters should be counted only in the spawn area or not" />
-    <MESSAGE value="tests&#10;- quadtree is now threadsafe&#10;- added a bunch of test cases" />
-    <MESSAGE value="more tests" />
-    <MESSAGE value="tests and misc" />
-    <MESSAGE value="json schema generation" />
-    <MESSAGE value="schema documentation" />
-    <MESSAGE value="gitignore" />
-    <MESSAGE value="fix sln" />
-    <MESSAGE value="merged in chaos remote" />
-    <option name="LAST_COMMIT_MESSAGE" value="merged in chaos remote" />
+    <MESSAGE value="misc" />
+    <MESSAGE value="minor item fixes" />
+    <MESSAGE value="pantsColor serializes&#10;- minor pantsColor bug fix" />
+    <MESSAGE value="more verbose collision checks" />
+    <MESSAGE value="geometry extension stuff" />
+    <MESSAGE value="ScriptBuilder / ScriptedSequence improvements&#10;- separate implementations for creatures and non-creatures, to allow scripting for all kinds of objects" />
+    <MESSAGE value="missed a file" />
+    <MESSAGE value="better heartbeat" />
+    <MESSAGE value=".net 10 things" />
+    <MESSAGE value="fix warnings" />
+    <MESSAGE value="fix tests" />
+    <MESSAGE value="memory pooling part 1" />
+    <MESSAGE value="bigFlags" />
+    <MESSAGE value="misc&#10;- bigflag fixes&#10;- extension conversion&#10;- migrated Chaos.Common.Extensions project into to Chaos.Common" />
+    <MESSAGE value="fix id bans" />
+    <MESSAGE value="fix test" />
+    <MESSAGE value="fix issue with buffer dumping" />
+    <MESSAGE value="Exists/TryGetValue for ISimpleCache&#10;- also fixed test report generation" />
+    <MESSAGE value="Enums/Flags type caching&#10;- allowed claude/serena files to be committed" />
+    <MESSAGE value="attempted door fix" />
+    <MESSAGE value="handling of doors that are walls" />
+    <MESSAGE value="door fix" />
+    <MESSAGE value="OpenTelemetry tracing&#10;- by default only traces for slow operations will be sent&#10;- currently tracked:&#10;individual map updates&#10;individual packets being processed&#10;worlscript updates" />
+    <MESSAGE value="optimizations" />
+    <MESSAGE value="reservoir sampling" />
+    <option name="LAST_COMMIT_MESSAGE" value="reservoir sampling" />
     <option name="REFORMAT_BEFORE_PROJECT_COMMIT" value="true" />
     <option name="REARRANGE_BEFORE_PROJECT_COMMIT" value="true" />
   </component>
@@ -2471,334 +2533,123 @@
           <option name="timeStamp" value="889" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Services/Servers/WorldServer.cs</url>
-          <line>184</line>
-          <properties documentPath="D:\repos\Sichii\Chaos-Server\Chaos\Services\Servers\WorldServer.cs" containingFunctionPresentation="Method 'TrySetSource'">
+          <url>file://$PROJECT_DIR$/Tests/Chaos.Extensions.Geometry.Tests/PointExtensionsTests.cs</url>
+          <line>910</line>
+          <properties documentPath="D:\repos\Sichii\Chaos-Server\Tests\Chaos.Extensions.Geometry.Tests\PointExtensionsTests.cs" containingFunctionPresentation="Method 'DirectionalRelationTo_Point_Point_ExtendedCases'">
             <startOffsets>
-              <option value="6761" />
+              <option value="20142" />
             </startOffsets>
             <endOffsets>
-              <option value="6774" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="915" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Tests/Chaos.Extensions.Geometry.Tests/CircleExtensionsTests.cs</url>
-          <line>5522</line>
-          <properties documentPath="D:\repos\Sichii\Chaos-Server\Tests\Chaos.Extensions.Geometry.Tests\CircleExtensionsTests.cs" containingFunctionPresentation="Method 'Intersects_ValueCircle_ValueRectangle_Should_Return_Correct_Result'">
-            <startOffsets>
-              <option value="161796" />
-            </startOffsets>
-            <endOffsets>
-              <option value="161852" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="916" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos.Storage.Abstractions/DirectoryBackupService.cs</url>
-          <line>37</line>
-          <properties documentPath="D:\repos\Sichii\Chaos-Server\Chaos.Storage.Abstractions\DirectoryBackupService.cs" containingFunctionPresentation="Method 'HandleBackupRetentionAsync'">
-            <startOffsets>
-              <option value="1178" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1227" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="919" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Formulae/Experience/DefaultExperienceFormula.cs</url>
-          <line>15</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Formulae\Experience\DefaultExperienceFormula.cs" containingFunctionPresentation="Method 'Calculate'">
-            <startOffsets>
-              <option value="347" />
-            </startOffsets>
-            <endOffsets>
-              <option value="370" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="924" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Formulae/Experience/DefaultExperienceFormula.cs</url>
-          <line>20</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Formulae\Experience\DefaultExperienceFormula.cs" containingFunctionPresentation="Method 'Calculate'">
-            <startOffsets>
-              <option value="483" />
-            </startOffsets>
-            <endOffsets>
-              <option value="542" />
+              <option value="20172" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="925" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Scripting/FunctionalScripts/ExperienceDistribution/DefaultExperienceDistributionScript.cs</url>
-          <line>87</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Scripting\FunctionalScripts\ExperienceDistribution\DefaultExperienceDistributionScript.cs" containingFunctionPresentation="Method 'GiveExp'">
+          <url>file://$PROJECT_DIR$/Tests/Chaos.MetaData.Tests/EventMetaTests.cs</url>
+          <line>51</line>
+          <properties documentPath="D:\repos\Sichii\Chaos-Server\Tests\Chaos.MetaData.Tests\EventMetaTests.cs" containingFunctionPresentation="Method 'EventMetaNode_Serialize_Writes_Sequence_Of_Subnodes'">
             <startOffsets>
-              <option value="3127" />
+              <option value="1253" />
             </startOffsets>
             <endOffsets>
-              <option value="3195" />
+              <option value="1316" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="926" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Scripting/FunctionalScripts/ExperienceDistribution/DefaultExperienceDistributionScript.cs</url>
+          <url>file://$PROJECT_DIR$/Chaos.Common/CustomTypes/BigFlagsValue.cs</url>
           <line>88</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Scripting\FunctionalScripts\ExperienceDistribution\DefaultExperienceDistributionScript.cs" containingFunctionPresentation="Method 'GiveExp'">
+          <properties documentPath="D:\repos\Sichii\Chaos-Server\Chaos.Common\CustomTypes\BigFlagsValue.cs" containingFunctionPresentation="Method 'HasAllFlags'">
             <startOffsets>
-              <option value="3212" />
+              <option value="2919" />
             </startOffsets>
             <endOffsets>
-              <option value="3257" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="927" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Scripting/FunctionalScripts/ExperienceDistribution/DefaultExperienceDistributionScript.cs</url>
-          <line>89</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Scripting\FunctionalScripts\ExperienceDistribution\DefaultExperienceDistributionScript.cs" containingFunctionPresentation="Method 'GiveExp'">
-            <startOffsets>
-              <option value="3274" />
-            </startOffsets>
-            <endOffsets>
-              <option value="3319" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="928" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Scripting/FunctionalScripts/ExperienceDistribution/DefaultExperienceDistributionScript.cs</url>
-          <line>82</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Scripting\FunctionalScripts\ExperienceDistribution\DefaultExperienceDistributionScript.cs" containingFunctionPresentation="Method 'GiveExp'">
-            <startOffsets>
-              <option value="2995" />
-            </startOffsets>
-            <endOffsets>
-              <option value="3037" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="929" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Formulae/Experience/DefaultExperienceFormula.cs</url>
-          <line>24</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Formulae\Experience\DefaultExperienceFormula.cs" containingFunctionPresentation="Method 'Calculate'">
-            <startOffsets>
-              <option value="759" />
-            </startOffsets>
-            <endOffsets>
-              <option value="853" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="930" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Formulae/Experience/DefaultExperienceFormula.cs</url>
-          <line>25</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Formulae\Experience\DefaultExperienceFormula.cs" containingFunctionPresentation="Method 'Calculate'">
-            <startOffsets>
-              <option value="870" />
-            </startOffsets>
-            <endOffsets>
-              <option value="939" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="932" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Scripting/FunctionalScripts/ExperienceDistribution/DefaultExperienceDistributionScript.cs</url>
-          <line>40</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Scripting\FunctionalScripts\ExperienceDistribution\DefaultExperienceDistributionScript.cs" containingFunctionPresentation="Method 'DistributeExperience'">
-            <startOffsets>
-              <option value="1566" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1588" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="933" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Scripting/FunctionalScripts/ExperienceDistribution/DefaultExperienceDistributionScript.cs</url>
-          <line>44</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Scripting\FunctionalScripts\ExperienceDistribution\DefaultExperienceDistributionScript.cs" containingFunctionPresentation="Method 'DistributeExperience'">
-            <startOffsets>
-              <option value="1650" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1672" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="934" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Scripting/FunctionalScripts/ExperienceDistribution/DefaultExperienceDistributionScript.cs</url>
-          <line>50</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Scripting\FunctionalScripts\ExperienceDistribution\DefaultExperienceDistributionScript.cs" containingFunctionPresentation="Method 'GiveExp'">
-            <startOffsets>
-              <option value="1770" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1785" />
+              <option value="2932" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="935" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Formulae/Experience/DefaultExperienceFormula.cs</url>
-          <line>53</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Formulae\Experience\DefaultExperienceFormula.cs" containingFunctionPresentation="Method 'GetMonsterLevelDifferenceDeductions'">
+          <url>file://$PROJECT_DIR$/Tests/Chaos.Common.Tests/BigFlagsValueTests.cs</url>
+          <line>548</line>
+          <properties documentPath="D:\repos\Sichii\Chaos-Server\Tests\Chaos.Common.Tests\BigFlagsValueTests.cs" containingFunctionPresentation="Method 'ToggleFlag_WithBitIndex_ShouldToggleBit'">
             <startOffsets>
-              <option value="1755" />
+              <option value="12324" />
             </startOffsets>
             <endOffsets>
-              <option value="1788" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="936" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Formulae/Experience/DefaultExperienceFormula.cs</url>
-          <line>54</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Formulae\Experience\DefaultExperienceFormula.cs" containingFunctionPresentation="Method 'GetMonsterLevelDifferenceDeductions'">
-            <startOffsets>
-              <option value="1807" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1866" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="937" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Formulae/Experience/DefaultExperienceFormula.cs</url>
-          <line>55</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Formulae\Experience\DefaultExperienceFormula.cs" containingFunctionPresentation="Method 'GetMonsterLevelDifferenceDeductions'">
-            <startOffsets>
-              <option value="1875" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1918" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="938" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Formulae/Experience/DefaultExperienceFormula.cs</url>
-          <line>56</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Formulae\Experience\DefaultExperienceFormula.cs" containingFunctionPresentation="Method 'GetMonsterLevelDifferenceDeductions'">
-            <startOffsets>
-              <option value="1927" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1983" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="939" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Formulae/Experience/DefaultExperienceFormula.cs</url>
-          <line>59</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Formulae\Experience\DefaultExperienceFormula.cs" containingFunctionPresentation="Method 'GetMonsterLevelDifferenceDeductions'">
-            <startOffsets>
-              <option value="2087" />
-            </startOffsets>
-            <endOffsets>
-              <option value="2112" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="940" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Formulae/Experience/DefaultExperienceFormula.cs</url>
-          <line>63</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Formulae\Experience\DefaultExperienceFormula.cs" containingFunctionPresentation="Method 'GetMonsterLevelDifferenceDeductions'">
-            <startOffsets>
-              <option value="2222" />
-            </startOffsets>
-            <endOffsets>
-              <option value="2365" />
+              <option value="12356" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="941" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Formulae/Experience/DefaultExperienceFormula.cs</url>
-          <line>21</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Formulae\Experience\DefaultExperienceFormula.cs" containingFunctionPresentation="Method 'Calculate'">
+          <url>file://$PROJECT_DIR$/Tests/Chaos.Common.Tests/BigFlagsValueJsonConverterTests.cs</url>
+          <line>333</line>
+          <properties documentPath="D:\repos\Sichii\Chaos-Server\Tests\Chaos.Common.Tests\BigFlagsValueJsonConverterTests.cs" containingFunctionPresentation="Method 'Serialize_ShouldWriteNumericValue_ForUndefinedFlag'">
             <startOffsets>
-              <option value="559" />
+              <option value="8288" />
             </startOffsets>
             <endOffsets>
-              <option value="640" />
+              <option value="8330" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="942" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Formulae/Experience/DefaultExperienceFormula.cs</url>
-          <line>22</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Formulae\Experience\DefaultExperienceFormula.cs" containingFunctionPresentation="Method 'Calculate'">
+          <url>file://$PROJECT_DIR$/Tests/Chaos.Common.Tests/BigFlagsValueJsonConverterTests.cs</url>
+          <line>305</line>
+          <properties documentPath="D:\repos\Sichii\Chaos-Server\Tests\Chaos.Common.Tests\BigFlagsValueJsonConverterTests.cs" containingFunctionPresentation="Method 'Serialize_ShouldWriteEmptyString_ForNone'">
             <startOffsets>
-              <option value="657" />
+              <option value="7637" />
             </startOffsets>
             <endOffsets>
-              <option value="741" />
+              <option value="7679" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="943" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Formulae/Experience/DefaultExperienceFormula.cs</url>
-          <line>68</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Formulae\Experience\DefaultExperienceFormula.cs" containingFunctionPresentation="Method 'GetMonsterLevelDifferenceDeductions'">
+          <url>file://$PROJECT_DIR$/Tests/Chaos.Common.Tests/BigFlagsUtilityTests.cs</url>
+          <line>495</line>
+          <properties documentPath="D:\repos\Sichii\Chaos-Server\Tests\Chaos.Common.Tests\BigFlagsUtilityTests.cs" containingFunctionPresentation="Method 'TryParse_Generic_ShouldReturnFalse_WhenNameNotFound'">
             <startOffsets>
-              <option value="2350" />
+              <option value="11802" />
             </startOffsets>
             <endOffsets>
-              <option value="2354" />
+              <option value="11868" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="944" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Formulae/Experience/DefaultExperienceFormula.cs</url>
-          <line>67</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Formulae\Experience\DefaultExperienceFormula.cs" containingFunctionPresentation="Method 'GetMonsterLevelDifferenceDeductions'">
+          <url>file://$PROJECT_DIR$/Tests/Chaos.Testing.Infrastructure/TestBigFlagsInitializer.cs</url>
+          <line>41</line>
+          <properties documentPath="D:\repos\Sichii\Chaos-Server\Tests\Chaos.Testing.Infrastructure\TestBigFlagsInitializer.cs" containingFunctionPresentation="Method 'InitializeAssembly'">
             <startOffsets>
-              <option value="2326" />
+              <option value="1458" />
             </startOffsets>
             <endOffsets>
-              <option value="2331" />
+              <option value="1513" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="945" />
+          <option name="timeStamp" value="947" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Chaos/Formulae/Experience/DefaultExperienceFormula.cs</url>
-          <line>66</line>
-          <properties documentPath="C:\Chaos-Server\Chaos\Formulae\Experience\DefaultExperienceFormula.cs" containingFunctionPresentation="Method 'GetMonsterLevelDifferenceDeductions'">
+          <url>file://$PROJECT_DIR$/Chaos.Common/CustomTypes/BigFlags`1.cs</url>
+          <line>298</line>
+          <properties documentPath="D:\repos\Sichii\Chaos-Server\Chaos.Common\CustomTypes\BigFlags`1.cs" containingFunctionPresentation="Method 'InitializeAssembly'">
             <startOffsets>
-              <option value="2302" />
+              <option value="10861" />
             </startOffsets>
             <endOffsets>
-              <option value="2307" />
+              <option value="10916" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="946" />
+          <option name="timeStamp" value="948" />
         </line-breakpoint>
       </breakpoints>
-      <default-breakpoints>
-        <breakpoint enabled="true" type="CidrExceptionBreakpoint" />
-      </default-breakpoints>
     </breakpoint-manager>
     <pin-to-top-manager>
       <pinned-members>
@@ -2828,5 +2679,13 @@
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
     <select />
+  </component>
+  <component name="github-copilot-workspace">
+    <instructionFileLocations>
+      <option value=".github/instructions" />
+    </instructionFileLocations>
+    <promptFileLocations>
+      <option value=".github/prompts" />
+    </promptFileLocations>
   </component>
 </project>

@@ -16,6 +16,8 @@
   href: WorldOptions.md
 - name: Caching and Serialization
   href: CachingAndSerialization.md
+- name: BigFlags
+  href: BigFlags.md
 - name: JSON Schemas
   href: JsonSchemas.md
 - name: Commands
@@ -30,6 +32,8 @@
   href: Merchants.md
 - name: Dialogs
   href: Dialogs.md
+- name: Quests
+  href: Quests.md
 - name: Monsters
   href: Monsters.md
 - name: Loot Tables

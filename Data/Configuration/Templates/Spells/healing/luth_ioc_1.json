@@ -19,6 +19,7 @@
   "class": "bishop",
   "description": "Applies a moderate heal to your target.\n\nGold required: 5000\nItems required: \nLocation: Mileth White Magic Master",
   "level": 11,
+  "coolDown": 12000,
   "name": "luth ioc 1",
   "panelSprite": 107,
   "scriptKeys": ["heal"],
@@ -30,7 +31,7 @@
         "animationSpeed": 150
       },
       "healStatMultiplier": 5,
-      "manaCost": 150,
+      "manaCost": 300,
       "sound": 8,
       "baseHeal": 300,
       "healStat": "wis",

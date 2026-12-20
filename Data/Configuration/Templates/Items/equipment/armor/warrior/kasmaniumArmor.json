@@ -4,6 +4,9 @@
     "color": "Default",
     "isDyable": true,
     "displaySprite": 17,
+  "dyes": {
+    "Oren": { "panelSprite": 1621, "displaySprite": 247 }
+  },
     "equipmentType": "Armor",
     "gender": "Male",
     "maxDurability": 25000,

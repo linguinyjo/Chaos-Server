@@ -38,25 +38,5 @@
     },
     "shouldBlockPathfinding": false,
     "source": "(9, 16)"
-  },
-  
-  
-  {
-    "scriptKeys": ["whiteDugonMeditationTile"],
-    "scriptVars": {},
-    "shouldBlockPathfinding": false,
-    "source": "(3, 3)"
-  },
-  {
-    "scriptKeys": ["greenDugonMeditationTile"],
-    "scriptVars": {},
-    "shouldBlockPathfinding": false,
-    "source": "(15, 9)"
-  },
-  {
-    "scriptKeys": ["blueDugonMeditationTile"],
-    "scriptVars": {},
-    "shouldBlockPathfinding": false,
-    "source": "(9, 1)"
   }
 ]

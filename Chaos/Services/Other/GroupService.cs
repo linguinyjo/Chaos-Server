@@ -353,7 +353,7 @@ public sealed class GroupService : IGroupService
         //check class limits if the target has a groupBox open
         if (receiver.GroupBox is not null)
         {
-            var classLimit = sender.UserStatSheet.BaseClass switch
+            var classLimit = sender.RootClass switch
             {
                 BaseClass.Warrior => receiver.GroupBox.MaxWarriors,
                 BaseClass.Wizard  => receiver.GroupBox.MaxWizards,
@@ -363,12 +363,12 @@ public sealed class GroupService : IGroupService
                 _                 => 0
             };
 
-            var currentClassCount = receiver.Group?.Count(m => m.UserStatSheet.BaseClass == sender.UserStatSheet.BaseClass)
-                                    ?? (receiver.UserStatSheet.BaseClass == sender.UserStatSheet.BaseClass ? 1 : 0);
+            var currentClassCount = receiver.Group?.Count(m => m.RootClass == sender.RootClass)
+                                    ?? (receiver.RootClass == sender.RootClass ? 1 : 0);
 
             if (currentClassCount >= classLimit)
             {
-                sender.SendActiveMessage($"The group has reached it's limit of {sender.UserStatSheet.BaseClass}s");
+                sender.SendActiveMessage($"The group has reached it's limit of {sender.RootClass}s");
 
                 return;
             }

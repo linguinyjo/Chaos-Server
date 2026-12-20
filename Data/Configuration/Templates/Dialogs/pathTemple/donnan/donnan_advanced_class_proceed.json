@@ -5,13 +5,13 @@
       "optionText": "I want to become a Druid"
     },
     {
-      "dialogKey": "select_brawler",
-      "optionText": "I want to become a Brawler"
+      "dialogKey": "select_disciple",
+      "optionText": "I want to become a Disciple"
     }
   ],
   "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "donnan_advanced_class_proceed",
-  "text": "Before continuing ensure you have removed all your equipment for this training is nothing short of brutal. Which class have you chosen?",
+  "text": "This training is nothing short of brutal, and you will begin again from the first insight. Anything you are wearing will be sent to your bank. Which class have you chosen?",
   "type": "Menu"
 }

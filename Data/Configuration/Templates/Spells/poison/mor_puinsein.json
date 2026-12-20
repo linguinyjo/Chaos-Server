@@ -1,0 +1,26 @@
+{
+  "spellType": "Targeted",
+  "castLines": 2,
+  "description": "",
+  "name": "mor puinsein",
+  "spellCategory": "Debuff",
+  "panelSprite": 35,
+  "scriptKeys": [
+    "applyEffect"
+  ],
+  "scriptVars": {
+    "applyEffect": {
+      "manaCost": 100,
+      "bodyAnimation": "handsup",
+      "range": 10,
+      "sound": 8,
+      "effectKey": "morPuinsein",
+      "filter": "hostileOnly, aliveOnly",
+      "animation": {
+        "targetAnimation": 25,
+        "animationSpeed": 100
+      }
+    }
+  },
+  "templateKey": "mor_puinsein"
+}

@@ -16,7 +16,7 @@ public class CradhEffect : EffectBase,
     private const int AcDeduction = 30;
 
     /// <inheritdoc />
-    protected override TimeSpan Duration { get; set; } = TimeSpan.FromMinutes(2);
+    protected override TimeSpan Duration { get; set; } = TimeSpan.FromMinutes(4);
 
     /// <inheritdoc />
     public List<string> ConflictingEffectNames { get; init; } =
@@ -24,6 +24,7 @@ public class CradhEffect : EffectBase,
         "Beag Cradh",
         "Cradh",
         "Mor Cradh",
+        "Ard Cradh",
         "Not So Bad Curse"
     ];
 
