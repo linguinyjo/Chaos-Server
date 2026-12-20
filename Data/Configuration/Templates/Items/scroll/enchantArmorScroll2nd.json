@@ -6,17 +6,13 @@
   "maxStacks": 100,
   "sellValue": 500,
   "weight": 1,
-  "description": "A magical scroll for enchanting armor of the second circle",
+  "description": "A magical scroll for enchanting armor of the second circle. Dar in Mileth can use it",
   "name": "Enchant Armor Scroll (C2)",
   "panelSprite": 3298,
   "levelCircle": 2,
   "scriptKeys": [
-    "enchantArmor"
+    "enchantScroll"
   ],
-  "scriptVars": {
-    "enchantArmor": {
-      "filter": "selfOnly, aliveOnly"
-    }
-  },
+  "scriptVars": {},
   "templateKey": "enchantArmorScroll2nd"
 }

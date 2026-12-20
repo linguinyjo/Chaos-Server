@@ -1,48 +1,61 @@
-using Chaos.Collections;
-using Chaos.Collections.Common;
-using Chaos.Extensions;
 using Chaos.Models.Menu;
+using Chaos.Models.Panel;
 using Chaos.Models.World;
 using Chaos.Scripting.DialogScripts.Abstractions;
-using Chaos.Storage.Abstractions;
-using Chaos.Time;
+using Chaos.TypeMapper.Abstractions;
 
 namespace Chaos.Scripting.DialogScripts;
 
 public class RemoveEnchantsScript : DialogScriptBase
 {
-    private readonly ISimpleCache SimpleCache;
+    private const byte SLOT = 1;
+    private readonly ICloningService<Item> ItemCloner;
 
     /// <inheritdoc />
-    public RemoveEnchantsScript(Dialog subject, ISimpleCache simpleCache)
+    public RemoveEnchantsScript(Dialog subject, ICloningService<Item> itemCloner)
         : base(subject)
-        => SimpleCache = simpleCache;
+        => ItemCloner = itemCloner;
 
     /// <inheritdoc />
     public override void OnNext(Aisling source, byte? optionIndex = null)
     {
-        var item = source.Inventory[1];
+        if (optionIndex != 1)
+            return;
+
+        var item = source.Inventory[SLOT];
+
         if (item == null)
         {
             Subject.Reply(
                 source,
                 "Make sure you have the item you want me to remove the enchants from in your first inventory slot",
-                "close"
-                );
+                "close");
+
             return;
         }
-        
-        foreach (var itemScriptKey in item.ScriptKeys)
+
+        //enchantments are the scripts that the item doesn't have by itself
+        var enchantments = item.ScriptKeys
+                               .Except(item.Template.ScriptKeys, StringComparer.OrdinalIgnoreCase)
+                               .ToList();
+
+        if (enchantments.Count == 0)
         {
-            if (itemScriptKey == "Equipment") continue;
-            item.ScriptKeys.Remove(itemScriptKey);
+            Subject.Reply(source, $"There are no enchantments on your {item.DisplayName}", "close");
+
+            return;
         }
+
+        source.Inventory.Remove(SLOT);
+
+        foreach (var enchantment in enchantments)
+            item.ScriptKeys.Remove(enchantment);
+
         item.Prefix = null;
-        // TODO figure out how to refresh the item
-        Subject.Reply(
-            source,
-            "I have removed all enchantments from the item (unequip and re-equip the item to see the effect)",
-            "close"
-        );
+
+        //a copy is created without the stats that the enchantments gave
+        source.Inventory.TryAdd(SLOT, ItemCloner.Clone(item));
+
+        Subject.Reply(source, "I have removed all enchantments from the item", "close");
     }
 }

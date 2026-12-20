@@ -33,20 +33,30 @@ Already there: the Path Temple lets players at the right level pick a class and 
 
 ## 2. Enchanting at an NPC
 
-Keep the scrolls, but take them to an NPC and pay gold to enchant the item in the first inventory slot.
+Dar in Mileth enchants the item in the first inventory slot for a scroll and gold. Scrolls don't work from the bag any more.
 
-Already there: using a scroll from the bag enchants the item in the first slot. It always works up to +4. After that it works 66% of the time for weapons and 60% for armour, and a failure destroys the item. The highest level is +16. Scrolls exist for circles 2 and 3.
+How it works: the scrolls, prices, chances and the level from which it's announced are in `Templates/Dialogs/mileth/dar/dar_enchant_item.json`. The limits (never fails up to +4, highest level +16) are in `ItemEnchanter.cs`.
 
-- [ ] Decide which NPC does it. Leaning towards Dar in Mileth, who already removes enchants (owner, 2026-12-20, not final)
-- [x] Decide the price: a set price for each circle (owner, 2026-12-20)
-- [ ] Owner: the amount for circles 1, 2, 3, 4 and so on
-- [ ] Decide whether circles 1 and 4 and up get scrolls too. Only circles 2 and 3 have them now
-- [ ] Decide whether the success chances and losing the item on a failure stay as they are
-- [ ] Build the NPC conversation: show the item, price and chance, and ask before going ahead
-- [ ] Stop scrolls from working straight from the bag
-- [ ] Refuse items that are already at +16 (the scroll is used up for nothing now)
-- [ ] Let Dar's enchant removal refresh the item straight away (players have to unequip and re-equip it now)
-- [ ] Automated tests and an in-game test
+| Circle | Levels | Armour | Weapon |
+|---|---|---|---|
+| 2 | 11-40 | 2,500 | 5,000 |
+| 3 | 41-70 | 10,000 (to be confirmed) | 20,000 (to be confirmed) |
+
+Done on the `npc-enchanting` branch:
+
+- [x] Dar shows the price and the risk, and asks before going ahead
+- [x] The chances are unchanged: never fails up to +4, then 66% for weapons and 60% for armour, and a failure destroys the item
+- [x] Reaching +10 or higher is announced to everyone online
+- [x] Scrolls don't work straight from the bag
+- [x] Items at +16 are refused
+- [x] Dar's enchant removal takes effect straight away
+- [x] Automated tests (`EnchantItemTests`)
+
+To do:
+
+- [ ] Owner: confirm the prices for circle 3
+- [ ] In-game test
+- [ ] Later: scrolls for circle 1 (levels 1-10). Needs two scroll items, two lines in the dialog file, and somewhere to find them
 
 ## 3. Armour dyes
 
@@ -88,6 +98,6 @@ To do:
 
 ## Suggested order
 
-1. **Enchanting:** smallest, most of it exists.
+1. **Enchanting:** built, needs testing in game.
 2. **Dyes:** built, needs testing in game.
 3. **Classes:** the biggest. One class at a time, starting with Assassin, once the designs are shared.

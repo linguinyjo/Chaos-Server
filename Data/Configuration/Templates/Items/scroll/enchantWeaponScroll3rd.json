@@ -6,17 +6,13 @@
   "maxStacks": 100,
   "sellValue": 500,
   "weight": 1,
-  "description": "A magical scroll for enchanting weapons of the third circle",
+  "description": "A magical scroll for enchanting weapons of the third circle. Dar in Mileth can use it",
   "name": "Enchant Weapon Scroll (C3)",
   "panelSprite": 3299,
   "levelCircle": 3,
   "scriptKeys": [
-    "enchant"
+    "enchantScroll"
   ],
-  "scriptVars": {
-    "enchant": {
-      "filter": "selfOnly, aliveOnly"
-    }
-  },
+  "scriptVars": {},
   "templateKey": "enchantWeaponScroll3rd"
 }
