@@ -178,4 +178,52 @@ public sealed class AssailDamageTests
         var expected = 40 * (0.5 + 0.01 * 160) * 1.5;
         ((double)(with - without)).Should().BeApproximately(expected, 4);
     }
+
+    [Test]
+    public void AllAssailsInOnePressShouldHitOrMissTogether()
+    {
+        var hits = 0;
+        var misses = 0;
+
+        for (var i = 0; i < 40; i++)
+        {
+            var map = World.CreateMap();
+            var aisling = World.CreatePlayer(map, 50).Aisling;
+
+            //level 50 with 43 Dex against a level 81 monster is about a coin flip
+            aisling.UserStatSheet.AddBonus(new Attributes { Dex = 40 });
+            aisling.UserStatSheet.SetHp(100);
+            aisling.Direction = Direction.Right;
+
+            var monster = World.Get<IMonsterFactory>().Create("mummy10", map, new Point(aisling.X + 1, aisling.Y));
+            monster.Direction = Direction.Left;
+            map.SimpleAdd(monster);
+            monster.StatSheet.AddBonus(new Attributes { MaximumHp = 100_000 });
+            monster.StatSheet.SetHp(100_000);
+
+            var landed = new List<bool>();
+
+            foreach (var key in new[] { "assail", "assault", "clobber", "wallop" })
+            {
+                var skill = World.Get<ISkillFactory>().Create(key);
+                skill.Level = 1;
+                aisling.SkillBook.TryAddToNextSlot(skill).Should().BeTrue();
+
+                var before = monster.StatSheet.CurrentHp;
+                aisling.TryUseSkill(skill).Should().BeTrue();
+                landed.Add(monster.StatSheet.CurrentHp < before);
+            }
+
+            landed.Distinct().Should().ContainSingle("all four assails share one roll");
+
+            if (landed[0])
+                hits++;
+            else
+                misses++;
+        }
+
+        //each press rolls again, so over 40 presses there should be both
+        hits.Should().BePositive();
+        misses.Should().BePositive();
+    }
 }
