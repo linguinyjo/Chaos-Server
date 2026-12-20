@@ -1,10 +1,12 @@
 #region
 using System.Text;
 using Chaos.DarkAges.Definitions;
+using Chaos.Extensions;
 using Chaos.Models.Panel;
 using Chaos.Models.World;
 using Chaos.Networking.Abstractions;
 using Chaos.Schemas.Aisling;
+using Chaos.Scripting.ItemScripts.Enchantments.FireScripts;
 using Chaos.TypeMapper.Abstractions;
 using Chaos.Utilities;
 using FluentAssertions;
@@ -121,7 +123,7 @@ public sealed class EnchantItemTests
                 player.Next();
             }
 
-            player.LastDialog.Should().Contain("to +5").And.Contain("40% chance that it shatters");
+            player.LastDialog.Should().Contain("to +5").And.Contain("will shatter").And.NotContain("%");
         }
     }
 
@@ -268,10 +270,10 @@ public sealed class EnchantItemTests
     }
 
     [Test]
-    public void EnchantsShouldBeSavedAndRemoved()
+    public void EnchantsShouldBeSaved()
     {
         var mapper = World.Get<ITypeMapper>();
-        var (player, dar) = Visit("culotte", ARMOR_SCROLL, 12);
+        var (player, _) = Visit("culotte", ARMOR_SCROLL, 12);
         var item = First(player)!;
         item.Dye = "Mileth";
         item.DisplayName.Should().Be("+12 Mileth Culotte");
@@ -280,17 +282,39 @@ public sealed class EnchantItemTests
         var loaded = mapper.Map<Item>(mapper.Map<ItemSchema>(item));
         loaded.DisplayName.Should().Be("+12 Mileth Culotte");
         loaded.Modifiers.MaximumHp.Should().Be(12 * 25);
+    }
 
-        player.Click(dar);
-        player.Pick("Remove Enchants");
-        player.Pick("No thanks");
-        First(player)!.Prefix.Should().Be("+12");
+    [Test]
+    [Arguments(0, "Culotte")]
+    [Arguments(12, "+12 Culotte")]
+    public void RemovingEnchantsShouldKeepTheLevel(int level, string name)
+    {
+        var (player, dar) = Visit("culotte", null, level);
 
-        player.Click(dar);
-        player.Pick("Remove Enchants");
-        player.Pick("Yes please");
-        First(player)!.DisplayName.Should().Be("Mileth Culotte");
-        First(player)!.Modifiers.MaximumHp.Should().Be(0);
-        First(player)!.ScriptKeys.Should().BeEquivalentTo(First(player)!.Template.ScriptKeys);
+        RemoveEnchants("Yes please");
+        player.LastDialog.Should().Contain("nothing for me to remove");
+        First(player)!.DisplayName.Should().Be(name);
+
+        First(player)!.AddScript<FireDefensePrefixScript>();
+        First(player)!.DisplayName.Should().Be("Fire Culotte");
+
+        RemoveEnchants("No thanks");
+        First(player)!.DisplayName.Should().Be("Fire Culotte");
+
+        RemoveEnchants("Yes please");
+        player.LastDialog.Should().Contain("I have removed");
+        First(player)!.DisplayName.Should().Be(name);
+        First(player)!.Modifiers.MaximumHp.Should().Be(level * 25);
+        First(player)!.ScriptKeys.Should().NotContain(key => key.Contains("fire", StringComparison.OrdinalIgnoreCase));
+        ItemEnchanter.GetLevel(First(player)!).Should().Be(level);
+
+        return;
+
+        void RemoveEnchants(string answer)
+        {
+            player.Click(dar);
+            player.Pick("Remove Enchants");
+            player.Pick(answer);
+        }
     }
 }

@@ -2,6 +2,7 @@
 using Chaos.Common.Utilities;
 using Chaos.DarkAges.Definitions;
 using Chaos.Extensions;
+using Chaos.Extensions.Common;
 using Chaos.Models.Panel;
 using Chaos.Scripting.ItemScripts.Enchantments.ArmorScripts;
 using Chaos.Scripting.ItemScripts.Enchantments.WeaponScripts;
@@ -93,6 +94,11 @@ public static class ItemEnchanter
     ///     The current level of an item, 0 if it isn't enchanted
     /// </summary>
     public static int GetLevel(Item item) => int.TryParse(item.Prefix?.TrimStart('+'), out var level) ? level : 0;
+
+    /// <summary>
+    ///     Whether a script on an item is one of its levels (+1 to +16), and not another enchantment such as an element
+    /// </summary>
+    public static bool IsLevelScript(string scriptKey) => scriptKey.StartsWithI("enchantArmor") || scriptKey.StartsWithI("enchantWeapon");
 
     /// <summary>
     ///     Whether an attempt to enchant an item to its next level succeeds

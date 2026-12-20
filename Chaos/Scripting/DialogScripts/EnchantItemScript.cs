@@ -120,7 +120,7 @@ public class EnchantItemScript : ConfigurableDialogScriptBase
 
         var risk = level < ItemEnchanter.SAFE_LEVEL
             ? "It won't fail."
-            : $"Be careful, there is a {100 - SuccessChance(scroll.Kind)}% chance that it shatters and is lost forever!";
+            : "Be careful, if it fails your item will shatter and be lost forever!";
 
         Subject.InjectTextParameters(
             item.DisplayName,

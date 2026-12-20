@@ -3,9 +3,14 @@ using Chaos.Models.Panel;
 using Chaos.Models.World;
 using Chaos.Scripting.DialogScripts.Abstractions;
 using Chaos.TypeMapper.Abstractions;
+using Chaos.Utilities;
 
 namespace Chaos.Scripting.DialogScripts;
 
+/// <summary>
+///     Removes enchantments such as an element from the item in the first inventory slot. The level of the item (+1 to +16)
+///     stays
+/// </summary>
 public class RemoveEnchantsScript : DialogScriptBase
 {
     private const byte SLOT = 1;
@@ -34,14 +39,15 @@ public class RemoveEnchantsScript : DialogScriptBase
             return;
         }
 
-        //enchantments are the scripts that the item doesn't have by itself
+        //enchantments are the scripts that the item doesn't have by itself, except for its levels
         var enchantments = item.ScriptKeys
                                .Except(item.Template.ScriptKeys, StringComparer.OrdinalIgnoreCase)
+                               .Where(scriptKey => !ItemEnchanter.IsLevelScript(scriptKey))
                                .ToList();
 
         if (enchantments.Count == 0)
         {
-            Subject.Reply(source, $"There are no enchantments on your {item.DisplayName}", "close");
+            Subject.Reply(source, $"There is nothing for me to remove from your {item.DisplayName}", "close");
 
             return;
         }
@@ -51,11 +57,13 @@ public class RemoveEnchantsScript : DialogScriptBase
         foreach (var enchantment in enchantments)
             item.ScriptKeys.Remove(enchantment);
 
-        item.Prefix = null;
+        //the name of the enchantment could have replaced the level, there is a script for each level
+        var level = item.ScriptKeys.Count(ItemEnchanter.IsLevelScript);
+        item.Prefix = level > 0 ? $"+{level}" : null;
 
         //a copy is created without the stats that the enchantments gave
         source.Inventory.TryAdd(SLOT, ItemCloner.Clone(item));
 
-        Subject.Reply(source, "I have removed all enchantments from the item", "close");
+        Subject.Reply(source, $"I have removed the enchantments from your {item.DisplayName}", "close");
     }
 }

@@ -44,12 +44,12 @@ How it works: the scrolls, prices, chances and the level from which it's announc
 
 Done on the `npc-enchanting` branch:
 
-- [x] Dar shows the price and the risk, and asks before going ahead
+- [x] Dar shows the price, warns that the item can shatter (without saying the chance), and asks before going ahead
 - [x] The chances are unchanged: never fails up to +4, then 66% for weapons and 60% for armour, and a failure destroys the item
 - [x] Reaching +10 or higher is announced to everyone online
 - [x] Scrolls don't work straight from the bag
 - [x] Items at +16 are refused
-- [x] Dar's enchant removal takes effect straight away
+- [x] Dar's enchant removal keeps the +level. It only removes other enchantments, such as elements, and takes effect straight away
 - [x] Automated tests (`EnchantItemTests`)
 
 To do:
