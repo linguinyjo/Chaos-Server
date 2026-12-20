@@ -10,7 +10,7 @@
   ],
   "scriptVars": {
     "dyeArmor": {
-      "pricePercent": 10
+      "pricePercent": 50
     }
   },
   "templateKey": "generic_dye_armor",

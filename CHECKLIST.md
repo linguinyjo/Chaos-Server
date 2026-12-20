@@ -71,7 +71,7 @@ How it works (checked in the game files on 2026-12-19): a dyed armour is a diffe
 Done on the `armor-dyes` branch:
 
 - [x] Make the full table: armour, town, icon, worn sprite
-- [x] Tailors dye the armour in the first inventory slot for 10% of its shop price: Brody (Mileth), Huberto (Rucesion), Lowell (Loures), Valdemar (Suomi) and Octavio (Oren)
+- [x] Tailors dye the armour in the first inventory slot for 50% of its shop price: Brody (Mileth), Huberto (Rucesion), Lowell (Loures), Valdemar (Suomi) and Octavio (Oren)
 - [x] Armour can be dyed again for the same price. A dye can't be taken off (owner's decision)
 - [x] Oren's versions are a dye, so the stats stay the same
 - [x] Show the dye in the item's name, such as "Mileth Culotte"

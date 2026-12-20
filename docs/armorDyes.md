@@ -6,7 +6,7 @@ The town of each dye comes from the picture names on [da-wizard.com](https://www
 
 Oren versions are a different design, not a recolour. The site lists them separately, with their own AC. Here they are a dye like the others, so the stats stay the same.
 
-**How it works in the game:** each armour's item file lists its dyes under `dyes`, by town. A tailor dyes the armour in the first inventory slot for 10% of its shop price (`pricePercent` in `generic_dye_armor.json`). Dyed armour can be dyed again by another town, but a dye can't be taken off. Dyed items remember their town, so correcting a sprite in the item file also corrects armour that players already have.
+**How it works in the game:** each armour's item file lists its dyes under `dyes`, by town. A tailor dyes the armour in the first inventory slot for 50% of its shop price (`pricePercent` in `generic_dye_armor.json`). Dyed armour can be dyed again by another town, but a dye can't be taken off. Dyed items remember their town, so correcting a sprite in the item file also corrects armour that players already have.
 
 | Town | NPC | Map |
 |---|---|---|

@@ -83,16 +83,16 @@ public sealed class ArmorDyeTests
     {
         var (player, tailor) = Visit(tailorKey, "culotte");
         Ask(player, tailor);
-        player.LastDialog.Should().Contain("Culotte").And.Contain("450 gold");
+        player.LastDialog.Should().Contain("Culotte").And.Contain("2,250 gold");
         player.Pick(DyeOption(town));
 
         ShouldLookLike(Armor(player), $"{town} Culotte", icon, worn);
-        player.Aisling.Gold.Should().Be(100_000 - 450);
+        player.Aisling.Gold.Should().Be(100_000 - 2_250);
 
         //the same dye isn't sold twice
         Ask(player, tailor);
         player.LastDialog.Should().Contain("already has the colors").And.NotContain(DyeOption(town));
-        player.Aisling.Gold.Should().Be(100_000 - 450);
+        player.Aisling.Gold.Should().Be(100_000 - 2_250);
     }
 
     [Test]
@@ -110,7 +110,7 @@ public sealed class ArmorDyeTests
         Ask(player, brody);
         player.Pick(DyeOption("Mileth"));
         ShouldLookLike(Armor(player), "Mileth Culotte", 388, 59);
-        player.Aisling.Gold.Should().Be(100_000 - 3 * 450);
+        player.Aisling.Gold.Should().Be(100_000 - 3 * 2_250);
     }
 
     [Test]
@@ -156,12 +156,12 @@ public sealed class ArmorDyeTests
     [Test]
     public void NothingShouldHappenWithoutEnoughGold()
     {
-        var (player, tailor) = Visit("brody", "culotte", 449);
+        var (player, tailor) = Visit("brody", "culotte", 2_249);
         Ask(player, tailor);
         player.Pick(DyeOption("Mileth"));
 
         player.LastDialog.Should().Contain("enough gold");
-        player.Aisling.Gold.Should().Be(449);
+        player.Aisling.Gold.Should().Be(2_249);
         ShouldLookLike(Armor(player), "Culotte", 108, 13);
     }
 
