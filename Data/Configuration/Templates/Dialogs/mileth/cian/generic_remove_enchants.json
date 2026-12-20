@@ -12,6 +12,6 @@
   "scriptKeys": ["removeEnchants"],
   "scriptVars": {},
   "templateKey": "generic_remove_enchants",
-  "text": "Do you want me to remove any enchantments from the item in your first inventory slot? I can do this for you free of charge.",
+  "text": "I can remove enchantments such as an element from the item in your first inventory slot, free of charge. Its + level will stay. Shall I?",
   "type": "Menu"
 }

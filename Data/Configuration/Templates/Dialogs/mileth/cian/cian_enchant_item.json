@@ -1,0 +1,51 @@
+{
+  "options": [
+    {
+      "dialogKey": "close",
+      "optionText": "Enchant it"
+    },
+    {
+      "dialogKey": "close",
+      "optionText": "No thanks"
+    }
+  ],
+  "scriptKeys": [
+    "enchantItem"
+  ],
+  "scriptVars": {
+    "enchantItem": {
+      "announceFromLevel": 10,
+      "armorSuccessChance": 60,
+      "weaponSuccessChance": 66,
+      "scrolls": [
+        {
+          "kind": "armor",
+          "circle": 2,
+          "price": 2500,
+          "scroll": "enchantArmorScroll2nd"
+        },
+        {
+          "kind": "armor",
+          "circle": 3,
+          "price": 10000,
+          "scroll": "enchantArmorScroll3rd"
+        },
+        {
+          "kind": "weapon",
+          "circle": 2,
+          "price": 5000,
+          "scroll": "enchantWeaponScroll2nd"
+        },
+        {
+          "kind": "weapon",
+          "circle": 3,
+          "price": 20000,
+          "scroll": "enchantWeaponScroll3rd"
+        }
+      ]
+    }
+  },
+  "templateKey": "cian_enchant_item",
+  "text": "I can enchant your {ItemName} to +{Level} for {Price} gold and your scroll. {Risk}",
+  "type": "Menu"
+}

@@ -1,48 +1,69 @@
-using Chaos.Collections;
-using Chaos.Collections.Common;
-using Chaos.Extensions;
 using Chaos.Models.Menu;
+using Chaos.Models.Panel;
 using Chaos.Models.World;
 using Chaos.Scripting.DialogScripts.Abstractions;
-using Chaos.Storage.Abstractions;
-using Chaos.Time;
+using Chaos.TypeMapper.Abstractions;
+using Chaos.Utilities;
 
 namespace Chaos.Scripting.DialogScripts;
 
+/// <summary>
+///     Removes enchantments such as an element from the item in the first inventory slot. The level of the item (+1 to +16)
+///     stays
+/// </summary>
 public class RemoveEnchantsScript : DialogScriptBase
 {
-    private readonly ISimpleCache SimpleCache;
+    private const byte SLOT = 1;
+    private readonly ICloningService<Item> ItemCloner;
 
     /// <inheritdoc />
-    public RemoveEnchantsScript(Dialog subject, ISimpleCache simpleCache)
+    public RemoveEnchantsScript(Dialog subject, ICloningService<Item> itemCloner)
         : base(subject)
-        => SimpleCache = simpleCache;
+        => ItemCloner = itemCloner;
 
     /// <inheritdoc />
     public override void OnNext(Aisling source, byte? optionIndex = null)
     {
-        var item = source.Inventory[1];
+        if (optionIndex != 1)
+            return;
+
+        var item = source.Inventory[SLOT];
+
         if (item == null)
         {
             Subject.Reply(
                 source,
                 "Make sure you have the item you want me to remove the enchants from in your first inventory slot",
-                "close"
-                );
+                "close");
+
             return;
         }
-        
-        foreach (var itemScriptKey in item.ScriptKeys)
+
+        //enchantments are the scripts that the item doesn't have by itself, except for its levels
+        var enchantments = item.ScriptKeys
+                               .Except(item.Template.ScriptKeys, StringComparer.OrdinalIgnoreCase)
+                               .Where(scriptKey => !ItemEnchanter.IsLevelScript(scriptKey))
+                               .ToList();
+
+        if (enchantments.Count == 0)
         {
-            if (itemScriptKey == "Equipment") continue;
-            item.ScriptKeys.Remove(itemScriptKey);
+            Subject.Reply(source, $"There is nothing for me to remove from your {item.DisplayName}", "close");
+
+            return;
         }
-        item.Prefix = null;
-        // TODO figure out how to refresh the item
-        Subject.Reply(
-            source,
-            "I have removed all enchantments from the item (unequip and re-equip the item to see the effect)",
-            "close"
-        );
+
+        source.Inventory.Remove(SLOT);
+
+        foreach (var enchantment in enchantments)
+            item.ScriptKeys.Remove(enchantment);
+
+        //the name of the enchantment could have replaced the level, there is a script for each level
+        var level = item.ScriptKeys.Count(ItemEnchanter.IsLevelScript);
+        item.Prefix = level > 0 ? $"+{level}" : null;
+
+        //a copy is created without the stats that the enchantments gave
+        source.Inventory.TryAdd(SLOT, ItemCloner.Clone(item));
+
+        Subject.Reply(source, $"I have removed the enchantments from your {item.DisplayName}", "close");
     }
 }
