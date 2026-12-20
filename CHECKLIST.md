@@ -37,8 +37,10 @@ Keep the scrolls, but take them to an NPC and pay gold to enchant the item in th
 
 Already there: using a scroll from the bag enchants the item in the first slot. It always works up to +4. After that it works 66% of the time for weapons and 60% for armour, and a failure destroys the item. The highest level is +16. Scrolls exist for circles 2 and 3.
 
-- [ ] Decide which NPC or NPCs do it
-- [ ] Decide the price, and whether it goes up with the circle or the enchant level
+- [ ] Decide which NPC does it. Leaning towards Dar in Mileth, who already removes enchants (owner, 2026-12-20, not final)
+- [x] Decide the price: a set price for each circle (owner, 2026-12-20)
+- [ ] Owner: the amount for circles 1, 2, 3, 4 and so on
+- [ ] Decide whether circles 1 and 4 and up get scrolls too. Only circles 2 and 3 have them now
 - [ ] Decide whether the success chances and losing the item on a failure stay as they are
 - [ ] Build the NPC conversation: show the item, price and chance, and ask before going ahead
 - [ ] Stop scrolls from working straight from the bag
