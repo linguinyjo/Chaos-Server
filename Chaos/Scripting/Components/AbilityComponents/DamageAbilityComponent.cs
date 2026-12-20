@@ -8,8 +8,6 @@ using Chaos.Models.World.Abstractions;
 using Chaos.Scripting.Components.Abstractions;
 using Chaos.Scripting.Components.Execution;
 using Chaos.Scripting.FunctionalScripts.Abstractions;
-using Chaos.Common.Utilities;
-using Chaos.Utilities;
 
 #endregion
 
@@ -47,9 +45,6 @@ public struct DamageAbilityComponent : IComponent
 
         foreach (var target in targets)
         {
-            if (isAssail && !RollToHit(context.SourceAisling!, target))
-                continue;
-
             var baseDamage = CalculateDamage(context.Source, target, options, abilityDamageMultiplier, isAssail);
 
             if (baseDamage <= 0) continue;
@@ -226,20 +221,6 @@ public struct DamageAbilityComponent : IComponent
         var level = GetAbilityLevel(aisling, abilityTemplateKey, isSpell);
         var bonusPerLevel = IsAssail(aisling, abilityTemplateKey, isSpell) ? ASSAIL_BONUS_PER_LEVEL : ABILITY_BONUS_PER_LEVEL;
         return 1 + level * bonusPerLevel;
-    }
-
-    /// <summary>
-    ///     Rolls whether a player's assail hits, from their level, Dex and Hit against the target's level
-    /// </summary>
-    private static bool RollToHit(Aisling aisling, Creature target)
-    {
-        var chance = AssailAccuracy.HitChance(
-            aisling.StatSheet.Level,
-            aisling.StatSheet.EffectiveDex,
-            aisling.StatSheet.EffectiveHit,
-            target.StatSheet.Level);
-
-        return DecimalRandomizer.RollChance(chance / 100m);
     }
 
     private static bool IsAssail(Aisling aisling, string abilityTemplateKey, bool? isSpell)

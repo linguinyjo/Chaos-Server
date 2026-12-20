@@ -18,6 +18,7 @@ public class DamageScript : ConfigurableSkillScriptBase,
                             GenericAbilityComponent<Creature>.IAbilityComponentOptions,
                             DamageAbilityComponent.IDamageComponentOptions,
                             AbilityLevellingAbilityComponent.IAbilityLevellingComponentOptions,
+                            AssailAccuracyAbilityComponent.IAssailAccuracyComponentOptions,
                             RequireWeaponTypeAbilityComponent.IRequireWeaponTypeComponentOptions,
                             RequireShieldAbilityComponent.IRequireShieldComponentOptions
 {
@@ -36,7 +37,8 @@ public class DamageScript : ConfigurableSkillScriptBase,
             .ExecuteAndCheck<RequireWeaponTypeAbilityComponent>()
             ?.ExecuteAndCheck<RequireShieldAbilityComponent>()
             ?.ExecuteAndCheck<GenericAbilityComponent<Creature>>()
-            ?.Execute<AbilityLevellingAbilityComponent>()
+            ?.Execute<AssailAccuracyAbilityComponent>()
+            .Execute<AbilityLevellingAbilityComponent>()
             .Execute<DamageAbilityComponent>();
     
     #region ScriptVars

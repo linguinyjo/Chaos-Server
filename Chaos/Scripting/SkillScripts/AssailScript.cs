@@ -16,6 +16,7 @@ public class AssailScript : ConfigurableSkillScriptBase,
     DynamicAbilityComponent<Creature>.IDynamicAbilityComponentOptions,
     DamageAbilityComponent.IDamageComponentOptions,
     AbilityLevellingAbilityComponent.IAbilityLevellingComponentOptions,
+    AssailAccuracyAbilityComponent.IAssailAccuracyComponentOptions,
     RequireWeaponTypeAbilityComponent.IRequireWeaponTypeComponentOptions
 {
     /// <inheritdoc />
@@ -34,7 +35,8 @@ public class AssailScript : ConfigurableSkillScriptBase,
         new ComponentExecutor(context).WithOptions(this)
             .ExecuteAndCheck<RequireWeaponTypeAbilityComponent>()
             ?.ExecuteAndCheck<DynamicAbilityComponent<Creature>>()
-            ?.Execute<AbilityLevellingAbilityComponent>()
+            ?.Execute<AssailAccuracyAbilityComponent>()
+            .Execute<AbilityLevellingAbilityComponent>()
             .Execute<DamageAbilityComponent>();
     }
 

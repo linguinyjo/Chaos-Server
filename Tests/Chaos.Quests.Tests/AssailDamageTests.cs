@@ -33,7 +33,7 @@ public sealed class AssailDamageTests
     /// <summary>
     ///     The damage of a single swing with a Stilla, which has 160 physical attack
     /// </summary>
-    private static (int Attack, int Damage) Swing(
+    private static (int Attack, int Damage, int Uses) Swing(
         int enchantLevel,
         string skillKey = "assail",
         byte? skillLevel = null,
@@ -69,7 +69,9 @@ public sealed class AssailDamageTests
 
         aisling.TryUseSkill(skill).Should().BeTrue();
 
-        return (aisling.UserStatSheet.EffectivePhysicalAttack, 100_000 - monster.StatSheet.CurrentHp);
+        aisling.Trackers.Counters.TryGetValue(skillKey, out var uses);
+
+        return (aisling.UserStatSheet.EffectivePhysicalAttack, 100_000 - monster.StatSheet.CurrentHp, uses);
     }
 
     [Test]
@@ -148,8 +150,18 @@ public sealed class AssailDamageTests
     {
         //a level 1 has no chance against a level 81 monster
         for (var i = 0; i < 20; i++)
-            Swing(0, skillLevel: 1, playerLevel: 1, monsterKey: "mummy10").Damage.Should().Be(0);
+        {
+            var swing = Swing(0, skillLevel: 1, playerLevel: 1, monsterKey: "mummy10");
+            swing.Damage.Should().Be(0);
+
+            //a miss doesn't count toward levelling the skill
+            swing.Uses.Should().Be(0);
+        }
     }
+
+    [Test]
+    public void AHitShouldCountTowardLevellingTheSkill()
+        => Swing(0, skillLevel: 1).Uses.Should().Be(1);
 
     [Test]
     public void OtherSkillsShouldNotMiss()
