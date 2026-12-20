@@ -110,7 +110,7 @@ public class EnchantItemScript : ConfigurableDialogScriptBase
             var scrollName = ItemFactory.CreateFaux(scroll.Scroll)
                                         .DisplayName;
 
-            Subject.Reply(source, $"You need an {scrollName} for your {item.DisplayName}. Bring me one, and {scroll.Price:N0} gold.", "top");
+            Subject.Reply(source, $"You need a {scrollName} for your {item.DisplayName}. Bring me one, and {scroll.Price:N0} gold.", "top");
 
             return;
         }
@@ -119,7 +119,7 @@ public class EnchantItemScript : ConfigurableDialogScriptBase
         Scroll = scroll;
 
         var risk = level < ItemEnchanter.SAFE_LEVEL
-            ? "It won't fail."
+            ? string.Empty
             : "Be careful, if it fails your item will shatter and be lost forever!";
 
         Subject.InjectTextParameters(

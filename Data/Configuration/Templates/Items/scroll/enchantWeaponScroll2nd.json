@@ -7,7 +7,7 @@
   "sellValue": 500,
   "weight": 1,
   "description": "A magical scroll for enchanting weapons of the second circle. Dar in Mileth can use it",
-  "name": "Enchant Weapon Scroll (C2)",
+  "name": "Circle 2 Weapon Scroll",
   "panelSprite": 3298,
   "levelCircle": 2,
   "scriptKeys": [

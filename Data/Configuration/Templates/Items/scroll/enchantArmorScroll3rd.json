@@ -7,7 +7,7 @@
   "sellValue": 500,
   "weight": 1,
   "description": "A magical scroll for enchanting armor of the third circle. Dar in Mileth can use it",
-  "name": "Enchant Armor Scroll (C3)",
+  "name": "Circle 3 Armor Scroll",
   "panelSprite": 3299,
   "levelCircle": 3,
   "scriptKeys": [

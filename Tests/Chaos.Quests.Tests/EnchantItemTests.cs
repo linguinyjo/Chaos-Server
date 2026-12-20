@@ -97,7 +97,7 @@ public sealed class EnchantItemTests
 
         var (player, dar) = Visit(itemKey, scrollKey);
         Ask(player, dar);
-        player.LastDialog.Should().Contain($"to +1 for {price:N0} gold").And.Contain("won't fail");
+        player.LastDialog.Should().Contain($"to +1 for {price:N0} gold").And.NotContain("fail");
         player.Pick("Enchant it");
 
         player.Aisling.Gold.Should().Be(GOLD - price);
@@ -115,7 +115,7 @@ public sealed class EnchantItemTests
 
             for (var level = 1; level <= 4; level++)
             {
-                player.LastDialog.Should().Contain("won't fail");
+                player.LastDialog.Should().NotContain("fail");
                 player.Pick("Enchant it");
                 First(player)!.Prefix.Should().Be($"+{level}");
 
@@ -220,7 +220,7 @@ public sealed class EnchantItemTests
 
         (player, dar) = Visit("culotte", WEAPON_SCROLL);
         Ask(player, dar);
-        player.LastDialog.Should().Contain("Enchant Armor Scroll (C2)").And.Contain("2,500 gold");
+        player.LastDialog.Should().Contain("Circle 2 Armor Scroll").And.Contain("2,500 gold");
 
         (player, dar) = Visit("culotte", ARMOR_SCROLL, 16);
         Ask(player, dar);
