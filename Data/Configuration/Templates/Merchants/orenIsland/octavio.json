@@ -51,8 +51,11 @@
     "defaultBehaviors"
   ],
   "scriptVars": {
+    "dyeArmor": {
+      "town": "Oren"
+    },
     "showdialog": {
-      "dialogKey": "generic_smith_shop_initial"
+      "dialogKey": "octavio_initial"
     }
   },
   "skillsToTeach": [],

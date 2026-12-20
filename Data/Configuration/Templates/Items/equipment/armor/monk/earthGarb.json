@@ -3,7 +3,14 @@
   "category": "Armor M",
   "color": "Default",
   "isDyable": true,
-  "displaySprite": 230,
+  "displaySprite": 8,
+  "dyes": {
+    "Mileth": { "panelSprite": 384, "displaySprite": 100 },
+    "Rucesion": { "panelSprite": 385, "displaySprite": 101 },
+    "Loures": { "panelSprite": 386, "displaySprite": 102 },
+    "Suomi": { "panelSprite": 383, "displaySprite": 99 },
+    "Oren": { "panelSprite": 1607, "displaySprite": 230 }
+  },
   "equipmentType": "Armor",
   "gender": "Male",
   "maxDurability": 10000,
@@ -19,7 +26,7 @@
   "weight": 8,
   "description": "Class: Male Monk\nLevel: 41\nAc -29",
   "name": "Earth Garb",
-  "panelSprite": 1607,
+  "panelSprite": 103,
   "scriptKeys": [
     "Equipment"
   ],

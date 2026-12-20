@@ -4,7 +4,19 @@ Each cell is **icon / worn sprite** (`panelSprite` / `displaySprite` in the item
 
 The town of each dye comes from the picture names on [da-wizard.com](https://www.da-wizard.com/armor.html) (`_m`, `_r`, `_l`, `_s`, `_o`). Only Oren is named in words on the site; Mileth, Rucesion, Loures and Suomi are read from the letters. The numbers were found by matching those pictures to the icons in the game files, then pairing each icon with its worn sprite by colour and by eye (2026-12-20).
 
-Oren versions are a different design, not a recolour. The site lists them separately, with their own AC.
+Oren versions are a different design, not a recolour. The site lists them separately, with their own AC. Here they are a dye like the others, so the stats stay the same.
+
+**How it works in the game:** each armour's item file lists its dyes under `dyes`, by town. A tailor dyes the armour in the first inventory slot for 10% of its shop price (`pricePercent` in `generic_dye_armor.json`), and takes a dye off for the same price. Dyed items remember their town, so correcting a sprite in the item file also corrects armour that players already have.
+
+| Town | NPC | Map |
+|---|---|---|
+| Mileth | Brody | `milethGoodsShop` |
+| Rucesion | Huberto | `rucesionGoodsShop` |
+| Loures | Lowell | `loures2FloorWeaponStorage` |
+| Suomi | Valdemar | `suomiArmorShop` |
+| Oren | Octavio | `octaviosArmory` |
+
+To let another NPC dye armour, add `"dyeArmor": { "town": "Mileth" }` to the `scriptVars` of the merchant and an option for `generic_dye_armor` to its dialog.
 
 ## Warrior
 
@@ -66,7 +78,7 @@ Oren versions are a different design, not a recolour. The site lists them separa
 
 ## Notes
 
-- **Earth Garb** is set to the Oren version (1607 / 230) on the server, so it needs to become 103 / 8 before the town dyes make sense. Sprite 233 looks the same as 230 but has no punch and kick frames.
+- **Earth Garb** used to have the Oren look (1607 / 230) on the server. It now has the plain look (103 / 8), and the old one is its Oren dye. Sprite 233 looks the same as 230 but has no punch and kick frames.
 - **Kasmanium Armor** (men) has no town dyes on the site, only an Oren version.
 - **Lyrical** and **Quilas** are not on the site. They have four other worn colours each (274-277 and 278-281), but no dyed icons were found next to their own.
 - **Jupe, Cuirass and Cotehardie** have no Oren version on the site.

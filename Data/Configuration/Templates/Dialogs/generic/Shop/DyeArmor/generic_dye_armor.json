@@ -1,0 +1,19 @@
+{
+  "options": [
+    {
+      "dialogKey": "close",
+      "optionText": "No thanks"
+    }
+  ],
+  "scriptKeys": [
+    "dyeArmor"
+  ],
+  "scriptVars": {
+    "dyeArmor": {
+      "pricePercent": 10
+    }
+  },
+  "templateKey": "generic_dye_armor",
+  "text": "That {ItemName} is fine work. I charge {Price} gold to change its color. What shall it be?",
+  "type": "Menu"
+}

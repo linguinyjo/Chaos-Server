@@ -49,6 +49,13 @@ public sealed record ItemSchema : PanelEntitySchema
     public ushort? DisplaySprite { get; set; }
 
     /// <summary>
+    ///     Defaults to null
+    ///     <br />
+    ///     If specified, the town whose dye this item has
+    /// </summary>
+    public string? Dye { get; set; }
+
+    /// <summary>
     ///     The text of the notepad attached to this item
     /// </summary>
     public string? NotepadText { get; set; }

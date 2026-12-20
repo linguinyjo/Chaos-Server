@@ -19,6 +19,12 @@ public sealed record ItemTemplate : PanelEntityTemplateBase
     public required int BuyCost { get; init; }
     public required string Category { get; init; } = string.Empty;
     public required DisplayColor Color { get; init; }
+
+    /// <summary>
+    ///     The sprites of each dye that this item can get from tailors, by the name of their town
+    /// </summary>
+    public IReadOnlyDictionary<string, ItemSprite> Dyes { get; init; } = new Dictionary<string, ItemSprite>();
+
     public required EquipmentType? EquipmentType { get; init; }
     public required Gender? Gender { get; init; }
     public required bool IsDyeable { get; init; }

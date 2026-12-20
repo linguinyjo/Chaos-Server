@@ -27,8 +27,11 @@
     "restockPCt": 100,
     "scriptKeys": ["showdialog", "verbalShop", "defaultBehaviors"],
     "scriptVars": {
+        "dyeArmor": {
+          "town": "Rucesion"
+        },
         "showdialog": {
-            "dialogKey": "shop_tester_initial"
+            "dialogKey": "generic_tailor_shop_initial"
         }
     },
     "skillsToTeach": [],

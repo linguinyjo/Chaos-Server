@@ -68,22 +68,24 @@ How it works (checked in the game files on 2026-12-19): a dyed armour is a diffe
 - 32 of the 35 armours have all four town dyes. Men's Kasmanium Armor, Lyrical and Quilas don't.
 - The colour setting on items (`isDyable`) is something else and isn't needed for this. It is misspelled (the server expects `isDyeable`) and has no effect. Leave it.
 
-To do:
+Done on the `armor-dyes` branch:
 
 - [x] Make the full table: armour, town, icon, worn sprite
-- [x] Decide how it works: pay the NPC in the town to dye the armour in the first inventory slot
-- [ ] Decide whether Oren's versions are sold as separate armours (as on da-wizard.com) or given as a dye
-- [ ] Decide the price, whether armour can be dyed again, and whether a dye can be removed
-- [ ] Change Earth Garb back to its plain look (103 / 8); the server uses the Oren version now
-- [ ] Decide what to do with Kasmanium Armor, Lyrical and Quilas, which have no town dyes
-- [ ] Choose a dye NPC in each town and build the conversation
-- [ ] Show the dye in the item's name, such as "Mileth Culotte"
-- [ ] Attack animations: the dyed rogue armours need the bow frames drawn too, like the undyed ones. Check the punch and kick lists for the dyed monk armours
-- [ ] Check in game that every dye shows correctly, for men and women
-- [ ] Automated tests
+- [x] Tailors dye the armour in the first inventory slot for 10% of its shop price: Brody (Mileth), Huberto (Rucesion), Lowell (Loures), Valdemar (Suomi) and Octavio (Oren)
+- [x] Armour can be dyed again, and a dye can be taken off, for the same price
+- [x] Oren's versions are a dye, so the stats stay the same
+- [x] Show the dye in the item's name, such as "Mileth Culotte"
+- [x] Earth Garb has its plain look back (103 / 8)
+- [x] Automated tests (`ArmorDyeTests`)
+
+To do:
+
+- [ ] Check in game that the dyes show correctly, for men and women
+- [ ] Decide what to do with Kasmanium Armor (only has an Oren dye), Lyrical and Quilas (no dyes)
+- [ ] Draw the bow frames for the dyed rogue armours, like the undyed ones
 
 ## Suggested order
 
 1. **Enchanting:** smallest, most of it exists.
-2. **Dyes:** the sprite table is ready. It can reuse the conversation for the item in the first slot.
+2. **Dyes:** built, needs testing in game.
 3. **Classes:** the biggest. One class at a time, starting with Assassin, once the designs are shared.

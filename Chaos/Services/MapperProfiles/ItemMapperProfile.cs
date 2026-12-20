@@ -65,6 +65,10 @@ public sealed class ItemMapperProfile(ISimpleCache simpleCache, IScriptProvider 
         if (obj.PantsColor.HasValue)
             item.PantsColor = obj.PantsColor.Value;
 
+        //has to be before the sprites, because a dye changes them
+        if (obj.Dye is not null)
+            item.Dye = obj.Dye;
+
         if (obj.PanelSprite.HasValue)
             item.ItemSprite.PanelSprite = obj.PanelSprite.Value;
 
@@ -100,6 +104,9 @@ public sealed class ItemMapperProfile(ISimpleCache simpleCache, IScriptProvider 
                                  .Except(obj.Template.ScriptKeys)
                                  .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
+        //the sprites of a dye come from the template
+        var baseSprite = obj.Dye is null ? obj.Template.ItemSprite : obj.Template.Dyes[obj.Dye];
+
         var ret = new ItemSchema
         {
             AccountBound = obj.AccountBound == obj.Template.AccountBound ? null : obj.AccountBound,
@@ -124,8 +131,9 @@ public sealed class ItemMapperProfile(ISimpleCache simpleCache, IScriptProvider 
             Suffix = obj.Suffix,
             CustomNameOverride = obj.CustomNameOverride,
             Weight = obj.Weight == obj.Template.Weight ? null : obj.Weight,
-            PanelSprite = obj.ItemSprite.PanelSprite == obj.Template.ItemSprite.PanelSprite ? null : obj.ItemSprite.PanelSprite,
-            DisplaySprite = obj.ItemSprite.DisplaySprite == obj.Template.ItemSprite.DisplaySprite ? null : obj.ItemSprite.DisplaySprite,
+            Dye = obj.Dye,
+            PanelSprite = obj.ItemSprite.PanelSprite == baseSprite.PanelSprite ? null : obj.ItemSprite.PanelSprite,
+            DisplaySprite = obj.ItemSprite.DisplaySprite == baseSprite.DisplaySprite ? null : obj.ItemSprite.DisplaySprite,
             NotepadText = obj.NotepadText
         };
 
@@ -193,6 +201,11 @@ public sealed class ItemMapperProfile(ISimpleCache simpleCache, IScriptProvider 
                 StringComparer.OrdinalIgnoreCase),
             Description = obj.Description,
             IsDyeable = obj.IsDyeable,
+            Dyes = obj.Dyes?.ToDictionary(
+                       kvp => kvp.Key,
+                       kvp => new ItemSprite(kvp.Value.PanelSprite, kvp.Value.DisplaySprite),
+                       StringComparer.OrdinalIgnoreCase)
+                   ?? new Dictionary<string, ItemSprite>(),
             IsModifiable = obj.IsModifiable,
             Level = obj.Level,
             AbilityLevel = obj.AbilityLevel,

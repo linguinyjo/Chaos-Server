@@ -34,6 +34,9 @@
     "restockPCt": 100,
     "scriptKeys": ["showdialog", "verbalShop", "defaultBehaviors", "verbalQuest"],
     "scriptVars": {
+        "dyeArmor": {
+          "town": "Suomi"
+        },
         "showdialog": {
             "dialogKey": "valdemar_initial"
         }

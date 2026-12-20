@@ -4,6 +4,13 @@
     "color": "Default",
     "isDyable": true,
     "displaySprite": 6,
+  "dyes": {
+    "Mileth": { "panelSprite": 405, "displaySprite": 73 },
+    "Rucesion": { "panelSprite": 404, "displaySprite": 72 },
+    "Loures": { "panelSprite": 406, "displaySprite": 74 },
+    "Suomi": { "panelSprite": 403, "displaySprite": 71 },
+    "Oren": { "panelSprite": 1625, "displaySprite": 251 }
+  },
     "equipmentType": "Armor",
     "gender": "Male",
     "maxDurability": 5000,
