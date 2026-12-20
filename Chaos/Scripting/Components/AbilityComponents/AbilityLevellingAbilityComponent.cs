@@ -93,16 +93,16 @@ public static class SkillLevellingConfig
     
     private static readonly Dictionary<AbilityLevellingRate, (int baseUses, int incrementPerLevel)> AssailRate = new()
     {
-        // Very Fast: Total Uses: 59,800 → Total Time: 24.92 hours (1.04 days)
-        { AbilityLevellingRate.VeryFast, (800, 4) },
-        // Fast: Total Uses: 91,200 → Total Time: 38 hours (1.58 days)
-        { AbilityLevellingRate.Fast, (1200, 6) },
-        // Medium: Total Uses: 124,600 → Total Time: 51.92 hours (2.16 days)
-        { AbilityLevellingRate.Medium, (1520, 8) },
-        // Slow: Total Uses: 160,100 → Total Time: 66.71 hours (2.78 days)
-        { AbilityLevellingRate.Slow, (1800, 10) },
-        // Very Slow: Total Uses: 197,700 → Total Time: 82.38 hours (3.43 days)
-        { AbilityLevellingRate.VerySlow, (2120, 12) }
+        // Very Fast: 198,000 uses from level 1 to 100, 55 hours at one attack per second
+        { AbilityLevellingRate.VeryFast, (1600, 8) },
+        // Fast: 297,000 uses from level 1 to 100, 82 hours at one attack per second
+        { AbilityLevellingRate.Fast, (2400, 12) },
+        // Medium: 380,160 uses from level 1 to 100, 106 hours at one attack per second
+        { AbilityLevellingRate.Medium, (3040, 16) },
+        // Slow: 455,400 uses from level 1 to 100, 126 hours at one attack per second
+        { AbilityLevellingRate.Slow, (3600, 20) },
+        // Very Slow: 538,560 uses from level 1 to 100, 150 hours at one attack per second
+        { AbilityLevellingRate.VerySlow, (4240, 24) }
     };
     
     private static readonly Dictionary<AbilityLevellingRate, (int baseUses, int incrementPerLevel)>  SpellRate = new()
