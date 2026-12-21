@@ -115,8 +115,9 @@ def main():
     merchants = templates("Merchants")
     monsters = templates("Monsters")
 
-    if OUT.exists():
-        shutil.rmtree(OUT)
+    # start the map data afresh, but keep out/art: MapRenderer's game pictures take minutes to make
+    if (OUT / "maps").exists():
+        shutil.rmtree(OUT / "maps")
 
     (OUT / "maps").mkdir(parents=True)
 

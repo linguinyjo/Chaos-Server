@@ -23,6 +23,7 @@
                 <button id="view-iso" type="button">Game angle</button>
                 <button id="view-links" type="button">Connections</button>
             </div>
+            <label title="The map drawn with the game's own pictures, in the game angle view"><input type="checkbox" data-layer="art" checked> Game graphics</label>
             <label><input type="checkbox" data-layer="npcs" checked> NPCs</label>
             <label><input type="checkbox" data-layer="warps" checked> Warps</label>
             <label><input type="checkbox" data-layer="spawns" checked> Spawns</label>
@@ -35,6 +36,7 @@
         <canvas id="canvas"></canvas>
         <div id="tooltip" hidden></div>
         <div id="coords"></div>
+        <div id="notice" hidden></div>
         <div id="legend">
             <span><i class="swatch floor"></i>Floor</span>
             <span><i class="swatch wall"></i>Wall</span>

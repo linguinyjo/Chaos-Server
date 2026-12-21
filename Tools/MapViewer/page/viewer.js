@@ -24,7 +24,28 @@ const MapViewer = (() => {
     let panY = 0;
     let highlight = null; // a tile to point out, such as where a warp lands
     let hover = null;
-    const layers = { npcs: true, warps: true, spawns: true, triggers: true, lines: false };
+    const layers = { art: true, npcs: true, warps: true, spawns: true, triggers: true, lines: false };
+
+    // the game's own pictures of each map, made by MapRenderer into out/art. Tiles there are 56 × 27 with steps of
+    // 28 across and 14 down, and the picture has 512 pixels of headroom above the top tile for tall walls and trees
+    const ART_STEP = 28;
+    const ART_HEADROOM = 512;
+    const art = new Map(); // templateKey -> Image, or null when there's no picture
+    const notice = document.getElementById("notice");
+
+    function artFor(map) {
+        if (art.has(map.templateKey)) return art.get(map.templateKey);
+
+        const image = new Image();
+        art.set(map.templateKey, image);
+        image.onload = () => draw();
+        image.onerror = () => {
+            art.set(map.templateKey, null);
+            draw();
+        };
+        image.src = `art/${encodeURIComponent(map.templateKey)}.webp`;
+        return image;
+    }
 
     // ---------- loading ----------
 
@@ -384,16 +405,36 @@ const MapViewer = (() => {
         ctx.fillRect(0, 0, rect.width, rect.height);
 
         if (view === "links") {
+            notice.hidden = true;
             drawLinks(rect);
             return;
         }
 
         if (!current) return;
 
-        tiles ??= buildTiles();
-        ctx.imageSmoothingEnabled = false;
-        const ox = view === "iso" ? current.height * BASE * zoom : 0;
-        ctx.drawImage(tiles, panX - ox, panY, tiles.width * zoom, tiles.height * zoom);
+        const picture = view === "iso" && layers.art ? artFor(current) : null;
+        const pictureReady = picture?.complete && picture.naturalWidth > 0;
+
+        if (pictureReady) {
+            const scale = BASE * zoom / ART_STEP;
+            ctx.imageSmoothingEnabled = scale < 1;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(picture, panX - current.height * ART_STEP * scale, panY - ART_HEADROOM * scale,
+                picture.naturalWidth * scale, picture.naturalHeight * scale);
+        } else {
+            tiles ??= buildTiles();
+            ctx.imageSmoothingEnabled = false;
+            const ox = view === "iso" ? current.height * BASE * zoom : 0;
+            ctx.drawImage(tiles, panX - ox, panY, tiles.width * zoom, tiles.height * zoom);
+        }
+
+        if (layers.art && view === "iso" && art.get(current.templateKey) === null) {
+            notice.hidden = false;
+            notice.textContent = "No game picture for this map yet. Run MapRenderer to draw them (see README).";
+        } else if (layers.art && view === "grid") {
+            notice.hidden = false;
+            notice.textContent = "Game graphics show in the Game angle view.";
+        } else notice.hidden = true;
 
         if (layers.lines && BASE * zoom >= 6) {
             ctx.lineWidth = 1;
