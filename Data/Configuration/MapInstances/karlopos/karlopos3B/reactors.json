@@ -53,7 +53,7 @@
     ],
     "scriptVars": {
       "warp": {
-        "destination": "karlopos2B:(26, 1)"
+        "destination": "karlopos2B:(13, 1)"
       }
     },
     "shouldBlockPathfinding": true,
@@ -65,7 +65,7 @@
     ],
     "scriptVars": {
       "warp": {
-        "destination": "karlopos2B:(27, 1)"
+        "destination": "karlopos2B:(14, 1)"
       }
     },
     "shouldBlockPathfinding": true,

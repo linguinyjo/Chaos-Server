@@ -81,7 +81,7 @@
       }
     },
     "shouldBlockPathfinding": true,
-    "source": "(26, 0)"
+    "source": "(13, 0)"
   },
   {
     "scriptKeys": [
@@ -93,6 +93,6 @@
       }
     },
     "shouldBlockPathfinding": true,
-    "source": "(27, 0)"
+    "source": "(14, 0)"
   }
 ]

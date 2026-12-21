@@ -122,7 +122,8 @@ public sealed partial class KarloposTests
     [Test]
     public void EveryWarpShouldBeOnTheFootprints()
     {
-        //2B's map only has footprints toward 2A. Its other warps mirror the footprints on 1B, 2C and 3B leading to it
+        //2B's map only has footprints toward 2A. Its warps to 1B and 2C mirror the footprints leading to it, and its warps to 3B
+        //are by the signpost at (12, 1)
         foreach (var warp in Warps().Where(w => (w.From != "karlopos2B") || (w.To == "karlopos2A")))
             FootprintTiles.Should()
                           .Contain(Area(warp.From).Template.Tiles[warp.Source.X, warp.Source.Y].Background,
@@ -132,7 +133,6 @@ public sealed partial class KarloposTests
     [Test]
     [Arguments("karlopos1B", "karlopos2B")]
     [Arguments("karlopos2C", "karlopos2B")]
-    [Arguments("karlopos3B", "karlopos2B")]
     public void TwoBShouldMirrorTheFootprintsLeadingToIt(string neighbour, string twoB)
     {
         var warps = Warps();
@@ -144,6 +144,13 @@ public sealed partial class KarloposTests
             .Should()
             .BeEquivalentTo(there.Select(p => p.X == 0 || p.X == 49 ? p.Y : p.X));
     }
+
+    [Test]
+    public void TwoBShouldCrossTo3BByTheSignpost()
+        => Warps().Where(w => w.From == "karlopos2B" && w.To == "karlopos3B")
+                  .Select(w => w.Source)
+                  .Should()
+                  .BeEquivalentTo([new Point(13, 0), new Point(14, 0)]);
 
     [Test]
     public void EachCrossingShouldBeTwoTilesWide()
