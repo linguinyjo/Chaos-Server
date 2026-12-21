@@ -13,6 +13,13 @@ public sealed class SpiritOfWolfBuffEffect : EffectBase,
     AnimationAbilityComponent.IAnimationComponentOptions,
     SoundAbilityComponent.ISoundComponentOptions
 {
+    /// <summary>
+    ///     The wolf form. The client times each step by the sprite's walk frames, so this is a copy of the wolf (creature
+    ///     sprite 2, 5 walk frames) with fewer frames: 966 has 4 (about 25% faster), 967 has 3 (about 67% faster). Both
+    ///     are added to hades.dat by the client patch; a client without them shows nothing.
+    /// </summary>
+    public const ushort WolfFormSprite = 966;
+
     /// <inheritdoc />
     protected override TimeSpan Duration { get; set; } = TimeSpan.FromMinutes(10);
 
@@ -60,7 +67,7 @@ public sealed class SpiritOfWolfBuffEffect : EffectBase,
     /// <inheritdoc />
     public override void OnApplied()
     {
-        AislingSubject?.SetSprite(2);
+        AislingSubject?.SetSprite(WolfFormSprite);
     }
 
     /// <inheritdoc />
