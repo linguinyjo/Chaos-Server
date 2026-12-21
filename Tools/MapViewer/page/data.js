@@ -68,11 +68,16 @@ const link = (kind, key, text) => thingOf(kind, key)
     ? `<a href="${href(kind, key)}">${esc(text ?? nameOf(kind, key))}</a>`
     : `<span class="missing" title="No ${kind} with this key">${esc(text ?? key)}</span>`;
 
+//map ids ignore case too: a quest's "PorteForest4R" is the map "porteForest4R"
+const MAP_LOWER = Object.fromEntries(Object.keys(G.maps).map(k => [k.toLowerCase(), k]));
+const mapId = id => G.maps[id] ? id : MAP_LOWER[String(id ?? "").toLowerCase()] ?? id;
+const mapName = id => G.maps[mapId(id)]?.name ?? id;
+
 const mapHref = (id, at) => {
     const point = at ? String(at).match(/(\d+)\s*,\s*(\d+)/) : null;
-    return `index.html#${encodeURIComponent(id)}${point ? `@${point[1]},${point[2]}` : ""}`;
+    return `index.html#${encodeURIComponent(mapId(id))}${point ? `@${point[1]},${point[2]}` : ""}`;
 };
-const mapLink = (id, at) => `<a href="${mapHref(id, at)}">${esc(G.maps[id]?.name ?? id)}</a>${at ? ` <span class="muted">${esc(at)}</span>` : ""}`;
+const mapLink = (id, at) => `<a href="${mapHref(id, at)}">${esc(mapName(id))}</a>${at ? ` <span class="muted">${esc(at)}</span>` : ""}`;
 
 const lvl = n => {
     if (n == null || n === "") return "";
@@ -371,7 +376,9 @@ function rewardsHtml(r = {}) {
         r.gold ? ["Gold", [].concat(r.gold).map(num).join(" + ")] : null,
         ...(r.legendMarks ?? []).map(t => ["Legend mark", esc(plain(t))]),
         ...Object.entries(r.items ?? {}).map(([k, n]) => ["Item", `${link("item", k)}${n > 1 ? ` × ${n}` : ""}`]),
-        r.legendMark ? ["Legend mark", esc(plain(r.legendMark.text))] : null
+        r.legendMark ? ["Legend mark", esc(plain(r.legendMark.text))] : null,
+        (r.takeItems ?? []).length ? ["Takes back", r.takeItems.map(k => link("item", k)).join(", ")] : null,
+        ...[/^(\w+):\((\d+),\s*(\d+)\)$/.exec(r.teleport ?? "")].filter(Boolean).map(m => ["Then taken to", mapLink(m[1], `(${m[2]}, ${m[3]})`)])
     ].filter(Boolean);
     return rows.length ? glance(rows) : `<div class="empty">No rewards yet</div>`;
 }
@@ -472,7 +479,7 @@ const LISTS = {
         { label: "AC", value: m => m.stats.ac ?? 0, html: m => num(m.stats.ac), num: true },
         { label: "P.Atk", value: m => m.stats.physicalAttack ?? 0, html: m => num(m.stats.physicalAttack), num: true },
         { label: "Exp", value: m => m.exp ?? 0, html: m => num(m.exp), num: true },
-        { label: "Spawns on", value: m => m.places.map(p => G.maps[p.map]?.name ?? p.map).join(", "),
+        { label: "Spawns on", value: m => m.places.map(p => mapName(p.map)).join(", "),
           html: m => [...new Set(m.places.map(p => p.map))].map(id => mapLink(id)).join(", ") || `<span class="muted">Not placed</span>` }
     ], Object.values(G.monsters), {
         defaultSort: 1,
@@ -481,7 +488,7 @@ const LISTS = {
     }),
     npcs: () => pageHead({ trail: [["NPCs"]], name: "NPCs" }) + table([
         nameCol("npc"),
-        { label: "Where", value: n => n.places.map(p => G.maps[p.map]?.name ?? p.map).join(", "),
+        { label: "Where", value: n => n.places.map(p => mapName(p.map)).join(", "),
           html: n => n.places.map(p => mapLink(p.map, p.at)).join("<br>") || `<span class="muted">Not placed</span>` },
         { label: "Sells", value: n => n.sells.length, html: n => n.sells.length || "", num: true },
         { label: "Buys", value: n => n.buys.length, html: n => n.buys.length || "", num: true },
@@ -708,7 +715,7 @@ const INDEX = [
     ...Object.values(G.spells).map(a => ({ group: "Spells", name: a.name, key: a.key, to: href("spell", a.key), meta: [a.class && title(a.class), a.level && `level ${a.level}`].filter(Boolean).join(" · ") })),
     ...Object.values(G.items).map(i => ({ group: "Items", name: i.name, key: i.key, to: href("item", i.key), meta: [words(i.slot || i.category), i.level && `level ${i.level}`].filter(Boolean).join(" · ") })),
     ...Object.values(G.monsters).map(m => ({ group: "Monsters", name: m.name, key: m.key, to: href("monster", m.key), meta: `level ${m.level}` })),
-    ...Object.values(G.npcs).map(n => ({ group: "NPCs", name: n.name, key: n.key, to: href("npc", n.key), meta: G.maps[n.places[0]?.map]?.name ?? "" })),
+    ...Object.values(G.npcs).map(n => ({ group: "NPCs", name: n.name, key: n.key, to: href("npc", n.key), meta: n.places[0] ? mapName(n.places[0].map) : "" })),
     ...QUESTS.map(q => ({ group: "Quests", name: q.title, key: q.templateKey, to: href("quest", q.templateKey), meta: `Level ${levelRange(q)}` })),
     ...Object.values(G.maps).map(m => ({ group: "Maps", name: m.name, key: m.id, to: mapHref(m.id), meta: "Map" }))
 ];

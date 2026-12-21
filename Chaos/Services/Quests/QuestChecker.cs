@@ -228,6 +228,9 @@ public sealed class QuestChecker
             foreach (var spell in rewards.Spells)
                 CheckTemplate<SpellTemplate>(where, "spell", spell);
 
+            foreach (var item in rewards.TakeItems)
+                CheckTemplate<ItemTemplate>(where, "item to take", item);
+
             if (rewards.Teleport is { } teleport)
                 CheckPoints(where, teleport.Map, [new Point(teleport.X, teleport.Y)]);
         }

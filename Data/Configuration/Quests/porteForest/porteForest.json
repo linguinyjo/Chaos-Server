@@ -1,0 +1,150 @@
+{
+  "templateKey": "porteForest",
+  "title": "Porte Forest",
+  "requires": {
+    "minLevel": 21,
+    "maxLevel": 40
+  },
+  "start": {
+    "npc": "goran",
+    "pages": [
+      "Hmm... You want to hear about Porte Forest? That's not a place for camping or picnic. Porte Forest has a scent of evil to it, it does. As long as I can remember that place has been as inviting as a rodent's nest.\nNone of us here have any business with Porte Forest. I don't know why they built a bridge back to that cursed place",
+      "As stories tell us, it wasn't always such a dangerous place. They say folks used to live out there with their families, coming into town quite regularly to trade and gossip. I suppose you'll be wanting to hear how that all changed, eh?",
+      "My old Grandpa once sat me down and told me all about Porte Forest. It's an old, sad story...",
+      "A man used to live out in the forest with his wife and daughter. This man loved the forest. He built his house out of fallen trees, wouldn't cut any down by himself. He walked every inch of the place. He even had a genuine map-maker come as his help to map it! I don't know what the man's name was. Pap never told me. I suppose all their names are lost to time.\nStory goes, one day this man wandered into a hidden glade, deep in the woods to find a beautiful stone lying on a bed of golden leaves.\nHe was amazed that such a wonderous stone would be seated in the middle of the forest. Not realising the significance of the altar that he found, he took the stone back to his house and tied it with a strip of leather, as a necklace for his daughter's birthday.",
+      "That was when things begun to change in the forest. The animals stopped coming out to peek at the village. The birds stopped their cheerful songs. The bright clearing became dark and gloomy. From that day on, the forest was a dark and haunted place. Fewer and fewer aislings would venture in further than the eaves to collect firewood. Only the few folk who lived in the forest would brave the trails, and even then, never at night. The forest bore the taint of anger, of evil.",
+      "On the daughter's birthday, she received her gift with such joy that not even the gloom of the forest could dampen the day. The man, his wife and his daughter celebrated her coming of age long into the night. But the next day, the man woke to find his daughter missing. She was no where to be found. He called out for her to come in. But she did not... The man waited all day, and all night for her to return. But she never did...",
+      "Late in the night, the man's wife pleaded with him to go out in search of her, to find her and bring her back home. So the man left the safety of his home to wander through Porte Forest, calling for his daughter.",
+      "Neither the man, nor his daughter ever returned home."
+    ],
+    "choices": [
+      {
+        "text": "What happened to his wife?",
+        "outcome": "Continue",
+        "pages": [
+          "No one really knows... Some say the wife was so distraught that she took her own life. Others say she followed her husband to her death. Some optimists say she simply left Suomi, to start a new life.",
+          "What happened next? Why, that's all there is! It's just a story that my pappy used to tell me to keep me inside during night time. You can try asking some of the people around town about Porte Forest, but don't be surprised if they ignore you. It's still a painful topic for most of us living out here."
+        ]
+      },
+      {
+        "text": "What happened next?",
+        "outcome": "Continue",
+        "pages": [
+          "What happened next? Why, that's all there is! It's just a story that my pappy used to tell me to keep me inside during night time. You can try asking some of the people around town about Porte Forest, but don't be surprised if they ignore you. It's still a painful topic for most of us living out here."
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "askTorbjorn",
+      "type": "Say",
+      "npc": "torbjorn",
+      "phrases": [
+        "porte forest"
+      ],
+      "pages": [
+        "Well, well... I've not heard those two words spoken out loud in quite some time aisling.",
+        "If it's information you're wanting... well, let's just say I know a thing or two about that damned forest and the family who used to live out there. I was there when it all happened. I even ventured out into the forest and made it back in one piece!",
+        "I tell you what, bring me {=s3 Trent Roots {=a and I'll tell you what I know. Those things have become near impossible to find ever since the forest turned dark..."
+      ],
+      "reminders": [
+        {
+          "npc": "goran",
+          "text": "What happened next? Why, that's all there is! It's just a story that my pappy used to tell me to keep me inside during night time. You can try asking some of the people around town about Porte Forest, but don't be surprised if they ignore you. It's still a painful topic for most of us living out here."
+        }
+      ]
+    },
+    {
+      "key": "bringRoots",
+      "type": "Bring",
+      "npc": "torbjorn",
+      "items": [
+        {
+          "item": "trentRoot",
+          "count": 3
+        }
+      ],
+      "pages": [
+        "Wow, you actually found the trent roots! Well a deal's a deal, I suppose.",
+        "Goran doesn't believe me when I tell him that the forest is alive. It lives and breathes, just as we do. It grows in thought and spirit. It feels the things that happen to it.",
+        "Bertil calls me a fool for believing this, but... I know its true. I have seen the Turuc Pendant, the Heart of the Forest. It is within this small stone that the forest has willingly imbued its spirit.",
+        "There is something that causes the forest it's grief. Perhaps it is because the pendant is missing from its altar. Or perhaps it is something else... I tried to learn more, but the forest thought I was an intruder and nearly killed me.",
+        "You must search the forest to find the {=sTuruc Pendant{=a. Only then will you be let into the summit point, where the heart of the trouble lies."
+      ],
+      "reminders": [
+        {
+          "npc": "torbjorn",
+          "text": "Still no trent roots, eh? Well if you do manage to find them come back to me and I'll tell you everything I know about Porte Forest."
+        }
+      ]
+    },
+    {
+      "key": "findPendant",
+      "type": "Visit",
+      "map": "porteForest4R",
+      "tiles": [
+        "(11, 37)"
+      ],
+      "pages": [
+        "You notice something shimmering in the corner of your eye. As you approach, you discover an ancient pendant in amongst the flowers. The Turuc Pendant gleams with a faint blue light, its metallic surface etched with intricate spiraling patterns."
+      ],
+      "rewards": {
+        "items": {
+          "turucPendant": 1
+        }
+      }
+    },
+    {
+      "key": "killMantis",
+      "type": "Kill",
+      "monsters": [
+        {
+          "name": "Giant Mantis",
+          "anyOf": [
+            "giantMantis"
+          ]
+        }
+      ],
+      "rewards": {
+        "teleport": "giantMantisUnderGround:(6, 11)"
+      }
+    },
+    {
+      "key": "meetRennie",
+      "type": "Talk",
+      "npc": "rennie",
+      "pages": [
+        "Please, you must help the forest. My father is what is making the forest so sick, but he doesn't know it.",
+        "The spirit of the forest is bonded to him more than anyone. His pain is the forest's pain.",
+        "Give him this ring. He will know then that he may be free."
+      ]
+    }
+  ],
+  "rewards": {
+    "items": {
+      "tristarRing": 1
+    },
+    "takeItems": [
+      "turucPendant"
+    ],
+    "legendMark": {
+      "key": "porteForest",
+      "text": "Saved the daughter of Porte Forest",
+      "icon": "Victory",
+      "color": "White"
+    },
+    "teleport": "porteForestShop:(16, 16)"
+  },
+  "importProgress": {
+    "enum": "PorteForestQuestStatus",
+    "stages": {
+      "Started": "askTorbjorn",
+      "SpokenToTorbjorn": "bringRoots",
+      "DeliveredTheRoots": "findPendant",
+      "FoundThePendant": "killMantis",
+      "KilledTheMantis": "meetRennie",
+      "Completed": "completed"
+    }
+  }
+}

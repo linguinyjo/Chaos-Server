@@ -474,6 +474,12 @@ public sealed record QuestRewardsSchema
     public List<string> Spells { get; set; } = [];
 
     /// <summary>
+    ///     Item template keys to take away, such as a quest item that is no longer needed. Every one the player carries is
+    ///     taken, and having none doesn't stop the reward
+    /// </summary>
+    public List<string> TakeItems { get; set; } = [];
+
+    /// <summary>
     ///     Where to send the player
     /// </summary>
     public Location? Teleport { get; set; }

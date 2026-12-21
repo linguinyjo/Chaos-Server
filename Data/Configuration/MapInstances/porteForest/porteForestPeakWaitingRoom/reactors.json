@@ -10,8 +10,15 @@
     "source": "(4, 9)"
   },
   {
-    "scriptKeys": ["porteForestBossRoomWarp"],
-    "scriptVars": {},
+    "scriptKeys": ["questWarp"],
+    "scriptVars": {
+      "questWarp": {
+        "destination": "porteForestPeak:(9, 18)",
+        "quest": "porteForest",
+        "step": "killMantis",
+        "blockedText": "An unknown force blocks you from entering."
+      }
+    },
     "shouldBlockPathfinding": false,
     "source": "(4, 0)"
   }

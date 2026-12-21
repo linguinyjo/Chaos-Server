@@ -32,7 +32,7 @@
     "name": "Valdemar",
     "restockIntervalHrs": 1,
     "restockPCt": 100,
-    "scriptKeys": ["showdialog", "verbalShop", "defaultBehaviors", "verbalQuest"],
+    "scriptKeys": ["showdialog", "verbalShop", "defaultBehaviors"],
     "scriptVars": {
         "dyeArmor": {
           "town": "Suomi"

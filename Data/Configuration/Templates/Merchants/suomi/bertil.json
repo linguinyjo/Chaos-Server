@@ -4,7 +4,7 @@
     "name": "Bertil",
     "restockIntervalHours": 6,
     "restockPercent": 100,
-    "scriptKeys": ["showdialog", "defaultBehaviors", "verbalQuest"],
+    "scriptKeys": ["showdialog", "defaultBehaviors", "silverFurTarp"],
     "scriptVars": {
         "showdialog": {
             "dialogKey": "bertil_initial"

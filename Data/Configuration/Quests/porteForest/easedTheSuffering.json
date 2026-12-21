@@ -1,0 +1,63 @@
+{
+  "templateKey": "easedTheSuffering",
+  "title": "Ease the Suffering",
+  "requires": {
+    "completedQuests": [
+      "porteForest"
+    ]
+  },
+  "start": {
+    "npc": "lureca",
+    "pages": [
+      "Rennie is... she is well? Yes... you have told me this already. But how do I know she is safe?"
+    ],
+    "choices": [
+      {
+        "text": "She gave me this ring to give to you",
+        "outcome": "Continue"
+      },
+      {
+        "text": "Ummm... you'll have to take my word for it. Goodbye!",
+        "outcome": "Stop"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "giveRing",
+      "type": "Bring",
+      "npc": "lureca",
+      "items": [
+        {
+          "item": "tristarRing",
+          "count": 1
+        }
+      ],
+      "pages": [
+        "This ring... it belongs to Rennie, my Rennie. She has given it to you, and you have brought it to me... she has forgiven me. Thank you.",
+        "I feel better now... but you must leave this place. It is not a place for your kind. I fear it never will be. Goodbye."
+      ],
+      "reminders": [
+        {
+          "npc": "lureca",
+          "text": "I don't see the ring you're talking about. Have I not already experienced enough cruelty? Please leave me alone..."
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "experience": 200000,
+    "legendMark": {
+      "key": "easedTheSuffering",
+      "text": "Eased the suffering of Porte Forest",
+      "icon": "Victory",
+      "color": "Blue"
+    }
+  },
+  "importProgress": {
+    "enum": "EasedSufferingQuestStatus",
+    "stages": {
+      "Completed": "completed"
+    }
+  }
+}

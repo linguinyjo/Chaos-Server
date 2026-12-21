@@ -321,6 +321,15 @@ public sealed class QuestService(
         if (rewards is null)
             return;
 
+        //taken first, so a reward can replace a quest item with another of the same kind
+        foreach (var itemKey in rewards.TakeItems)
+        {
+            var count = player.Inventory.CountOfByTemplateKey(itemKey);
+
+            if (count > 0)
+                player.Inventory.RemoveQuantityByTemplateKey(itemKey, count);
+        }
+
         foreach ((var itemKey, var count) in rewards.Items)
         {
             var item = ItemFactory.Create(itemKey);
