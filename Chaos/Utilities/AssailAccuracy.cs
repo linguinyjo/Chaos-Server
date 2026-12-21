@@ -4,7 +4,8 @@ namespace Chaos.Utilities;
 ///     Works out how likely a player's basic attack (assail) is to hit
 /// </summary>
 /// <remarks>
-///     Accuracy is the player's level + Dex + Hit. The monster's level decides how much accuracy is needed: each level
+///     Accuracy is the player's level + Dex + 2 × Hit, where the level counts only up to the monster's level: being below
+///     a monster costs 1% per level, but out-levelling it adds nothing. The monster's level decides how much accuracy is needed: each level
 ///     from 1 to 41 counts 1.5, each level from 42 to 71 counts 1.75, and each level above 71 counts 2 (a placeholder until
 ///     the game above 71 is designed). Meeting the need gives 90% to hit, and every point above or below it is worth 1%.
 ///     There is no floor, so a badly under-prepared player can miss every swing.
@@ -41,13 +42,19 @@ public static class AssailAccuracy
     }
 
     /// <summary>
-    ///     The player's accuracy: level + Dex + Hit
+    ///     How much one point of Hit counts, in points of Dex
     /// </summary>
-    public static int Accuracy(int level, int dex, int hit) => level + dex + hit;
+    public const int HIT_WORTH_IN_DEX = 2;
+
+    /// <summary>
+    ///     The player's accuracy against a monster: level (up to the monster's level) + Dex + 2 × Hit
+    /// </summary>
+    public static int Accuracy(int level, int dex, int hit, int monsterLevel)
+        => Math.Min(level, monsterLevel) + dex + hit * HIT_WORTH_IN_DEX;
 
     /// <summary>
     ///     The chance to hit, from 0 to 100
     /// </summary>
     public static decimal HitChance(int level, int dex, int hit, int monsterLevel)
-        => Math.Clamp(BASE_CHANCE + Accuracy(level, dex, hit) - AccuracyNeeded(monsterLevel), 0m, 100m);
+        => Math.Clamp(BASE_CHANCE + Accuracy(level, dex, hit, monsterLevel) - AccuracyNeeded(monsterLevel), 0m, 100m);
 }
