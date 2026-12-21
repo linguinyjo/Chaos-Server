@@ -14,7 +14,7 @@
     "prerequisiteSpells": []
   },
   "spellType": "Targeted",
-  "class": "Peasant",
+  "class": "Druid",
   "description": "Turns the target into a wolf for 10 minutes. A wolf moves about 25% faster.\n\nGold required: 100000\nItems required: ",
   "level": 41,
   "name": "spirit of wolf",
