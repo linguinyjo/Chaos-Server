@@ -1,0 +1,74 @@
+[
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "cthonicRemains12:(84, 6)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(84, 5)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "cthonicRemains12:(12, 9)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(12, 4)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "cthonicRemains12:(65, 68)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(65, 67)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "cthonicRemains14:(60, 6)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(60, 5)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "cthonicRemains14:(40, 37)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(40, 38)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "cthonicRemains14:(9, 50)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(11, 74)"
+  }
+]

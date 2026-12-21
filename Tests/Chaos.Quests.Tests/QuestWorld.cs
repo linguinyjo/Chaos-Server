@@ -90,7 +90,7 @@ public sealed class QuestWorld : IDisposable
 #endif
     }
 
-    private static string RepositoryRoot { get; } = FindRepositoryRoot();
+    public static string RepositoryRoot { get; } = FindRepositoryRoot();
 
     //forming a group is logged, and collections can't be logged without this
     static QuestWorld()
