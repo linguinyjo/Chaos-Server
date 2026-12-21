@@ -229,9 +229,22 @@ const MapViewer = (() => {
 
         section("NPCs", map.npcs.map(n => row(n.name, `(${n.x}, ${n.y})`, goTo(n.x, n.y))), "None");
 
-        section("Warps out", map.warps.map(w => {
-            const name = byId.get(w.to)?.name ?? `${w.to} (missing)`;
-            return row(`→ ${name}`, `(${w.x}, ${w.y})`, () => openMap(w.to, { x: w.tx, y: w.ty }));
+        //warps side by side to the same place, such as a whole map edge, are one crossing
+        const crossings = [];
+
+        for (const w of map.warps) {
+            const last = crossings.find(c => c.to === w.to && c.tiles.some(t => Math.abs(t.x - w.x) + Math.abs(t.y - w.y) === 1));
+            if (last) last.tiles.push(w);
+            else crossings.push({ to: w.to, tiles: [w] });
+        }
+
+        section("Warps out", crossings.map(c => {
+            const name = byId.get(c.to)?.name ?? `${c.to} (missing)`;
+            const first = c.tiles[0], end = c.tiles[c.tiles.length - 1];
+            const where = c.tiles.length === 1 ? `(${first.x}, ${first.y})` : `(${first.x}, ${first.y}) to (${end.x}, ${end.y})`;
+            const middle = c.tiles[Math.floor(c.tiles.length / 2)];
+            return row(`→ ${name}${c.tiles.length > 1 ? ` (${c.tiles.length} tiles)` : ""}`, where,
+                () => openMap(c.to, { x: middle.tx, y: middle.ty }));
         }), "None");
 
         const into = (byId.get(map.id)?.from ?? []).map(fromId => {
