@@ -9,7 +9,7 @@
         ],
         "requiredGold": 50000,
         "requiredStats": {
-            "con": 20,
+            "con": 18,
             "dex": 12,
             "int": 3,
             "str": 48,
