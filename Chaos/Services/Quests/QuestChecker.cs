@@ -437,6 +437,18 @@ public sealed class QuestChecker
             CheckConversation("the start", quest.Start.Pages, quest.Start.Choices);
             CheckRewards("the quest", quest.Rewards);
 
+            foreach (var note in quest.Notes)
+            {
+                if (string.IsNullOrWhiteSpace(note.Text))
+                    Error("a note has no text");
+
+                if (note.Npc is not null)
+                    CheckTemplate<MerchantTemplate>("a note", "npc", note.Npc);
+
+                foreach (var item in note.Items)
+                    CheckTemplate<ItemTemplate>("a note", "item", item);
+            }
+
             foreach (var step in quest.Steps)
                 CheckStep(step);
 

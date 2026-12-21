@@ -516,6 +516,8 @@ const DETAILS = {
             card("How it starts", `<div class="step-head"><span class="step-what">${q.start?.npc ? `Talk to ${link("npc", q.start.npc)}${placesOf(q.start.npc) ? `<span class="muted">, in</span> ${placesOf(q.start.npc)}` : ""}` : "No starting NPC"}</span>${q.start?.gold ? `<span class="badge warn">Costs ${num(q.start.gold)} gold</span>` : ""}</div>` +
                 (q.start?.pages?.length || q.start?.choices?.length ? `<details style="margin-top:12px"><summary>Dialogue</summary>${pagesHtml(q.start.pages)}${choiceList(q.start.choices)}</details>` : "")) +
             `<h2 class="section">Steps <span class="count">${(q.steps ?? []).length}</span></h2><ol class="steps">${(q.steps ?? []).map(stepCard).join("")}</ol>` +
+            ((q.notes ?? []).length ? card("Good to know", q.notes.map(n => `<div class="note">${esc(plain(n.text))}${
+                n.npc || (n.items ?? []).length ? `<div class="step-extra">${[n.npc ? link("npc", n.npc) : "", ...(n.items ?? []).map(k => link("item", k))].filter(Boolean).join(" · ")}</div>` : ""}</div>`).join("")) : "") +
             (q.failure ? card("If you fail", glance([
                 ["Try again after", q.failure.cooldownMinutes ? `${num(q.failure.cooldownMinutes / 60)} hours` : ""]
             ]) + (q.failure.text ? `<details style="margin-top:12px"><summary>What they say</summary>${pagesHtml([q.failure.text, q.failure.waitText, q.failure.stepWaitText].filter(Boolean))}</details>` : "")) : "") +

@@ -136,6 +136,22 @@
     },
     "teleport": "porteForestShop:(16, 16)"
   },
+  "notes": [
+    {
+      "npc": "bertil",
+      "items": [
+        "silverFurTarp",
+        "silverFur"
+      ],
+      "text": "Once Torbjorn has told you of the Turuc Pendant, and until the mantis is dead, say \"tarp\" near Bertil in Suomi and she will make you a Silver Fur Tarp for 10,000 gold and 2 Silver Fur, which the silver kobolds of Porte Forest drop. Wearing it stops the Giant Mantis's Dubh Bas curse, which drops you to 1 health. She makes one per player."
+    },
+    {
+      "items": [
+        "flyingAntWing"
+      ],
+      "text": "The path through Porte Forest is full of traps that kill whoever steps on them. Each Flying Ant Wing in your bag saves you from one, and is used up. Giant ants in the forest drop them."
+    }
+  ],
   "importProgress": {
     "enum": "PorteForestQuestStatus",
     "stages": {

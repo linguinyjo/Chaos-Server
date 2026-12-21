@@ -27,6 +27,12 @@ public sealed record QuestSchema
     public QuestProgressImportSchema? ImportProgress { get; set; }
 
     /// <summary>
+    ///     Things worth knowing that aren't steps, such as an item that helps or an npc who can make one, for people reading
+    ///     the quest such as on the game data site. The game doesn't show them
+    /// </summary>
+    public List<QuestNoteSchema> Notes { get; set; } = [];
+
+    /// <summary>
     ///     Defaults to null, meaning the quest can only be completed once
     ///     <br />
     ///     If specified, the quest can be started again this many minutes after it was completed
@@ -330,6 +336,29 @@ public sealed record QuestReminderSchema
 
     /// <summary>
     ///     What the npc says
+    /// </summary>
+    [JsonRequired]
+    public string Text { get; set; } = null!;
+}
+
+/// <summary>
+///     Something worth knowing about a quest that isn't one of its steps
+/// </summary>
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record QuestNoteSchema
+{
+    /// <summary>
+    ///     The template keys of items the note is about
+    /// </summary>
+    public List<string> Items { get; set; } = [];
+
+    /// <summary>
+    ///     The template key of a merchant the note is about
+    /// </summary>
+    public string? Npc { get; set; }
+
+    /// <summary>
+    ///     The note
     /// </summary>
     [JsonRequired]
     public string Text { get; set; } = null!;

@@ -421,3 +421,6 @@ q { color: var(--text-2); font-style: italic; }
 .steps.compact .step { grid-template-columns: 26px minmax(0, 1fr); }
 .steps.compact::before { left: 12px; }
 .steps.compact .step-body.card { padding: 9px 14px; }
+
+/* quest notes: things worth knowing that aren't steps */
+.note + .note { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
