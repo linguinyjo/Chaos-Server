@@ -212,8 +212,9 @@ def main():
     for path in sorted((CONFIG / "LootTables").rglob("*.json")):
         data = load_json(path)
 
-        if isinstance(data, dict) and "key" in data:
-            loot[data["key"].lower()] = data
+        # the server finds a loot table by its file name, not by the "key" written inside it
+        if isinstance(data, dict):
+            loot[path.stem.lower()] = data
 
     # where things are: every map instance's NPCs and spawns
     maps = {}
