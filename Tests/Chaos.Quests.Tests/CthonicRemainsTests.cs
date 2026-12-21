@@ -94,17 +94,26 @@ public sealed partial class CthonicRemainsTests
     }
 
     [Test]
-    [Arguments(10)]
-    [Arguments(11)]
-    [Arguments(12)]
-    [Arguments(13)]
-    [Arguments(14)]
-    public void EveryStairsDownShouldHaveAWayBackUp(int floor)
+    public void EveryCthonicWarpShouldBeSomewhereYouCanStand()
+    {
+        //some walls have a stairs picture on them as part of the stairs next to them, but you can't walk onto them
+        foreach (var warp in Warps())
+            Floor(warp.Floor).Template.IsWall(warp.Source).Should().BeFalse($"floor {warp.Floor} has a warp on a wall at {warp.Source}");
+    }
+
+    [Test]
+    //floor 11 has a third stairs down at (28, 76), but floor 12 has only two stairs up, so it isn't joined to anything yet
+    [Arguments(10, 3)]
+    [Arguments(11, 2)]
+    [Arguments(12, 3)]
+    [Arguments(13, 3)]
+    [Arguments(14, 3)]
+    public void EveryStairsDownShouldHaveAWayBackUp(int floor, int stairs)
     {
         var warps = Warps();
         var down = warps.Where(w => w.Floor == floor && w.Destination == $"cthonicRemains{floor + 1}").ToList();
 
-        down.Should().HaveCount(3);
+        down.Should().HaveCount(stairs);
 
         foreach (var warp in down)
         {
