@@ -25,15 +25,18 @@ public sealed partial class KarloposTests
         "karlopos3C", "karlopos4A", "karlopos4B", "karlopos4C"
     ];
 
-    //every pair of neighbouring areas on the island's map
+    //neighbouring areas joined by a trail of footprints on both sides. The island's map also joins 2B to 1B, 2C and 3B,
+    //but 2B's map file only has footprints toward 2A, so those three aren't joined yet
     private static readonly (string A, string B)[] Neighbours =
     [
-        ("karlopos1A", "karlopos1B"), ("karlopos1B", "karloposIsland"), ("karlopos2A", "karlopos2B"), ("karlopos2B", "karlopos2C"),
-        ("karlopos3A", "karlopos3B"), ("karlopos3B", "karlopos3C"), ("karlopos4A", "karlopos4B"), ("karlopos4B", "karlopos4C"),
-        ("karlopos1A", "karlopos2A"), ("karlopos2A", "karlopos3A"), ("karlopos3A", "karlopos4A"), ("karlopos1B", "karlopos2B"),
-        ("karlopos2B", "karlopos3B"), ("karlopos3B", "karlopos4B"), ("karloposIsland", "karlopos2C"), ("karlopos2C", "karlopos3C"),
-        ("karlopos3C", "karlopos4C")
+        ("karlopos1A", "karlopos1B"), ("karlopos1B", "karloposIsland"), ("karlopos2A", "karlopos2B"), ("karlopos3A", "karlopos3B"),
+        ("karlopos3B", "karlopos3C"), ("karlopos4A", "karlopos4B"), ("karlopos4B", "karlopos4C"), ("karlopos1A", "karlopos2A"),
+        ("karlopos2A", "karlopos3A"), ("karlopos3A", "karlopos4A"), ("karlopos3B", "karlopos4B"), ("karloposIsland", "karlopos2C"),
+        ("karlopos2C", "karlopos3C"), ("karlopos3C", "karlopos4C")
     ];
+
+    //the footprints where each trail meets a map edge; warps go on the middle two
+    private static readonly int[] FootprintTiles = [10989, 10993, 11020, 11024, 11001, 11000, 11047, 11046];
 
     [Before(Class)]
     public static void CreateWorld()
@@ -114,6 +117,22 @@ public sealed partial class KarloposTests
             (Neighbours.Contains((warp.From, warp.To)) || Neighbours.Contains((warp.To, warp.From)))
                 .Should()
                 .BeTrue($"{warp.From} and {warp.To} aren't neighbours");
+    }
+
+    [Test]
+    public void EveryWarpShouldBeOnTheFootprints()
+    {
+        foreach (var warp in Warps())
+            FootprintTiles.Should()
+                          .Contain(Area(warp.From).Template.Tiles[warp.Source.X, warp.Source.Y].Background,
+                              $"{warp.From} {warp.Source} isn't on a footprint trail");
+    }
+
+    [Test]
+    public void EachCrossingShouldBeTwoTilesWide()
+    {
+        foreach (var group in Warps().GroupBy(w => (w.From, w.To)))
+            group.Should().HaveCount(2, $"{group.Key.From} to {group.Key.To}");
     }
 
     [Test]
