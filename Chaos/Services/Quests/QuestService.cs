@@ -200,6 +200,13 @@ public sealed class QuestService(
         if (!CanStart(player, quest) || IsCoolingDown(player, quest))
             return false;
 
+        if ((quest.Data.Start.Gold > 0) && !player.TryTakeGold(quest.Data.Start.Gold))
+        {
+            player.SendOrangeBarMessage($"You need {quest.Data.Start.Gold} gold");
+
+            return false;
+        }
+
         SetStage(player, quest, quest.Data.Steps[0].Key);
 
         if (quest.Data.Start.Message is not null)
@@ -340,14 +347,20 @@ public sealed class QuestService(
         }
 
         if (rewards.LegendMark is { } mark)
-            player.Legend.AddUnique(
-                new LegendMark(
-                    mark.Text,
-                    mark.Key,
-                    mark.Icon,
-                    mark.Color,
-                    1,
-                    GameTime.Now));
+        {
+            var legendMark = new LegendMark(
+                mark.Text,
+                mark.Key,
+                mark.Icon,
+                mark.Color,
+                1,
+                GameTime.Now);
+
+            if (mark.Accumulate)
+                player.Legend.AddOrAccumulate(legendMark);
+            else
+                player.Legend.AddUnique(legendMark);
+        }
 
         if (rewards.Experience > 0)
             player.GiveExperience(rewards.Experience);

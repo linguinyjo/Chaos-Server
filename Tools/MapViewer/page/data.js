@@ -302,6 +302,25 @@ function stepSummary(step) {
     }
 }
 
+//what one step gives, as a sentence: "You get 600 experience, 300 gold, then are taken to Abel Port (15, 53)"
+function stepRewardText(r) {
+    if (!r) return "";
+    const parts = [
+        r.experience ? `${num(r.experience)} experience` : "",
+        r.gold ? `${num(r.gold)} gold` : "",
+        ...Object.entries(r.items ?? {}).map(([k, n]) => `${n > 1 ? `${num(n)} × ` : ""}${link("item", k)}`),
+        ...(r.skills ?? []).map(k => link("skill", k)),
+        ...(r.spells ?? []).map(k => link("spell", k)),
+        r.legendMark ? `the legend mark “${esc(plain(r.legendMark.text))}”` : ""
+    ].filter(Boolean);
+    const place = /^(\w+):\((\d+),\s*(\d+)\)$/.exec(r.teleport ?? "");
+    const moved = place ? `taken to ${mapLink(place[1], `(${place[2]}, ${place[3]})`)}` : "";
+    if (!parts.length) return moved ? `You are ${moved}` : "";
+    return `You get ${parts.join(", ")}${moved ? `, then are ${moved}` : ""}`;
+}
+
+const minutesText = m => m >= 60 ? `${num(m / 60)} hours` : `${num(m)} minutes`;
+
 function stepCard(step, i) {
     const type = STEP_TYPES[step.type] ?? { label: step.type, tone: "var(--other)" };
     const facts = [
@@ -318,6 +337,7 @@ function stepCard(step, i) {
             <div class="step-head"><span class="badge class" style="--c:${type.tone}">${type.label}</span><span class="step-what">${stepSummary(step)}</span>${facts}</div>
             ${kills.map(m => `<div class="step-extra"><span class="muted">${esc(m.name)} can be any of</span> ${monsterNames(m.anyOf)}</div>`).join("")}
             ${drops.map(x => `<div class="step-extra"><span class="muted">${esc(nameOf("item", x.item) ?? x.item)} drops from</span> ${monsterNames(x.droppedBy)}</div>`).join("")}
+            ${stepRewardText(step.rewards) ? `<div class="step-extra"><span class="muted">${stepRewardText(step.rewards)}</span></div>` : ""}
             ${step.message ? `<div class="step-extra"><span class="muted">When done:</span> ${esc(plain(step.message))}</div>` : ""}
             ${(step.reminders ?? []).map(r => `<div class="step-extra"><span class="muted">If you ask ${link("npc", r.npc)} meanwhile:</span> <q>${esc(plain(r.text))}</q></div>`).join("")}
             ${dialogue ? `<details><summary>Dialogue</summary>${pagesHtml(step.pages)}${choices}</details>` : ""}
@@ -485,7 +505,7 @@ const DETAILS = {
                 badges: [`<span class="badge">Level ${esc(levelRange(q))}</span>`, ...(req.classes ?? []).map(c => classBadge(c.toLowerCase())), `<span class="badge key">${esc(key)}</span>`]
             }) +
             `<div class="layout"><div>` +
-            card("How it starts", `<div class="step-head"><span class="step-what">${q.start?.npc ? `Talk to ${link("npc", q.start.npc)}${placesOf(q.start.npc) ? `<span class="muted">, in</span> ${placesOf(q.start.npc)}` : ""}` : "No starting NPC"}</span></div>` +
+            card("How it starts", `<div class="step-head"><span class="step-what">${q.start?.npc ? `Talk to ${link("npc", q.start.npc)}${placesOf(q.start.npc) ? `<span class="muted">, in</span> ${placesOf(q.start.npc)}` : ""}` : "No starting NPC"}</span>${q.start?.gold ? `<span class="badge warn">Costs ${num(q.start.gold)} gold</span>` : ""}</div>` +
                 (q.start?.pages?.length || q.start?.choices?.length ? `<details style="margin-top:12px"><summary>Dialogue</summary>${pagesHtml(q.start.pages)}${choiceList(q.start.choices)}</details>` : "")) +
             `<h2 class="section">Steps <span class="count">${(q.steps ?? []).length}</span></h2><ol class="steps">${(q.steps ?? []).map(stepCard).join("")}</ol>` +
             (q.failure ? card("If you fail", glance([
@@ -498,7 +518,9 @@ const DETAILS = {
                 ["Needs first", needs.join(", ")],
                 ["Starts with", q.start?.npc ? link("npc", q.start.npc) : ""],
                 ["Steps", num((q.steps ?? []).length)],
-                ["Time limit", (q.steps ?? []).some(st => st.timeLimitMinutes) ? "On some steps" : ""]
+                ["Time limit", (q.steps ?? []).some(st => st.timeLimitMinutes) ? "On some steps" : ""],
+                ["Costs", q.start?.gold ? `${num(q.start.gold)} gold` : ""],
+                ["Repeatable", q.repeatAfterMinutes ? `Every ${minutesText(q.repeatAfterMinutes)}` : ""]
             ])) +
             card("Rewards", rewardsHtml(q.rewards)) +
             (leadsTo.length ? card("Leads to", `<ul class="list-plain">${leadsTo.map(o => `<li>${link("quest", o.templateKey)}<span class="meta">Level ${levelRange(o)}</span></li>`).join("")}</ul>`) : "") +

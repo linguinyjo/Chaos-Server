@@ -5,12 +5,8 @@
     "aggroRange": 14,
     "name": "Garden Terror",
     "lootTableKeys": [],
-    "scriptKeys": ["default", "SetRandomElement", "terrorOnKill"],
-    "scriptVars": {
-        "terrorOnKill": {
-            "destination": "enchantedGarden:(10, 14)"
-        }
-    },
+    "scriptKeys": ["default", "SetRandomElement"],
+    "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],
     "spellIntervalMs": 6000,

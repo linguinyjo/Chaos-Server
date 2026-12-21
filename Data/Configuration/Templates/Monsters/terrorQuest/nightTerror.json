@@ -5,12 +5,8 @@
     "aggroRange": 14,
     "name": "Night Terror",
     "lootTableKeys": [],
-    "scriptKeys": ["default", "SetRandomElement", "terrorOnKill"],
-    "scriptVars": {
-        "terrorOnKill": {
-            "destination": "abelPort:(15,53)"
-        }
-    },
+    "scriptKeys": ["default", "SetRandomElement"],
+    "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],
     "spellIntervalMs": 6000,

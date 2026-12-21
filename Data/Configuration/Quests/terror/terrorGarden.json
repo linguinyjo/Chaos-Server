@@ -1,0 +1,68 @@
+{
+  "templateKey": "terrorGarden",
+  "title": "The Beggar's Terror",
+  "requires": {
+    "minLevel": 11,
+    "maxLevel": 20
+  },
+  "repeatAfterMinutes": 720,
+  "start": {
+    "npc": "teague",
+    "optionText": "Give 2000 coins",
+    "gold": 2000,
+    "pages": [
+      "Thank you... but old Teague is plagued by dreams y'see. Terrible, terrible dreams. Every time I close my eyes, I see it... that... that thing. There's no escaping the terror for old Teague.",
+      "I was wandering around the garden, minding my own business y'see. And then... something, just off the path. Right after it bends. There it was. Eyes burning like coals, claws sharp as razors. Old Teague's seen a lot in his day, but nothing like this!",
+      "Ran for my life I did. Please...please leave old Teague alone. My drink is the only thing that matters any more..."
+    ],
+    "message": "Find the terror in the west part of the enchanted garden"
+  },
+  "steps": [
+    {
+      "key": "killTerror",
+      "type": "Kill",
+      "monsters": [
+        {
+          "name": "Garden Terror",
+          "anyOf": [
+            "gardenTerror"
+          ]
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "teague",
+          "text": "Ran for my life I did. Please...please leave old Teague alone. My drink is the only thing that matters any more..."
+        }
+      ],
+      "rewards": {
+        "teleport": "enchantedGarden:(10, 14)"
+      }
+    },
+    {
+      "key": "tellTeague",
+      "type": "Talk",
+      "npc": "teague",
+      "pages": [
+        "The terror, it's gone? I... I can feel it. The weight lifting off me chest. But wait... what's this? There's still something... something lurking in the shadows of me mind. There is no peace for old Teague..."
+      ]
+    }
+  ],
+  "rewards": {
+    "experience": 25000,
+    "legendMark": {
+      "key": "terrorOfTheBeggar",
+      "text": "Freed Teague from his terror",
+      "icon": "Victory",
+      "color": "Blue",
+      "accumulate": true
+    }
+  },
+  "importProgress": {
+    "enum": "TerrorQuestStatus",
+    "stages": {
+      "GardenStarted": "killTerror",
+      "GardenSlain": "tellTeague"
+    }
+  }
+}

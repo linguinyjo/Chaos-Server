@@ -419,6 +419,9 @@ public sealed class QuestChecker
             if (quest.Start.Pages.Count == 0)
                 Error("the start needs at least one page");
 
+            if (quest.Start.Gold < 0)
+                Error("the start costs a negative amount of gold");
+
             if (quest.Steps.Count == 0)
                 Error("it has no steps");
 

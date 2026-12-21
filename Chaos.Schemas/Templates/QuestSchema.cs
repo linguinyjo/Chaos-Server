@@ -123,9 +123,21 @@ public sealed record QuestStartSchema
     public List<QuestChoiceSchema> Choices { get; set; } = [];
 
     /// <summary>
+    ///     The gold the player pays when the quest starts. If they don't have it, the quest doesn't start
+    /// </summary>
+    public int Gold { get; set; }
+
+    /// <summary>
     ///     Shown in the orange bar when the quest starts
     /// </summary>
     public string? Message { get; set; }
+
+    /// <summary>
+    ///     Defaults to the title of the quest
+    ///     <br />
+    ///     If specified, the text of the option in the npc's menu that offers the quest
+    /// </summary>
+    public string? OptionText { get; set; }
 
     /// <summary>
     ///     The template key of the merchant that offers the quest
@@ -473,6 +485,13 @@ public sealed record QuestRewardsSchema
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record QuestLegendMarkSchema
 {
+    /// <summary>
+    ///     Defaults to false, meaning a mark the player already has is replaced
+    ///     <br />
+    ///     If true, a mark the player already has counts up instead, for quests that can be repeated
+    /// </summary>
+    public bool Accumulate { get; set; }
+
     /// <summary>
     ///     The color of the mark
     /// </summary>
