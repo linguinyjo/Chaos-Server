@@ -1,0 +1,18 @@
+# Map viewer
+
+A page that shows every map from above, with its coordinates, so you can plan NPC spots, warps and spawns without walking around in game.
+
+To build it, run this from the repository folder:
+
+    python Tools/MapViewer/build_map_viewer.py
+
+Then open `Tools/MapViewer/out/index.html` in your browser. Run the script again after changing maps, NPCs, warps or spawns, then refresh the page.
+
+- **Plan** shows the map straight from above, and **Game angle** turns it the way the game draws it.
+- **Connections** shows how all the maps link up through warps and the world map. Click a map to open it.
+- Hover a tile to see its coordinates and what's on it. Scroll to zoom, and drag to move around.
+- Click a warp to follow it to where it lands.
+- The search box finds maps, NPCs and monsters.
+- A link such as `index.html#milethVillage@50,60` opens that map at that tile.
+
+The viewer only reads the server's files, in `Data/Configuration`, and never changes them. The `out` folder isn't committed, because the script makes it.
