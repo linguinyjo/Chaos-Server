@@ -450,7 +450,9 @@ def main():
         "spells": out_spells,
         "monsters": out_monsters,
         "npcs": out_merchants,
-        "maps": maps
+        "maps": maps,
+        # written by hand: what each class is for
+        "classInfo": load_json(Path(__file__).resolve().parent / "classes.json") or {}
     }
 
     OUT.mkdir(exist_ok=True)

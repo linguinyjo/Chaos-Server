@@ -39,6 +39,15 @@ const CLASS_TREE = [
     ["rogue", ["assassin"]]
 ];
 
+//what each class is for, from Tools/MapViewer/classes.json
+const CLASS_INFO = G.classInfo?.classes ?? {};
+const ROLE_LEVELS = [["primary", "Main role"], ["secondary", "Second role"], ["tertiary", "Also"]];
+const rolesHtml = c => glance(ROLE_LEVELS.map(([k, label]) => [label, (CLASS_INFO[c]?.roles?.[k] ?? []).map(esc).join(", ")]));
+const classAbout = c => CLASS_INFO[c]
+    ? `<div class="layout class-about"><div>${card("About", `<p class="desc">${esc(CLASS_INFO[c].description)}</p>`)}</div>` +
+      `<aside>${CLASS_INFO[c].roles ? card("Roles", rolesHtml(c)) : ""}</aside></div>`
+    : "";
+
 const baseOf = c => CLASS_TREE.find(([base, advanced]) => base === c || advanced.includes(c))?.[0] ?? "other";
 const classColour = c => `var(--${baseOf(c)})`;
 const classBadge = c => c
@@ -412,7 +421,8 @@ function classGrid(untaught = c => abilitiesOf(c).filter(a => !a.taughtBy.length
         const missing = family.reduce((n, c) => n + untaught(c), 0);
         return `<div class="tile class-card" style="--c:${classColour(base)}">
             <div class="name"><a href="#class/${base}">${title(base)}</a><span class="muted">${advanced.length ? plural(advanced.length, "advanced class", "advanced classes") : "Starting class"}</span></div>
-            <div class="adv">${advanced.map(classBadge).join("") || `<span class="muted">Everyone starts here</span>`}</div>
+            ${CLASS_INFO[base]?.summary ? `<p class="summary">${esc(CLASS_INFO[base].summary)}</p>` : ""}
+            <div class="adv">${advanced.map(c => `<span class="adv-class">${classBadge(c)}${CLASS_INFO[c]?.summary ? `<span class="muted">${esc(CLASS_INFO[c].summary)}</span>` : ""}</span>`).join("") || `<span class="muted">Everyone starts here</span>`}</div>
             <div class="nums"><span><b>${all.filter(a => a.kind === "skill").length}</b> skills</span><span><b>${all.filter(a => a.kind === "spell").length}</b> spells</span>
                 ${missing ? `<span class="warn"><b>${missing}</b> not taught</span>` : ""}</div>
         </div>`;
@@ -455,7 +465,9 @@ const LISTS = {
         groups: { value: q => q.scripted ? "Scripts" : "Quest files", order: (a, b) => b[0].localeCompare(a[0]) },
         filters: [{ label: "Class", value: q => (q.requires?.classes ?? ["Anyone"])[0], show: title }]
     }),
-    classes: () => pageHead({ trail: [["Classes"]], name: "Classes", sub: "Each base class and the advanced classes it leads to" }) + classGrid(),
+    classes: () => pageHead({ trail: [["Classes"]], name: "Classes", sub: "Each base class and the advanced classes it leads to" }) +
+        ((G.classInfo?.intro ?? []).length ? `<div class="card intro">${G.classInfo.intro.map(t => `<p>${esc(t)}</p>`).join("")}</div>` : "") +
+        classGrid(),
     skills: path => abilityList("skill", path),
     spells: path => abilityList("spell", path),
     items: () => pageHead({ trail: [["Items"]], name: "Items" }) + table([
@@ -552,6 +564,7 @@ const DETAILS = {
                 sub: isBase ? (related.length ? `Advances to ${related.map(classBadge).join(" ")}` : "The class everyone starts as")
                     : base !== "other" ? `Advanced class of ${classBadge(base)}` : ""
             }) +
+            classAbout(name) +
             panels([
                 ["Skills", skills, abilityTable],
                 ["Spells", spells, abilityTable],

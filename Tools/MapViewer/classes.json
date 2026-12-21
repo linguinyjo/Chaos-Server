@@ -1,0 +1,75 @@
+{
+  "intro": [
+    "Every class is built from six roles: damage, tank, crowd control, debuffs, buffs and healing, which includes curing. Each class is defined by one or more of them, and every skill, spell and ability belongs to one.",
+    "The strongest versions of a spell go to the classes whose main role it fits. Sleep, for example, comes as beag pramh, pramh, mor pramh and ard pramh: a class whose main role is crowd control gets ard pramh, while a class with crowd control as a third role may only get beag pramh.",
+    "Groups of two to six players should all work, with some classes better suited to smaller groups."
+  ],
+  "classes": {
+    "warrior": {
+      "summary": "High damage, and a tank",
+      "description": "Warriors deal high damage and can take a beating. Both of their advanced classes keep that, leaning one way or the other.",
+      "roles": { "primary": ["Damage", "Tank"] }
+    },
+    "gladiator": {
+      "summary": "The most assails, and two-handed weapons",
+      "description": "Gladiators are all about damage. They have more assails than any other class and are the only ones who can wield two-handed weapons. Most of their skills deal damage, with buffs for themselves and ways to move around a fight. Some buffs trade safety for damage, such as dealing 50% more damage while taking 100% more.",
+      "roles": { "primary": ["Damage"], "secondary": ["Tank"], "tertiary": ["Buffs (self)"] }
+    },
+    "champion": {
+      "summary": "Holds monsters and protects the group",
+      "description": "Champions still deal decent damage, but they are at their best holding monsters and supporting the group, with taunts, debuffs on several monsters at once, short stuns, reflects and defensive buffs for themselves.",
+      "roles": { "primary": ["Tank"], "secondary": ["Damage"], "tertiary": ["Buffs (self)", "Debuffs", "Crowd control"] }
+    },
+    "priest": {
+      "summary": "Healing and buffs",
+      "description": "Priests are the one entirely supportive class, with strong healing and buffs."
+    },
+    "bishop": {
+      "summary": "The best healing and curing",
+      "description": "Bishops have the best healing in the game, the strongest heal and ao spells, and barriers. They are the class to bring for curing debuffs, curses included, and have some buffs as well.",
+      "roles": { "primary": ["Healing"], "tertiary": ["Buffs"] }
+    },
+    "bard": {
+      "summary": "The best buffs, through songs",
+      "description": "Bards have the best buffs in the game, through songs, along with crowd control and some basic healing. Each song has a type, such as attack or defence, and a new song replaces one of the same type, so only one attack song can be active at a time. Songs last around 30 seconds, so bards weave them in between crowd control and their other abilities.",
+      "roles": { "primary": ["Buffs"], "secondary": ["Crowd control"], "tertiary": ["Debuffs", "Healing"] }
+    },
+    "monk": {
+      "summary": "High damage, or a supportive hybrid",
+      "description": "Monks are very different depending on the path they take: high damage to rival gladiators and assassins, or a more supportive hybrid."
+    },
+    "disciple": {
+      "summary": "Claws, and damage in bursts",
+      "description": "Disciples fight with claws, deal very high damage, close to a gladiator's, and can tank as well. They have fewer assails than a gladiator but many powerful abilities, so their damage comes in bursts, held back by cooldowns.",
+      "roles": { "primary": ["Damage"], "secondary": ["Tank"], "tertiary": ["Buffs (self)"] }
+    },
+    "druid": {
+      "summary": "A little of everything",
+      "description": "Druids are a hybrid class that doesn't excel at any one role. They have some healing, buffs, debuffs, crowd control and damage from skills, though less of each than the classes that specialise in it.",
+      "roles": { "secondary": ["Damage", "Healing", "Crowd control"], "tertiary": ["Buffs", "Debuffs"] }
+    },
+    "wizard": {
+      "summary": "Spell damage, crowd control and debuffs",
+      "description": "Wizards deal good damage with spells, and are excellent at crowd control and weakening enemies."
+    },
+    "elementalist": {
+      "summary": "Very high spell damage",
+      "description": "Elementalists deal very high damage, some of it to several monsters at once, and work closely with the elements of wind, water, earth and fire.",
+      "roles": { "primary": ["Damage"], "tertiary": ["Crowd control", "Debuffs"] }
+    },
+    "enchanter": {
+      "summary": "The best crowd control and debuffs",
+      "description": "Enchanters are the best at crowd control and debuffs, with very little damage of their own. Their curses lower monsters' armour and attack speed, and they have the most powerful sleeps and roots.",
+      "roles": { "primary": ["Crowd control"], "secondary": ["Debuffs"] }
+    },
+    "rogue": {
+      "summary": "Damage from behind",
+      "description": "Rogues deal high damage from behind a monster while a tank holds its attention."
+    },
+    "assassin": {
+      "summary": "The rogue's damage dealer",
+      "description": "Assassins are the rogue's damage dealers.",
+      "roles": { "primary": ["Damage"] }
+    }
+  }
+}

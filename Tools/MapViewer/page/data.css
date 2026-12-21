@@ -424,3 +424,13 @@ q { color: var(--text-2); font-style: italic; }
 
 /* quest notes: things worth knowing that aren't steps */
 .note + .note { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+/* class descriptions */
+.class-card .summary { margin: 8px 0 0; color: var(--text); }
+.class-card .adv { flex-direction: column; align-items: flex-start; }
+.class-card .adv-class { display: flex; align-items: baseline; gap: 8px; }
+.card.intro { margin-bottom: 20px; }
+.card.intro p { margin: 0; line-height: 1.6; }
+.card.intro p + p { margin-top: 10px; }
+.class-about { margin-bottom: 22px; }
+.class-about .desc { margin: 0; line-height: 1.6; }
