@@ -41,6 +41,7 @@ public sealed class AssailDamageTests
         string monsterKey = "common_rat",
         int extraStrength = 0)
     {
+        //enough Dex never to miss the level 1 rat, now that out-levelling a monster no longer helps you hit it
         var map = World.CreateMap();
         var aisling = World.CreatePlayer(map, playerLevel).Aisling;
         var stilla = World.Get<IItemFactory>().Create("stilla");
@@ -49,7 +50,7 @@ public sealed class AssailDamageTests
             ItemEnchanter.AddLevel(stilla);
 
         aisling.UserStatSheet.AddBonus(stilla.Modifiers);
-        aisling.UserStatSheet.AddBonus(new Attributes { Str = extraStrength });
+        aisling.UserStatSheet.AddBonus(new Attributes { Str = extraStrength, Dex = 10 });
         aisling.UserStatSheet.SetHp(100);
         aisling.Direction = Direction.Right;
 
@@ -124,12 +125,18 @@ public sealed class AssailDamageTests
     //a level 41 warrior with 28 Dex + Hit in Karlopos (level 45)
     [Arguments(41, 28, 0, 45, 90.5)]
     [Arguments(41, 3, 0, 45, 65.5)]
-    //Hit counts the same as Dex
-    [Arguments(41, 24, 4, 45, 90.5)]
+    //one Hit counts as two Dex
+    [Arguments(41, 20, 4, 45, 90.5)]
+    [Arguments(41, 24, 4, 45, 94.5)]
+    //being above the monster's level adds nothing: 24 Dex + Hit gives 90.5% against Karlopos at any level from 45
+    [Arguments(45, 24, 0, 45, 90.5)]
+    [Arguments(49, 24, 0, 45, 90.5)]
+    [Arguments(71, 24, 0, 45, 90.5)]
     [Arguments(60, 35, 0, 60, 90.25)]
     [Arguments(60, 25, 0, 60, 80.25)]
     //never above 100, and no floor
     [Arguments(99, 99, 0, 1, 100)]
+    [Arguments(71, 5, 0, 10, 90)]
     [Arguments(50, 3, 0, 81, 9)]
     [Arguments(1, 3, 0, 81, 0)]
     public void HitChanceShouldFollowTheTable(int level, int dex, int hit, int monsterLevel, double expected)

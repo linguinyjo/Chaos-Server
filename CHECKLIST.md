@@ -99,7 +99,7 @@ To do:
 
 ## Accuracy and Hit (design, not built)
 
-- [ ] Accuracy for assails: your level + Dex + Hit against the monster's level (1.5 per level to 41, 1.75 from 42 to 71, above 71 still to decide)
+- [ ] Accuracy for assails: your level (counted only up to the monster's level) + Dex + 2 × Hit against the monster's level (1.5 per level to 41, 1.75 from 42 to 71, above 71 still to decide)
 - [ ] Hit on gear from level 50 up; a little on some level 41 gear is fine (Mythril Earrings +3, Iron Ruby Gauntlet +1 today)
 
 ## Suggested order
