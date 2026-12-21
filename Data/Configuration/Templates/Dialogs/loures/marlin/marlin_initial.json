@@ -1,8 +1,15 @@
 {
   "options": [
-   
+    {
+      "dialogKey": "marlin_why_were_you_imprisoned_1",
+      "optionText": "Why were you imprisoned?"
+    },
+    {
+      "dialogKey": "marlin_what_dreadful_dreams",
+      "optionText": "What dreadful dreams?"
+    }
   ],
-  "scriptKeys": ["marlin"],
+  "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "marlin_initial",
   "text": "Hello, what can I do for you?",

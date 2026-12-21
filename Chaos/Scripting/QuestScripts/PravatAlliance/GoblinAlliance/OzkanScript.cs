@@ -1,7 +1,6 @@
 using Chaos.Models.Menu;
 using Chaos.Models.World;
 using Chaos.Scripting.DialogScripts.Abstractions;
-using Chaos.Scripting.QuestScripts.PravatAlliance.GrimlockAlliance;
 using Chaos.Services.Factories.Abstractions;
 
 namespace Chaos.Scripting.QuestScripts.PravatAlliance.GoblinAlliance;
@@ -17,11 +16,7 @@ public class OzkanScript:  DialogScriptBase
     /// <inheritdoc />
     public override void OnDisplaying(Aisling source)
     {
-        if (GrimlockAllianceQuestHelper.GetQuestStatus(source) == GrimlockAllianceQuestStatus.Completed)
-        {
-            Subject.Reply(source, "Filthy, traitorous scum! Leave here before my guards slay you where you stand.");
-        }
-        if (source.StatSheet.Level >= 50) return;
+        if (!GoblinAllianceQuestHelper.IsEnabled || (source.StatSheet.Level >= 50)) return;
         var questStatus = GoblinAllianceQuestHelper.GetQuestStatus(source);
         switch (questStatus)
         {

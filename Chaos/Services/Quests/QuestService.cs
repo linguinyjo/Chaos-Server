@@ -8,6 +8,7 @@ using Chaos.Models.Abstractions;
 using Chaos.Models.Data;
 using Chaos.Models.Legend;
 using Chaos.Models.Menu;
+using Chaos.Models.Templates;
 using Chaos.Models.World;
 using Chaos.NLog.Logging.Definitions;
 using Chaos.NLog.Logging.Extensions;
@@ -39,6 +40,7 @@ public sealed class QuestService(
     ILogger<QuestService> logger)
 {
     private const string DEADLINE = "deadline";
+    private const string PICK = "pick";
     private const string REPEAT_AT = "repeatAt";
     private const string RETRY_AT = "retryAt";
     private const string WAIT_UNTIL = "waitUntil";
@@ -91,8 +93,24 @@ public sealed class QuestService(
         return Quest.NOT_STARTED;
     }
 
+    /// <summary>
+    ///     How far a player is in the quest with the given key, for scripts that depend on it. A quest that doesn't exist counts
+    ///     as not started
+    /// </summary>
+    public string GetStage(Aisling player, string questKey)
+        => Registry.TryGetQuest(questKey, out var quest) ? GetStage(player, quest) : Quest.NOT_STARTED;
+
+    /// <summary>
+    ///     Whether or not a player is at the given step of the quest with the given key
+    /// </summary>
+    public bool IsAtStep(Aisling player, string questKey, string stepKey) => GetStage(player, questKey).EqualsI(stepKey);
+
     private static void SetStage(Aisling player, Quest quest, string stage)
     {
+        //the item picked for a step is kept until that step is over, so that what the npc said stays true
+        if (quest.GetStep(stage) is not { PickOne: true })
+            player.Trackers.Tags.TryRemove(TimeKey(quest, PICK), out _);
+
         foreach (var name in (string[])[DEADLINE, REPEAT_AT, RETRY_AT, WAIT_UNTIL])
             player.Trackers.Tags.TryRemove(TimeKey(quest, name), out _);
 
@@ -154,10 +172,17 @@ public sealed class QuestService(
 
         return (level >= (requires.MinLevel ?? 0))
                && (level <= (requires.MaxLevel ?? int.MaxValue))
-               && ((requires.Classes.Count == 0) || requires.Classes.Any(player.HasClass))
+               && ((requires.Classes.Count == 0) || requires.Classes.Any(@class => IsOfClass(player, @class)))
                && requires.CompletedQuests.All(key => HasCompleted(player, key))
                && (quest.Hook?.CanStart(player) ?? true);
     }
+
+    /// <summary>
+    ///     Whether or not a player is of a class, for a quest. HasClass counts everyone as a Peasant, because anyone can use
+    ///     Peasant gear, but a Peasant quest is for players who haven't chosen a path yet
+    /// </summary>
+    private static bool IsOfClass(Aisling player, BaseClass @class)
+        => @class == BaseClass.Peasant ? player.UserStatSheet.BaseClass == BaseClass.Peasant : player.HasClass(@class);
 
     /// <summary>
     ///     Whether or not a player has completed a quest
@@ -175,7 +200,17 @@ public sealed class QuestService(
         if (!CanStart(player, quest) || IsCoolingDown(player, quest))
             return false;
 
+        if ((quest.Data.Start.Gold > 0) && !player.TryTakeGold(quest.Data.Start.Gold))
+        {
+            player.SendOrangeBarMessage($"You need {quest.Data.Start.Gold} gold");
+
+            return false;
+        }
+
         SetStage(player, quest, quest.Data.Steps[0].Key);
+
+        if (quest.Data.Start.Message is not null)
+            player.SendOrangeBarMessage(Fill(player, quest, quest.Data.Start.Message));
 
         return true;
     }
@@ -187,6 +222,10 @@ public sealed class QuestService(
     /// <returns>
     ///     Whether or not the step was completed
     /// </returns>
+    public bool CompleteStep(Aisling player, string questKey, string stepKey)
+        => Registry.TryGetQuest(questKey, out var quest) && CompleteStep(player, quest, stepKey);
+
+    /// <inheritdoc cref="CompleteStep(Aisling, string, string)" />
     public bool CompleteStep(Aisling player, Quest quest, string stepKey)
     {
         if (quest.GetStep(stepKey) is not { } step
@@ -194,15 +233,21 @@ public sealed class QuestService(
                 .EqualsI(step.Key)
             || IsOutOfTime(player, quest)
             || IsCoolingDown(player, quest)
-            || !HasItems(player, step))
+            || !HasItems(player, quest, step))
             return false;
 
-        foreach (var item in step.Items)
+        foreach (var item in GetRequiredItems(player, quest, step).ToList())
             player.Inventory.RemoveQuantityByTemplateKey(item.Item, item.Count);
 
+        //what the message says may depend on the item that was picked, which is forgotten once the step is over
+        var message = step.Message is null ? null : Fill(player, quest, step.Message);
         var nextStage = quest.GetNextStage(step.Key);
         SetStage(player, quest, nextStage);
         GiveRewards(player, step.Rewards);
+
+        if (message is not null)
+            player.SendOrangeBarMessage(message);
+
         quest.Hook?.OnStepCompleted(player, step);
 
         if (nextStage == Quest.COMPLETED)
@@ -229,13 +274,65 @@ public sealed class QuestService(
               .LogInformation("Aisling {@AislingName} completed quest {@Quest}", player.Name, quest.Key);
     }
 
-    private static bool HasItems(Aisling player, QuestStepSchema step)
-        => step.Items.All(item => player.Inventory.HasCountByTemplateKey(item.Item, item.Count));
+    private static bool HasItems(Aisling player, Quest quest, QuestStepSchema step)
+        => GetRequiredItems(player, quest, step)
+            .All(item => player.Inventory.HasCountByTemplateKey(item.Item, item.Count));
+
+    /// <summary>
+    ///     What a player has to bring for a step: all of its items, or the one that was picked for them
+    /// </summary>
+    private static IEnumerable<QuestItemSchema> GetRequiredItems(Aisling player, Quest quest, QuestStepSchema step)
+    {
+        if (!step.PickOne)
+            return step.Items;
+
+        var picked = GetPick(player, quest);
+
+        return step.Items.Where(item => item.Item.EqualsI(picked));
+    }
+
+    /// <summary>
+    ///     The item picked for the quest's PickOne step. It is picked the first time it is needed, which may be while the npc
+    ///     is still offering the quest
+    /// </summary>
+    private static string? GetPick(Aisling player, Quest quest)
+    {
+        if (quest.Data.Steps.FirstOrDefault(step => step.PickOne) is not { } step || (step.Items.Count == 0))
+            return null;
+
+        if (player.Trackers.Tags.TryGetValue(TimeKey(quest, PICK), out var picked) && step.Items.Any(item => item.Item.EqualsI(picked)))
+            return picked;
+
+        picked = step.Items[Random.Shared.Next(step.Items.Count)].Item;
+        player.Trackers.Tags[TimeKey(quest, PICK)] = picked;
+
+        return picked;
+    }
+
+    /// <summary>
+    ///     Puts the name of the picked item in place of {Item}
+    /// </summary>
+    private string Fill(Aisling player, Quest quest, string text)
+    {
+        if (!text.Contains("{Item}", StringComparison.OrdinalIgnoreCase) || GetPick(player, quest) is not { } picked)
+            return text;
+
+        return text.Replace("{Item}", Cache.Get<ItemTemplate>(picked).Name, StringComparison.OrdinalIgnoreCase);
+    }
 
     private void GiveRewards(Aisling player, QuestRewardsSchema? rewards)
     {
         if (rewards is null)
             return;
+
+        //taken first, so a reward can replace a quest item with another of the same kind
+        foreach (var itemKey in rewards.TakeItems)
+        {
+            var count = player.Inventory.CountOfByTemplateKey(itemKey);
+
+            if (count > 0)
+                player.Inventory.RemoveQuantityByTemplateKey(itemKey, count);
+        }
 
         foreach ((var itemKey, var count) in rewards.Items)
         {
@@ -263,14 +360,20 @@ public sealed class QuestService(
         }
 
         if (rewards.LegendMark is { } mark)
-            player.Legend.AddUnique(
-                new LegendMark(
-                    mark.Text,
-                    mark.Key,
-                    mark.Icon,
-                    mark.Color,
-                    1,
-                    GameTime.Now));
+        {
+            var legendMark = new LegendMark(
+                mark.Text,
+                mark.Key,
+                mark.Icon,
+                mark.Color,
+                1,
+                GameTime.Now);
+
+            if (mark.Accumulate)
+                player.Legend.AddOrAccumulate(legendMark);
+            else
+                player.Legend.AddUnique(legendMark);
+        }
 
         if (rewards.Experience > 0)
             player.GiveExperience(rewards.Experience);
@@ -311,6 +414,12 @@ public sealed class QuestService(
 
         if (quest.GetStep(stage) is not { } step)
         {
+            if (offersQuest
+                && quest.Data.RepeatWaitText is not null
+                && stage.EqualsI(Quest.COMPLETED)
+                && (GetTime(player, quest, REPEAT_AT) > DateTime.UtcNow))
+                return Say(quest.Data.RepeatWaitText);
+
             if (!offersQuest || !CanStart(player, quest))
                 return null;
 
@@ -342,7 +451,7 @@ public sealed class QuestService(
         var isGoalMet = step.Type switch
         {
             QuestStepType.Talk  => true,
-            QuestStepType.Bring => HasItems(player, step),
+            QuestStepType.Bring => HasItems(player, quest, step),
             QuestStepType.Wait  => !(GetTime(player, quest, WAIT_UNTIL) > DateTime.UtcNow),
             _                   => false
         };
@@ -381,6 +490,9 @@ public sealed class QuestService(
         var isLastPage = pageIndex == (talk.Pages.Count - 1);
         var hasChoices = isLastPage && (talk.Choices.Count > 0);
 
+        //filled in before the outcome takes effect, which may forget the item that was picked
+        var text = Fill(player, talk.Quest, talk.Pages[pageIndex]);
+
         if (isLastPage && !hasChoices && !TryApplyOutcome(player, source, talk))
             return;
 
@@ -388,7 +500,7 @@ public sealed class QuestService(
             source,
             DialogFactory,
             hasChoices ? ChaosDialogType.Menu : ChaosDialogType.Normal,
-            talk.Pages[pageIndex])
+            text)
         {
             NextDialogKey = "close"
         };
@@ -522,22 +634,9 @@ public sealed class QuestService(
 
     private void OnMonsterKilled(Aisling player, string monsterKey, bool isKiller)
     {
-        foreach ((_, var step) in GetActiveSteps(player, QuestStepType.Bring))
-            foreach (var item in step.Items)
-            {
-                if (!item.DroppedBy.ContainsI(monsterKey)
-                    || player.Inventory.HasCountByTemplateKey(item.Item, item.Count)
-                    || !IntegerRandomizer.RollChance(item.DropChancePct))
-                    continue;
-
-                var drop = ItemFactory.Create(item.Item);
-                var name = drop.DisplayName;
-
-                player.SendOrangeBarMessage(
-                    player.Inventory.TryAddToNextSlot(drop)
-                        ? $"{name}: {player.Inventory.CountOfByTemplateKey(item.Item)}/{item.Count}"
-                        : $"You have no room for {name}");
-            }
+        foreach ((var quest, var step) in GetActiveSteps(player, QuestStepType.Bring))
+            foreach (var item in GetRequiredItems(player, quest, step).Where(item => item.DroppedBy.ContainsI(monsterKey)))
+                TryGiveQuestItem(player, item);
 
         foreach ((var quest, var step) in GetActiveSteps(player, QuestStepType.Kill))
         {
@@ -561,6 +660,23 @@ public sealed class QuestService(
     }
 
     /// <summary>
+    ///     Gives a player one of the items they have to bring, if they still need more and the drop chance allows it
+    /// </summary>
+    private void TryGiveQuestItem(Aisling player, QuestItemSchema item)
+    {
+        if (player.Inventory.HasCountByTemplateKey(item.Item, item.Count) || !IntegerRandomizer.RollChance(item.DropChancePct))
+            return;
+
+        var drop = ItemFactory.Create(item.Item);
+        var name = drop.DisplayName;
+
+        player.SendOrangeBarMessage(
+            player.Inventory.TryAddToNextSlot(drop)
+                ? $"{name}: {player.Inventory.CountOfByTemplateKey(item.Item)}/{item.Count}"
+                : $"You have no room for {name}");
+    }
+
+    /// <summary>
     ///     Called when a player says something near an npc that is part of a quest
     /// </summary>
     public void OnSpoken(Aisling player, Merchant npc, string message)
@@ -579,6 +695,11 @@ public sealed class QuestService(
     /// </summary>
     public void OnWalkedOn(Aisling player, string mapInstanceId, Point point)
     {
+        foreach ((var quest, var step) in GetActiveSteps(player, QuestStepType.Bring))
+            foreach (var item in GetRequiredItems(player, quest, step)
+                         .Where(item => item.FoundOn is { } place && mapInstanceId.EqualsI(place.Map) && place.Tiles.Contains(point)))
+                TryGiveQuestItem(player, item);
+
         foreach ((var quest, var step) in GetActiveSteps(player, QuestStepType.Visit))
         {
             if (!mapInstanceId.EqualsI(step.Map!) || !step.Tiles.Contains(point))
@@ -595,9 +716,6 @@ public sealed class QuestService(
     {
         if (!CompleteStep(player, quest, step.Key))
             return;
-
-        if (step.Message is not null)
-            player.SendOrangeBarMessage(step.Message);
 
         player.Client.SendSound(step.Sound ?? STEP_COMPLETED_SOUND, false);
 

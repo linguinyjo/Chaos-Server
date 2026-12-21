@@ -9,7 +9,7 @@
       "optionText": "Sell"
     }
   ],
-  "scriptKeys": [],
+  "scriptKeys": ["torbjorn"],
   "scriptVars": {},
   "templateKey": "torbjorn_initial",
   "text": "Can I interest you in a weapon?",

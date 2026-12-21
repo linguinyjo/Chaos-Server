@@ -2,6 +2,7 @@ using Chaos.Models.Menu;
 using Chaos.Models.World;
 using Chaos.Scripting.DialogScripts.Abstractions;
 using Chaos.Services.Factories.Abstractions;
+using Chaos.Services.Quests;
 
 namespace Chaos.Scripting.QuestScripts.PorteForest;
 
@@ -10,11 +11,13 @@ public class BertilTarpScript:  DialogScriptBase
     private readonly IDialogFactory DialogFactory;
     private readonly Dialog Dialog;
     private readonly IItemFactory ItemFactory;
+    private readonly QuestService QuestService;
     
     /// <inheritdoc />
-    public BertilTarpScript(Dialog subject, IDialogFactory dialogFactory, IItemFactory itemFactory)
+    public BertilTarpScript(Dialog subject, IDialogFactory dialogFactory, IItemFactory itemFactory, QuestService questService)
         : base(subject)
     {
+        QuestService = questService;
         DialogFactory = dialogFactory;
         Dialog = subject;
         ItemFactory = itemFactory;
@@ -23,7 +26,7 @@ public class BertilTarpScript:  DialogScriptBase
     /// <inheritdoc />
     public override void OnDisplaying(Aisling source)
     {
-        if (!PorteForestQuestHelper.IsElligibleToMakeTarp(source)) return;
+        if (!PorteForestProgress.IsInTheDeepWood(QuestService, source)) return;
         // does the player already have a tarp?
         if (source.Inventory.ContainsByTemplateKey("silverFurTarp") || source.Equipment.ContainsByTemplateKey("silverFurTarp"))
         {

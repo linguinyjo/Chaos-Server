@@ -82,14 +82,20 @@ public sealed class QuestRegistry
             Monsters.UnionWith(step.Items.SelectMany(item => item.DroppedBy));
             Monsters.UnionWith(step.Monsters.SelectMany(goal => goal.AnyOf));
 
-            if (step.Map is null)
-                continue;
+            if (step.Map is not null)
+                AddTiles(step.Map, step.Tiles);
 
-            if (!Tiles.TryGetValue(step.Map, out var points))
-                Tiles[step.Map] = points = [];
-
-            points.UnionWith(step.Tiles);
+            foreach (var place in step.Items.Select(item => item.FoundOn).OfType<QuestPlacesSchema>())
+                AddTiles(place.Map, place.Tiles);
         }
+    }
+
+    private void AddTiles(string map, IEnumerable<Point> tiles)
+    {
+        if (!Tiles.TryGetValue(map, out var points))
+            Tiles[map] = points = [];
+
+        points.UnionWith(tiles);
     }
 
     public bool TryGetQuest(string key, [MaybeNullWhen(false)] out Quest quest) => QuestLookup.TryGetValue(key, out quest);

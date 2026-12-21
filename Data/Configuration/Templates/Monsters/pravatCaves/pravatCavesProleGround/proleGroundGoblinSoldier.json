@@ -7,7 +7,7 @@
     "minGoldDrop": 200,
     "name": "Goblin Soldier",
     "lootTableKeys": ["pravatGoblinSoldiers"],
-    "scriptKeys": ["default", "SetRandomElement", "GrimlockAllianceKill"],
+    "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],

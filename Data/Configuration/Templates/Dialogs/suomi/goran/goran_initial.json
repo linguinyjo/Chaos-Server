@@ -9,7 +9,7 @@
       "optionText": "Sell"
     }
   ],
-  "scriptKeys": ["goran"],
+  "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "goran_initial",
   "text": "Hello, what can I do for you?",

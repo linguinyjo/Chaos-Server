@@ -20,11 +20,12 @@
         "source": "(6,27)"
     },
     {
-        "scriptKeys": ["terrorQuestWarp"],
+        "scriptKeys": ["questWarp"],
         "scriptVars": {
-            "terrorQuestWarp": {
+            "questWarp": {
                 "destination": "shroudedCrypt:(1, 4)",
-                "requiredStatus": 5
+                "quest": "terrorCrypt",
+                "step": "killTerror"
             }
         },
         "shouldBlockPathfinding": false,

@@ -1,0 +1,75 @@
+{
+  "templateKey": "darkThings",
+  "title": "Dark things",
+  "repeatAfterMinutes": 720,
+  "repeatWaitText": "Oh you've already brought me something recently. Once I have finished studying it I will surely need more. Return to me soon.",
+  "start": {
+    "npc": "dar",
+    "pages": [
+      "My work requires some natural ingredients from the nearby crypt. Would you be willing to help me out, I will of course compensate you for your time?"
+    ],
+    "choices": [
+      {
+        "text": "I will",
+        "outcome": "Continue",
+        "pages": [
+          "Excellent! Bring me a {Item} from the crypt. And don't keep me waiting, Aisling."
+        ]
+      },
+      {
+        "text": "What do you need it for?",
+        "outcome": "Stop",
+        "pages": [
+          "Unfortunately my answer would be incomprehensible for your feeble mind. Lets just say I need them to further my study of the dark arts."
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "bringIngredient",
+      "type": "Bring",
+      "npc": "dar",
+      "pickOne": true,
+      "items": [
+        {
+          "item": "spidersEye"
+        },
+        {
+          "item": "centipedeGland"
+        },
+        {
+          "item": "spidersSilk"
+        },
+        {
+          "item": "batWing"
+        },
+        {
+          "item": "scorpionSting"
+        }
+      ],
+      "pages": [
+        "Excellent! This {Item} is perfect for my studies. Come back to me soon and I will have another task for you."
+      ],
+      "reminders": [
+        {
+          "npc": "dar",
+          "text": "It looks like you haven't brought me the {Item}. Don't waste my time, Aisling. Return with what I need or don't return at all."
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "experience": 4000
+  },
+  "importProgress": {
+    "enum": "DarkThingsQuestStatus",
+    "stages": {
+      "FetchSpidersEye": "bringIngredient",
+      "FetchCentipedeGland": "bringIngredient",
+      "FetchSpidersSilk": "bringIngredient",
+      "FetchBatWing": "bringIngredient",
+      "FetchScorpionSting": "bringIngredient"
+    }
+  }
+}

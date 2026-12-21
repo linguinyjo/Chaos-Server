@@ -7,7 +7,7 @@
     "minGoldDrop": 200,
     "name": "Goblin Soldier",
     "lootTableKeys": ["pravatGoblinSoldiers"],
-    "scriptKeys": ["default", "SetRandomElement", "GrimlockAllianceKill"],
+    "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],
@@ -15,7 +15,7 @@
     "spellTemplateKeys": ["sal", "athar", "creag", "srad", "cradh"],
     "sprite": 15,
     "statSheet": {
-        "level": 17,
+        "level": 37,
         "ac": 22,
         "maximumHp": 4500,
         "maximumMp": 1000,

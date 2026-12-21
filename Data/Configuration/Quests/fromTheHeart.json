@@ -1,0 +1,139 @@
+{
+  "templateKey": "fromTheHeart",
+  "title": "From the Heart",
+  "requires": {
+    "minLevel": 12
+  },
+  "start": {
+    "npc": "marlin",
+    "pages": [
+      "The tradegy of my imprisonment is that I miss Bella. Her coils of hair caught my heart years ago. It drives my dreadful dreams.",
+      "Bella is my love, from whom I am separated. My life depends on a ribbon of parchment between us. I sneak out letters to her. I have no more. But I have a message. Will you tell her something?"
+    ],
+    "choices": [
+      {
+        "text": "I will give the message to Bella",
+        "outcome": "Continue",
+        "pages": [
+          "Thank you, the message is:",
+          "Dear Bella, the chamber blackens. Its maze twists deeper into my mind. Each turn reveals darker creatures that I hadn't realised dwelt within. Save me from this sgriotic realm.\nYour love, Marlin."
+        ]
+      },
+      {
+        "text": "Where is Bella?",
+        "outcome": "Stop",
+        "pages": [
+          "Bella? She is in Piet I assume. She is the barkeep of the tavern there. I haven't heard from her in over a season. Jean might know where to find her."
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "askJean",
+      "type": "Talk",
+      "npc": "jean",
+      "pages": [
+        "The transformation of Deoch's hot intoxication into Glioca's moonlit compassion reminds me of sweet Bella who used to visit me."
+      ],
+      "choices": [
+        {
+          "text": "Do you love Bella?",
+          "outcome": "Continue",
+          "pages": [
+            "I would burn down the world for her. I would do anything for her.",
+            "I would release Marlin if Bella would bewed me. Gladly."
+          ]
+        },
+        {
+          "text": "Where is Bella?",
+          "outcome": "Stop",
+          "pages": [
+            "Bella walks in deep consideration, at dusk and dawn in the garden.",
+            "She told me the silliest of things.",
+            "She told me that on a twilight walk in the garden she met a faerie.",
+            "She waited until dawn or dusk just north of the Lover's Glade. She patiently walked through the woods until she came to a clearing of a betony flower, whre she saw a red silk scarf. She waited.",
+            "It was a faerie. She held a conversation with the faerie who revealed that between midnight and dawn she danced there. Bella watched her dance several night."
+          ]
+        }
+      ],
+      "message": "He stares intently at a painting of a faerie",
+      "reminders": [
+        {
+          "npc": "marlin",
+          "text": "Bella? She is in Piet I assume. She is the barkeep of the tavern there. I haven't heard from her in over a season. Jean might know where to find her."
+        }
+      ]
+    },
+    {
+      "key": "findFaerie",
+      "type": "Custom",
+      "description": "Find the red silk scarf north of the Lover's Glade in the Enchanted Garden, set down faerie wine (komadium) and ask the faerie about Bella",
+      "reminders": [
+        {
+          "npc": "marlin",
+          "text": "Please keep looking. My life depends on it."
+        },
+        {
+          "npc": "jean",
+          "text": "She waited until dawn or dusk just north of the Lover's Glade. She patiently walked through the woods until she came to a clearing of a betony flower, whre she saw a red silk scarf. She waited."
+        }
+      ]
+    },
+    {
+      "key": "tellMarlin",
+      "type": "Talk",
+      "npc": "marlin",
+      "pages": [
+        "Did you give Bella my letter?"
+      ],
+      "choices": [
+        {
+          "text": "I found a faerie in the garden who said...",
+          "outcome": "Continue",
+          "pages": [
+            "My dream is true. A black hearted creature has stolen my love. Please help me find her.",
+            "In the same dream that began with the black winged creature swooping Bella away.",
+            "Under a pillowless bed in Loures Castle, a shadow opens up and swallows her. The shadow ebbs and flows in 2 minutes. Only during the even minute can one follow it.",
+            "A chaotic maze and finally white circles that pulse to the movement of the stars.",
+            "A man and a women perform the rite of the first transformation that Jean barely understands.",
+            "At night I hear the pulse from below the castle. I dream of incongruous dark forms, slumbering. They slip from the shadows of the cracks in the stone, dubhaimid seeping from Loures Castle.",
+            "The castle is built on the site of something very old, and something that is now very powerful, and very dark.",
+            "There is one more thing. Will you give her an additional message?",
+            "Dear Bella, Though age claims my bones, though this cell claims my life, though poisonous thoughts claim my sanity, my heart is eternally with you.\nLove, Marlin"
+          ]
+        },
+        {
+          "text": "I can't find Bella",
+          "outcome": "Stop",
+          "pages": [
+            "Please keep looking. My life depends on it."
+          ]
+        }
+      ],
+      "message": "He nods softly"
+    },
+    {
+      "key": "findBella",
+      "type": "Custom",
+      "description": "Follow the shadow under the bed in Loures Castle, through the maze, to the Heart of Stone. The quest isn't written past here yet",
+      "reminders": [
+        {
+          "npc": "marlin",
+          "text": "Under a pillowless bed in Loures Castle, a shadow opens up and swallows her. The shadow ebbs and flows in 2 minutes. Only during the even minute can one follow it."
+        }
+      ]
+    }
+  ],
+  "importProgress": {
+    "enum": "FromTheHeartQuestStatus",
+    "stages": {
+      "SpokenToMarlin": "askJean",
+      "SpokenToJean": "findFaerie",
+      "SpokenToFaerie": "tellMarlin",
+      "SpokenToMarlinAgain": "findBella",
+      "FetchScorpionSting": "findBella",
+      "Completed": "completed"
+    }
+  }
+}

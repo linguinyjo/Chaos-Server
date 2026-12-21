@@ -10,11 +10,7 @@
     "giantMantis",
     "SetRandomElement"
   ],
-    "scriptVars": {
-        "giantMantis": {
-            "destination": "giantMantisUnderGround:(6,11)"
-        }
-    },
+    "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],
     "spellIntervalMs": 10000,

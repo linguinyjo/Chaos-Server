@@ -17,7 +17,7 @@
       "optionText": "Repair All"
     }
   ],
-  "scriptKeys": ["callough"],
+  "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "callough_initial",
   "text": "Can I interest you in a weapon?",

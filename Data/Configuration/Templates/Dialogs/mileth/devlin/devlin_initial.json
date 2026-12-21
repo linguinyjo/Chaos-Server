@@ -9,7 +9,7 @@
       "optionText": "Forget Spell"
     }
   ],
-  "scriptKeys": ["devlin"],
+  "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "devlin_initial",
   "text": "Are you looking to learn in the ways of white magic?",

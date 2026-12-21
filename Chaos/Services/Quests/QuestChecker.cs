@@ -228,6 +228,9 @@ public sealed class QuestChecker
             foreach (var spell in rewards.Spells)
                 CheckTemplate<SpellTemplate>(where, "spell", spell);
 
+            foreach (var item in rewards.TakeItems)
+                CheckTemplate<ItemTemplate>(where, "item to take", item);
+
             if (rewards.Teleport is { } teleport)
                 CheckPoints(where, teleport.Map, [new Point(teleport.X, teleport.Y)]);
         }
@@ -270,10 +273,10 @@ public sealed class QuestChecker
             CheckUnused(step.WaitMinutes.HasValue, "waitMinutes", step.Type == QuestStepType.Wait);
             CheckUnused(step.Map is not null, "map", step.Type == QuestStepType.Visit);
             CheckUnused(step.Tiles.Count > 0, "tiles", step.Type == QuestStepType.Visit);
-            CheckUnused(step.Message is not null, "message", step.Type is QuestStepType.Kill or QuestStepType.Visit);
             CheckUnused(step.Sound.HasValue, "sound", step.Type is QuestStepType.Kill or QuestStepType.Visit);
             CheckUnused(step.Animation.HasValue, "animation", step.Type is QuestStepType.Kill or QuestStepType.Visit);
             CheckUnused(!step.SharedWithGroup, "sharedWithGroup", step.Type == QuestStepType.Kill);
+            CheckUnused(step.PickOne, "pickOne", step.Type == QuestStepType.Bring);
 
             switch (step.Type)
             {
@@ -297,7 +300,13 @@ public sealed class QuestChecker
 
                         foreach (var monster in item.DroppedBy)
                             CheckMonster(where, monster);
+
+                        if (item.FoundOn is { } place)
+                            CheckPoints($"{where}'s item \"{item.Item}\"", place.Map, place.Tiles);
                     }
+
+                    if (step.PickOne && (step.Items.Count < 2))
+                        Error($"{where} picks one of its items, but has fewer than two");
 
                     break;
 
@@ -398,6 +407,12 @@ public sealed class QuestChecker
             if (quest.RepeatAfterMinutes < 0)
                 Error("repeatAfterMinutes is negative");
 
+            if (quest.RepeatWaitText is not null && quest.RepeatAfterMinutes is null)
+                Error("it has repeatWaitText, but can't be repeated");
+
+            if (quest.Steps.Count(step => step.PickOne) > 1)
+                Error("more than one step picks an item, so {Item} wouldn't know which one to name");
+
             if (quest.Failure?.CooldownMinutes < 0)
                 Error("the failure cooldown is negative");
 
@@ -406,6 +421,9 @@ public sealed class QuestChecker
 
             if (quest.Start.Pages.Count == 0)
                 Error("the start needs at least one page");
+
+            if (quest.Start.Gold < 0)
+                Error("the start costs a negative amount of gold");
 
             if (quest.Steps.Count == 0)
                 Error("it has no steps");
@@ -418,6 +436,18 @@ public sealed class QuestChecker
             CheckNpc("the start", quest.Start.Npc);
             CheckConversation("the start", quest.Start.Pages, quest.Start.Choices);
             CheckRewards("the quest", quest.Rewards);
+
+            foreach (var note in quest.Notes)
+            {
+                if (string.IsNullOrWhiteSpace(note.Text))
+                    Error("a note has no text");
+
+                if (note.Npc is not null)
+                    CheckTemplate<MerchantTemplate>("a note", "npc", note.Npc);
+
+                foreach (var item in note.Items)
+                    CheckTemplate<ItemTemplate>("a note", "item", item);
+            }
 
             foreach (var step in quest.Steps)
                 CheckStep(step);

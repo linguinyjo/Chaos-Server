@@ -5,12 +5,8 @@
     "aggroRange": 14,
     "name": "Crypt Terror",
     "lootTableKeys": [],
-    "scriptKeys": ["default", "SetRandomElement", "terrorOnKill"],
-    "scriptVars": {
-        "terrorOnKill": {
-            "destination": "crypt5:(2,45)"
-        }
-    },
+    "scriptKeys": ["default", "SetRandomElement"],
+    "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],
     "spellIntervalMs": 6000,

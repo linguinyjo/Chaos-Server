@@ -40,7 +40,9 @@ How it works: the scrolls, prices, chances and the level from which it's announc
 | Circle | Levels | Armour | Weapon |
 |---|---|---|---|
 | 2 | 11-40 | 2,500 | 5,000 |
-| 3 | 41-70 | 10,000 (to be confirmed) | 20,000 (to be confirmed) |
+| 3 | 41-70 | 10,000 | 20,000 |
+
+Circle 1 items (levels 1-10) can't be enchanted: there are no circle 1 scrolls, by choice.
 
 Done on the `npc-enchanting` branch:
 
@@ -55,9 +57,9 @@ Done on the `npc-enchanting` branch:
 
 To do:
 
-- [ ] Owner: confirm the prices for circle 3
+- [x] Owner: confirm the prices for circle 3
 - [ ] In-game test
-- [ ] Later: scrolls for circle 1 (levels 1-10). Needs two scroll items, two lines in the dialog file, and somewhere to find them
+- [x] Decided: no scrolls for circle 1
 
 ## 3. Armour dyes
 

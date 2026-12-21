@@ -1,0 +1,112 @@
+{
+  "templateKey": "devlinsIngredients",
+  "title": "Devlin's ingredients",
+  "requires": {
+    "minLevel": 4
+  },
+  "start": {
+    "npc": "devlin",
+    "pages": [
+      "Welcome, young Aisling. I am Devlin, guardian of white magic. I have a task for you if you are willing",
+      "Please venture into the East Woodland and collect a piece of {=s1 Raw Wax{=a from the bees that dwell there. This wax holds properties essential for my white magic. Once you've obtained it, return it to me."
+    ]
+  },
+  "steps": [
+    {
+      "key": "bringWax",
+      "type": "Bring",
+      "npc": "devlin",
+      "items": [
+        {
+          "item": "rawWax"
+        }
+      ],
+      "pages": [
+        "Well done! Next thing I need is a {=sCentipede Gland{=a. You should be able to find one from the crypt in town. Hurry along now."
+      ],
+      "reminders": [
+        {
+          "npc": "devlin",
+          "text": "I see you've returned, but without the {=sRaw Wax{=a. Return when you've gathered the wax."
+        }
+      ],
+      "rewards": {
+        "experience": 600,
+        "gold": 300
+      }
+    },
+    {
+      "key": "bringGland",
+      "type": "Bring",
+      "npc": "devlin",
+      "items": [
+        {
+          "item": "centipedeGland"
+        }
+      ],
+      "pages": [
+        "Wonderful! You managed to find the {=sCentipede gland{=a. And one in such excellent condition too. Return to me in a moment, I have one final task for you."
+      ],
+      "reminders": [
+        {
+          "npc": "devlin",
+          "text": "Ah, the {=sCentipede gland{=a proves elusive, does it? Please find me one as soon as possible."
+        }
+      ],
+      "rewards": {
+        "experience": 900,
+        "gold": 500
+      }
+    },
+    {
+      "key": "finalTask",
+      "type": "Talk",
+      "npc": "devlin",
+      "pages": [
+        "The last item I need is going to be far more challenging to come by. There is a place called Shinewood Forest far to the south of here.",
+        "I need you to venture to Shinewood and hunt the bees that reside there. They can drop wings which are incredibly valuble for my research.",
+        "Please return to me when you have {=s1 Bee Wing{=a. I will reward you kindly for your efforts.",
+        "Oh, I almost forgot to mention. Beware of the mantis that roam there, they have been known to feast on new Aislings such as yourself. Anyway, return once you have done as I ask."
+      ]
+    },
+    {
+      "key": "bringWing",
+      "type": "Bring",
+      "npc": "devlin",
+      "items": [
+        {
+          "item": "beeWing"
+        }
+      ],
+      "pages": [
+        "You did it! I must say I wasn't expecting to see you again Aisling. Here, take this gold for your trouble."
+      ],
+      "reminders": [
+        {
+          "npc": "devlin",
+          "text": "I see you've returned, but without the wing. Don't be fearful now Aisling. Bring me a wing from one of the bee's in Shinewood forest."
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "experience": 2000,
+    "gold": 3000,
+    "legendMark": {
+      "key": "devlinsIngredients",
+      "text": "Brought Devlin her ingredients",
+      "icon": "Victory",
+      "color": "White"
+    }
+  },
+  "importProgress": {
+    "enum": "DevlinsIngredientsQuestStatus",
+    "stages": {
+      "FetchRawWax": "bringWax",
+      "FetchRawHoney": "bringGland",
+      "OneFinalTask": "finalTask",
+      "ToShinewood": "bringWing",
+      "Completed": "completed"
+    }
+  }
+}

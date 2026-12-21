@@ -1,13 +1,18 @@
 using Chaos.DarkAges.Definitions;
 using Chaos.Models.Legend;
 using Chaos.Models.World;
-using Chaos.Scripting.QuestScripts.PravatAlliance.GrimlockAlliance;
 using Chaos.Time;
 
 namespace Chaos.Scripting.QuestScripts.PravatAlliance.GoblinAlliance;
 
 public static class GoblinAllianceQuestHelper
 {
+    /// <summary>
+    ///     The quest is switched off: Ozkan doesn't offer it or his blessing, and grimlocks don't drop red gemstones for it.
+    ///     Set this to true to bring it back
+    /// </summary>
+    public static readonly bool IsEnabled = false;
+
     public static GoblinAllianceQuestStatus GetQuestStatus(Aisling player)
     {
         return player.Trackers.Enums.TryGetValue<GoblinAllianceQuestStatus>(out var status)
@@ -31,11 +36,6 @@ public static class GoblinAllianceQuestHelper
     public static void CompleteQuest(Aisling source)
     {
         source.Trackers.Enums.Set(GoblinAllianceQuestStatus.Completed);
-        var grimlockQuestStatus = GrimlockAllianceQuestHelper.GetQuestStatus(source);
-        if (grimlockQuestStatus != GrimlockAllianceQuestStatus.None)
-        {
-            source.Trackers.Enums.Set(GrimlockAllianceQuestStatus.None);
-        }
 
         var legendMark = new LegendMark(
             "Formed an alliance with the goblins",

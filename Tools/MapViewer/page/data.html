@@ -2,15 +2,25 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Game data</title>
     <link rel="stylesheet" href="data.css">
 </head>
 <body>
-<nav id="nav">
-    <div id="brand">Game data</div>
-    <div id="sections" class="tabs"></div>
-    <input id="search" type="search" placeholder="Search everything" autocomplete="off">
-</nav>
+<header id="top">
+    <div class="bar">
+        <a id="brand" href="#">
+            <span class="mark" aria-hidden="true">◆</span>
+            <span>Game data</span>
+        </a>
+        <nav id="sections" aria-label="Sections"></nav>
+        <div id="finder">
+            <input id="search" type="search" placeholder="Search" autocomplete="off" aria-label="Search everything">
+            <kbd>/</kbd>
+            <div id="suggestions" role="listbox" hidden></div>
+        </div>
+    </div>
+</header>
 
 <main id="main"></main>
 

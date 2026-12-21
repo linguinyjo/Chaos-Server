@@ -28,7 +28,7 @@ public sealed class QuestNpcScript(Dialog subject, QuestService questService) : 
         if (talks.Count == 0)
             return;
 
-        if (Subject.Type != ChaosDialogType.Menu)
+        if (Subject.Type is not (ChaosDialogType.Menu or ChaosDialogType.DialogMenu))
         {
             if (talks.Count == 1)
             {
@@ -46,10 +46,16 @@ public sealed class QuestNpcScript(Dialog subject, QuestService questService) : 
 
         foreach (var talk in talks)
         {
-            Subject.AddOption(talk.Quest.Data.Title, "close");
+            Subject.AddOption(GetOptionText(talk), "close");
             TalksByOption[Subject.Options[^1]] = talk;
         }
     }
+
+    /// <summary>
+    ///     An offer can have its own text, such as "Give 2000 coins". Once started, the quest is named by its title
+    /// </summary>
+    public static string GetOptionText(QuestTalk talk)
+        => (talk.Quest.GetStep(talk.Stage) is null ? talk.Quest.Data.Start.OptionText : null) ?? talk.Quest.Data.Title;
 
     /// <inheritdoc />
     public override void OnNext(Aisling source, byte? optionIndex = null)

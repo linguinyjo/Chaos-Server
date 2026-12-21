@@ -1,8 +1,0 @@
-{
-  "nextDialogKey": "teague_terror_ends",
-  "scriptKeys": ["TerrorSlain"],
-  "scriptVars": {},
-  "templateKey": "teague_crypt_terror_slain",
-  "text": "You, you've done it. You slew the terror that's been haunting my dreams? I cant thank you enough Aisling. Perhaps now I can finally get some sleep...",
-  "type": "Normal"
-}

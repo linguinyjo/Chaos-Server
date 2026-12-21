@@ -7,7 +7,10 @@ using Chaos.Storage.Abstractions;
 
 namespace Chaos.Scripting.QuestScripts.PorteForest;
 
-public class GiantMantisScript : ConfigurableMonsterScriptBase
+/// <summary>
+///     Calls guardians of the forest to the summit as the mantis is hurt
+/// </summary>
+public class GiantMantisScript : MonsterScriptBase
 {
     private static readonly (int, int)[] Coordinates = [(9, 9), (4, 10), (6, 16), (14, 11), (14, 16)];
     private readonly Monster Monster;
@@ -16,7 +19,6 @@ public class GiantMantisScript : ConfigurableMonsterScriptBase
     private bool _triggered15Percent = false;
     private bool _triggered33Percent;
     private bool _triggered66Percent;
-    private Aisling? player;
 
     /// <inheritdoc />
     public GiantMantisScript(Monster subject, IMonsterFactory monsterFactory, ISimpleCache simpleCache)
@@ -27,16 +29,9 @@ public class GiantMantisScript : ConfigurableMonsterScriptBase
         SimpleCache = simpleCache;
     }
 
-    #region ScriptVars
-
-    protected Location Destination { get; init; } = null!;
-
-    #endregion
-
     /// <inheritdoc />
     public override void OnAttacked(Creature source, int damage, int? aggroOverride)
     {
-        player ??= source as Aisling;
         var healthPercentage = (float)Subject.StatSheet.CurrentHp / Subject.StatSheet.MaximumHp * 100;
 
         // Check 66% threshold
@@ -104,29 +99,12 @@ public class GiantMantisScript : ConfigurableMonsterScriptBase
         return selectedPoints;
     }
 
+    /// <summary>
+    ///     The guardians die with the mantis. Progress and the way out are steps of Data/Configuration/Quests/porteForest
+    /// </summary>
     public override void OnDeath()
     {
-        if (player == null) return;
-        var targetMap = SimpleCache.Get<MapInstance>(Destination.Map);
-        var requiredMapId = player?.GetCurrentLocation().Map;
-
-        foreach (var monster in Monster.MapInstance.GetEntities<Monster>())
-        {
+        foreach (var monster in Monster.MapInstance.GetEntities<Monster>().ToList())
             Monster.MapInstance.RemoveEntity(monster);
-        }
-
-        if (player?.Group == null)
-        {
-            player?.Trackers.Enums.Set(PorteForestQuestStatus.KilledTheMantis);
-            player?.TraverseMap(targetMap, Destination);
-            return;
-        }
-
-        foreach (var aisling in player.Group)
-        {
-            if (aisling.GetCurrentLocation().Map != requiredMapId) continue;
-            aisling.Trackers.Enums.Set(PorteForestQuestStatus.KilledTheMantis);
-            aisling.TraverseMap(targetMap, Destination);
-        }
     }
 }

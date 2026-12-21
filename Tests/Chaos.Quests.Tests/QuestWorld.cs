@@ -1,5 +1,7 @@
 #region
 using Chaos.Collections;
+using Chaos.Common.Synchronization;
+using Chaos.Extensions.Common;
 using Chaos.DarkAges.Definitions;
 using Chaos.Extensions;
 using Chaos.Extensions.DependencyInjection;
@@ -162,7 +164,6 @@ public sealed class QuestWorld : IDisposable
 /// </summary>
 public sealed class TestPlayer
 {
-    private readonly MapInstance Map;
     private readonly QuestWorld World;
     public Aisling Aisling { get; }
 
@@ -185,12 +186,15 @@ public sealed class TestPlayer
         BaseClass baseClass)
     {
         World = world;
-        Map = map;
         Aisling = world.CreateAisling(map, $"Tester{Random.Shared.Next()}");
         Aisling.UserStatSheet.SetLevel(level);
         Aisling.UserStatSheet.SetBaseClass(baseClass);
 
         var client = new Mock<IChaosWorldClient>();
+
+        //moving to another map waits for this, as it would for a real connection
+        client.Setup(c => c.ReceiveSync)
+              .Returns(new FifoSemaphoreSlim(1, 1));
 
         client.Setup(c => c.SendDisplayDialog(It.IsAny<Dialog>()))
               .Callback<Dialog>(dialog => Dialogs.Add(Describe(dialog)));
@@ -228,17 +232,19 @@ public sealed class TestPlayer
     }
 
     /// <summary>
-    ///     Does all of the damage to a monster, and kills it
+    ///     Does all of the damage to a monster on the player's map, and kills it
     /// </summary>
     public void Kill(string monsterKey, int times = 1)
     {
         for (var i = 0; i < times; i++)
         {
+            var map = Aisling.MapInstance;
+
             var monster = World.Get<IMonsterFactory>()
-                               .Create(monsterKey, Map, new Point(12, 10));
+                               .Create(monsterKey, map, new Point(12, 10));
 
             monster.Items.Clear();
-            Map.SimpleAdd(monster);
+            map.SimpleAdd(monster);
             monster.Script.OnAttacked(Aisling, 100);
             monster.Script.OnDeath();
         }
@@ -259,6 +265,17 @@ public sealed class TestPlayer
     {
         var dialog = Aisling.ActiveDialog.Get()!;
         dialog.Next(Aisling, (byte)(dialog.GetOptionIndex(option)!.Value + 1));
+    }
+
+    /// <summary>
+    ///     Moving to another map happens in the background. This waits for the player to arrive on a map, up to 3 seconds
+    /// </summary>
+    public void WaitForMap(string mapKey)
+    {
+        var deadline = DateTime.UtcNow.AddSeconds(3);
+
+        while (!Aisling.MapInstance.LoadedFromInstanceId.EqualsI(mapKey) && (DateTime.UtcNow < deadline))
+            Thread.Sleep(10);
     }
 
     public void WalkOn(string mapKey, int x, int y)

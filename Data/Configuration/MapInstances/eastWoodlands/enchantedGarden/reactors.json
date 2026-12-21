@@ -20,11 +20,12 @@
         "source": "(99, 49)"
     },
     {
-        "scriptKeys": ["terrorQuestWarp"],
+        "scriptKeys": ["questWarp"],
         "scriptVars": {
-            "terrorQuestWarp": {
+            "questWarp": {
                 "destination": "seelieGround:(5, 14)",
-                "requiredStatus": 1
+                "quest": "terrorGarden",
+                "step": "killTerror"
             }
         },
         "shouldBlockPathfinding": true,

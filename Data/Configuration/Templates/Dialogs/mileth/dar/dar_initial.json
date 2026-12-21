@@ -17,7 +17,7 @@
       "optionText": "Forget Spell"
     }
   ],
-  "scriptKeys": ["dar"],
+  "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "dar_initial",
   "text": "What do you want?",

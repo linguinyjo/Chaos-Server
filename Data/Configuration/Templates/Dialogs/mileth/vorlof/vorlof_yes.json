@@ -1,8 +1,0 @@
-{
-  "nextDialogKey": "vorlof_yes_b",
-  "scriptKeys": ["vorlofTrainingQuest"],
-  "scriptVars": {},
-  "templateKey": "vorlof_yes",
-  "text": "Very well, to begin go and talk to Dar, Mileth's black magic master. Return to me only when you have done as he asks.",
-  "type": "Normal"
-}
