@@ -59,11 +59,22 @@ const classes = () => {
 };
 
 //sortable, filterable tables
-function table(columns, rows, { filters = [], defaultSort = 0 } = {}) {
+function table(columns, rows, { filters = [], defaultSort = 0, tabs = null } = {}) {
     const id = "t" + Math.random().toString(36).slice(2);
-    const state = { sort: defaultSort, up: true, values: {} };
+    const state = { sort: defaultSort, up: true, values: {}, tab: null };
+
+    //tabs: a row of buttons, one per value of a grouping, with how many rows each has
+    const tabValues = tabs ? Object.entries(rows.reduce((all, r) => {
+        const v = String(tabs.value(r) ?? "");
+        all[v] = (all[v] ?? 0) + 1;
+        return all;
+    }, {})).sort(tabs.order ?? ((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }))) : [];
 
     const html = `
+        ${tabs ? `<div class="tabs sub-tabs" id="${id}-tabs">
+            <button type="button" data-all class="active">All <span>${rows.length}</span></button>
+            ${tabValues.map(([v, n]) => `<button type="button" data-tab="${esc(v)}">${esc(tabs.show ? tabs.show(v) : v || "Other")} <span>${n}</span></button>`).join("")}
+        </div>` : ""}
         <div class="filters" id="${id}-f">
             <input type="search" data-filter="text" placeholder="Filter">
             ${filters.map((f, i) => `<select data-filter="${i}"><option value="">${esc(f.label)}: all</option>
@@ -78,7 +89,8 @@ function table(columns, rows, { filters = [], defaultSort = 0 } = {}) {
         const bar = document.getElementById(id + "-f");
         const draw = () => {
             const text = (state.values.text ?? "").toLowerCase();
-            let shown = rows.filter(r => filters.every((f, i) => !state.values[i] || String(f.value(r)) === state.values[i]))
+            let shown = rows.filter(r => state.tab === null || String(tabs.value(r) ?? "") === state.tab)
+                .filter(r => filters.every((f, i) => !state.values[i] || String(f.value(r)) === state.values[i]))
                 .filter(r => !text || columns.some(c => String(c.sort ? c.sort(r) : c.value(r)).toLowerCase().includes(text)));
             const col = columns[state.sort];
             const key = r => col.sort ? col.sort(r) : col.value(r);
@@ -96,6 +108,13 @@ function table(columns, rows, { filters = [], defaultSort = 0 } = {}) {
             if (isNaN(i)) return;
             state.up = state.sort === i ? !state.up : true;
             state.sort = i;
+            draw();
+        });
+        document.getElementById(id + "-tabs")?.addEventListener("click", e => {
+            const button = e.target.closest("button");
+            if (!button) return;
+            state.tab = "all" in button.dataset ? null : button.dataset.tab;
+            button.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === button));
             draw();
         });
         bar.addEventListener("input", e => {
@@ -147,8 +166,8 @@ const LISTS = {
               html: i => [i.soldBy.length ? `sold by ${i.soldBy.length}` : "", i.droppedBy.length ? `drops from ${new Set(i.droppedBy.map(d => d.monster)).size}` : ""].filter(Boolean).join(", "), num: true }
         ], Object.values(G.items), {
             defaultSort: 1,
+            tabs: { value: i => title(i.slot || i.category), order: (a, b) => b[1] - a[1] },
             filters: [
-                { label: "Slot", value: i => i.slot || i.category },
                 { label: "Class", value: i => i.class || "any", show: title },
                 { label: "Folder", value: i => i.folder }
             ]
@@ -169,6 +188,7 @@ const LISTS = {
               html: m => [...new Set(m.places.map(p => p.map))].map(id => mapLink(id)).join(", ") || `<span class="muted">nowhere</span>` }
         ], Object.values(G.monsters), {
             defaultSort: 1,
+            tabs: { value: m => m.folder.split("/")[0], show: v => v ? title(v.replace(/([A-Z])/g, " $1")) : "Other" },
             filters: [{ label: "Folder", value: m => m.folder }]
         })
     },
@@ -182,7 +202,7 @@ const LISTS = {
             { label: "Sells", value: n => n.sells.length, num: true },
             { label: "Buys", value: n => n.buys.length, num: true },
             { label: "Teaches", value: n => n.teaches.length, num: true }
-        ], Object.values(G.npcs), { filters: [{ label: "Town", value: n => n.folder }] })
+        ], Object.values(G.npcs), { tabs: { value: n => n.folder, show: v => v ? title(v.replace(/([A-Z])/g, " $1")) : "Other" } })
     }
 };
 
@@ -197,33 +217,48 @@ function abilityList(heading, all) {
         { label: "Taught by", value: a => a.taughtBy.join(" "), html: a => a.taughtBy.map(n => link("npc", n)).join(", ") || `<span class="muted">nobody</span>` }
     ], Object.values(all), {
         defaultSort: 1,
-        filters: [
-            { label: "Class", value: a => a.class || "none", show: title },
-            { label: "Folder", value: a => a.folder }
-        ]
+        tabs: { value: a => a.class, show: v => v ? title(v) : "No class" },
+        filters: [{ label: "Folder", value: a => a.folder }]
     });
+}
+
+//a row of tabs, each showing one panel: [label, rows, render(rows)]
+function panels(list) {
+    const id = "p" + Math.random().toString(36).slice(2);
+    requestAnimationFrame(() => document.getElementById(id)?.addEventListener("click", e => {
+        const button = e.target.closest("button");
+        if (!button) return;
+        const box = document.getElementById(id);
+        box.querySelectorAll(":scope > .tabs button").forEach(b => b.classList.toggle("active", b === button));
+        box.querySelectorAll(":scope > .panel").forEach((p, i) => p.hidden = String(i) !== button.dataset.panel);
+    }));
+    return `<div id="${id}"><div class="tabs">${list.map(([label, rows], i) =>
+        `<button type="button" data-panel="${i}" class="${i === 0 ? "active" : ""}">${esc(label)} <span>${rows.length}</span></button>`).join("")}</div>` +
+        list.map(([, rows, render], i) => `<div class="panel"${i ? " hidden" : ""}>${rows.length ? render(rows) : `<p class="muted">None</p>`}</div>`).join("") + `</div>`;
 }
 
 //detail pages
 const DETAILS = {
     class(name) {
-        const of = list => Object.values(list).filter(x => x.class === name).sort((a, b) => (a.level ?? 0) - (b.level ?? 0) || a.name.localeCompare(b.name));
-        const abilities = [...of(G.skills), ...of(G.spells)].sort((a, b) => (a.level ?? 0) - (b.level ?? 0) || a.name.localeCompare(b.name));
-        return `<h1>${esc(title(name))}</h1><div class="sub">Class</div>
-            <h2>Skills and spells by level</h2>` + table([
-                { label: "Level", value: levelSort, html: a => num(a.level), num: true },
-                { label: "Name", value: a => a.name, html: a => link(a.kind, a.key) },
-                { label: "Kind", value: a => a.kind, html: a => title(a.kind) },
-                { label: "Gold", value: a => a.requirements.gold ?? 0, html: a => num(a.requirements.gold), num: true },
-                { label: "Stats needed", value: a => "", html: a => Object.entries(a.requirements.stats ?? {}).map(([k, v]) => `${statName(k)} ${v}`).join(", ") },
-                { label: "Taught by", value: a => a.taughtBy.join(" "), html: a => a.taughtBy.map(n => link("npc", n)).join(", ") || `<span class="muted">nobody</span>` }
-            ], abilities, { filters: [{ label: "Kind", value: a => a.kind, show: title }] }) +
-            `<h2>Items</h2>` + table([
+        const of = list => Object.values(list).filter(x => x.class === name);
+        const abilityColumns = [
+            { label: "Level", value: levelSort, html: a => num(a.level), num: true },
+            { label: "Name", value: a => a.name, html: a => link(a.kind, a.key) },
+            { label: "Gold", value: a => a.requirements.gold ?? 0, html: a => num(a.requirements.gold), num: true },
+            { label: "Stats needed", value: a => "", html: a => Object.entries(a.requirements.stats ?? {}).map(([k, v]) => `${statName(k)} ${v}`).join(", ") },
+            { label: "Taught by", value: a => a.taughtBy.join(" "), html: a => a.taughtBy.map(n => link("npc", n)).join(", ") || `<span class="muted">nobody</span>` }
+        ];
+        return `<h1>${esc(title(name))}</h1><div class="sub">Class</div>` + panels([
+            ["Skills", of(G.skills), list => table(abilityColumns, list)],
+            ["Spells", of(G.spells), list => table(abilityColumns, list)],
+            ["Items", of(G.items), list => table([
                 { label: "Level", value: levelSort, html: i => num(i.level), num: true },
                 { label: "Name", value: i => i.name, html: i => link("item", i.key) },
                 { label: "Slot", value: i => i.slot || i.category },
-                { label: "Stats", value: i => "", html: i => mods(i.modifiers) }
-            ], of(G.items), { filters: [{ label: "Slot", value: i => i.slot || i.category }] });
+                { label: "Stats", value: i => "", html: i => mods(i.modifiers) },
+                { label: "Buy", value: i => i.buyCost ?? 0, html: i => num(i.buyCost), num: true }
+            ], list, { tabs: { value: i => title(i.slot || i.category) } })]
+        ]);
     },
 
     item(key) {
@@ -325,7 +360,8 @@ function route() {
 }
 
 document.getElementById("sections").innerHTML = Object.entries(LISTS)
-    .map(([k, l]) => `<a href="#${k}" data-section="${k}">${l.label}<span>${l.count()}</span></a>`).join("");
+    .map(([k, l]) => `<a href="#${k}" data-section="${k}">${l.label} <span>${l.count()}</span></a>`).join("") +
+    `<a href="index.html">Maps <span>${Object.keys(G.maps).length}</span></a>`;
 
 let searchTimer;
 search.addEventListener("input", () => {

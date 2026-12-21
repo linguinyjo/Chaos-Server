@@ -22,7 +22,7 @@ html, body {
 
 body {
     display: grid;
-    grid-template-columns: 210px 1fr;
+    grid-template-rows: auto 1fr;
     overflow: hidden;
 }
 
@@ -31,38 +31,57 @@ a:hover { text-decoration: underline; }
 
 #nav {
     background: var(--panel);
-    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
     display: flex;
-    flex-direction: column;
-    padding: 12px 10px;
-    gap: 10px;
-    overflow-y: auto;
+    align-items: center;
+    padding: 0 18px;
+    gap: 18px;
 }
 
-#brand { font-size: 15px; font-weight: 600; padding: 0 4px; }
+#brand { font-size: 15px; font-weight: 600; white-space: nowrap; }
 
 #search {
-    width: 100%;
-    padding: 7px 9px;
+    margin-left: auto;
+    width: 240px;
+    padding: 6px 9px;
     background: var(--bg);
     color: var(--text);
     border: 1px solid var(--line);
     border-radius: 6px;
 }
 
+/* tabs: the sections along the top, and rows of tabs inside pages */
+.tabs { display: flex; flex-wrap: wrap; gap: 2px; }
+
 #sections a {
-    display: flex;
-    justify-content: space-between;
-    padding: 6px 8px;
-    border-radius: 5px;
-    color: var(--text);
+    padding: 13px 14px 11px;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
-#sections a:hover { background: var(--panel-2); text-decoration: none; }
-#sections a.active { background: var(--panel-2); color: var(--accent); }
-#sections a span { color: var(--muted); font-variant-numeric: tabular-nums; }
+#sections a:hover { color: var(--text); }
+#sections a.active { color: var(--text); border-bottom-color: var(--accent); }
+#sections a span, .tabs button span { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; margin-left: 2px; }
 
-#to-maps { margin-top: auto; padding: 6px 8px; }
+.tabs button {
+    background: none;
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 7px 12px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.tabs button:hover { color: var(--text); }
+.tabs button.active { color: var(--text); border-bottom-color: var(--accent); }
+div > .tabs:not(.sub-tabs) { border-bottom: 1px solid var(--line); margin: 14px 0 4px; }
+
+.sub-tabs { margin: 8px 0 0; }
+.sub-tabs button { border: 1px solid var(--line); border-radius: 14px; padding: 3px 11px; margin: 0 4px 6px 0; }
+.sub-tabs button.active { background: var(--panel-2); border-color: var(--accent); }
 
 #main { overflow-y: auto; padding: 18px 26px 40px; }
 
@@ -84,7 +103,7 @@ h2 { font-size: 14px; margin: 22px 0 8px; color: var(--muted); text-transform: u
 
 table { border-collapse: collapse; width: 100%; max-width: 1200px; }
 th, td { text-align: left; padding: 5px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { color: var(--muted); font-weight: 600; position: sticky; top: -18px; background: var(--bg); cursor: pointer; user-select: none; white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; position: sticky; top: -18px; z-index: 1; background: var(--bg); cursor: pointer; user-select: none; white-space: nowrap; }
 th.sorted::after { content: " ▾"; }
 th.sorted.up::after { content: " ▴"; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
