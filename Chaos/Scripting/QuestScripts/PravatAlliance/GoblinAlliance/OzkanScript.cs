@@ -16,7 +16,7 @@ public class OzkanScript:  DialogScriptBase
     /// <inheritdoc />
     public override void OnDisplaying(Aisling source)
     {
-        if (source.StatSheet.Level >= 50) return;
+        if (!GoblinAllianceQuestHelper.IsEnabled || (source.StatSheet.Level >= 50)) return;
         var questStatus = GoblinAllianceQuestHelper.GetQuestStatus(source);
         switch (questStatus)
         {

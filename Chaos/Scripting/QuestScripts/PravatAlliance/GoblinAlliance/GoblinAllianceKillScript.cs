@@ -14,7 +14,8 @@ public class GoblinAllianceKillScript : AllianceKillScriptBase
 
     protected override bool ShouldGiveGemstone(Aisling aisling)
     {
-        return GoblinAllianceQuestHelper.GetQuestStatus(aisling) 
+        return GoblinAllianceQuestHelper.IsEnabled
+               && GoblinAllianceQuestHelper.GetQuestStatus(aisling) 
                == GoblinAllianceQuestStatus.Started;
     }
 

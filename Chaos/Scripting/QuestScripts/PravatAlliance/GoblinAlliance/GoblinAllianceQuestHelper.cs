@@ -7,6 +7,12 @@ namespace Chaos.Scripting.QuestScripts.PravatAlliance.GoblinAlliance;
 
 public static class GoblinAllianceQuestHelper
 {
+    /// <summary>
+    ///     The quest is switched off: Ozkan doesn't offer it or his blessing, and grimlocks don't drop red gemstones for it.
+    ///     Set this to true to bring it back
+    /// </summary>
+    public static readonly bool IsEnabled = false;
+
     public static GoblinAllianceQuestStatus GetQuestStatus(Aisling player)
     {
         return player.Trackers.Enums.TryGetValue<GoblinAllianceQuestStatus>(out var status)

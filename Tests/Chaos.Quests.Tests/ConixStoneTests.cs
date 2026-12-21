@@ -7,7 +7,7 @@ using FluentAssertions;
 namespace Chaos.Quests.Tests;
 
 /// <summary>
-///     Phailin, in the Pravat caves, gives experience for conix stones
+///     The Pravat caves: Phailin gives experience for conix stones, and the goblin alliance is switched off
 /// </summary>
 [NotInParallel]
 public sealed class ConixStoneTests
@@ -77,5 +77,15 @@ public sealed class ConixStoneTests
 
         player.Pick("Conix stones");
         player.LastDialog.Contains("<I have some here>").Should().Be(isOffered);
+    }
+
+    [Test]
+    public void Ozkan_ShouldNotOfferTheGoblinAlliance()
+    {
+        var map = World.CreateMap();
+        var player = World.CreatePlayer(map, 30, BaseClass.Warrior);
+
+        player.Click(World.CreateNpc(map, "ozkan"));
+        player.LastDialog.Should().NotContain("Goblin alliance");
     }
 }
