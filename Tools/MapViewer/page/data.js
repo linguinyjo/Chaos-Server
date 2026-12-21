@@ -91,8 +91,11 @@ const modChips = m => {
         `<span class="chip ${v < 0 ? "neg" : "pos"}"><b>${statName(k)}</b>${v > 0 ? "+" : ""}${num(v)}</span>`).join("")}</div>` : "";
 };
 
-const glance = list => `<dl class="glance">${list.filter(([, v]) => v !== "" && v != null && v !== false)
-    .map(([label, value]) => `<dt>${label}</dt><dd>${value}</dd>`).join("")}</dl>`;
+//label and value pairs; empty values are left out, and nothing at all gives ""
+const glance = list => {
+    const shown = list.filter(([, v]) => v !== "" && v != null && v !== false);
+    return shown.length ? `<dl class="glance">${shown.map(([label, value]) => `<dt>${label}</dt><dd>${value}</dd>`).join("")}</dl>` : "";
+};
 
 const card = (heading, body, count) =>
     `<section class="card">${heading ? `<h2 class="section">${heading}${count != null ? ` <span class="count">${num(count)}</span>` : ""}</h2>` : ""}${body}</section>`;
@@ -256,12 +259,28 @@ const STEP_TYPES = {
 };
 
 //everything a quest touches, for the links both ways
-const questLinks = q => {
+const questLinks = q => q.scripted ? {
+    npcs: new Set(q.usedBy.npcs),
+    monsters: new Set([...q.usedBy.monsters, ...q.mentions.monsters]),
+    items: new Set([...q.usedBy.items, ...q.mentions.items, ...Object.keys(q.rewards.items ?? {})]),
+    maps: new Set([...q.usedBy.maps, ...q.mentions.maps])
+} : questLinkSets(q);
+
+const questLinkSets = q => {
     const npcs = new Set([q.start?.npc, ...(q.steps ?? []).flatMap(s => [s.npc, ...(s.reminders ?? []).map(r => r.npc)])].filter(Boolean));
     const monsters = new Set((q.steps ?? []).flatMap(s => [...(s.monsters ?? []).flatMap(m => m.anyOf ?? []), ...(s.items ?? []).flatMap(i => i.droppedBy ?? [])]));
     const items = new Set([...(q.steps ?? []).flatMap(s => (s.items ?? []).map(i => i.item)), ...Object.keys(q.rewards?.items ?? {})]);
     const maps = new Set((q.steps ?? []).map(s => s.map).filter(Boolean));
     return { npcs, monsters, items, maps };
+};
+
+const totalOf = v => [].concat(v ?? []).reduce((a, b) => a + b, 0);
+const stageCount = q => (q.stages ?? []).reduce((n, g) => n + g.stages.length, 0);
+const questNpcs = q => q.scripted ? q.usedBy.npcs : [...questLinks(q).npcs];
+const rewardLine = q => {
+    const r = q.rewards ?? {};
+    return [totalOf(r.experience) ? `${num(totalOf(r.experience))} exp` : "", totalOf(r.gold) ? `${num(totalOf(r.gold))} gold` : "",
+        ...Object.keys(r.items ?? {}).map(k => nameOf("item", k) ?? k)].filter(Boolean).map(esc).join(", ");
 };
 
 const questsFor = (kind, key) => QUESTS.filter(q => [...questLinks(q)[kind]].some(k => String(k).toLowerCase() === key.toLowerCase()));
@@ -328,8 +347,9 @@ const choiceList = choices => (choices ?? []).length ? `<div class="choices">${c
 
 function rewardsHtml(r = {}) {
     const rows = [
-        r.experience ? ["Experience", num(r.experience)] : null,
-        r.gold ? ["Gold", num(r.gold)] : null,
+        r.experience ? ["Experience", [].concat(r.experience).map(num).join(" + ")] : null,
+        r.gold ? ["Gold", [].concat(r.gold).map(num).join(" + ")] : null,
+        ...(r.legendMarks ?? []).map(t => ["Legend mark", esc(plain(t))]),
         ...Object.entries(r.items ?? {}).map(([k, n]) => ["Item", `${link("item", k)}${n > 1 ? ` × ${n}` : ""}`]),
         r.legendMark ? ["Legend mark", esc(plain(r.legendMark.text))] : null
     ].filter(Boolean);
@@ -395,13 +415,17 @@ const LISTS = {
         { label: "Quest", value: q => q.title, html: q => link("quest", q.templateKey), cls: "name" },
         { label: "Level", value: q => q.requires?.minLevel ?? 0, html: q => q.requires?.minLevel ? `${lvl(q.requires.minLevel)}${q.requires.maxLevel ? ` <span class="muted">to ${q.requires.maxLevel}</span>` : "+"}` : `<span class="muted">Any</span>`, num: true },
         { label: "Classes", value: q => (q.requires?.classes ?? []).join(" "), html: q => (q.requires?.classes ?? []).map(c => classBadge(c.toLowerCase())).join(" ") || `<span class="muted">Anyone</span>` },
-        { label: "Starts with", value: q => nameOf("npc", q.start?.npc) ?? "", html: q => q.start?.npc ? link("npc", q.start.npc) : "" },
-        { label: "Steps", value: q => (q.steps ?? []).length, html: q => `<div class="chips">${(q.steps ?? []).map(st => `<span class="badge class" style="--c:${(STEP_TYPES[st.type] ?? {}).tone ?? "var(--other)"}">${esc(st.type)}</span>`).join("")}</div>` },
-        { label: "Rewards", value: q => q.rewards?.experience ?? 0, html: q => [q.rewards?.experience ? `${num(q.rewards.experience)} exp` : "", ...Object.keys(q.rewards?.items ?? {}).map(k => nameOf("item", k) ?? k)].filter(Boolean).map(esc).join(", ") }
+        { label: "NPCs", value: q => questNpcs(q).map(n => nameOf("npc", n) ?? n).join(" "), html: q => questNpcs(q).map(n => link("npc", n)).join(", ") || `<span class="muted">None found</span>` },
+        { label: "Steps", value: q => q.scripted ? stageCount(q) : (q.steps ?? []).length, html: q => q.scripted
+            ? `<span class="muted">${stageCount(q) ? plural(stageCount(q), "stage") : ""}</span>`
+            : `<div class="chips">${(q.steps ?? []).map(st => `<span class="badge class" style="--c:${(STEP_TYPES[st.type] ?? {}).tone ?? "var(--other)"}">${esc(st.type)}</span>`).join("")}</div>` },
+        { label: "Rewards", value: q => totalOf(q.rewards?.experience), html: q => rewardLine(q) },
+        { label: "Written as", value: q => q.scripted ? "Script" : "Quest file", html: q => q.scripted ? `<span class="badge warn">Script</span>` : `<span class="badge">Quest file</span>` }
     ], QUESTS, {
         defaultSort: 1,
         rowHref: q => href("quest", q.templateKey),
-        groups: { value: q => q.folder, show: v => v ? words(v) : "Other", order: (a, b) => a[0].localeCompare(b[0]) }
+        groups: { value: q => q.scripted ? "Scripts" : "Quest files", order: (a, b) => b[0].localeCompare(a[0]) },
+        filters: [{ label: "Class", value: q => (q.requires?.classes ?? ["Anyone"])[0], show: title }]
     }),
     classes: () => pageHead({ trail: [["Classes"]], name: "Classes", sub: "Each base class and the advanced classes it leads to" }) + classGrid(),
     skills: path => abilityList("skill", path),
@@ -451,6 +475,7 @@ const LISTS = {
 const DETAILS = {
     quest(key) {
         const q = G.quests[key];
+        if (q.scripted) return scriptedQuest(q);
         const req = q.requires ?? {};
         const needs = (req.completedQuests ?? []).map(k => link("quest", k));
         const leadsTo = QUESTS.filter(o => (o.requires?.completedQuests ?? []).includes(key));
@@ -583,6 +608,44 @@ const DETAILS = {
             (n.buys.length ? card("Buys", n.buys.map(b => link("item", b.item)).join(", "), n.buys.length) : "");
     }
 };
+
+function scriptedQuest(q) {
+    const req = q.requires ?? {};
+    const used = q.usedBy;
+    const listOf = (kind, keys) => keys.length ? keys.map(k => kind === "map" ? mapLink(k) : link(kind, k)).join(", ") : "";
+    return pageHead({
+            trail: [["Quests", "#quests"], ["Scripts"]],
+            name: q.title,
+            badges: [`<span class="badge">Level ${esc(levelRange(q))}</span>`, ...(req.classes ?? []).map(c => classBadge(c.toLowerCase())), `<span class="badge warn">Script</span>`],
+            sub: "This quest is written in code, so this page shows what could be read from it: its stages, rewards, checks, and what uses it."
+        }) +
+        `<div class="layout"><div>` +
+        card("Who and where", glance([
+            ["NPCs", listOf("npc", used.npcs)],
+            ["Monsters", listOf("monster", used.monsters)],
+            ["Items", listOf("item", used.items)],
+            ["Map tiles", listOf("map", used.maps)]
+        ]) || `<div class="empty">Nothing found using its scripts</div>`) +
+        (q.stages.length ? `<h2 class="section">Stages <span class="count">${stageCount(q)}</span></h2>` + q.stages.map(g =>
+            `${q.stages.length > 1 ? `<div class="muted" style="margin:0 0 8px">${esc(g.name)}</div>` : ""}<ol class="steps compact">${g.stages.map((st, i) =>
+                `<li class="step" style="--c:var(--accent)"><div class="step-n">${i + 1}</div><div class="step-body card"><span class="step-what">${esc(st)}</span></div></li>`).join("")}</ol>`).join("")
+            : card("Stages", `<div class="empty">No stages: it's done in one go</div>`)) +
+        card("Also mentions", glance([
+            ["Items", listOf("item", q.mentions.items.filter(k => !used.items.includes(k)))],
+            ["Monsters", listOf("monster", q.mentions.monsters.filter(k => !used.monsters.includes(k)))],
+            ["Maps", listOf("map", q.mentions.maps.filter(k => !used.maps.includes(k)))]
+        ]) || `<div class="empty">Nothing else</div>`) +
+        card("Source", `<ul class="list-plain">${q.source.map(f => `<li><code>${esc(f)}</code></li>`).join("")}</ul>`, q.source.length) +
+        `</div><aside>` +
+        card("At a glance", glance([
+            ["Level", esc(levelRange(q))],
+            ["Classes", (req.classes ?? []).map(c => classBadge(c.toLowerCase())).join(" ") || "Anyone"],
+            ["Stages", num(stageCount(q))],
+            ["Waits", esc(q.waits.join(", "))]
+        ])) +
+        card("Rewards", rewardsHtml(q.rewards)) +
+        `</aside></div>`;
+}
 
 function ability(a) {
     const r = a.requirements;
