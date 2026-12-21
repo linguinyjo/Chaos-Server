@@ -227,6 +227,12 @@ public sealed record QuestStepSchema
     public List<QuestChoiceSchema> Choices { get; set; } = [];
 
     /// <summary>
+    ///     What the player has to do, in a few words, for people reading the quest such as on the game data site. Most useful
+    ///     on Custom steps, which code completes. The game doesn't show it
+    /// </summary>
+    public string? Description { get; set; }
+
+    /// <summary>
     ///     Bring: what to bring
     /// </summary>
     public List<QuestItemSchema> Items { get; set; } = [];

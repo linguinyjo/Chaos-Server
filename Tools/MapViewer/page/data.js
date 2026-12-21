@@ -297,6 +297,7 @@ const questCard = (kind, key) => {
 
 //what one step asks of the player, in a line
 function stepSummary(step) {
+    if (step.description) return esc(step.description);
     switch (step.type) {
         case "Talk": return `Talk to ${link("npc", step.npc)}`;
         case "Say": return `Say to ${link("npc", step.npc)}: ${(step.phrases ?? []).map(p => `<q>${esc(plain(p))}</q>`).join(" or ")}`;

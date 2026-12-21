@@ -222,6 +222,10 @@ public sealed class QuestService(
     /// <returns>
     ///     Whether or not the step was completed
     /// </returns>
+    public bool CompleteStep(Aisling player, string questKey, string stepKey)
+        => Registry.TryGetQuest(questKey, out var quest) && CompleteStep(player, quest, stepKey);
+
+    /// <inheritdoc cref="CompleteStep(Aisling, string, string)" />
     public bool CompleteStep(Aisling player, Quest quest, string stepKey)
     {
         if (quest.GetStep(stepKey) is not { } step
