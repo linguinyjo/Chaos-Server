@@ -1,0 +1,1310 @@
+[
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 4)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 3)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 5)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 4)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 6)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 5)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 7)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 6)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 8)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 7)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 9)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 8)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 11)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 10)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 12)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 11)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 13)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 12)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 14)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 13)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 15)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 14)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 16)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 15)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 17)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 16)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 18)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 17)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 19)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 18)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 20)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 19)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 21)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 20)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 23)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 22)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 24)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 23)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 25)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 24)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 26)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 25)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 27)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 26)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 28)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 27)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 29)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 28)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 30)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 29)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 31)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 30)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 32)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 31)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 33)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 32)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 34)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 33)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 35)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 34)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 36)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 35)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 37)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 36)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 38)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 37)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 39)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 38)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 40)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 39)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 41)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 40)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 42)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 41)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 43)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 42)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 44)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 43)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 45)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 44)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 46)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 45)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 47)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 46)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4A:(48, 48)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 47)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 8)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 25)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 9)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 26)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 10)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 27)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 12)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 29)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 13)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 30)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 14)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 31)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 15)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 32)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 16)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 33)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 17)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 34)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 18)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 35)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 19)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 36)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 21)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 38)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 22)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 39)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 23)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 40)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 24)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 41)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 25)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 42)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 26)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 43)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 27)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 44)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 28)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 45)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 29)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 46)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 30)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 47)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos4C:(1, 31)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 48)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(1, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(1, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(2, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(2, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(3, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(3, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(4, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(4, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(5, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(5, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(7, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(7, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(8, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(8, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(9, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(9, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(10, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(10, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(11, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(11, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(13, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(12, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(13, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(13, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(14, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(14, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(15, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(15, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(16, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(16, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(17, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(17, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(18, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(18, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(19, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(19, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(20, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(20, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(21, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(21, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(23, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(23, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(24, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(24, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(25, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(25, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(26, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(26, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(27, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(27, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(28, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(28, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(29, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(29, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(30, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(30, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(31, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(31, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(32, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(32, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(33, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(33, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(36, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(36, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(37, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(37, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(38, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(38, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(39, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(39, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(40, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(40, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(41, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(41, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(42, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(42, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(43, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(43, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(44, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(44, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(45, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(45, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(46, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(46, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(47, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(47, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos3B:(48, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(48, 49)"
+  }
+]
