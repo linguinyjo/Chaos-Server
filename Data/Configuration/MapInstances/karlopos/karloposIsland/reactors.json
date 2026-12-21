@@ -41,5 +41,29 @@
     },
     "shouldBlockPathfinding": false,
     "source": "(0, 33)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos2C:(10, 48)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(15, 0)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "karlopos2C:(11, 48)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(16, 0)"
   }
 ]

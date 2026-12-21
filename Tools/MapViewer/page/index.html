@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Map viewer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="sidebar">
+    <input id="search" type="search" placeholder="Find a map, NPC or monster" autocomplete="off">
+    <div id="map-list"></div>
+    <a id="to-data" href="data.html">Game data →</a>
+</aside>
+
+<main>
+    <header>
+        <div id="title">
+            <h1 id="map-name">Pick a map</h1>
+            <span id="map-meta"></span>
+        </div>
+        <div id="controls">
+            <div class="segmented" role="group" aria-label="View">
+                <button id="view-grid" class="active" type="button">Plan</button>
+                <button id="view-iso" type="button">Game angle</button>
+                <button id="view-links" type="button">Connections</button>
+            </div>
+            <label title="The map drawn with the game's own pictures, in the game angle view"><input type="checkbox" data-layer="art" checked> Game graphics</label>
+            <label><input type="checkbox" data-layer="npcs" checked> NPCs</label>
+            <label><input type="checkbox" data-layer="warps" checked> Warps</label>
+            <label><input type="checkbox" data-layer="spawns" checked> Spawns</label>
+            <label><input type="checkbox" data-layer="triggers" checked> Triggers</label>
+            <label><input type="checkbox" data-layer="lines"> Grid lines</label>
+        </div>
+    </header>
+
+    <div id="stage">
+        <canvas id="canvas"></canvas>
+        <div id="tooltip" hidden></div>
+        <div id="coords"></div>
+        <div id="notice" hidden></div>
+        <div id="legend">
+            <span><i class="swatch floor"></i>Floor</span>
+            <span><i class="swatch wall"></i>Wall</span>
+            <span><i class="swatch water"></i>Water</span>
+            <span><i class="swatch door"></i>Door</span>
+            <span><i class="dot npc"></i>NPC</span>
+            <span><i class="dot warp"></i>Warp</span>
+            <span><i class="dot trigger"></i>Trigger</span>
+            <span><i class="dot worldmap"></i>World map</span>
+            <span><i class="swatch spawn"></i>Spawn area</span>
+        </div>
+    </div>
+</main>
+
+<aside id="details"></aside>
+
+<script src="viewer.js"></script>
+<script src="index.js"></script>
+</body>
+</html>
