@@ -200,7 +200,8 @@ def compact(d):
 def main():
     items = templates("Items")
     skills = templates("Skills")
-    spells = templates("Spells")
+    # GM tools aren't part of the game players see
+    spells = {k: s for k, s in templates("Spells").items() if s["_folder"] != "gm"}
     monsters = templates("Monsters")
     merchants = templates("Merchants")
 
