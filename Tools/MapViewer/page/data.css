@@ -129,3 +129,9 @@ pre.raw {
 
 details summary { cursor: pointer; color: var(--muted); margin-top: 18px; }
 .tag { display: inline-block; padding: 1px 7px; border-radius: 10px; background: var(--panel-2); color: var(--muted); font-size: 12px; margin-right: 4px; }
+
+/* nested class tabs: base classes, then a boxed row for the base class and its advanced classes */
+.panels.outer > .tabs { border-bottom: 1px solid var(--line); margin: 14px 0 0; }
+.panels.inner > .tabs { border-bottom: 1px solid var(--line); margin: 12px 0 4px; gap: 0; }
+.panels.inner > .tabs button { border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; padding: 7px 14px; margin-bottom: -1px; }
+.panels.inner > .tabs button.active { border-color: var(--line); background: var(--bg); color: var(--text); }

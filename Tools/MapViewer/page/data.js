@@ -145,12 +145,12 @@ const LISTS = {
     skills: {
         label: "Skills",
         count: () => Object.keys(G.skills).length,
-        render: () => abilityList("Skills", G.skills)
+        render: path => abilityList("Skills", G.skills, path)
     },
     spells: {
         label: "Spells",
         count: () => Object.keys(G.spells).length,
-        render: () => abilityList("Spells", G.spells)
+        render: path => abilityList("Spells", G.spells, path)
     },
     items: {
         label: "Items",
@@ -206,35 +206,74 @@ const LISTS = {
     }
 };
 
-function abilityList(heading, all) {
-    return `<h1>${heading}</h1>` + table([
+//each base class and the advanced classes it leads to, as in the class plans
+const CLASS_TREE = [
+    ["peasant", []],
+    ["warrior", ["gladiator", "champion"]],
+    ["wizard", ["elementalist", "enchanter"]],
+    ["priest", ["bishop", "bard"]],
+    ["monk", ["disciple", "druid"]],
+    ["rogue", ["assassin"]]
+];
+
+//first paragraph only: the rest repeats the gold, items and trainer shown elsewhere
+const shortDescription = a => (a.description ?? "").split(/\n\s*\n/)[0].trim();
+
+//base class tabs, then a row with the base class and its advanced classes, then that class's list
+function abilityList(heading, all, path = "") {
+    const [openBase, openClass] = path.toLowerCase().split("/");
+    const list = Object.values(all);
+    const placed = new Set(CLASS_TREE.flatMap(([base, advanced]) => [base, ...advanced]));
+    const others = [...new Set(list.map(a => a.class).filter(c => !placed.has(c)))].sort();
+    const tree = others.length ? [...CLASS_TREE, ["other", others]] : CLASS_TREE;
+    const of = c => list.filter(a => (a.class || "") === (c === "none" ? "" : c));
+
+    const columns = [
         { label: "Name", value: a => a.name, html: a => link(a.kind, a.key) },
         { label: "Level", value: levelSort, html: a => num(a.level), num: true },
-        { label: "Class", value: a => a.class, html: a => a.class ? classLink(a.class) : "" },
-        { label: "Gold", value: a => a.requirements.gold ?? 0, html: a => num(a.requirements.gold), num: true },
-        { label: "Stats needed", value: a => Object.values(a.requirements.stats ?? {}).join(" "),
+        { label: "Stats", value: a => Object.values(a.requirements.stats ?? {}).join(" "),
           html: a => Object.entries(a.requirements.stats ?? {}).map(([k, v]) => `${statName(k)} ${v}`).join(", ") },
+        { label: "Description", value: shortDescription, html: a => esc(shortDescription(a)) },
         { label: "Taught by", value: a => a.taughtBy.join(" "), html: a => a.taughtBy.map(n => link("npc", n)).join(", ") || `<span class="muted">nobody</span>` }
-    ], Object.values(all), {
-        defaultSort: 1,
-        tabs: { value: a => a.class, show: v => v ? title(v) : "No class" },
-        filters: [{ label: "Folder", value: a => a.folder }]
-    });
+    ];
+    const classTable = c => table(columns, of(c), { defaultSort: 1 });
+
+    return `<h1>${heading}</h1>` + panels(tree.map(([base, advanced]) => {
+        //"other" holds classes outside the plans, and abilities with no class
+        const classes = base === "other" ? [...advanced, ...(list.some(a => !a.class) ? ["none"] : [])] : [base, ...advanced];
+        const rows = classes.flatMap(of);
+        return [title(base), rows, () => panels(classes.map(c => [c === "none" ? "No class" : title(c), of(c), () => classTable(c)]), "inner",
+            Math.max(0, classes.indexOf(openClass)))];
+    }), "outer", Math.max(0, tree.findIndex(([base]) => base === openBase)));
 }
 
 //a row of tabs, each showing one panel: [label, rows, render(rows)]
-function panels(list) {
+function panels(list, style = "", open = 0) {
+    open = Math.max(0, Math.min(open, list.length - 1));
     const id = "p" + Math.random().toString(36).slice(2);
     requestAnimationFrame(() => document.getElementById(id)?.addEventListener("click", e => {
         const button = e.target.closest("button");
-        if (!button) return;
         const box = document.getElementById(id);
+        if (!button || button.closest(".tabs")?.parentElement !== box) return;
+        e.stopPropagation();
         box.querySelectorAll(":scope > .tabs button").forEach(b => b.classList.toggle("active", b === button));
-        box.querySelectorAll(":scope > .panel").forEach((p, i) => p.hidden = String(i) !== button.dataset.panel);
+        box.querySelectorAll(":scope > .panel").forEach((p, i) => {
+            p.hidden = String(i) !== button.dataset.panel;
+            if (!p.hidden && !p.dataset.drawn) draw(p, i);
+        });
     }));
-    return `<div id="${id}"><div class="tabs">${list.map(([label, rows], i) =>
-        `<button type="button" data-panel="${i}" class="${i === 0 ? "active" : ""}">${esc(label)} <span>${rows.length}</span></button>`).join("")}</div>` +
-        list.map(([, rows, render], i) => `<div class="panel"${i ? " hidden" : ""}>${rows.length ? render(rows) : `<p class="muted">None</p>`}</div>`).join("") + `</div>`;
+    const draw = (panel, i) => {
+        const [, rows, render] = list[i];
+        panel.innerHTML = rows.length ? render(rows) : `<p class="muted">None yet</p>`;
+        panel.dataset.drawn = "1";
+    };
+    requestAnimationFrame(() => {
+        const first = document.getElementById(id)?.querySelectorAll(":scope > .panel")[open];
+        if (first && !first.dataset.drawn) draw(first, open);
+    });
+    return `<div id="${id}" class="panels ${style}"><div class="tabs">${list.map(([label, rows], i) =>
+        `<button type="button" data-panel="${i}" class="${i === open ? "active" : ""}">${esc(label)} <span>${rows.length}</span></button>`).join("")}</div>` +
+        list.map((_, i) => `<div class="panel"${i !== open ? " hidden" : ""}></div>`).join("") + `</div>`;
 }
 
 //detail pages
@@ -345,15 +384,15 @@ function searchResults(text) {
 }
 
 function route() {
-    const [kind, rawKey] = decodeURIComponent(location.hash.slice(1)).split("/");
-    const key = rawKey ?? "";
+    const [kind, ...rest] = decodeURIComponent(location.hash.slice(1)).split("/");
+    const key = rest.join("/");
     const section = { class: "classes", item: "items", monster: "monsters", skill: "skills", spell: "spells", npc: "npcs" }[kind] ?? kind;
 
     document.querySelectorAll("#sections a").forEach(a => a.classList.toggle("active", a.dataset.section === section));
 
     const exists = kind === "class" || ({ item: G.items, monster: G.monsters, skill: G.skills, spell: G.spells, npc: G.npcs }[kind]?.[key]);
     main.innerHTML = DETAILS[kind] && key && exists ? DETAILS[kind](key)
-        : LISTS[kind] ? LISTS[kind].render()
+        : LISTS[kind] ? LISTS[kind].render(key)
         : kind === "search" ? searchResults(key)
         : LISTS.classes.render();
     main.scrollTop = 0;
