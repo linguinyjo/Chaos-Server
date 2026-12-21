@@ -15,6 +15,18 @@ namespace Chaos.Scripting.Components.AbilityComponents;
 
 public struct DamageAbilityComponent : IComponent
 {
+    //+20% damage at level 100
+    private const decimal ABILITY_BONUS_PER_LEVEL = 0.002m;
+
+    //+50% damage at level 100. Assails take much longer to level than other skills
+    private const decimal ASSAIL_BONUS_PER_LEVEL = 0.005m;
+
+    //each point of the damage stat raises weapon damage by this much
+    private const decimal WEAPON_BONUS_PER_STAT = 0.005m;
+
+    //assails get twice the weapon bonus, because accuracy means players can't put everything into strength
+    private const decimal ASSAIL_WEAPON_BONUS_PER_STAT = 0.01m;
+
     /// <inheritdoc />
     public void Execute(ActivationContext context, ComponentVars vars)
     {
@@ -26,10 +38,14 @@ public struct DamageAbilityComponent : IComponent
             context.SourceAisling,
             options.AbilityTemplateKey,
             options.IsSpell);
-        
+
+        var isAssail = context.SourceAisling is { } aisling
+                       && options.AbilityTemplateKey is { } templateKey
+                       && IsAssail(aisling, templateKey, options.IsSpell);
+
         foreach (var target in targets)
         {
-            var baseDamage = CalculateDamage(context.Source, target, options, abilityDamageMultiplier);
+            var baseDamage = CalculateDamage(context.Source, target, options, abilityDamageMultiplier, isAssail);
 
             if (baseDamage <= 0) continue;
 
@@ -63,12 +79,13 @@ public struct DamageAbilityComponent : IComponent
         Creature source,
         Creature target,
         IDamageComponentOptions components,
-        decimal abilityDamageMultiplier)
+        decimal abilityDamageMultiplier,
+        bool isAssail)
     {
         var finalDamage = components.BaseDamage ?? 0;
         finalDamage = CalculateHpDamage(source, finalDamage, components);
         finalDamage = ApplyStatDamage(source, finalDamage, components);
-        finalDamage = ApplyWeaponDamage(source, finalDamage, components);
+        finalDamage = ApplyWeaponDamage(source, finalDamage, components, isAssail);
         finalDamage = ApplyAbilityMultiplier(finalDamage, abilityDamageMultiplier);
         finalDamage = ApplyDamageModifier(source, finalDamage);
         finalDamage = ApplyDirectionalDamage(source, target, components, finalDamage);
@@ -120,13 +137,18 @@ public struct DamageAbilityComponent : IComponent
     /// <summary>
     /// Applies weapon and magic attack damage
     /// </summary>
-    private static int ApplyWeaponDamage(Creature source, int currentDamage, IDamageComponentOptions components)
+    private static int ApplyWeaponDamage(
+        Creature source,
+        int currentDamage,
+        IDamageComponentOptions components,
+        bool isAssail)
     {
         decimal statMultiplier = 1;
         if (components.DamageStat != null)
         {
             var stat = source.StatSheet.GetEffectiveStat(components.DamageStat.Value);
-            statMultiplier = 1 + (stat * 0.005m);
+            var bonusPerStat = isAssail ? ASSAIL_WEAPON_BONUS_PER_STAT : WEAPON_BONUS_PER_STAT;
+            statMultiplier = 1 + (stat * bonusPerStat);
         }
 
         // Apply physical attack bonus
@@ -197,8 +219,14 @@ public struct DamageAbilityComponent : IComponent
     {
         if (aisling == null || abilityTemplateKey == null) return 0;
         var level = GetAbilityLevel(aisling, abilityTemplateKey, isSpell);
-        return (decimal)(1.0f + (level / 100f) * 0.2f);
+        var bonusPerLevel = IsAssail(aisling, abilityTemplateKey, isSpell) ? ASSAIL_BONUS_PER_LEVEL : ABILITY_BONUS_PER_LEVEL;
+        return 1 + level * bonusPerLevel;
     }
+
+    private static bool IsAssail(Aisling aisling, string abilityTemplateKey, bool? isSpell)
+        => isSpell != true
+           && aisling.SkillBook.TryGetObjectByTemplateKey(abilityTemplateKey, out var skill)
+           && skill.Template.IsAssail;
 
     private static byte GetAbilityLevel(Aisling aisling, string abilityTemplateKey, bool? isSpell)
     {

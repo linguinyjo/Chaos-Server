@@ -9,7 +9,7 @@
     "maxDurability": 10000,
     "maxStacks": 1,
     "modifiers": {
-        "dmg": 3
+        "hit": 2
     },
     "level": 41,
     "levelCircle": 3,

@@ -213,9 +213,9 @@ public record StatSheet : Attributes
 
     public byte EffectiveStr => (byte)Math.Clamp(Str + StrMod, byte.MinValue, byte.MaxValue);
     
-    public byte EffectivePhysicalAttack => (byte)Math.Clamp(PhysicalAttack + PhysicalAttackMod, byte.MinValue, byte.MaxValue);
+    public int EffectivePhysicalAttack => Math.Max(PhysicalAttack + PhysicalAttackMod, 0);
 
-    public byte EffectiveMagicAttack => (byte)Math.Clamp(MagicAttack + MagicAttackMod, byte.MinValue, byte.MaxValue);
+    public int EffectiveMagicAttack => Math.Max(MagicAttack + MagicAttackMod, 0);
     
     public byte EffectiveRegen => (byte)Math.Clamp(Regen + RegenMod, byte.MinValue, byte.MaxValue);
 
