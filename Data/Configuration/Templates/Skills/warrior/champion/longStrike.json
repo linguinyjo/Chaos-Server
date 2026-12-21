@@ -13,10 +13,10 @@
         "prerequisiteSkills": [],
         "prerequisiteSpells": []
     },
-    "description": "A Champion's 5th assail\n\nGold required: 5000\nItems required: \nLocation: Mileth Combat Skill Master",
+    "description": "A Champion's fifth assail.\n\nGold required: 5000\nItems required: \nLocation: Mileth Combat Skill Master",
     "level": 41,
     "levelsUp": true,
-    "name": "Pummel",
+    "name": "Long Strike",
     "class": "champion",
     "panelSprite": 1,
     "scriptKeys": ["damage"],
@@ -35,5 +35,5 @@
             "levelUpRate": "medium"
         }
     },
-    "templateKey": "pummel"
+    "templateKey": "championLongStrike"
 }
