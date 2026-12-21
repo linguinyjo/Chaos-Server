@@ -55,12 +55,17 @@ const abilitiesOf = c => [...Object.values(G.skills), ...Object.values(G.spells)
 
 /* ---------- small pieces ---------- */
 
-const KINDS = { item: "items", monster: "monsters", skill: "skills", spell: "spells", npc: "npcs" };
-const thingOf = (kind, key) => G[KINDS[kind]]?.[key];
-const href = (kind, key) => `#${kind}/${encodeURIComponent(key)}`;
+const KINDS = { item: "items", monster: "monsters", skill: "skills", spell: "spells", npc: "npcs", quest: "quests" };
+//the server ignores case in template keys, so a quest's "thibault" is the NPC "Thibault"
+const LOWER = Object.fromEntries(Object.entries(KINDS).map(([kind, list]) =>
+    [kind, Object.fromEntries(Object.keys(G[list] ?? {}).map(k => [k.toLowerCase(), k]))]));
+const keyOf = (kind, key) => G[KINDS[kind]]?.[key] ? key : LOWER[kind]?.[String(key ?? "").toLowerCase()] ?? key;
+const thingOf = (kind, key) => G[KINDS[kind]]?.[keyOf(kind, key)];
+const href = (kind, key) => `#${kind}/${encodeURIComponent(keyOf(kind, key))}`;
 
+const nameOf = (kind, key) => { const t = thingOf(kind, key); return t?.name ?? t?.title; };
 const link = (kind, key, text) => thingOf(kind, key)
-    ? `<a href="${href(kind, key)}">${esc(text ?? thingOf(kind, key).name)}</a>`
+    ? `<a href="${href(kind, key)}">${esc(text ?? nameOf(kind, key))}</a>`
     : `<span class="missing" title="No ${kind} with this key">${esc(text ?? key)}</span>`;
 
 const mapHref = (id, at) => {
@@ -101,7 +106,7 @@ const pageHead = ({ trail = [], name, badges = [], sub = "" }) =>
 
 const shortDescription = a => (a.description ?? "").split(/\n\s*\n/)[0].trim();
 const nobody = `<span class="nobody">Nobody yet</span>`;
-const placesOf = npc => G.npcs[npc]?.places.map(p => mapLink(p.map, p.at)).join(", ") ?? "";
+const placesOf = npc => thingOf("npc", npc)?.places.map(p => mapLink(p.map, p.at)).join(", ") ?? "";
 
 /* ---------- tables ---------- */
 
@@ -230,6 +235,107 @@ const abilityColumns = [
 
 const abilityTable = list => table(abilityColumns, list, { defaultSort: 1, rowHref: a => href(a.kind, a.key) });
 
+/* ---------- quests ---------- */
+
+const QUESTS = Object.values(G.quests ?? {});
+
+//the game's colour codes, such as {=s, don't belong on a page
+const plain = text => String(text ?? "").replace(/\{=[a-z]/gi, "");
+
+const levelRange = q => {
+    const { minLevel: lo, maxLevel: hi } = q.requires ?? {};
+    return lo && hi ? `${lo}–${hi}` : lo ? `${lo}+` : hi ? `up to ${hi}` : "Any";
+};
+
+const STEP_TYPES = {
+    Talk: { label: "Talk", tone: "var(--wizard)" },
+    Bring: { label: "Bring", tone: "var(--priest)" },
+    Visit: { label: "Visit", tone: "var(--monk)" },
+    Kill: { label: "Kill", tone: "var(--warrior)" },
+    Say: { label: "Say", tone: "var(--rogue)" }
+};
+
+//everything a quest touches, for the links both ways
+const questLinks = q => {
+    const npcs = new Set([q.start?.npc, ...(q.steps ?? []).flatMap(s => [s.npc, ...(s.reminders ?? []).map(r => r.npc)])].filter(Boolean));
+    const monsters = new Set((q.steps ?? []).flatMap(s => [...(s.monsters ?? []).flatMap(m => m.anyOf ?? []), ...(s.items ?? []).flatMap(i => i.droppedBy ?? [])]));
+    const items = new Set([...(q.steps ?? []).flatMap(s => (s.items ?? []).map(i => i.item)), ...Object.keys(q.rewards?.items ?? {})]);
+    const maps = new Set((q.steps ?? []).map(s => s.map).filter(Boolean));
+    return { npcs, monsters, items, maps };
+};
+
+const questsFor = (kind, key) => QUESTS.filter(q => [...questLinks(q)[kind]].some(k => String(k).toLowerCase() === key.toLowerCase()));
+
+const questCard = (kind, key) => {
+    const list = questsFor(kind, key);
+    return list.length ? card("Quests", `<ul class="list-plain">${list.map(q => `<li>${link("quest", q.templateKey)}<span class="meta">Level ${levelRange(q)}</span></li>`).join("")}</ul>`, list.length) : "";
+};
+
+//what one step asks of the player, in a line
+function stepSummary(step) {
+    switch (step.type) {
+        case "Talk": return `Talk to ${link("npc", step.npc)}`;
+        case "Say": return `Say to ${link("npc", step.npc)}: ${(step.phrases ?? []).map(p => `<q>${esc(plain(p))}</q>`).join(" or ")}`;
+        case "Visit": return `Go to ${step.map ? mapLink(step.map, step.tiles?.length === 1 ? step.tiles[0] : null) : "a place"}${step.tiles?.length > 1 ? ` <span class="muted">(any of ${step.tiles.length} tiles)</span>` : ""}`;
+        case "Kill": return `Kill ${(step.monsters ?? []).map(m => `${m.count ?? 1} × ${(m.anyOf ?? []).length === 1 ? link("monster", m.anyOf[0], m.name) : esc(m.name ?? "monster")}`).join(", ")}`;
+        case "Bring": return `Bring ${link("npc", step.npc)} ${(step.items ?? []).map(i => `${i.count ?? 1} × ${link("item", i.item)}`).join(", ")}`;
+        default: return esc(step.type);
+    }
+}
+
+function stepCard(step, i) {
+    const type = STEP_TYPES[step.type] ?? { label: step.type, tone: "var(--other)" };
+    const facts = [
+        step.timeLimitMinutes ? `<span class="badge warn">${num(step.timeLimitMinutes)} minute limit</span>` : "",
+        step.sharedWithGroup ? `<span class="badge">Shared with group</span>` : ""
+    ].join("");
+    const choices = choiceList(step.choices);
+    const kills = (step.monsters ?? []).filter(m => (m.anyOf ?? []).length > 1);
+    const drops = (step.items ?? []).filter(x => x.droppedBy?.length);
+    const dialogue = (step.pages ?? []).length || choices;
+    return `<li class="step" style="--c:${type.tone}">
+        <div class="step-n">${i + 1}</div>
+        <div class="step-body card">
+            <div class="step-head"><span class="badge class" style="--c:${type.tone}">${type.label}</span><span class="step-what">${stepSummary(step)}</span>${facts}</div>
+            ${kills.map(m => `<div class="step-extra"><span class="muted">${esc(m.name)} can be any of</span> ${monsterNames(m.anyOf)}</div>`).join("")}
+            ${drops.map(x => `<div class="step-extra"><span class="muted">${esc(nameOf("item", x.item) ?? x.item)} drops from</span> ${monsterNames(x.droppedBy)}</div>`).join("")}
+            ${step.message ? `<div class="step-extra"><span class="muted">When done:</span> ${esc(plain(step.message))}</div>` : ""}
+            ${(step.reminders ?? []).map(r => `<div class="step-extra"><span class="muted">If you ask ${link("npc", r.npc)} meanwhile:</span> <q>${esc(plain(r.text))}</q></div>`).join("")}
+            ${dialogue ? `<details><summary>Dialogue</summary>${pagesHtml(step.pages)}${choices}</details>` : ""}
+        </div>
+    </li>`;
+}
+
+//monsters listed once per name: "Goblin Soldier (8 versions)" links to the lowest level one
+const monsterNames = keys => {
+    const byName = new Map();
+    keys.forEach(k => {
+        const name = nameOf("monster", k) ?? k;
+        byName.set(name, [...(byName.get(name) ?? []), k]);
+    });
+    return [...byName].map(([name, list]) => {
+        const sorted = [...list].sort((a, b) => (thingOf("monster", a)?.level ?? 0) - (thingOf("monster", b)?.level ?? 0));
+        const levels = [...new Set(sorted.map(k => thingOf("monster", k)?.level).filter(n => n != null))];
+        return link("monster", sorted[0], name) + (list.length > 1
+            ? ` <span class="muted">(${list.length} versions, level ${levels[0]}${levels.length > 1 ? `–${levels[levels.length - 1]}` : ""})</span>` : "");
+    }).join(", ");
+};
+
+const pagesHtml = pages => (pages ?? []).map(p => `<p class="line">${esc(plain(p))}</p>`).join("");
+
+const choiceList = choices => (choices ?? []).length ? `<div class="choices">${choices.map(c =>
+    `<div class="choice"><div><span class="badge${c.outcome === "Stop" ? "" : " class"}" style="--c:var(--good)">${esc(c.outcome === "Stop" ? "Stops" : "Carries on")}</span> <b>“${esc(plain(c.text))}”</b></div>${pagesHtml(c.pages)}</div>`).join("")}</div>` : "";
+
+function rewardsHtml(r = {}) {
+    const rows = [
+        r.experience ? ["Experience", num(r.experience)] : null,
+        r.gold ? ["Gold", num(r.gold)] : null,
+        ...Object.entries(r.items ?? {}).map(([k, n]) => ["Item", `${link("item", k)}${n > 1 ? ` × ${n}` : ""}`]),
+        r.legendMark ? ["Legend mark", esc(plain(r.legendMark.text))] : null
+    ].filter(Boolean);
+    return rows.length ? glance(rows) : `<div class="empty">No rewards yet</div>`;
+}
+
 /* ---------- pages ---------- */
 
 const SECTIONS = {
@@ -238,7 +344,8 @@ const SECTIONS = {
     spells: { label: "Spells", blurb: "By class, with stats needed and trainers", count: () => Object.keys(G.spells).length },
     items: { label: "Items", blurb: "Gear and goods, where to buy them and what drops them", count: () => Object.keys(G.items).length },
     monsters: { label: "Monsters", blurb: "Stats, exp, drops and where they spawn", count: () => Object.keys(G.monsters).length },
-    npcs: { label: "NPCs", blurb: "Where they stand, and what they sell and teach", count: () => Object.keys(G.npcs).length }
+    npcs: { label: "NPCs", blurb: "Where they stand, and what they sell and teach", count: () => Object.keys(G.npcs).length },
+    quests: { label: "Quests", blurb: "Who gives them, every step, and the rewards", count: () => QUESTS.length }
 };
 
 function home() {
@@ -284,6 +391,18 @@ function abilityList(kind, path = "") {
 }
 
 const LISTS = {
+    quests: () => pageHead({ trail: [["Quests"]], name: "Quests" }) + table([
+        { label: "Quest", value: q => q.title, html: q => link("quest", q.templateKey), cls: "name" },
+        { label: "Level", value: q => q.requires?.minLevel ?? 0, html: q => q.requires?.minLevel ? `${lvl(q.requires.minLevel)}${q.requires.maxLevel ? ` <span class="muted">to ${q.requires.maxLevel}</span>` : "+"}` : `<span class="muted">Any</span>`, num: true },
+        { label: "Classes", value: q => (q.requires?.classes ?? []).join(" "), html: q => (q.requires?.classes ?? []).map(c => classBadge(c.toLowerCase())).join(" ") || `<span class="muted">Anyone</span>` },
+        { label: "Starts with", value: q => nameOf("npc", q.start?.npc) ?? "", html: q => q.start?.npc ? link("npc", q.start.npc) : "" },
+        { label: "Steps", value: q => (q.steps ?? []).length, html: q => `<div class="chips">${(q.steps ?? []).map(st => `<span class="badge class" style="--c:${(STEP_TYPES[st.type] ?? {}).tone ?? "var(--other)"}">${esc(st.type)}</span>`).join("")}</div>` },
+        { label: "Rewards", value: q => q.rewards?.experience ?? 0, html: q => [q.rewards?.experience ? `${num(q.rewards.experience)} exp` : "", ...Object.keys(q.rewards?.items ?? {}).map(k => nameOf("item", k) ?? k)].filter(Boolean).map(esc).join(", ") }
+    ], QUESTS, {
+        defaultSort: 1,
+        rowHref: q => href("quest", q.templateKey),
+        groups: { value: q => q.folder, show: v => v ? words(v) : "Other", order: (a, b) => a[0].localeCompare(b[0]) }
+    }),
     classes: () => pageHead({ trail: [["Classes"]], name: "Classes", sub: "Each base class and the advanced classes it leads to" }) + classGrid(),
     skills: path => abilityList("skill", path),
     spells: path => abilityList("spell", path),
@@ -330,6 +449,37 @@ const LISTS = {
 };
 
 const DETAILS = {
+    quest(key) {
+        const q = G.quests[key];
+        const req = q.requires ?? {};
+        const needs = (req.completedQuests ?? []).map(k => link("quest", k));
+        const leadsTo = QUESTS.filter(o => (o.requires?.completedQuests ?? []).includes(key));
+        return pageHead({
+                trail: [["Quests", "#quests"], ...(q.folder ? [[words(q.folder)]] : [])],
+                name: q.title,
+                badges: [`<span class="badge">Level ${esc(levelRange(q))}</span>`, ...(req.classes ?? []).map(c => classBadge(c.toLowerCase())), `<span class="badge key">${esc(key)}</span>`]
+            }) +
+            `<div class="layout"><div>` +
+            card("How it starts", `<div class="step-head"><span class="step-what">${q.start?.npc ? `Talk to ${link("npc", q.start.npc)}${placesOf(q.start.npc) ? `<span class="muted">, in</span> ${placesOf(q.start.npc)}` : ""}` : "No starting NPC"}</span></div>` +
+                (q.start?.pages?.length || q.start?.choices?.length ? `<details style="margin-top:12px"><summary>Dialogue</summary>${pagesHtml(q.start.pages)}${choiceList(q.start.choices)}</details>` : "")) +
+            `<h2 class="section">Steps <span class="count">${(q.steps ?? []).length}</span></h2><ol class="steps">${(q.steps ?? []).map(stepCard).join("")}</ol>` +
+            (q.failure ? card("If you fail", glance([
+                ["Try again after", q.failure.cooldownMinutes ? `${num(q.failure.cooldownMinutes / 60)} hours` : ""]
+            ]) + (q.failure.text ? `<details style="margin-top:12px"><summary>What they say</summary>${pagesHtml([q.failure.text, q.failure.waitText, q.failure.stepWaitText].filter(Boolean))}</details>` : "")) : "") +
+            `</div><aside>` +
+            card("At a glance", glance([
+                ["Level", esc(levelRange(q))],
+                ["Classes", (req.classes ?? []).map(c => classBadge(c.toLowerCase())).join(" ") || "Anyone"],
+                ["Needs first", needs.join(", ")],
+                ["Starts with", q.start?.npc ? link("npc", q.start.npc) : ""],
+                ["Steps", num((q.steps ?? []).length)],
+                ["Time limit", (q.steps ?? []).some(st => st.timeLimitMinutes) ? "On some steps" : ""]
+            ])) +
+            card("Rewards", rewardsHtml(q.rewards)) +
+            (leadsTo.length ? card("Leads to", `<ul class="list-plain">${leadsTo.map(o => `<li>${link("quest", o.templateKey)}<span class="meta">Level ${levelRange(o)}</span></li>`).join("")}</ul>`) : "") +
+            `</aside></div>`;
+    },
+
     class(name) {
         const base = baseOf(name);
         const isBase = CLASS_TREE.some(([b]) => b === name);
@@ -374,6 +524,7 @@ const DETAILS = {
                 `<tr data-href="${href("monster", d.monster)}"><td class="name">${link("monster", d.monster)}</td><td class="num">${lvl(G.monsters[d.monster].level)}</td><td class="num">${pct(d.chance)}</td><td class="muted">${onlyOn(d)}</td></tr>`).join("")}</tbody></table></div>`
                 : `<div class="empty">No monster drops it</div>`, drops.length) +
             (i.boughtBy.length ? card("Bought by", i.boughtBy.map(n => link("npc", n)).join(", "), i.boughtBy.length) : "") +
+            questCard("items", key) +
             `</div><aside>` + card("At a glance", glance([
                 ["Slot", esc(words(i.slot || i.category))], ["Level", num(i.level)], ["Circle", num(i.circle)], ["Class", i.class ? classBadge(i.class) : "Any"],
                 ["Gender", esc(i.gender ?? "")], ["Buy", num(i.buyCost)], ["Sell", num(i.sellValue)], ["Weight", num(i.weight)],
@@ -401,6 +552,7 @@ const DETAILS = {
                 `<tr data-href="${mapHref(p.map)}"><td class="name">${mapLink(p.map)}</td><td class="num">${num(p.max)}</td><td class="num">${num(p.perSpawn)}</td><td class="num">${p.everySecs ? `${num(p.everySecs)} s` : ""}</td></tr>`).join("")}</tbody></table></div>`
                 : `<div class="empty">Not placed on any map yet</div>`, m.places.length) +
             card("Skills and spells", [...m.skills.map(k => link("skill", k)), ...m.spells.map(k => link("spell", k))].join(", ") || `<div class="empty">Only its basic attack</div>`) +
+            questCard("monsters", key) +
             `</div><aside>` + card("At a glance", glance([
                 ["Level", lvl(m.level)], ["HP", num(s.maximumHp)], ["AC", num(s.ac)], ["P.Atk", num(s.physicalAttack)], ["Exp", num(m.exp)],
                 ["Gold", m.gold ? `${num(m.gold[0])} – ${num(m.gold[1])}` : ""], ["Aggro range", num(m.aggroRange)],
@@ -419,6 +571,7 @@ const DETAILS = {
                 badges: [`<span class="badge key">${esc(n.key)}</span>`]
             }) +
             card("Where", n.places.length ? `<ul class="list-plain">${n.places.map(p => `<li>${mapLink(p.map, p.at)}</li>`).join("")}</ul>` : `<div class="empty">Not placed on any map yet</div>`) +
+            questCard("npcs", key) +
             (n.teaches.length ? card("Teaches", `<div class="scroll"><table><thead><tr><th>Name</th><th>Kind</th><th class="num">Level</th><th>Class</th></tr></thead><tbody>${n.teaches.map(t => {
                 const a = (t.kind === "skill" ? G.skills : G.spells)[t.key];
                 return `<tr${a ? ` data-href="${href(t.kind, t.key)}"` : ""}><td class="name">${link(t.kind, t.key)}</td><td>${title(t.kind)}</td><td class="num">${a ? lvl(a.level) : ""}</td><td>${a?.class ? classBadge(a.class) : ""}</td></tr>`;
@@ -471,6 +624,7 @@ const INDEX = [
     ...Object.values(G.items).map(i => ({ group: "Items", name: i.name, key: i.key, to: href("item", i.key), meta: [words(i.slot || i.category), i.level && `level ${i.level}`].filter(Boolean).join(" · ") })),
     ...Object.values(G.monsters).map(m => ({ group: "Monsters", name: m.name, key: m.key, to: href("monster", m.key), meta: `level ${m.level}` })),
     ...Object.values(G.npcs).map(n => ({ group: "NPCs", name: n.name, key: n.key, to: href("npc", n.key), meta: G.maps[n.places[0]?.map]?.name ?? "" })),
+    ...QUESTS.map(q => ({ group: "Quests", name: q.title, key: q.templateKey, to: href("quest", q.templateKey), meta: `Level ${levelRange(q)}` })),
     ...Object.values(G.maps).map(m => ({ group: "Maps", name: m.name, key: m.id, to: mapHref(m.id), meta: "Map" }))
 ];
 
@@ -561,8 +715,8 @@ main.addEventListener("click", e => {
 
 function route() {
     const [kind, ...rest] = decodeURIComponent(location.hash.slice(1)).split("/");
-    const key = rest.join("/");
-    const section = { class: "classes", item: "items", monster: "monsters", skill: "skills", spell: "spells", npc: "npcs" }[kind] ?? kind;
+    const key = KINDS[kind] ? keyOf(kind, rest.join("/")) : rest.join("/");
+    const section = { class: "classes", item: "items", monster: "monsters", skill: "skills", spell: "spells", npc: "npcs", quest: "quests" }[kind] ?? kind;
 
     document.querySelectorAll("#sections a").forEach(a => a.classList.toggle("active", a.dataset.section === section));
 

@@ -1,6 +1,6 @@
 """
-Builds the game data browser: a page you open in your browser to look up classes, skills, spells, items, monsters and
-NPCs, and see how they connect (who sells an item, what drops it, where a monster spawns, who teaches a spell).
+Builds the game data browser: a page you open in your browser to look up classes, skills, spells, items, monsters,
+NPCs and quests, and see how they connect (who sells an item, what drops it, where a monster spawns, who teaches a spell).
 
 It only reads the server's own files, and writes the page next to the map viewer in Tools/MapViewer/out, so maps link
 straight into the map viewer. Run it again after changing data, then refresh the page.
@@ -292,7 +292,21 @@ def main():
             "droppedBy": dropped_by.get(key, [])
         }
 
+    # quests, as written; the page links their NPCs, monsters, items and maps
+    out_quests = {}
+
+    for path in sorted((CONFIG / "Quests").rglob("*.json")):
+        quest = load_json(path)
+
+        if not isinstance(quest, dict) or "templateKey" not in quest:
+            continue
+
+        quest["folder"] = "/".join(path.relative_to(CONFIG / "Quests").parts[:-1])
+        quest.pop("importProgress", None)
+        out_quests[quest["templateKey"]] = quest
+
     data = {
+        "quests": out_quests,
         "items": out_items,
         "skills": out_skills,
         "spells": out_spells,
@@ -309,7 +323,7 @@ def main():
         shutil.copyfile(PAGE / name, OUT / name)
 
     print(f"Built {len(out_items)} items, {len(out_skills)} skills, {len(out_spells)} spells, "
-          f"{len(out_monsters)} monsters and {len(out_merchants)} NPCs into {OUT / 'data.html'}")
+          f"{len(out_monsters)} monsters, {len(out_merchants)} NPCs and {len(out_quests)} quests into {OUT / 'data.html'}")
 
 
 if __name__ == "__main__":
