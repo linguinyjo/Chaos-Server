@@ -34,6 +34,13 @@ public sealed record QuestSchema
     public int? RepeatAfterMinutes { get; set; }
 
     /// <summary>
+    ///     Defaults to null, meaning the npc doesn't offer the quest until it can be done again
+    ///     <br />
+    ///     If specified, what the npc that offers a repeatable quest says while the player has to wait before doing it again
+    /// </summary>
+    public string? RepeatWaitText { get; set; }
+
+    /// <summary>
     ///     What a player needs before the quest is offered to them
     /// </summary>
     public QuestRequirementsSchema Requires { get; set; } = new();
@@ -114,6 +121,11 @@ public sealed record QuestStartSchema
     ///     What the player can answer to the last page. If empty, the quest starts when the last page is shown
     /// </summary>
     public List<QuestChoiceSchema> Choices { get; set; } = [];
+
+    /// <summary>
+    ///     Shown in the orange bar when the quest starts
+    /// </summary>
+    public string? Message { get; set; }
 
     /// <summary>
     ///     The template key of the merchant that offers the quest
@@ -220,9 +232,17 @@ public sealed record QuestStepSchema
     public string? Map { get; set; }
 
     /// <summary>
-    ///     Kill and Visit: shown in the orange bar when the step is completed
+    ///     Shown in the orange bar when the step is completed
     /// </summary>
     public string? Message { get; set; }
+
+    /// <summary>
+    ///     Bring: defaults to false
+    ///     <br />
+    ///     If true, the player only has to bring one of the items, picked at random. Pages, reminders and messages of the
+    ///     quest can name it with {Item}. A quest can have only one such step
+    /// </summary>
+    public bool PickOne { get; set; }
 
     /// <summary>
     ///     Kill: what to kill
@@ -368,6 +388,11 @@ public sealed record QuestItemSchema
     ///     Every group member on the map receives their own. Leave empty for items that are found some other way
     /// </summary>
     public List<string> DroppedBy { get; set; } = [];
+
+    /// <summary>
+    ///     Tiles that give this item when walked on, with the drop chance, only to players that still need it for this step
+    /// </summary>
+    public QuestPlacesSchema? FoundOn { get; set; }
 
     /// <summary>
     ///     The template key of the item
@@ -523,4 +548,23 @@ public sealed record QuestProgressImportSchema
     /// </summary>
     [JsonRequired]
     public Dictionary<string, string> Stages { get; set; } = null!;
+}
+
+/// <summary>
+///     Some tiles of a map
+/// </summary>
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record QuestPlacesSchema
+{
+    /// <summary>
+    ///     The instance id of the map
+    /// </summary>
+    [JsonRequired]
+    public string Map { get; set; } = null!;
+
+    /// <summary>
+    ///     The tiles
+    /// </summary>
+    [JsonRequired]
+    public List<Point> Tiles { get; set; } = null!;
 }

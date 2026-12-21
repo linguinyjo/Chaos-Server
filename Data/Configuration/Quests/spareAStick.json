@@ -1,0 +1,111 @@
+{
+  "templateKey": "spareAStick",
+  "title": "Spare a stick",
+  "requires": {
+    "classes": [
+      "Peasant"
+    ]
+  },
+  "start": {
+    "npc": "callough",
+    "pages": [
+      "In need of some basic equipment are you? Well seeing as you're new around here I guess I could help you out...",
+      "Get out there and fetch me {=s6 Tree Branches{=a from some of the old oak tree's around town. That should be enough for a starting weapon and shield. We have a deal?"
+    ],
+    "choices": [
+      {
+        "text": "You've got a deal",
+        "outcome": "Continue",
+        "pages": [
+          "Great. Just wander around some of the trees nearby and pick up any solid looking branches you can find."
+        ]
+      },
+      {
+        "text": "No thanks",
+        "outcome": "Stop"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "collectBranches",
+      "type": "Bring",
+      "npc": "callough",
+      "items": [
+        {
+          "item": "treeBranch",
+          "count": 6,
+          "dropChancePct": 20,
+          "foundOn": {
+            "map": "milethVillage",
+            "tiles": [
+              "(17, 57)",
+              "(17, 56)",
+              "(17, 55)",
+              "(17, 54)",
+              "(17, 53)",
+              "(17, 52)",
+              "(17, 51)",
+              "(18, 57)",
+              "(18, 56)",
+              "(18, 55)",
+              "(18, 54)",
+              "(18, 53)",
+              "(18, 52)",
+              "(18, 51)",
+              "(19, 57)",
+              "(19, 56)",
+              "(19, 55)",
+              "(19, 54)",
+              "(19, 53)",
+              "(19, 52)",
+              "(19, 51)",
+              "(20, 57)",
+              "(20, 56)",
+              "(20, 54)",
+              "(20, 53)",
+              "(20, 52)",
+              "(20, 51)",
+              "(21, 57)",
+              "(21, 55)",
+              "(21, 54)",
+              "(21, 53)",
+              "(21, 52)",
+              "(21, 51)",
+              "(22, 57)",
+              "(22, 56)",
+              "(22, 55)",
+              "(22, 54)",
+              "(22, 53)",
+              "(22, 52)",
+              "(22, 51)"
+            ]
+          }
+        }
+      ],
+      "pages": [
+        "Ah, these look like they'll do the job. Take this stick and wooden shield. Oh, and come back to me when you've made yourself some gold... then you can buy yourself a real weapon!"
+      ],
+      "reminders": [
+        {
+          "npc": "callough",
+          "text": "I'm still waiting for those branches. Be quick about it now, I don't have all day"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "experience": 150,
+    "items": {
+      "stick": 1,
+      "woodenShield": 1
+    }
+  },
+  "importProgress": {
+    "enum": "SpareAStickQuestStatus",
+    "stages": {
+      "Started": "collectBranches",
+      "Completed": "completed"
+    }
+  }
+}

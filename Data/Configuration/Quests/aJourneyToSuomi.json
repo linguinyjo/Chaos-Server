@@ -1,0 +1,85 @@
+{
+  "templateKey": "aJourneyToSuomi",
+  "title": "A Journey to Suomi",
+  "requires": {
+    "minLevel": 4
+  },
+  "start": {
+    "npc": "oona",
+    "pages": [
+      "Oh, dear me! You there, Aisling! I'm in quite a pickle. My fruit shipment from Suomi is long overdue, and I can't leave my restaurant unattended. Would you be a dear and help me out?"
+    ],
+    "choices": [
+      {
+        "text": "Certainly!",
+        "outcome": "Continue",
+        "pages": [
+          "Bless your heart! You'll need to travel all the way to Suomi and find Goran. He's my supplier there. Tell him Oona sent you for the fruit shipment. And please hurry back. I can't serve my famous fruit pies without those ingredients!"
+        ]
+      },
+      {
+        "text": "No thanks",
+        "outcome": "Stop",
+        "pages": [
+          "Oh, I understand. Do let me know if you change your mind, dear."
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "fetchShipment",
+      "type": "Talk",
+      "npc": "goran",
+      "pages": [
+        "Ah, Dona's fruit shipment! Yes, yes, it's all packed and ready to go. I was wondering when she'd send someone. Those Mileth fruit pies won't bake themselves, will they? Here you go, handle it with care, mind you. Some of those fruits bruise easier than a Peasant's ego!"
+      ],
+      "rewards": {
+        "items": {
+          "shipmentOfFruit": 1
+        }
+      }
+    },
+    {
+      "key": "deliverShipment",
+      "type": "Bring",
+      "npc": "oona",
+      "items": [
+        {
+          "item": "shipmentOfFruit"
+        }
+      ],
+      "pages": [
+        "Oh, you're back! And with the fruit! You're a lifesaver, truly. Now I can finally get back to baking. Here's a little something for your trouble."
+      ],
+      "reminders": [
+        {
+          "npc": "oona",
+          "text": "I see you've returned, but without my shipment. Please do hurry. I can't begin service until I receive my weekly supply of fruit."
+        },
+        {
+          "npc": "goran",
+          "text": "I've given you the fruit already. Go and deliver it to Oona, I'm sure she needs it as soon as possible."
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "experience": 500,
+    "gold": 5000,
+    "legendMark": {
+      "key": "aJourneyToSuomi",
+      "text": "Delivered Oona's shipment of fruit",
+      "icon": "Victory",
+      "color": "White"
+    }
+  },
+  "importProgress": {
+    "enum": "AJourneyToSuomiQuestStatus",
+    "stages": {
+      "FetchFruitShipment": "fetchShipment",
+      "ReceivedFruitShipment": "deliverShipment",
+      "Completed": "completed"
+    }
+  }
+}

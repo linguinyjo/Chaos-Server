@@ -28,7 +28,7 @@ public sealed class QuestNpcScript(Dialog subject, QuestService questService) : 
         if (talks.Count == 0)
             return;
 
-        if (Subject.Type != ChaosDialogType.Menu)
+        if (Subject.Type is not (ChaosDialogType.Menu or ChaosDialogType.DialogMenu))
         {
             if (talks.Count == 1)
             {

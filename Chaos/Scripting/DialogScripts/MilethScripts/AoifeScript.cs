@@ -2,19 +2,23 @@ using Chaos.DarkAges.Definitions;
 using Chaos.Models.Menu;
 using Chaos.Models.World;
 using Chaos.Scripting.DialogScripts.Abstractions;
-using Chaos.Scripting.QuestScripts;
-using Chaos.Scripting.QuestScripts.TrainingQuest;
 using Chaos.Services.Factories.Abstractions;
+using Chaos.Services.Quests;
 
 namespace Chaos.Scripting.DialogScripts.MilethScripts;
 
 public class AoifeScript : DialogScriptBase
 {
     private readonly IDialogFactory DialogFactory;
+    private readonly QuestService QuestService;
 
     /// <inheritdoc />
-    public AoifeScript(Dialog subject, IDialogFactory dialogFactory)
-        : base(subject) => DialogFactory = dialogFactory;
+    public AoifeScript(Dialog subject, IDialogFactory dialogFactory, QuestService questService)
+        : base(subject)
+    {
+        DialogFactory = dialogFactory;
+        QuestService = questService;
+    }
 
     #region ScriptVars
 
@@ -42,7 +46,7 @@ public class AoifeScript : DialogScriptBase
 
     private void HandlePeasantDisplay(Aisling source)
     {
-        if (source.Trackers.Enums.HasValue(TrainingQuestStatus.Completed))
+        if (QuestService.HasCompleted(source, "trainingQuest"))
         {
             Subject.AddOption("I am ready to choose my path", "aoife_choose_path");
         }

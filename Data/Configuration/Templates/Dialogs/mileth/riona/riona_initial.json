@@ -9,7 +9,7 @@
       "optionText": "Sell"
     }
   ],
-  "scriptKeys": ["riona"],
+  "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "riona_initial",
   "text": "Hello, welcome to Mileth Inn. What can I do for you?",

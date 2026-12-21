@@ -1,0 +1,167 @@
+{
+  "templateKey": "trainingQuest",
+  "title": "Training quest",
+  "requires": {
+    "classes": [
+      "Peasant"
+    ]
+  },
+  "start": {
+    "npc": "riona",
+    "pages": [
+      "Whats that? You saw a bright light surround you?",
+      "Tell me child, have you ever heard the word *Aisling*? Some say its the name for those touched by fate, dreamers who shape the world itself.",
+      "Maybe you are one. Maybe not. Theres only one who can truly tell. Vorlof, the seer. His home lies just south of here, beside the river, right next to the weapon smith.",
+      "Go seek him out, and tell him I sent you. His training can be harsh but if you want to find out if you are an Aisling, then this is the only way."
+    ],
+    "message": "Go and find Vorlof to the south west to begin your training"
+  },
+  "steps": [
+    {
+      "key": "meetVorlof",
+      "type": "Talk",
+      "npc": "vorlof",
+      "pages": [
+        "She did, did she? Well if you want some training this is the place, but I should tell you now, most of the new Aislings who come to me soon realize they aren't cut out for this kind of life.",
+        "Are you sure you want to begin your training?"
+      ],
+      "choices": [
+        {
+          "text": "I am sure",
+          "outcome": "Continue",
+          "pages": [
+            "Very well, to begin go and talk to Dar, Mileth's black magic master. Return to me only when you have done as he asks.",
+            "Oh, I almost forgot - go and speak to Callough in the weapon shop. He should be help you get started with some basic equipment."
+          ]
+        },
+        {
+          "text": "On second thought...",
+          "outcome": "Stop"
+        }
+      ],
+      "message": "First visit the weapon shop, then seek out Dar the black magic master",
+      "reminders": [
+        {
+          "npc": "riona",
+          "text": "I've done for you all I can. Go now and speak to Vorlof. You can find his house south of here, right next to the weapon smith. He'll know what to do with you..."
+        }
+      ]
+    },
+    {
+      "key": "meetDar",
+      "type": "Talk",
+      "npc": "dar",
+      "pages": [
+        "Ah, what's this? Another fledgling Aisling, fresh from Vorlof's tutelage. How... quaint.",
+        "Hmm... Perhaps you're not entirely useless. Let's see if you can handle a simple task. Journey to the Mileth Crypt (x:92, y:54) and bring me some mold from the rats that infest that wretched place. \nDo try not to get yourself killed; it would be such a waste of my time."
+      ],
+      "message": "Bring 1 mold back to Dar from the rats in Mileth Crypt"
+    },
+    {
+      "key": "bringMold",
+      "type": "Bring",
+      "npc": "dar",
+      "items": [
+        {
+          "item": "mold"
+        }
+      ],
+      "pages": [
+        "Well, well... You've actually managed to collect the mold. I must admit, I'm mildly impressed. Perhaps there's a flicker of potential in you after all. Go back and tell Vorlof that you have succeeded in doing as I have asked."
+      ],
+      "reminders": [
+        {
+          "npc": "dar",
+          "text": "Where's my mold? Don't tell me the rats are too formidable for your meager skills? Return when you've mustered the courage to complete this simple task. Until then, you're wasting my time."
+        }
+      ],
+      "rewards": {
+        "experience": 350
+      }
+    },
+    {
+      "key": "reportToVorlof",
+      "type": "Talk",
+      "npc": "vorlof",
+      "pages": [
+        "So you managed to complete Dar's request? Well I am impressed. But you still have a lot to learn. Go and speak to Mileth's armorer Torrance. He has a task for you to complete."
+      ]
+    },
+    {
+      "key": "meetTorrance",
+      "type": "Talk",
+      "npc": "torrance",
+      "pages": [
+        "Ah, you must be the Aisling I've heard about. Vorlof sent word you'd be coming. I've got a job that needs doing, and it seems you're the unlucky soul who's been volunteered.",
+        "There's a forest east of here and I need you to go collect me a gland from one of the vipers there. Don't give me that look... I'm an armorer, not an adventurer. Now off you go, and try not to get yourself killed. I'd hate to explain that to Vorlof."
+      ],
+      "message": "Collect 1 viper gland and bring it back to Torrance",
+      "reminders": [
+        {
+          "npc": "vorlof",
+          "text": "What are you waiting for? Return to me when you have completed Torrance's task."
+        }
+      ]
+    },
+    {
+      "key": "bringGland",
+      "type": "Bring",
+      "npc": "torrance",
+      "items": [
+        {
+          "item": "vipersGland"
+        }
+      ],
+      "pages": [
+        "Well, I'll be... You actually managed to get them. You've done well, I suppose. Heres a bit of coin for your trouble. Now, don't let it go to your head... there's still much for you to learn. Go back and Speak with Vorlof."
+      ],
+      "reminders": [
+        {
+          "npc": "torrance",
+          "text": "Back already? And empty-handed, no less. What's the matter, couldn't handle a few little vipers? Stop wasting my time and get back out there. And this time, don't come back until you have something to show for your efforts."
+        },
+        {
+          "npc": "vorlof",
+          "text": "What are you waiting for? Return to me when you have completed Torrance's task."
+        }
+      ],
+      "rewards": {
+        "experience": 350,
+        "gold": 500
+      }
+    },
+    {
+      "key": "finishTraining",
+      "type": "Talk",
+      "npc": "vorlof",
+      "pages": [
+        "Well whatd'ya know? You survived Torrance's trial after all. Many a new Aisling has perished in that wretched wood.",
+        "Congratulations on completing your novice training. I deem you ready to choose a path. Go and speak to Aoife in the temple of choosing when you are ready.",
+        "Come back to me anytime you need some advice. There is much challenge in the world and you will need all the help you can get."
+      ]
+    }
+  ],
+  "rewards": {
+    "experience": 1000,
+    "gold": 7500,
+    "legendMark": {
+      "key": "TrainingQuest",
+      "text": "Completed Vorlof's training",
+      "icon": "Victory",
+      "color": "White"
+    }
+  },
+  "importProgress": {
+    "enum": "TrainingQuestStatus",
+    "stages": {
+      "SpokenToRiona": "meetVorlof",
+      "SpokenToVorlof": "meetDar",
+      "SpokenToDar": "bringMold",
+      "CompletedDarsRequest": "reportToVorlof",
+      "FromDarToVorlof": "meetTorrance",
+      "SpokenToTorrance": "bringGland",
+      "CompletedTorrencesRequest": "finishTraining",
+      "Completed": "completed"
+    }
+  }
+}
