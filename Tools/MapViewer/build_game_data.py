@@ -109,8 +109,8 @@ def scripted_quests(imported, items, monsters, npcs, maps):
         script_keys = [f.stem[:-len("Script")] for f in files if f.stem.endswith("Script")]
         used = who_uses(script_keys)
 
-        # shared code for other quests, such as PravatAlliance's base kill script, isn't a quest itself
-        if not stages and not any(used.values()):
+        # shared code for other quests isn't a quest itself, and neither is a status enum kept only for old saves
+        if (not stages and not any(used.values())) or not script_keys:
             continue
 
         exp = [int(n) for n in re.findall(r"GiveExperience\((\d+)", code)]
