@@ -335,4 +335,24 @@ public sealed class EnchantItemTests
         player.Pick("Enchant Item");
         player.LastDialog.Should().Contain("first inventory slot");
     }
+
+    [Test]
+    //circle 3 adds 12 attack a level up to +9, then 24
+    [Arguments("stilla", 0, 160)]
+    [Arguments("stilla", 1, 172)]
+    [Arguments("stilla", 9, 268)]
+    [Arguments("stilla", 10, 292)]
+    [Arguments("stilla", 16, 436)]
+    //circle 2 adds 6, circle 1 adds 3
+    [Arguments("masquerade", 9, 126)]
+    [Arguments("hatchet", 9, 59)]
+    public void WeaponEnchantsShouldAddAttackByCircle(string itemKey, int level, int attack)
+    {
+        var weapon = World.Get<Chaos.Services.Factories.Abstractions.IItemFactory>().Create(itemKey);
+
+        for (var i = 0; i < level; i++)
+            ItemEnchanter.AddLevel(weapon);
+
+        weapon.Modifiers.PhysicalAttack.Should().Be(attack);
+    }
 }

@@ -10,10 +10,10 @@ public abstract class EnchantWeaponScriptBase : ItemScriptBase, IEnchantmentScri
 {
     private static readonly Dictionary<LevelCircle, int> BasePhysicalAttackBonus = new()
     {
-        { LevelCircle.One, 2 }, // Levels 1-10
-        { LevelCircle.Two, 4 }, // Levels 11-40
-        { LevelCircle.Three, 8 }, // Levels 41-70
-        { LevelCircle.Four, 12 }, // Levels 71-98
+        { LevelCircle.One, 3 }, // Levels 1-10
+        { LevelCircle.Two, 6 }, // Levels 11-40
+        { LevelCircle.Three, 12 }, // Levels 41-70
+        { LevelCircle.Four, 16 }, // Levels 71-98
         { LevelCircle.Five, 16 }, // Levels 99+
         { LevelCircle.Six, 20 }, // Master
         { LevelCircle.Seven, 30 } // Advanced Class
