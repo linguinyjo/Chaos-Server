@@ -25,11 +25,11 @@ public sealed partial class KarloposTests
         "karlopos3C", "karlopos4A", "karlopos4B", "karlopos4C"
     ];
 
-    //neighbouring areas joined by a trail of footprints on both sides. The island's map also joins 2B to 1B, 2C and 3B,
-    //but 2B's map file only has footprints toward 2A, so those three aren't joined yet
+    //every pair of neighbouring areas on the island's map
     private static readonly (string A, string B)[] Neighbours =
     [
-        ("karlopos1A", "karlopos1B"), ("karlopos1B", "karloposIsland"), ("karlopos2A", "karlopos2B"), ("karlopos3A", "karlopos3B"),
+        ("karlopos1A", "karlopos1B"), ("karlopos1B", "karloposIsland"), ("karlopos2A", "karlopos2B"), ("karlopos2B", "karlopos2C"),
+        ("karlopos1B", "karlopos2B"), ("karlopos2B", "karlopos3B"), ("karlopos3A", "karlopos3B"),
         ("karlopos3B", "karlopos3C"), ("karlopos4A", "karlopos4B"), ("karlopos4B", "karlopos4C"), ("karlopos1A", "karlopos2A"),
         ("karlopos2A", "karlopos3A"), ("karlopos3A", "karlopos4A"), ("karlopos3B", "karlopos4B"), ("karloposIsland", "karlopos2C"),
         ("karlopos2C", "karlopos3C"), ("karlopos3C", "karlopos4C")
@@ -122,10 +122,27 @@ public sealed partial class KarloposTests
     [Test]
     public void EveryWarpShouldBeOnTheFootprints()
     {
-        foreach (var warp in Warps())
+        //2B's map only has footprints toward 2A. Its other warps mirror the footprints on 1B, 2C and 3B leading to it
+        foreach (var warp in Warps().Where(w => (w.From != "karlopos2B") || (w.To == "karlopos2A")))
             FootprintTiles.Should()
                           .Contain(Area(warp.From).Template.Tiles[warp.Source.X, warp.Source.Y].Background,
                               $"{warp.From} {warp.Source} isn't on a footprint trail");
+    }
+
+    [Test]
+    [Arguments("karlopos1B", "karlopos2B")]
+    [Arguments("karlopos2C", "karlopos2B")]
+    [Arguments("karlopos3B", "karlopos2B")]
+    public void TwoBShouldMirrorTheFootprintsLeadingToIt(string neighbour, string twoB)
+    {
+        var warps = Warps();
+        var there = warps.Where(w => w.From == neighbour && w.To == twoB).Select(w => w.Source).ToList();
+        var back = warps.Where(w => w.From == twoB && w.To == neighbour).Select(w => w.Source).ToList();
+
+        //the same spots along the shared edge, on the facing sides
+        back.Select(p => p.X == 0 || p.X == 49 ? p.Y : p.X)
+            .Should()
+            .BeEquivalentTo(there.Select(p => p.X == 0 || p.X == 49 ? p.Y : p.X));
     }
 
     [Test]
