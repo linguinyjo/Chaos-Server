@@ -90,6 +90,10 @@ def scripted_quests(imported, items, monsters, npcs, maps):
         if enums and all(name in imported for name, _ in enums):
             continue
 
+        # quests switched off, such as the Goblin alliance, can't be played
+        if re.search(r"\bIsEnabled\s*=\s*false\b", code):
+            continue
+
         # one list of stages per status enum; a quest can have more than one, such as Terror's
         stages = []
 
