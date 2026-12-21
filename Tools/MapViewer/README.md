@@ -20,3 +20,12 @@ Then open `Tools/MapViewer/out/index.html` in your browser. Run the script again
 - A link such as `index.html#milethVillage@50,60` opens that map at that tile.
 
 The viewer only reads the server's files, in `Data/Configuration`, and never changes them. The `out` folder isn't committed, because the scripts make it. The map pictures in particular must stay out of the repository: the art belongs to the game, and the repository is public.
+
+## Game data
+
+`data.html` lists classes, skills, spells, items, monsters and NPCs, and links them up: who sells or buys an item,
+which monsters drop it, where a monster spawns, who teaches a skill or spell. Maps open in the map viewer.
+
+    python Tools/MapViewer/build_game_data.py
+
+Run it again after changing any data, then refresh the page.
