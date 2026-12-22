@@ -36,7 +36,10 @@
       "type": "Visit",
       "map": "orenTower41",
       "tiles": [
-        "(26, 1)"
+        "(26, 1)",
+        "(27, 1)",
+        "(28, 1)",
+        "(29, 1)"
       ],
       
       "message": "You made it to the top of the tower",
