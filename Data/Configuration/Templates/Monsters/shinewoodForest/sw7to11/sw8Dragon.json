@@ -18,12 +18,13 @@
     "spellIntervalMs": 12000,
     "spellTemplateKeys": [
         "srad",
-        "cradh"
+        "cradh",
+        "srad_lamh"
     ],
     "sprite": 318,
     "statSheet": {
         "level": 45,
-        "ac": 30,
+        "ac": 15,
         "maximumHp": 12000,
         "maximumMp": 2000,
         "physicalAttack": 55,
