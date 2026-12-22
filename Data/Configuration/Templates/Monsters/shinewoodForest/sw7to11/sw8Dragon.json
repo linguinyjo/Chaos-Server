@@ -15,7 +15,7 @@
     "skillTemplateKeys": [
         "Assail"
     ],
-    "spellIntervalMs": 12000,
+    "spellIntervalMs": 8000,
     "spellTemplateKeys": [
         "srad",
         "cradh",
@@ -24,7 +24,7 @@
     "sprite": 318,
     "statSheet": {
         "level": 45,
-        "ac": 15,
+        "ac": 10,
         "maximumHp": 12000,
         "maximumMp": 2000,
         "physicalAttack": 55,
@@ -33,7 +33,9 @@
         "dex": 1,
         "int": 20,
         "str": 30,
-        "wis": 1
+        "wis": 1,
+        "offenseElement": "fire",
+        "defenseElement": "fire"
     },
     "templateKey": "sw8Dragon",
     "type": "Normal",
