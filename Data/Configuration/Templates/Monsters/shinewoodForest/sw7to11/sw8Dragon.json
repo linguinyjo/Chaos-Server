@@ -17,7 +17,8 @@
     ],
     "spellIntervalMs": 12000,
     "spellTemplateKeys": [
-        "beag_srad"
+        "srad",
+        "cradh"
     ],
     "sprite": 318,
     "statSheet": {
