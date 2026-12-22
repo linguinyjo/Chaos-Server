@@ -49,7 +49,7 @@ public sealed class DragonScaleSwordTests
     }
 
     [Test]
-    public void SteppingOnTheEye_ShouldWakeTheDragon_AndKillingItGivesTheSword()
+    public void SteppingOnTheEye_ShouldWakeTheDragon_AndTheradusRewardsItsDeath()
     {
         var map = World.CreateMap();
         var player = World.CreatePlayer(map, 20);
@@ -72,7 +72,12 @@ public sealed class DragonScaleSwordTests
 
         player.Kill("sw8Dragon");
 
-        player.Count("dragonScaleSword").Should().Be(1);
+        //the sword is the dragon's loot. theradus gives experience for telling him about it
+        var exp = player.Aisling.UserStatSheet.TotalExp;
+        player.Click(theradus);
+        player.LastDialog.Should().Contain("You found it!");
+        player.Next();
+        (player.Aisling.UserStatSheet.TotalExp - exp).Should().Be(20000);
 
         //once only: afterwards Theradus just says hello
         player.Give("tentacle");

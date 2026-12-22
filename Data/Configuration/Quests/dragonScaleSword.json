@@ -70,19 +70,25 @@
           ]
         }
       ],
-      "message": "You have slain the dragon!",
+      "message": "You have slain the dragon! Return to Theradus in the Mileth tavern.",
       "reminders": [
         {
           "npc": "theradus",
           "text": "Have you found the dragon yet? Its eye is the key."
         }
       ]
+    },
+    {
+      "key": "returnToTheradus",
+      "type": "Talk",
+      "npc": "theradus",
+      "pages": [
+        "You found it! The sword of dragon scales... I never thought I'd live to see it. Wield it well, Aisling, and thank you again for the tentacle."
+      ]
     }
   ],
   "script": "dragonScaleSword",
   "rewards": {
-    "items": {
-      "dragonScaleSword": 1
-    }
+    "experience": 20000
   }
 }

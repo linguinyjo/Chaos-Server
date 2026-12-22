@@ -6,7 +6,9 @@
     "maxGoldDrop": 6000,
     "minGoldDrop": 2000,
     "name": "Dragon",
-    "lootTableKeys": [],
+    "lootTableKeys": [
+        "sw8Dragon"
+    ],
     "scriptKeys": [
         "default"
     ],
