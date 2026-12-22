@@ -1,0 +1,76 @@
+{
+  "templateKey": "orenTowerMaze",
+  "title": "Oren Tower Maze",
+  "start": {
+    "npc": "filippo",
+    "optionText": "Maze",
+    "pages": [
+      "Hello there! I'm Filippo the Jester and this is my Tower Maze.",
+      "The Tower Maze is a four level maze going up the tower. I designed it so only the smartest, wittiest, and most clever Aisling can complete my maze.",
+      "Do you think you have what it takes to complete my maze?"
+    ],
+    "choices": [
+      {
+        "text": "Piece of cake.",
+        "outcome": "Continue",
+        "pages": [
+          "Well, aren't you a cocky one. That would explain why your head is so much bigger than your body. You do not seem too bright, but here is your chance to prove me wrong.",
+          "Before you get started, here is a helpful hint and a warning about the maze.",
+          "Things in the maze are not always what they seem. Be very careful, many who have tried and failed have become forever lost in the maze and to this day have never come out. Good luck!",
+          "I'm just kidding with ya.  When you are in the maze and you finally come to the realization that you are just not the Aisling you thought you were, just go to the bottom corner of any room on the 1st and 2nd level. It will take you out of the maze.",
+          "But if you do complete the maze I will have a prize for you."
+        ]
+      },
+      {
+        "text": "Probably not.",
+        "outcome": "Stop",
+        "pages": [
+          "Hmm...At least you are smart of enough to admit your stupidity. I guess you do not want the prize that awaits if you do complete the maze."
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "reachTheTop",
+      "type": "Visit",
+      "map": "orenTower41",
+      "tiles": [
+        "(26, 1)"
+      ],
+      
+      "message": "You made it to the top of the tower",
+      "reminders": [
+        {
+          "npc": "filippo",
+          "text": "I see you still have not completed my maze. It's OK, Aislings of lower intelligence usually can't."
+        }
+      ]
+    },
+    {
+      "key": "claimThePrize",
+      "type": "Talk",
+      "npc": "filippo",
+      "pages": [
+        "You completed the maze! You are truly a bright Aisling. I was just kidding about the big head thing. Here's your prize.",
+        "Now you too, can look like one of the local ruffians."
+      ]
+    }
+  ],
+  "rewards": {
+    "experience": 50000,
+    "items": {
+      "redPirateBandanna": 1,
+      "redPirateScarf": 1
+    }
+  },
+  "notes": [
+    {
+      "items": [
+        "redPirateBandanna",
+        "redPirateScarf"
+      ],
+      "text": "Men get the Red Pirate Bandanna and women the Red Pirate Scarf."
+    }
+  ]
+}

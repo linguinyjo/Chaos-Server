@@ -158,5 +158,15 @@
         },
         "shouldBlockPathfinding": false,
         "source": "(31, 84)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenTower11:(18, 9)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(35, 50)"
     }
 ]

@@ -1,0 +1,18 @@
+{
+    "itemsForSale": [],
+    "itemsToBuy": [],
+    "name": "Filippo",
+    "scriptKeys": [
+        "showdialog",
+        "defaultBehaviors"
+    ],
+    "scriptVars": {
+        "showdialog": {
+            "dialogKey": "filippo_initial"
+        }
+    },
+    "skillsToTeach": [],
+    "spellsToTeach": [],
+    "sprite": 32,
+    "templateKey": "filippo"
+}

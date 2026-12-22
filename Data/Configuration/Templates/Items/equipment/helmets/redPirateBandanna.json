@@ -1,0 +1,27 @@
+{
+    "buyCost": 0,
+    "category": "Helmet",
+    "color": "Default",
+    "isDyable": false,
+    "displaySprite": 142,
+    "equipmentType": "Helmet",
+    "gender": "Male",
+    "isModifiable": false,
+    "maxDurability": 1000,
+    "maxStacks": 1,
+    "modifiers": {},
+    "level": 11,
+    "levelCircle": 2,
+    "sellValue": 0,
+    "weight": 1,
+    "description": "Class: All\nLevel: 11\nA prize from Filippo's Tower Maze",
+    "name": "Red Pirate Bandanna",
+    "panelSprite": 1750,
+    "scriptKeys": [
+        "Equipment"
+    ],
+    "scriptVars": {
+        "equipment": {}
+    },
+    "templateKey": "redPirateBandanna"
+}

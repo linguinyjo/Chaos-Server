@@ -1,0 +1,102 @@
+[
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenTower21:(5, 12)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(3, 0)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenTower21:(5, 12)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(9, 0)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenTower23:(5, 12)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(16, 0)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenTower21:(5, 12)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(0, 3)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenTower21:(5, 12)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(0, 9)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenTower21:(5, 12)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(0, 16)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenTower11:(18, 9)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(18, 18)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenTower11:(18, 9)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(9, 19)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenTower11:(18, 9)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(10, 19)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenTower11:(18, 9)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(11, 19)"
+    }
+]

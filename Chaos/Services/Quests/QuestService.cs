@@ -337,6 +337,11 @@ public sealed class QuestService(
         foreach ((var itemKey, var count) in rewards.Items)
         {
             var item = ItemFactory.Create(itemKey);
+
+            //an item made for the other gender is left out, so a reward can list a man's and a woman's version
+            if (item.Template.Gender is { } gender && !gender.HasFlag(player.Gender))
+                continue;
+
             item.Count = count;
             player.GiveItemOrSendToBank(item);
         }
