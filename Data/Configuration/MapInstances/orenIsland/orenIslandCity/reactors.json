@@ -97,7 +97,7 @@
             }
         },
         "shouldBlockPathfinding": false,
-        "source": "(63, 120)"
+        "source": "(64, 120)"
     },
     {
         "scriptKeys": ["warp"],
