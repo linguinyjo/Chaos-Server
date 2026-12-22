@@ -8,14 +8,14 @@
     },
     {
         "blackList": [],
-        "direction": "Left",
+        "direction": "Down",
         "extraScriptKeys": [],
         "merchantTemplateKey": "dozer",
         "spawnPoint": "(18, 15)"
     },
     {
         "blackList": [],
-        "direction": "Down",
+        "direction": "Left",
         "extraScriptKeys": [],
         "merchantTemplateKey": "oneaye",
         "spawnPoint": "(11, 4)"
