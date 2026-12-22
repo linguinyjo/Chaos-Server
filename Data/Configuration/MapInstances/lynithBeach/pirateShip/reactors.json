@@ -53,22 +53,10 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "pirateNavigationRoom:(12, 8)"
+                "destination": "pirateNavigationRoom:(13, 8)"
             }
         },
         "shouldBlockPathfinding": false,
         "source": "(18, 17)"
-    },
-    {
-        "scriptKeys": [
-            "warp"
-        ],
-        "scriptVars": {
-            "warp": {
-                "destination": "pirateNavigationRoom:(12, 8)"
-            }
-        },
-        "shouldBlockPathfinding": false,
-        "source": "(19, 17)"
     }
 ]

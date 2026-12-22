@@ -5,7 +5,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "pirateMainHall:(23, 4)"
+                "destination": "pirateMainHall:(23, 3)"
             }
         },
         "shouldBlockPathfinding": false,

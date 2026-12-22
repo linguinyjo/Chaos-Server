@@ -65,18 +65,6 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "pirateOfficersQuarter:(9, 18)"
-            }
-        },
-        "shouldBlockPathfinding": false,
-        "source": "(16, 3)"
-    },
-    {
-        "scriptKeys": [
-            "warp"
-        ],
-        "scriptVars": {
-            "warp": {
                 "destination": "pirateGalley:(9, 23)"
             }
         },
@@ -89,47 +77,11 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "pirateGalley:(9, 23)"
-            }
-        },
-        "shouldBlockPathfinding": false,
-        "source": "(23, 3)"
-    },
-    {
-        "scriptKeys": [
-            "warp"
-        ],
-        "scriptVars": {
-            "warp": {
                 "destination": "pirateShop:(9, 18)"
             }
         },
         "shouldBlockPathfinding": false,
         "source": "(30, 2)"
-    },
-    {
-        "scriptKeys": [
-            "warp"
-        ],
-        "scriptVars": {
-            "warp": {
-                "destination": "pirateShop:(9, 18)"
-            }
-        },
-        "shouldBlockPathfinding": false,
-        "source": "(30, 3)"
-    },
-    {
-        "scriptKeys": [
-            "warp"
-        ],
-        "scriptVars": {
-            "warp": {
-                "destination": "pirateQuarters:(5, 2)"
-            }
-        },
-        "shouldBlockPathfinding": false,
-        "source": "(18, 18)"
     },
     {
         "scriptKeys": [
@@ -153,18 +105,6 @@
             }
         },
         "shouldBlockPathfinding": false,
-        "source": "(25, 18)"
-    },
-    {
-        "scriptKeys": [
-            "warp"
-        ],
-        "scriptVars": {
-            "warp": {
-                "destination": "pirateOfficersLounge:(5, 2)"
-            }
-        },
-        "shouldBlockPathfinding": false,
         "source": "(25, 19)"
     },
     {
@@ -177,31 +117,7 @@
             }
         },
         "shouldBlockPathfinding": false,
-        "source": "(32, 18)"
-    },
-    {
-        "scriptKeys": [
-            "warp"
-        ],
-        "scriptVars": {
-            "warp": {
-                "destination": "pirateFirstMatesQuarters:(9, 2)"
-            }
-        },
-        "shouldBlockPathfinding": false,
         "source": "(32, 19)"
-    },
-    {
-        "scriptKeys": [
-            "warp"
-        ],
-        "scriptVars": {
-            "warp": {
-                "destination": "pirateQuarters2:(5, 2)"
-            }
-        },
-        "shouldBlockPathfinding": false,
-        "source": "(43, 18)"
     },
     {
         "scriptKeys": [
