@@ -13,7 +13,7 @@
     "modifiers": {
         "physicalAttack": 60,
         "maximumMp": -1000,
-        "hit": -2,
+        "hit": 2,
         "magicResistance": 10,
         "ac": -1
     },

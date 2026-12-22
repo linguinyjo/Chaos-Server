@@ -73,6 +73,11 @@ public sealed class DragonScaleSwordTests
         player.Kill("sw8Dragon");
 
         player.Count("dragonScaleSword").Should().Be(1);
+
+        //once only: afterwards Theradus just says hello
+        player.Give("tentacle");
+        player.Click(theradus);
+        player.LastDialog.Should().NotContain("Dragon Scale sword");
     }
 
     [Test]
