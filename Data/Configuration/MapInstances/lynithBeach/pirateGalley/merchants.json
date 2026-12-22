@@ -1,0 +1,23 @@
+[
+    {
+        "blackList": [],
+        "direction": "Down",
+        "extraScriptKeys": [],
+        "merchantTemplateKey": "swabbie",
+        "spawnPoint": "(5, 9)"
+    },
+    {
+        "blackList": [],
+        "direction": "Left",
+        "extraScriptKeys": [],
+        "merchantTemplateKey": "dozer",
+        "spawnPoint": "(18, 15)"
+    },
+    {
+        "blackList": [],
+        "direction": "Down",
+        "extraScriptKeys": [],
+        "merchantTemplateKey": "oneaye",
+        "spawnPoint": "(15, 15)"
+    }
+]

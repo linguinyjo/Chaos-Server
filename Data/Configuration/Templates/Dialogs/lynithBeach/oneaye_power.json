@@ -1,0 +1,13 @@
+{
+    "options": [
+        {
+            "dialogKey": "oneaye_key",
+            "optionText": "How do I get into the Oren Sewers?"
+        }
+    ],
+    "scriptKeys": [],
+    "scriptVars": {},
+    "templateKey": "oneaye_power",
+    "text": "The Great Power is what made us so powerful, that's how we defeated the Oren Army. We went down to this cruddy dungeon area beneath Oren. That's where we found the Great Power.",
+    "type": "Menu"
+}

@@ -1,0 +1,14 @@
+[
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "pirateMainHall:(23, 4)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(9, 24)"
+    }
+]

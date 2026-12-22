@@ -1,0 +1,13 @@
+{
+    "options": [
+        {
+            "dialogKey": "oneaye_power",
+            "optionText": "What is this Great Power?"
+        }
+    ],
+    "scriptKeys": [],
+    "scriptVars": {},
+    "templateKey": "oneaye_mutiny",
+    "text": "Well, we were on the verge of mutiny until he told us about the Great Power.",
+    "type": "Menu"
+}

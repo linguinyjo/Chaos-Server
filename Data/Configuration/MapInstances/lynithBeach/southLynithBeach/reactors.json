@@ -1,0 +1,134 @@
+[
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "lynithBeachWay:(13, 18)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(60, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "lynithBeachWay:(13, 18)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(61, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "lynithBeachWay:(13, 18)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(62, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "lynithBeachWay:(13, 18)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(63, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "lynithBeachWay:(13, 18)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(64, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "lynithBeachWay:(13, 18)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(65, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "lynithBeachWay:(13, 18)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(66, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "lynithBeachWay:(13, 18)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(67, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "lynithBeachWay:(13, 18)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(68, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "lynithBeachWay:(13, 18)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(69, 0)"
+    },
+    {
+        "scriptKeys": [
+            "showDialogTile"
+        ],
+        "scriptVars": {
+            "showDialogTile": {
+                "dialogKey": "pirate_raft"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(44, 17)"
+    }
+]

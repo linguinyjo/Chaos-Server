@@ -1,0 +1,13 @@
+{
+    "options": [
+        {
+            "dialogKey": "swabbie_captain",
+            "optionText": "So where's the Captain?"
+        }
+    ],
+    "scriptKeys": [],
+    "scriptVars": {},
+    "templateKey": "swabbie_initial",
+    "text": "Ahoy matey.",
+    "type": "Menu"
+}

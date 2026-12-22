@@ -1,0 +1,13 @@
+{
+    "options": [
+        {
+            "dialogKey": "dozer_quarters",
+            "optionText": "Show me to the Captain's Quarters."
+        }
+    ],
+    "scriptKeys": [],
+    "scriptVars": {},
+    "templateKey": "dozer_key",
+    "text": "Ye need the map to get to it, or else ye will never find it. I believe there's a copy in the Captain's quarters.",
+    "type": "Menu"
+}

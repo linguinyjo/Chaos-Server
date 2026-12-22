@@ -1,0 +1,14 @@
+{
+    "nextDialogKey": null,
+    "scriptKeys": [
+        "giveItem"
+    ],
+    "scriptVars": {
+        "giveItem": {
+            "itemTemplateKey": "tentacle"
+        }
+    },
+    "templateKey": "swabbie_tentacle",
+    "text": "skip",
+    "type": "Normal"
+}

@@ -1,0 +1,17 @@
+{
+    "options": [
+        {
+            "dialogKey": "pirate_raft_board",
+            "optionText": "Yes"
+        },
+        {
+            "dialogKey": "close",
+            "optionText": "No"
+        }
+    ],
+    "scriptKeys": [],
+    "scriptVars": {},
+    "templateKey": "pirate_raft",
+    "text": "This craft leads to the Pirate Ship. It is dangerous for strangers to board the ship. Do you still want to continue?",
+    "type": "Menu"
+}

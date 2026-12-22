@@ -1,0 +1,13 @@
+{
+    "options": [
+        {
+            "dialogKey": "oneaye_mutiny",
+            "optionText": "So then what happened?"
+        }
+    ],
+    "scriptKeys": [],
+    "scriptVars": {},
+    "templateKey": "oneaye_oren",
+    "text": "Aye, I remember that day. We were a ragged bunch of seadogs. No food, no booty, nothing. The Captain then decided to invade Oren Island. We all thought he was crazy. Oren is, or should I say was a well fortified kingdom. We didn't have a chance.",
+    "type": "Menu"
+}

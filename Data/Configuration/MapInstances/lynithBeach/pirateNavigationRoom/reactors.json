@@ -1,0 +1,26 @@
+[
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "pirateShip:(20, 17)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(13, 7)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "pirateShip:(20, 17)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(14, 8)"
+    }
+]

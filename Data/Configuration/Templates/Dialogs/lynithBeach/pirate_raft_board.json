@@ -1,0 +1,18 @@
+{
+    "nextDialogKey": "close",
+    "scriptKeys": [
+        "equippedWarp"
+    ],
+    "scriptVars": {
+        "equippedWarp": {
+            "destination": "pirateShip:(13, 10)",
+            "itemTemplateKeys": [
+                "redPirateBandanna",
+                "redPirateScarf"
+            ]
+        }
+    },
+    "templateKey": "pirate_raft_board",
+    "text": "The pirates won't let a stranger on board.  ((Wear a Red Pirate Bandanna to board the ship.))",
+    "type": "Normal"
+}
