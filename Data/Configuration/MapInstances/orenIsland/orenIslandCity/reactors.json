@@ -107,7 +107,7 @@
             }
         },
         "shouldBlockPathfinding": false,
-        "source": "(69, 112)"
+        "source": "(71, 112)"
     },
     {
         "scriptKeys": ["warp"],

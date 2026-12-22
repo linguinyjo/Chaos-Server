@@ -3,7 +3,7 @@
         "scriptKeys": ["warp"],
         "scriptVars": {
             "warp": {
-                "destination": "orenIslandCity:(69, 113)"
+                "destination": "orenIslandCity:(71, 113)"
             }
         },
         "shouldBlockPathfinding": false,
@@ -13,7 +13,7 @@
         "scriptKeys": ["warp"],
         "scriptVars": {
             "warp": {
-                "destination": "orenIslandCity:(69, 113)"
+                "destination": "orenIslandCity:(71, 113)"
             }
         },
         "shouldBlockPathfinding": false,
@@ -23,7 +23,7 @@
         "scriptKeys": ["warp"],
         "scriptVars": {
             "warp": {
-                "destination": "orenIslandCity:(69, 113)"
+                "destination": "orenIslandCity:(71, 113)"
             }
         },
         "shouldBlockPathfinding": false,
