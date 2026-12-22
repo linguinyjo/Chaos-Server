@@ -20,12 +20,9 @@
     "description": "Class: Peasant\nLevel: 1\nMagic Attack 18, Mana 100",
     "name": "Magic Rod",
     "panelSprite": 2281,
-    "scriptKeys": ["Equipment", "EquipStaff"],
+    "scriptKeys": ["Equipment"],
     "scriptVars": {
-        "equipment": {},
-        "equipStaff": {
-            "spellCategory": "Heal"
-        }
+        "equipment": {}
     },
     "templateKey": "magicRod"
 }

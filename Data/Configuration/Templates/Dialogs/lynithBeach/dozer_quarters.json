@@ -1,0 +1,21 @@
+{
+    "options": [
+        {
+            "dialogKey": "close",
+            "optionText": "Don't you recognize me fool! I'm the First Mate."
+        },
+        {
+            "dialogKey": "close",
+            "optionText": "If you don't I will have to slit your throat."
+        },
+        {
+            "dialogKey": "close",
+            "optionText": "The Aislings killed the Captain!"
+        }
+    ],
+    "scriptKeys": [],
+    "scriptVars": {},
+    "templateKey": "dozer_quarters",
+    "text": "Why? Ye have no business going into the Captain's quarters.",
+    "type": "Menu"
+}

@@ -1,0 +1,9 @@
+[
+    {
+        "blackList": [],
+        "direction": "Down",
+        "extraScriptKeys": [],
+        "merchantTemplateKey": "baldo",
+        "spawnPoint": "(3, 5)"
+    }
+]

@@ -1,0 +1,13 @@
+{
+    "options": [
+        {
+            "dialogKey": "dozer_key",
+            "optionText": "Where did the Captain bury the key?"
+        }
+    ],
+    "scriptKeys": [],
+    "scriptVars": {},
+    "templateKey": "dozer_initial",
+    "text": "Ahoy Matey.",
+    "type": "Menu"
+}

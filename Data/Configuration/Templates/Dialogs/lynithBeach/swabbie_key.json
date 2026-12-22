@@ -1,0 +1,13 @@
+{
+    "options": [
+        {
+            "dialogKey": "swabbie_power",
+            "optionText": "What's the Great Power?"
+        }
+    ],
+    "scriptKeys": [],
+    "scriptVars": {},
+    "templateKey": "swabbie_key",
+    "text": "Why, the key to the Great Power of course.",
+    "type": "Menu"
+}

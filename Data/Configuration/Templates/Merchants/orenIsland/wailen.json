@@ -1,0 +1,18 @@
+{
+    "itemsForSale": [],
+    "itemsToBuy": [],
+    "name": "Wailen",
+    "scriptKeys": [
+        "showdialog",
+        "defaultBehaviors"
+    ],
+    "scriptVars": {
+        "showdialog": {
+            "dialogKey": "wailen_initial"
+        }
+    },
+    "skillsToTeach": [],
+    "spellsToTeach": [],
+    "sprite": 36,
+    "templateKey": "wailen"
+}

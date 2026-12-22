@@ -62,6 +62,9 @@ Any step can also have `reminders`, which are what npcs say while the step isn't
 Each entry in `pages` is one dialog window. The step is completed, items are taken and rewards are given when the **last**
 page is shown. A player who closes the window before that can simply start the conversation again.
 
+When that page completes a step and the same npc already has the next step to talk about, such as asking for the items
+the quest was just started for, the conversation carries straight on to it.
+
 If there are `choices`, they are shown on the last page. The `outcome` of each choice is one of:
 
 - `Continue`: the quest moves on

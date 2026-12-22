@@ -1,0 +1,9 @@
+{
+    "flags": "None",
+    "instanceId": "pirateQuarters",
+    "music": 1,
+    "name": "Pirate Quarters",
+    "scriptKeys": [],
+    "templateKey": "6193",
+    "autoDayNightCycle": true
+}

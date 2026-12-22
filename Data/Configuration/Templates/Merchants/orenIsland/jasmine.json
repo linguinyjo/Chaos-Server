@@ -1,0 +1,18 @@
+{
+    "itemsForSale": [],
+    "itemsToBuy": [],
+    "name": "Jasmine",
+    "scriptKeys": [
+        "showdialog",
+        "defaultBehaviors"
+    ],
+    "scriptVars": {
+        "showdialog": {
+            "dialogKey": "jasmine_initial"
+        }
+    },
+    "skillsToTeach": [],
+    "spellsToTeach": [],
+    "sprite": 64,
+    "templateKey": "jasmine"
+}

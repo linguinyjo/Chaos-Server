@@ -1,0 +1,18 @@
+{
+    "itemsForSale": [],
+    "itemsToBuy": [],
+    "name": "Oneaye",
+    "scriptKeys": [
+        "showdialog",
+        "defaultBehaviors"
+    ],
+    "scriptVars": {
+        "showdialog": {
+            "dialogKey": "oneaye_initial"
+        }
+    },
+    "skillsToTeach": [],
+    "spellsToTeach": [],
+    "sprite": 330,
+    "templateKey": "oneaye"
+}

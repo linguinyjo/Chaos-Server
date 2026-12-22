@@ -1,0 +1,94 @@
+{
+  "templateKey": "dragonScaleSword",
+  "title": "Dragon Scale Sword",
+  "start": {
+    "npc": "theradus",
+    "pages": [
+      "So you want to know about the Dragon Scale sword, eh?",
+      "Well, I already have something to drink, some food would be nice. How about some seafood? Ever since Lynith Beach opened I have been craving for some."
+    ]
+  },
+  "steps": [
+    {
+      "key": "bringTentacle",
+      "type": "Bring",
+      "npc": "theradus",
+      "items": [
+        {
+          "item": "tentacle",
+          "count": 1
+        }
+      ],
+      "pages": [
+        "You have any?"
+      ],
+      "choices": [
+        {
+          "text": "Yes, here you go.",
+          "outcome": "Continue",
+          "pages": [
+            "Thanks so much. Here is what I know. The Dragon Scale sword is a special sword created from the scales of a dragon. It is very durable but it is not that powerful for high insight Aislings.",
+            "The sword is guarded by, of course, a dragon within Shinewood Forest. I do not know exactly where, but there is a clue, hmmm... Ah yes, now I remember, \"To get the sword, walk into the mouth of the dragon and step on it's eye.\" That's all I know."
+          ]
+        },
+        {
+          "text": "I'll be back.",
+          "outcome": "Stop"
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "theradus",
+          "text": "Ever since Lynith Beach opened I have been craving some seafood. Bring me an octopus tentacle from the pirates."
+        }
+      ]
+    },
+    {
+      "key": "stepOnTheEye",
+      "type": "Visit",
+      "map": "shinewoodForest8",
+      "tiles": [
+        "(10, 22)"
+      ],
+      "message": "You step on the dragon's eye, and the ground begins to shake...",
+      "reminders": [
+        {
+          "npc": "theradus",
+          "text": "\"To get the sword, walk into the mouth of the dragon and step on it's eye.\" That's all I know."
+        }
+      ]
+    },
+    {
+      "key": "slayTheDragon",
+      "type": "Kill",
+      "monsters": [
+        {
+          "name": "Dragon",
+          "count": 1,
+          "anyOf": [
+            "sw8Dragon"
+          ]
+        }
+      ],
+      "message": "You have slain the dragon! Return to Theradus in the Mileth tavern.",
+      "reminders": [
+        {
+          "npc": "theradus",
+          "text": "Have you found the dragon yet? Its eye is the key."
+        }
+      ]
+    },
+    {
+      "key": "returnToTheradus",
+      "type": "Talk",
+      "npc": "theradus",
+      "pages": [
+        "You found it! The sword of dragon scales... I never thought I'd live to see it. Wield it well, Aisling, and thank you again for the tentacle."
+      ]
+    }
+  ],
+  "script": "dragonScaleSword",
+  "rewards": {
+    "experience": 20000
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "key": "sw8Dragon",
+  "lootDrops": [
+    {
+      "dropChance": 1,
+      "itemTemplateKey": "dragonScaleSword"
+    }
+  ]
+}

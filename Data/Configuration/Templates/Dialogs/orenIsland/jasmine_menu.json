@@ -1,0 +1,29 @@
+{
+    "options": [
+        {
+            "dialogKey": "jasmine_general_a",
+            "optionText": "General Info"
+        },
+        {
+            "dialogKey": "jasmine_jungle_a",
+            "optionText": "The Jungle"
+        },
+        {
+            "dialogKey": "jasmine_pirates_a",
+            "optionText": "Pirates"
+        },
+        {
+            "dialogKey": "jasmine_sewers_a",
+            "optionText": "Sewers"
+        },
+        {
+            "dialogKey": "jasmine_done_a",
+            "optionText": "Done"
+        }
+    ],
+    "scriptKeys": [],
+    "scriptVars": {},
+    "templateKey": "jasmine_menu",
+    "text": "What would you like to know about our home?",
+    "type": "Menu"
+}

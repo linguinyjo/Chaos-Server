@@ -337,6 +337,11 @@ public sealed class QuestService(
         foreach ((var itemKey, var count) in rewards.Items)
         {
             var item = ItemFactory.Create(itemKey);
+
+            //an item made for the other gender is left out, so a reward can list a man's and a woman's version
+            if (item.Template.Gender is { } gender && !gender.HasFlag(player.Gender))
+                continue;
+
             item.Count = count;
             player.GiveItemOrSendToBank(item);
         }
@@ -496,6 +501,16 @@ public sealed class QuestService(
         if (isLastPage && !hasChoices && !TryApplyOutcome(player, source, talk))
             return;
 
+        //the same npc may have the next part to say straight away, such as asking for what the quest was just started for
+        var then = isLastPage
+                   && !hasChoices
+                   && (talk.Outcome == QuestChoiceOutcome.Continue)
+                   && source is Merchant merchant
+                   && GetTalk(player, talk.Quest, merchant.Template.TemplateKey) is { Outcome: QuestChoiceOutcome.Continue } next
+                   && !next.Stage.EqualsI(talk.Stage)
+            ? next
+            : null;
+
         var dialog = new Dialog(
             source,
             DialogFactory,
@@ -515,6 +530,13 @@ public sealed class QuestService(
                     this,
                     talk,
                     pageIndex));
+        else if (then is not null)
+            ((CompositeDialogScript)dialog.Script).Add(
+                new QuestPageScript(
+                    dialog,
+                    this,
+                    then,
+                    -1));
 
         dialog.Display(player);
     }

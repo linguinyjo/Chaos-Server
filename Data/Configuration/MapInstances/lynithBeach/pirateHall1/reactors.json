@@ -1,0 +1,74 @@
+[
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "pirateShip:(11, 10)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(9, 1)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "pirateShip:(11, 10)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(9, 2)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "pirateShip:(11, 10)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(9, 3)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "pirateMainHall:(1, 5)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(9, 6)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "pirateMainHall:(1, 5)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(9, 7)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "pirateMainHall:(1, 5)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(9, 8)"
+    }
+]

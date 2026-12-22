@@ -1,0 +1,9 @@
+{
+    "flags": "None",
+    "instanceId": "pirateNavigationRoom",
+    "music": 1,
+    "name": "Pirate Navigation Room",
+    "scriptKeys": [],
+    "templateKey": "6196",
+    "autoDayNightCycle": true
+}

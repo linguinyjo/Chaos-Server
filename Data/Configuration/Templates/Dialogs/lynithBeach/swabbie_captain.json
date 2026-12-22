@@ -1,0 +1,13 @@
+{
+    "options": [
+        {
+            "dialogKey": "swabbie_key",
+            "optionText": "What key?"
+        }
+    ],
+    "scriptKeys": [],
+    "scriptVars": {},
+    "templateKey": "swabbie_captain",
+    "text": "A while ago, the Captain went to fetch the key. He never came back afta that.",
+    "type": "Menu"
+}

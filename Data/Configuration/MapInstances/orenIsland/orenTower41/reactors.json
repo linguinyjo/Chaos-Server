@@ -1,0 +1,42 @@
+[
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenTower11:(13, 13)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(26, 1)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenTower11:(13, 13)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(27, 1)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenTower11:(13, 13)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(28, 1)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenTower11:(13, 13)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(29, 1)"
+    }
+]

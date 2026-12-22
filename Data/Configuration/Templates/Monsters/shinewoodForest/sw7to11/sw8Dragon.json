@@ -1,0 +1,45 @@
+{
+    "assailIntervalMs": 1500,
+    "expReward": 12000,
+    "moveIntervalMs": 1500,
+    "aggroRange": 12,
+    "maxGoldDrop": 6000,
+    "minGoldDrop": 2000,
+    "name": "Dragon",
+    "lootTableKeys": [
+        "sw8Dragon"
+    ],
+    "scriptKeys": [
+        "default"
+    ],
+    "scriptVars": {},
+    "skillIntervalMs": 1500,
+    "skillTemplateKeys": [
+        "Assail"
+    ],
+    "spellIntervalMs": 8000,
+    "spellTemplateKeys": [
+        "srad",
+        "cradh",
+        "srad_lamh"
+    ],
+    "sprite": 318,
+    "statSheet": {
+        "level": 45,
+        "ac": 10,
+        "maximumHp": 12000,
+        "maximumMp": 2000,
+        "physicalAttack": 55,
+        "magicAttack": 45,
+        "con": 4,
+        "dex": 1,
+        "int": 20,
+        "str": 30,
+        "wis": 1,
+        "offenseElement": "fire",
+        "defenseElement": "fire"
+    },
+    "templateKey": "sw8Dragon",
+    "type": "Normal",
+    "wanderIntervalMs": 2000
+}

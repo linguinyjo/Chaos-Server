@@ -1,0 +1,13 @@
+{
+    "options": [
+        {
+            "dialogKey": "swabbie_tentacle",
+            "optionText": "I'll have the octopus tentacle."
+        }
+    ],
+    "scriptKeys": [],
+    "scriptVars": {},
+    "templateKey": "swabbie_power",
+    "text": "Are ye goin to be orderin anything or are ye goin to ask questions all day?",
+    "type": "Menu"
+}

@@ -1,0 +1,9 @@
+{
+    "flags": "None",
+    "instanceId": "pirateMainHall",
+    "music": 1,
+    "name": "Pirate Main Hall",
+    "scriptKeys": [],
+    "templateKey": "6180",
+    "autoDayNightCycle": true
+}

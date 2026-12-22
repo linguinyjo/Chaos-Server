@@ -1,0 +1,13 @@
+{
+    "options": [
+        {
+            "dialogKey": "oneaye_oren",
+            "optionText": "What happened on Oren?"
+        }
+    ],
+    "scriptKeys": [],
+    "scriptVars": {},
+    "templateKey": "oneaye_initial",
+    "text": "Ahoy Matey.",
+    "type": "Menu"
+}

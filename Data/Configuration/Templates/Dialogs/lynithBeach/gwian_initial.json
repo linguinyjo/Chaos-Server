@@ -1,0 +1,17 @@
+{
+    "options": [
+        {
+            "dialogKey": "generic_buyShop_initial",
+            "optionText": "Buy"
+        },
+        {
+            "dialogKey": "generic_sellshop_initial",
+            "optionText": "Sell"
+        }
+    ],
+    "scriptKeys": [],
+    "scriptVars": {},
+    "templateKey": "gwian_initial",
+    "text": "Ahoy matey, which of these fine weapons would ye like to buy?",
+    "type": "Menu"
+}

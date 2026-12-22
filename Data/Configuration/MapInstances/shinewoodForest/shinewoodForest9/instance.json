@@ -5,5 +5,6 @@
     "name": "ShinewoodForest 9",
     "scriptKeys": [],
     "templateKey": "546",
-    "autoDayNightCycle": true
+    "autoDayNightCycle": true,
+    "MinimumLevel": 41
 }
