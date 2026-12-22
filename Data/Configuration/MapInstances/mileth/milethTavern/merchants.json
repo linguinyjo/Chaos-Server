@@ -12,5 +12,12 @@
         "extraScriptKeys": [],
         "merchantTemplateKey": "Teague",
         "spawnPoint": "(12, 10)"
+    },
+    {
+        "blackList": [],
+        "direction": "Right",
+        "extraScriptKeys": [],
+        "merchantTemplateKey": "theradus",
+        "spawnPoint": "(3, 14)"
     }
 ]

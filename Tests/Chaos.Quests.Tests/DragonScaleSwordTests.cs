@@ -1,0 +1,64 @@
+#region
+using FluentAssertions;
+#endregion
+
+namespace Chaos.Quests.Tests;
+
+/// <summary>
+///     The start of the Dragon Scale Sword: Theradus in the Mileth tavern tells you about the sword in exchange for an
+///     octopus tentacle from the pirate ship
+/// </summary>
+[NotInParallel]
+public sealed class DragonScaleSwordTests
+{
+    private static QuestWorld World = null!;
+
+    [Before(Class)]
+    public static void CreateWorld() => World = new QuestWorld();
+
+    [After(Class)]
+    public static void DisposeWorld() => World.Dispose();
+
+    [Test]
+    public void Theradus_ShouldTakeTheTentacle_OnlyWhenYouHandItOver()
+    {
+        var map = World.CreateMap();
+        var player = World.CreatePlayer(map, 20);
+        var theradus = World.CreateNpc(map, "theradus");
+        player.Give("tentacle");
+
+        player.Click(theradus);
+        player.LastDialog.Should().Contain("So you want to know about the Dragon Scale sword");
+        player.Next();
+        player.LastDialog.Should().Contain("craving for some");
+        player.Next();
+        player.LastDialog.Should().Contain("You have any?");
+
+        //not yet
+        player.Pick("I'll be back.");
+        player.Count("tentacle").Should().Be(1);
+
+        player.Click(theradus);
+        player.LastDialog.Should().Contain("You have any?");
+        player.Pick("Yes, here you go.");
+        player.LastDialog.Should().Contain("Here is what I know");
+        player.Next();
+        player.LastDialog.Should().Contain("step on it's eye");
+
+        player.Count("tentacle").Should().Be(0);
+    }
+
+    [Test]
+    public void Theradus_WithoutATentacle_ShouldAskForSeafood()
+    {
+        var map = World.CreateMap();
+        var player = World.CreatePlayer(map, 20);
+        var theradus = World.CreateNpc(map, "theradus");
+
+        player.Click(theradus);
+        player.Next(2);
+        player.Click(theradus);
+
+        player.LastDialog.Should().Contain("octopus tentacle");
+    }
+}
