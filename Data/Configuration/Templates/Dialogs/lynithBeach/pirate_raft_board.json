@@ -13,6 +13,6 @@
         }
     },
     "templateKey": "pirate_raft_board",
-    "text": "The pirates won't let a stranger on board.  ((Wear a Red Pirate Bandanna to board the ship.))",
+    "text": "The pirates won't let a stranger on board.  ((You can only board wearing a pirate garment.))",
     "type": "Normal"
 }
