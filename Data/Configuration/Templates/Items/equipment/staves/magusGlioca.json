@@ -16,15 +16,12 @@
     },
     "sellValue": 17500,
     "weight": 3,
-    "description": "Class: Peasant\nLevel: 11\nMagic Attack 24, Healing spells -1 lines",
+    "description": "Class: Peasant\nLevel: 11\nMagic Attack 24",
     "name": "Magus Glioca",
     "panelSprite": 550,
-    "scriptKeys": ["Equipment", "EquipStaff"],
+    "scriptKeys": ["Equipment"],
     "scriptVars": {
-        "equipment": {},
-        "equipStaff": {
-            "spellCategory": "Heal"
-        }
+        "equipment": {}
     },
     "templateKey": "magusGlioca"
 }

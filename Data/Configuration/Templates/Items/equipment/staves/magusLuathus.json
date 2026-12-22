@@ -18,15 +18,12 @@
     },
     "sellValue": 17500,
     "weight": 3,
-    "description": "Class: Peasant\nLevel: 11\nMagic Attack 24, Elemental spells -1 lines",
+    "description": "Class: Peasant\nLevel: 11\nMagic Attack 24",
     "name": "Magus Luathus",
     "panelSprite": 548,
-    "scriptKeys": ["Equipment", "EquipStaff"],
+    "scriptKeys": ["Equipment"],
     "scriptVars": {
-        "equipment": {},
-        "equipStaff": {
-            "spellCategory": "Damage"
-        }
+        "equipment": {}
     },
     "templateKey": "magusLuathus"
 }

@@ -1,0 +1,29 @@
+{
+  "castLines": 0,
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 0,
+    "requiredStats": {},
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "spellType": "NoTarget",
+  "description": "GM only. Turns you into a very fast wolf for an hour. Use /form to change back early.",
+  "level": 1,
+  "name": "gm speed",
+  "panelSprite": 92,
+  "scriptKeys": [
+    "applyEffect"
+  ],
+  "cooldownMs": 1000,
+  "scriptVars": {
+    "applyEffect": {
+      "bodyAnimation": "priestCast",
+      "manaCost": 0,
+      "sound": 30,
+      "effectKey": "gmSpeedBuff",
+      "filter": "selfOnly"
+    }
+  },
+  "templateKey": "gm_speed"
+}
