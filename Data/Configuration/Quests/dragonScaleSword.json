@@ -42,7 +42,47 @@
           "text": "Ever since Lynith Beach opened I have been craving some seafood. Bring me an octopus tentacle from the pirates."
         }
       ]
+    },
+    {
+      "key": "stepOnTheEye",
+      "type": "Visit",
+      "map": "shinewoodForest8",
+      "tiles": [
+        "(10, 22)"
+      ],
+      "message": "You step on the dragon's eye, and the ground begins to shake...",
+      "reminders": [
+        {
+          "npc": "theradus",
+          "text": "\"To get the sword, walk into the mouth of the dragon and step on it's eye.\" That's all I know."
+        }
+      ]
+    },
+    {
+      "key": "slayTheDragon",
+      "type": "Kill",
+      "monsters": [
+        {
+          "name": "Dragon",
+          "count": 1,
+          "anyOf": [
+            "sw8Dragon"
+          ]
+        }
+      ],
+      "message": "You have slain the dragon!",
+      "reminders": [
+        {
+          "npc": "theradus",
+          "text": "Have you found the dragon yet? Its eye is the key."
+        }
+      ]
     }
   ],
-  "notes": []
+  "script": "dragonScaleSword",
+  "rewards": {
+    "items": {
+      "dragonScaleSword": 1
+    }
+  }
 }

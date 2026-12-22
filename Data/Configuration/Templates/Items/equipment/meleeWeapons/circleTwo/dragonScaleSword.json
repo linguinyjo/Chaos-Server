@@ -1,0 +1,32 @@
+{
+    "buyCost": 150000,
+    "category": "Sword",
+    "color": "Default",
+    "displaySprite": 100,
+    "equipmentType": "Weapon",
+    "gender": "Unisex",
+    "isModifiable": true,
+    "maxDurability": 50000,
+    "maxStacks": 1,
+    "level": 20,
+    "levelCircle": 2,
+    "modifiers": {
+        "physicalAttack": 60,
+        "maximumMp": -1000,
+        "hit": -2,
+        "magicResistance": 10,
+        "ac": -1
+    },
+    "sellValue": 75000,
+    "weight": 10,
+    "description": "Level: 20\nP.Atk 60\nA sword made from the scales of a dragon. Very durable.",
+    "name": "Dragon Scale Sword",
+    "panelSprite": 924,
+    "scriptKeys": [
+        "Equipment"
+    ],
+    "scriptVars": {
+        "equipment": {}
+    },
+    "templateKey": "dragonScaleSword"
+}

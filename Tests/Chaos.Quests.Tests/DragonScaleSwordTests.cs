@@ -49,6 +49,33 @@ public sealed class DragonScaleSwordTests
     }
 
     [Test]
+    public void SteppingOnTheEye_ShouldWakeTheDragon_AndKillingItGivesTheSword()
+    {
+        var map = World.CreateMap();
+        var player = World.CreatePlayer(map, 20);
+        player.Aisling.UserStatSheet.SetMaxWeight(100);
+        var theradus = World.CreateNpc(map, "theradus");
+        player.Give("tentacle");
+
+        player.Click(theradus);
+        player.Next(2);
+        player.Pick("Yes, here you go.");
+        player.Next();
+
+        //the eye wakes one dragon, however often it is stepped on
+        player.WalkOn("shinewoodForest8", 10, 22);
+        player.WalkOn("shinewoodForest8", 10, 22);
+        map.GetEntities<Chaos.Models.World.Monster>()
+           .Count(monster => monster.Template.TemplateKey == "sw8Dragon")
+           .Should()
+           .Be(1);
+
+        player.Kill("sw8Dragon");
+
+        player.Count("dragonScaleSword").Should().Be(1);
+    }
+
+    [Test]
     public void Theradus_WithoutATentacle_ShouldAskForSeafood()
     {
         var map = World.CreateMap();
