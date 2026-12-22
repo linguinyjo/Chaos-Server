@@ -16,7 +16,7 @@
     "class": "Wizard",
     "description": "A weak spell that deals water damage.\n\nGold required: 1000\nItems required: \nLocation: Mileth Black Magic Master",
     "level": 1,
-    "castLines": 3,
+    "castLines": 2,
     "name": "beag sal",
     "levelsUp": true,
     "spellCategory": "Damage",

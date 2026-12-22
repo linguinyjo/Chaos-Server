@@ -27,7 +27,7 @@ public class EquipStaffScript : ConfigurableItemScriptBase
             if (spell.Template.SpellCategory == SpellCategory)
             {
                 aisling.SpellBook.Update(spell.Slot,
-                    lSpell => lSpell.CastLines = (byte)(lSpell.Template.CastLines - 1));
+                    lSpell => lSpell.CastLines = (byte)Math.Max(0, lSpell.Template.CastLines - 1));
             }
     }
 
@@ -37,7 +37,7 @@ public class EquipStaffScript : ConfigurableItemScriptBase
         foreach (var spell in aisling.SpellBook)
             if (spell.Template.SpellCategory == SpellCategory)
             {
-                aisling.SpellBook.Update(spell.Slot, lSpell => lSpell.CastLines = (byte)2);
+                aisling.SpellBook.Update(spell.Slot, lSpell => lSpell.CastLines = lSpell.Template.CastLines);
             }
     }
 }
