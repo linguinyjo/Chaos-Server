@@ -7,7 +7,7 @@
     "extraLootTableKeys": [],
     "maxAmount": 20,
     "maxPerSpawn": 20,
-    "monsterTemplateKey": "sw7Viper"
+    "monsterTemplateKey": "sw5Viper"
   },
   {
     "blackList": [],
@@ -17,7 +17,7 @@
     "extraLootTableKeys": [],
     "maxAmount": 15,
     "maxPerSpawn": 15,
-    "monsterTemplateKey": "sw7Mantis"
+    "monsterTemplateKey": "sw5Mantis"
   },
   {
     "blackList": [],
@@ -27,6 +27,6 @@
     "extraLootTableKeys": [],
     "maxAmount": 15,
     "maxPerSpawn": 15,
-    "monsterTemplateKey": "sw7Centipede"
+    "monsterTemplateKey": "sw5Bee"
   }
 ]
