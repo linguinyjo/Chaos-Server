@@ -1,0 +1,18 @@
+{
+    "itemsForSale": [],
+    "itemsToBuy": [],
+    "name": "Narducio",
+    "scriptKeys": [
+        "showdialog",
+        "defaultBehaviors"
+    ],
+    "scriptVars": {
+        "showdialog": {
+            "dialogKey": "oren_clothes_shop_initial"
+        }
+    },
+    "skillsToTeach": [],
+    "spellsToTeach": [],
+    "sprite": 63,
+    "templateKey": "narducio"
+}

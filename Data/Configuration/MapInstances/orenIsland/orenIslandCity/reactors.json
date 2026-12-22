@@ -58,5 +58,105 @@
     },
     "shouldBlockPathfinding": false,
     "source": "(82, 77)"
-  }
+  },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenIslandHouse2:(26, 6)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(56, 132)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenSewersEntrance:(9, 6)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(56, 128)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenIslandHouse0:(26, 6)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(56, 124)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenIslandShop1:(13, 11)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(63, 120)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenIslandShop0:(13, 11)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(69, 112)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "chefDeleonsBistro:(16, 5)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(74, 105)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "franchescosTavern:(16, 9)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(72, 97)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenIslandArmorShoppe:(9, 15)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(76, 77)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenIslandDownstairs1:(4, 16)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(45, 87)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenIslandDownstairs0:(4, 17)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(31, 84)"
+    }
 ]

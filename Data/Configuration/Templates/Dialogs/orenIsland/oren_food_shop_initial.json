@@ -1,0 +1,13 @@
+{
+    "options": [
+        {
+            "dialogKey": "generic_buyShop_initial",
+            "optionText": "Buy"
+        }
+    ],
+    "scriptKeys": [],
+    "scriptVars": {},
+    "templateKey": "oren_food_shop_initial",
+    "text": "Hello.  What can I do for you?",
+    "type": "Menu"
+}

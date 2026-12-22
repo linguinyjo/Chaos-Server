@@ -1,0 +1,9 @@
+{
+    "flags": "None",
+    "instanceId": "orenIslandShop1",
+    "music": 1,
+    "name": "Oren Island Shop1",
+    "scriptKeys": [],
+    "templateKey": "6501",
+    "autoDayNightCycle": true
+}

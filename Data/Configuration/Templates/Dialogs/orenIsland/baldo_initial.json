@@ -1,0 +1,8 @@
+{
+    "nextDialogKey": "close",
+    "scriptKeys": [],
+    "scriptVars": {},
+    "templateKey": "baldo_initial",
+    "text": "Hello.  What can I do for you?",
+    "type": "Normal"
+}

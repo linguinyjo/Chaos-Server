@@ -1,3 +1,9 @@
 [
-
+    {
+        "blackList": [],
+        "direction": "Down",
+        "extraScriptKeys": [],
+        "merchantTemplateKey": "jasmine",
+        "spawnPoint": "(55, 169)"
+    }
 ]

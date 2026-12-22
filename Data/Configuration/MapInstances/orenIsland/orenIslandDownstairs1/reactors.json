@@ -1,0 +1,32 @@
+[
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenIslandCity:(45, 88)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(3, 19)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenIslandCity:(45, 88)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(4, 19)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "orenIslandCity:(45, 88)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(5, 19)"
+    }
+]

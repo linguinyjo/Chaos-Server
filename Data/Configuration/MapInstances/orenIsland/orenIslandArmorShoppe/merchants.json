@@ -1,0 +1,16 @@
+[
+    {
+        "blackList": [],
+        "direction": "Down",
+        "extraScriptKeys": [],
+        "merchantTemplateKey": "narducio",
+        "spawnPoint": "(5, 3)"
+    },
+    {
+        "blackList": [],
+        "direction": "Right",
+        "extraScriptKeys": [],
+        "merchantTemplateKey": "ticio",
+        "spawnPoint": "(3, 6)"
+    }
+]
