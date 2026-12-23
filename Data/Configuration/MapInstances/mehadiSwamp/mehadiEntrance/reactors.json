@@ -5,7 +5,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiHema:(1, 8)"
+                "destination": "mehadiHema:(1, 7)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -17,7 +17,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiHema:(1, 9)"
+                "destination": "mehadiHema:(1, 8)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -29,7 +29,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiHema:(1, 10)"
+                "destination": "mehadiHema:(1, 9)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -41,7 +41,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiHema:(1, 11)"
+                "destination": "mehadiHema:(1, 10)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -53,7 +53,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiHema:(1, 12)"
+                "destination": "mehadiHema:(1, 11)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -65,7 +65,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiHema:(1, 13)"
+                "destination": "mehadiHema:(1, 12)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -89,7 +89,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiHema:(1, 17)"
+                "destination": "mehadiHema:(1, 16)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -101,7 +101,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiHema:(1, 18)"
+                "destination": "mehadiHema:(1, 17)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -113,7 +113,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiHema:(1, 19)"
+                "destination": "mehadiHema:(1, 18)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -125,7 +125,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiHema:(1, 20)"
+                "destination": "mehadiHema:(1, 19)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -137,7 +137,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiHema:(1, 21)"
+                "destination": "mehadiHema:(1, 20)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -149,7 +149,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiHema:(1, 22)"
+                "destination": "mehadiHema:(1, 21)"
             }
         },
         "shouldBlockPathfinding": true,

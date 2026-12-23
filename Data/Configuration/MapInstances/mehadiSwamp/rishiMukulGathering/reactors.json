@@ -5,7 +5,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiEllama:(2, 3)"
+                "destination": "mehadiEllama:(9, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -17,7 +17,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiEllama:(3, 1)"
+                "destination": "mehadiEllama:(9, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -29,7 +29,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiEllama:(9, 1)"
+                "destination": "mehadiEllama:(18, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -41,7 +41,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiEllama:(9, 1)"
+                "destination": "mehadiEllama:(18, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -53,7 +53,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiEllama:(9, 1)"
+                "destination": "mehadiEllama:(19, 2)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -65,7 +65,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiEllama:(9, 1)"
+                "destination": "mehadiEllama:(20, 2)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -77,7 +77,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiEllama:(15, 3)"
+                "destination": "mehadiEllama:(23, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -89,7 +89,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiEllama:(16, 2)"
+                "destination": "mehadiEllama:(23, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -101,7 +101,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiEllama:(16, 2)"
+                "destination": "mehadiEllama:(24, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -113,7 +113,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(4, 1)"
+                "destination": "mehadiEllama:(25, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -125,7 +125,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(5, 1)"
+                "destination": "mehadiEllama:(26, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -137,7 +137,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(6, 1)"
+                "destination": "mehadiEllama:(27, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -149,7 +149,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(7, 1)"
+                "destination": "mehadiEllama:(28, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -161,7 +161,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(8, 1)"
+                "destination": "mehadiEllama:(29, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -173,7 +173,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(9, 1)"
+                "destination": "mehadiEllama:(30, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -185,7 +185,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(10, 1)"
+                "destination": "mehadiEllama:(30, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -197,7 +197,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(11, 1)"
+                "destination": "mehadiSashi:(1, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -209,7 +209,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(12, 1)"
+                "destination": "mehadiSashi:(1, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -221,7 +221,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(13, 1)"
+                "destination": "mehadiSashi:(2, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -233,7 +233,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(14, 1)"
+                "destination": "mehadiSashi:(3, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -245,7 +245,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(15, 1)"
+                "destination": "mehadiSashi:(4, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -257,7 +257,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(16, 1)"
+                "destination": "mehadiSashi:(5, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -269,7 +269,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(17, 1)"
+                "destination": "mehadiSashi:(6, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -281,7 +281,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(18, 1)"
+                "destination": "mehadiSashi:(7, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -293,7 +293,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(18, 1)"
+                "destination": "mehadiSashi:(8, 1)"
             }
         },
         "shouldBlockPathfinding": true,
