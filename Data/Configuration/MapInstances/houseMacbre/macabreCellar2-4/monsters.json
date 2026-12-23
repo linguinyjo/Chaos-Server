@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 60,
+    "intervalVariancePct": 10,
+    "extraLootTableKeys": [],
+    "maxAmount": 3,
+    "maxPerSpawn": 3,
+    "monsterTemplateKey": "hmGreenWidow"
+  }
+]
