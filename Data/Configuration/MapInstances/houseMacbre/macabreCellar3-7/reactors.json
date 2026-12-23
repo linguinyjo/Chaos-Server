@@ -1,0 +1,38 @@
+[
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "macabreCellar3-6:(6, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(6, 19)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "macabreCellar3-8:(18, 15)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(0, 7)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "macabreStudy3-4:(2, 3)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(4, 1)"
+  }
+]

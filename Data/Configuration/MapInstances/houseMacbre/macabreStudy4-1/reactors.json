@@ -1,6 +1,8 @@
 [
   {
-    "scriptKeys": ["warp"],
+    "scriptKeys": [
+      "warp"
+    ],
     "scriptVars": {
       "warp": {
         "destination": "houseMacabreYard4:(11, 28)"
@@ -10,7 +12,9 @@
     "source": "(19, 17)"
   },
   {
-    "scriptKeys": ["warp"],
+    "scriptKeys": [
+      "warp"
+    ],
     "scriptVars": {
       "warp": {
         "destination": "houseMacabreYard4:(11, 28)"
@@ -25,7 +29,7 @@
     ],
     "scriptVars": {
       "warp": {
-        "destination": "macabreCellar4-3:(2, 2)"
+        "destination": "macabreCellar4-3:(3, 4)"
       }
     },
     "shouldBlockPathfinding": true,
@@ -37,7 +41,7 @@
     ],
     "scriptVars": {
       "warp": {
-        "destination": "macabreCellar4-3:(2, 2)"
+        "destination": "macabreCellar4-3:(3, 4)"
       }
     },
     "shouldBlockPathfinding": true,

@@ -17,11 +17,11 @@
     ],
     "scriptVars": {
       "warp": {
-        "destination": "macabreStudy4-2:(2, 3)"
+        "destination": "cthonicRemains1:(65, 18)"
       }
     },
     "shouldBlockPathfinding": true,
-    "source": "(2, 1)"
+    "source": "(0, 4)"
   },
   {
     "scriptKeys": [
@@ -29,10 +29,10 @@
     ],
     "scriptVars": {
       "warp": {
-        "destination": "cthonicRemains1:(65, 18)"
+        "destination": "macabreStudy4-2:(2, 3)"
       }
     },
     "shouldBlockPathfinding": true,
-    "source": "(0, 4)"
+    "source": "(4, 1)"
   }
 ]
