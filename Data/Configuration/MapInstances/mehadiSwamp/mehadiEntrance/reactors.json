@@ -161,7 +161,7 @@
         ],
         "scriptVars": {
             "showWorldMap": {
-                "worldMapKey": "field001"
+                "worldMapKey": "field002"
             }
         },
         "shouldBlockPathfinding": true,
@@ -173,7 +173,7 @@
         ],
         "scriptVars": {
             "showWorldMap": {
-                "worldMapKey": "field001"
+                "worldMapKey": "field002"
             }
         },
         "shouldBlockPathfinding": true,
@@ -185,7 +185,7 @@
         ],
         "scriptVars": {
             "showWorldMap": {
-                "worldMapKey": "field001"
+                "worldMapKey": "field002"
             }
         },
         "shouldBlockPathfinding": true,
@@ -197,7 +197,7 @@
         ],
         "scriptVars": {
             "showWorldMap": {
-                "worldMapKey": "field001"
+                "worldMapKey": "field002"
             }
         },
         "shouldBlockPathfinding": true,
@@ -209,7 +209,7 @@
         ],
         "scriptVars": {
             "showWorldMap": {
-                "worldMapKey": "field001"
+                "worldMapKey": "field002"
             }
         },
         "shouldBlockPathfinding": true,
