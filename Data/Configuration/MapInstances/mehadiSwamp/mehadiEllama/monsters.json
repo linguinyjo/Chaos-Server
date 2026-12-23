@@ -1,0 +1,22 @@
+[
+    {
+        "blackList": [],
+        "extraScriptKeys": [],
+        "intervalSecs": 600,
+        "intervalVariancePct": 10,
+        "extraLootTableKeys": [],
+        "maxAmount": 5,
+        "maxPerSpawn": 5,
+        "monsterTemplateKey": "msAnalaViper"
+    },
+    {
+        "blackList": [],
+        "extraScriptKeys": [],
+        "intervalSecs": 600,
+        "intervalVariancePct": 10,
+        "extraLootTableKeys": [],
+        "maxAmount": 5,
+        "maxPerSpawn": 5,
+        "monsterTemplateKey": "msMaliniViper"
+    }
+]

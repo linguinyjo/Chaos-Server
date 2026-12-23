@@ -1,0 +1,9 @@
+{
+    "flags": "None",
+    "instanceId": "shiftingSwampSouth",
+    "music": 1,
+    "name": "Shifting Swamp South",
+    "scriptKeys": [],
+    "templateKey": "4003",
+    "autoDayNightCycle": true
+}
