@@ -1,9 +1,9 @@
 {
     "isAssail": false,
-    "description": "Charge to your foe and deal minor damage",
+    "description": "Charge to your foe and deal minor damage\n\nGold required: 200000\nItems required: \nLocation: Tagor Warrior Trainer",
     "learningRequirements": {
         "itemRequirements": [],
-        "requiredGold": 0,
+        "requiredGold": 200000,
         "requiredStats": {
             "str": 12,
             "int": 4,
@@ -16,7 +16,7 @@
     },
     "level": 71,
     "levelsUp": true,
-    "name": "Charge",
+    "name": "Leap",
     "panelSprite": 49,
     "cooldownMs": 18000,
     "class": "gladiator",

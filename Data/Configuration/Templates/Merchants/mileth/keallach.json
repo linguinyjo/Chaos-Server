@@ -10,8 +10,8 @@
             "dialogKey": "keallach_initial"
         }
     },
-    "skillsToTeach": ["powerStrike", "assault", "rescue", "windBlade", "kick", "doublePunch", "highKick", "clobber", "wallop"],
-    "spellsToTeach": ["monkTaunt", "warriorTaunt", "rogueTaunt"],
+    "skillsToTeach": ["powerStrike", "assault", "rescue", "windBlade", "kick", "doublePunch", "highKick", "clobber", "wallop", "strikeDown1", "shield_bash_1"],
+    "spellsToTeach": ["monkTaunt", "warriorTaunt", "rogueTaunt", "frenzy_1", "aegis_sphere_1"],
     "sprite": 93,
     "templateKey": "keallach"
 }

@@ -5,11 +5,11 @@
   "scriptKeys": ["showdialog", "defaultBehaviors"],
   "scriptVars": {
     "showdialog": {
-      "dialogKey": ""
+      "dialogKey": "colan_initial"
     }
   },
-  "skillsToTeach": ["powerStrike"],
-  "spellsToTeach": [],
+  "skillsToTeach": ["powerStrike", "charge", "crasher", "duneSwipe1", "twoHandedAttack", "battle_awareness", "shield_bash_2", "shield_charge"],
+  "spellsToTeach": ["frenzy_2", "aegis_sphere_2", "aura_of_hate_2", "warcry"],
   "sprite": 93,
   "templateKey": "colan"
 }
