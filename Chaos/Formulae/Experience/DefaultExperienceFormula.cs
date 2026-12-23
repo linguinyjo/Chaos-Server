@@ -59,15 +59,11 @@ public class DefaultExperienceFormula : IExperienceFormula
         // If highest level player is a lower level than the moster dont apply any deductions
         if (levelDifference <= 0) return 0;
 
-        // 25% reduction for 6 levels higher
-        // 50% reduction for 7 levels higher
-        return levelDifference switch
-        {
-            <= 5 => 0,
-            6 => 0.25m,
-            7 => 0.50m,
-            _ => 1.0m
-        };
+        // Full experience up to 6 levels higher, then 10% less for each level past that:
+        // 7 levels = 90%, 8 = 80% ... 15 = 10%, 16+ = nothing (the minimum of 1 still applies)
+        if (levelDifference <= 6) return 0;
+
+        return Math.Min(1.0m, (levelDifference - 6) * 0.10m);
     }
 
     protected virtual decimal GetPartyLevelDifferenceDeductions(ICollection<Aisling> group)
