@@ -2,11 +2,11 @@
   {
     "blackList": [],
     "extraScriptKeys": [],
-    "intervalSecs": 60,
+    "intervalSecs": 600,
     "intervalVariancePct": 10,
     "extraLootTableKeys": [],
-    "maxAmount": 3,
-    "maxPerSpawn": 3,
+    "maxAmount": 5,
+    "maxPerSpawn": 5,
     "monsterTemplateKey": "hmUnseelieWisp"
   }
 ]
