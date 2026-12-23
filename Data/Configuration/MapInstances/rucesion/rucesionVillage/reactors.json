@@ -68,5 +68,35 @@
         },
         "shouldBlockPathfinding": true,
         "source": "(27, 44)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "rucesionVillageWay:(15, 13)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(28, 0)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "rucesionVillageWay:(15, 13)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(29, 0)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "rucesionVillageWay:(15, 13)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(30, 0)"
     }
 ]

@@ -1,0 +1,98 @@
+[
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "rucesionVillage:(29, 2)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(14, 15)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "rucesionVillage:(29, 2)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(15, 15)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "rucesionVillage:(29, 2)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(16, 15)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "dubhaimCastle:(25, 46)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(13, 0)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "dubhaimCastle:(25, 46)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(14, 0)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "dubhaimCastle:(25, 46)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(15, 0)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "dubhaimCastle:(25, 46)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(16, 0)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "dubhaimCastle:(25, 46)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(17, 0)"
+  }
+]
