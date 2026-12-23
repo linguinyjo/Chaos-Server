@@ -13,7 +13,7 @@
         "prerequisiteSkills": [],
         "prerequisiteSpells": []
     },
-    "description": "Identifies the attributes of the creature infront of you.\n\nGold required: 100000\nItems required: \nLocation: Abel Combat Skill Master",
+    "description": "Identifies the attributes of the creature infront of you.\n\nGold required: 100000\nItems required: \nLocation: Tagor Warrior Trainer",
     "level": 41,
     "levelsUp": true,
     "name": "Combat senses",

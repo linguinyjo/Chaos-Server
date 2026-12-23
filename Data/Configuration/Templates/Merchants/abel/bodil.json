@@ -13,7 +13,7 @@
             "dialogKey": "bodil_initial"
         }
     },
-    "skillsToTeach": ["strikeDown1", "shield_bash_1", "combatSenses"],
+    "skillsToTeach": ["strikeDown1", "shield_bash_1"],
     "spellsToTeach": ["frenzy_1", "aegis_sphere_1", "aura_of_hate_1", "provoke"],
     "sprite": 93,
     "templateKey": "bodil"
