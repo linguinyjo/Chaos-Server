@@ -101,7 +101,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiHeartWest:(9, 1)"
+                "destination": "mehadiHeartWest:(3, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -113,7 +113,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiHeartWest:(9, 1)"
+                "destination": "mehadiHeartWest:(3, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -125,7 +125,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiHeartWest:(9, 1)"
+                "destination": "mehadiHeartWest:(3, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -137,7 +137,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiHeartWest:(9, 1)"
+                "destination": "mehadiHeartWest:(3, 1)"
             }
         },
         "shouldBlockPathfinding": true,
