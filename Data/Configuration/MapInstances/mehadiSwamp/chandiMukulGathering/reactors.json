@@ -569,11 +569,59 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "shiftingSwampWest:(1, 12)"
+                "destination": "shiftingSwampNorth:(1, 11)"
             }
         },
         "shouldBlockPathfinding": true,
-        "source": "(27, 31)"
+        "source": "(31, 11)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "shiftingSwampNorth:(1, 12)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(31, 12)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "shiftingSwampNorth:(1, 13)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(31, 13)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "shiftingSwampNorth:(1, 14)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(31, 14)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "shiftingSwampWest:(1, 11)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(11, 31)"
     },
     {
         "scriptKeys": [
@@ -585,7 +633,7 @@
             }
         },
         "shouldBlockPathfinding": true,
-        "source": "(28, 31)"
+        "source": "(12, 31)"
     },
     {
         "scriptKeys": [
@@ -593,11 +641,11 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "shiftingSwampWest:(1, 12)"
+                "destination": "shiftingSwampWest:(1, 13)"
             }
         },
         "shouldBlockPathfinding": true,
-        "source": "(29, 31)"
+        "source": "(13, 31)"
     },
     {
         "scriptKeys": [
@@ -605,22 +653,10 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "shiftingSwampWest:(1, 12)"
+                "destination": "shiftingSwampWest:(1, 14)"
             }
         },
         "shouldBlockPathfinding": true,
-        "source": "(30, 31)"
-    },
-    {
-        "scriptKeys": [
-            "warp"
-        ],
-        "scriptVars": {
-            "warp": {
-                "destination": "shiftingSwampWest:(1, 12)"
-            }
-        },
-        "shouldBlockPathfinding": true,
-        "source": "(31, 31)"
+        "source": "(14, 31)"
     }
 ]

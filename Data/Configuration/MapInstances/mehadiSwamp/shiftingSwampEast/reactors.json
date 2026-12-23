@@ -101,7 +101,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(29, 25)"
+                "destination": "mehadiSashi:(30, 11)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -113,7 +113,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(29, 25)"
+                "destination": "mehadiSashi:(30, 12)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -125,7 +125,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(29, 25)"
+                "destination": "mehadiSashi:(30, 13)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -137,7 +137,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(29, 25)"
+                "destination": "mehadiSashi:(30, 14)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -149,7 +149,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "chandiMukulGathering:(29, 29)"
+                "destination": "chandiMukulGathering:(12, 29)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -161,7 +161,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "chandiMukulGathering:(29, 29)"
+                "destination": "chandiMukulGathering:(12, 29)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -173,7 +173,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "chandiMukulGathering:(29, 29)"
+                "destination": "chandiMukulGathering:(12, 29)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -185,7 +185,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "chandiMukulGathering:(29, 29)"
+                "destination": "chandiMukulGathering:(12, 29)"
             }
         },
         "shouldBlockPathfinding": true,
