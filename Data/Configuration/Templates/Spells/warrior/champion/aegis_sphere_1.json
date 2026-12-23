@@ -15,7 +15,7 @@
   "castLines": 1,
   "spellType": "NoTarget",
   "class": "Champion",
-  "description": "Applies a small armor buff.\n\nGold required: 20000\nItems required: \nLocation: Mileth Combat Skill Master",
+  "description": "Applies a small armor buff.\n\nGold required: 20000\nItems required: \nLocation: Abel Combat Skill Master",
   "level": 11,
   "name": "Aegis Sphere 1",
   "panelSprite": 94,

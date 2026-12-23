@@ -14,7 +14,7 @@
     },
     "class": "Gladiator",
     "cooldownMs": 15000,
-    "description": "Deals minor damage and teleports you to the other side of your enemy.\n\nGold required: 100000\nItems required: \nLocation: Abel Combat Skill Master",
+    "description": "Deals minor damage and teleports you to the other side of your enemy.\n\nGold required: 100000\nItems required: \nLocation: Tagor Warrior Trainer",
     "level": 41,
     "name": "Sneak Attack",
     "panelSprite": 42,

@@ -13,7 +13,7 @@
     "prerequisiteSpells": []
   },
   "class": "gladiator",
-  "description": "Take 20% more damage, but deal 10% more damage\n\nGold required: 20000\nItems required: \nLocation: Mileth Combat Skill Master",
+  "description": "Take 20% more damage, but deal 10% more damage\n\nGold required: 20000\nItems required: \nLocation: Abel Combat Skill Master",
   "level": 11,
   "castLines": 1,
   "name": "Frenzy 1",
