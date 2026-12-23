@@ -5,7 +5,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "rishiMukulGathering:(23, 30)"
+                "destination": "mehadiEllama:(29, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -106,6 +106,210 @@
         },
         "shouldBlockPathfinding": true,
         "source": "(8, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "rishiMukulGathering:(30, 29)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(9, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "rishiMukulGathering:(30, 29)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(10, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "rishiMukulGathering:(30, 29)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(11, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "rishiMukulGathering:(30, 29)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(12, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "rishiMukulGathering:(30, 29)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(13, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "rishiMukulGathering:(30, 29)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(14, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "rishiMukulGathering:(30, 29)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(15, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "rishiMukulGathering:(30, 29)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(16, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "rishiMukulGathering:(30, 29)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(17, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "rishiMukulGathering:(30, 29)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(24, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "rishiMukulGathering:(30, 29)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(25, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "rishiMukulGathering:(30, 29)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(26, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "rishiMukulGathering:(30, 29)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(27, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "rishiMukulGathering:(30, 29)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(28, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "rishiMukulGathering:(30, 29)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(29, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "rishiMukulGathering:(30, 29)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(30, 0)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "rishiMukulGathering:(30, 29)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(31, 0)"
     },
     {
         "scriptKeys": [
@@ -485,31 +689,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "shiftingSwampNorth:(12, 1)"
-            }
-        },
-        "shouldBlockPathfinding": true,
-        "source": "(10, 31)"
-    },
-    {
-        "scriptKeys": [
-            "warp"
-        ],
-        "scriptVars": {
-            "warp": {
-                "destination": "shiftingSwampNorth:(12, 1)"
-            }
-        },
-        "shouldBlockPathfinding": true,
-        "source": "(11, 31)"
-    },
-    {
-        "scriptKeys": [
-            "warp"
-        ],
-        "scriptVars": {
-            "warp": {
-                "destination": "shiftingSwampNorth:(12, 1)"
+                "destination": "shiftingSwampNorth:(11, 1)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -526,6 +706,30 @@
         },
         "shouldBlockPathfinding": true,
         "source": "(13, 31)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "shiftingSwampNorth:(13, 1)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(14, 31)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "shiftingSwampNorth:(14, 1)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(15, 31)"
     },
     {
         "scriptKeys": [

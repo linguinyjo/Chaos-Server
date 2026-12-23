@@ -113,7 +113,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(12, 30)"
+                "destination": "mehadiSashi:(13, 30)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -125,7 +125,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(12, 30)"
+                "destination": "mehadiSashi:(14, 30)"
             }
         },
         "shouldBlockPathfinding": true,
@@ -137,7 +137,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "mehadiSashi:(12, 30)"
+                "destination": "mehadiSashi:(15, 30)"
             }
         },
         "shouldBlockPathfinding": true,
