@@ -5,8 +5,8 @@
         "intervalSecs": 600,
         "intervalVariancePct": 10,
         "extraLootTableKeys": [],
-        "maxAmount": 5,
-        "maxPerSpawn": 5,
+        "maxAmount": 3,
+        "maxPerSpawn": 3,
         "monsterTemplateKey": "msTurtle"
     }
 ]

@@ -1,0 +1,17 @@
+{
+  "accountBound": true,
+  "buyCost": 1,
+  "category": "quest",
+  "color": "Default",
+  "isModifiable": false,
+  "maxStacks": 1,
+  "noTrade": true,
+  "sellValue": 0,
+  "weight": 1,
+  "description": "A pale flower said to have healing properties.",
+  "name": "Sevti Blossom",
+  "panelSprite": 1505,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "sevtiBlossom"
+}

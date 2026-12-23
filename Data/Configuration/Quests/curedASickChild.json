@@ -1,0 +1,254 @@
+{
+  "templateKey": "curedASickChild",
+  "title": "The Sick Child",
+  "requires": {
+    "minLevel": 11
+  },
+  "start": {
+    "npc": "Paulin",
+    "pages": [
+      "A little girl here in the castle has been ill for weeks.",
+      "A messenger promised to bring her something to make her well, but he never came back.",
+      "They say the Sevti Blossom that grows deep in Mehadi Swamp can heal. Would you bring one?"
+    ],
+    "choices": [
+      {
+        "text": "I will find one",
+        "outcome": "Continue",
+        "pages": [
+          "Thank you. Look for it in Mehadi Heart West, past the shifting swamp."
+        ]
+      },
+      {
+        "text": "Not now",
+        "outcome": "Stop"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "bring1",
+      "type": "Bring",
+      "npc": "Paulin",
+      "items": [
+        {
+          "item": "sevtiBlossom",
+          "count": 1,
+          "foundOn": {
+            "map": "mehadiHeartWest",
+            "tiles": [
+              "(2, 9)"
+            ]
+          }
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "Paulin",
+          "text": "I hope you can find a Sevti Blossom. They grow in the heart of Mehadi Swamp."
+        }
+      ],
+      "pages": [
+        "A Sevti Blossom! I will take it to her straight away.",
+        "She looks a little brighter already. One flower will not be enough, though. Come back tomorrow and see how she is."
+      ],
+      "rewards": {
+        "experience": 6650
+      }
+    },
+    {
+      "key": "wait1",
+      "type": "Wait",
+      "npc": "Paulin",
+      "waitMinutes": 1440,
+      "reminders": [
+        {
+          "npc": "Paulin",
+          "text": "She is resting now. Come back tomorrow."
+        }
+      ],
+      "pages": [
+        "She slept well last night, but she is still weak. Could you bring another Sevti Blossom?"
+      ]
+    },
+    {
+      "key": "bring2",
+      "type": "Bring",
+      "npc": "Paulin",
+      "items": [
+        {
+          "item": "sevtiBlossom",
+          "count": 1,
+          "foundOn": {
+            "map": "mehadiHeartWest",
+            "tiles": [
+              "(2, 9)"
+            ]
+          }
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "Paulin",
+          "text": "I hope you can find a Sevti Blossom. They grow in the heart of Mehadi Swamp."
+        }
+      ],
+      "pages": [
+        "A Sevti Blossom! I will take it to her straight away.",
+        "She looks a little brighter already. One flower will not be enough, though. Come back tomorrow and see how she is."
+      ],
+      "rewards": {
+        "experience": 6650
+      }
+    },
+    {
+      "key": "wait2",
+      "type": "Wait",
+      "npc": "Paulin",
+      "waitMinutes": 1440,
+      "reminders": [
+        {
+          "npc": "Paulin",
+          "text": "She is resting now. Come back tomorrow."
+        }
+      ],
+      "pages": [
+        "She slept well last night, but she is still weak. Could you bring another Sevti Blossom?"
+      ]
+    },
+    {
+      "key": "bring3",
+      "type": "Bring",
+      "npc": "Paulin",
+      "items": [
+        {
+          "item": "sevtiBlossom",
+          "count": 1,
+          "foundOn": {
+            "map": "mehadiHeartWest",
+            "tiles": [
+              "(2, 9)"
+            ]
+          }
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "Paulin",
+          "text": "I hope you can find a Sevti Blossom. They grow in the heart of Mehadi Swamp."
+        }
+      ],
+      "pages": [
+        "A Sevti Blossom! I will take it to her straight away.",
+        "She looks a little brighter already. One flower will not be enough, though. Come back tomorrow and see how she is."
+      ],
+      "rewards": {
+        "experience": 6650
+      }
+    },
+    {
+      "key": "wait3",
+      "type": "Wait",
+      "npc": "Paulin",
+      "waitMinutes": 1440,
+      "reminders": [
+        {
+          "npc": "Paulin",
+          "text": "She is resting now. Come back tomorrow."
+        }
+      ],
+      "pages": [
+        "She slept well last night, but she is still weak. Could you bring another Sevti Blossom?"
+      ]
+    },
+    {
+      "key": "bring4",
+      "type": "Bring",
+      "npc": "Paulin",
+      "items": [
+        {
+          "item": "sevtiBlossom",
+          "count": 1,
+          "foundOn": {
+            "map": "mehadiHeartWest",
+            "tiles": [
+              "(2, 9)"
+            ]
+          }
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "Paulin",
+          "text": "I hope you can find a Sevti Blossom. They grow in the heart of Mehadi Swamp."
+        }
+      ],
+      "pages": [
+        "A Sevti Blossom! I will take it to her straight away.",
+        "She looks a little brighter already. One flower will not be enough, though. Come back tomorrow and see how she is."
+      ],
+      "rewards": {
+        "experience": 6650
+      }
+    },
+    {
+      "key": "wait4",
+      "type": "Wait",
+      "npc": "Paulin",
+      "waitMinutes": 1440,
+      "reminders": [
+        {
+          "npc": "Paulin",
+          "text": "She is resting now. Come back tomorrow."
+        }
+      ],
+      "pages": [
+        "She slept well last night, but she is still weak. Could you bring another Sevti Blossom?"
+      ]
+    },
+    {
+      "key": "bring5",
+      "type": "Bring",
+      "npc": "Paulin",
+      "items": [
+        {
+          "item": "sevtiBlossom",
+          "count": 1,
+          "foundOn": {
+            "map": "mehadiHeartWest",
+            "tiles": [
+              "(2, 9)"
+            ]
+          }
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "Paulin",
+          "text": "I hope you can find a Sevti Blossom. They grow in the heart of Mehadi Swamp."
+        }
+      ],
+      "pages": [
+        "Another Sevti Blossom... she is sitting up and laughing again!",
+        "You have done what the messenger never could. Thank you, truly."
+      ]
+    }
+  ],
+  "rewards": {
+    "experience": 13300,
+    "legendMark": {
+      "key": "CuredASickChildInLoures",
+      "text": "Cured a sick child in Loures",
+      "icon": "Heart",
+      "color": "Blue"
+    }
+  },
+  "notes": [
+    {
+      "items": [
+        "sevtiBlossom"
+      ],
+      "text": "One Sevti Blossom grows at (2, 9) in Mehadi Heart West. It can only be picked while Paulin is waiting for one, so at most one a day."
+    }
+  ]
+}
