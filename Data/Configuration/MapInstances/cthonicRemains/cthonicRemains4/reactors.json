@@ -5,7 +5,7 @@
     ],
     "scriptVars": {
       "warp": {
-        "destination": "cthonicRemains5:(4, 31)"
+        "destination": "cthonicRemains5:(28, 16)"
       }
     },
     "shouldBlockPathfinding": true,
@@ -17,7 +17,7 @@
     ],
     "scriptVars": {
       "warp": {
-        "destination": "cthonicRemains5:(37, 64)"
+        "destination": "cthonicRemains5:(75, 47)"
       }
     },
     "shouldBlockPathfinding": true,
