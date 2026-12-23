@@ -5,7 +5,7 @@
     ],
     "scriptVars": {
       "warp": {
-        "destination": "macabreCellar2-5:(3, 5)"
+        "destination": "macabreCellar2-5:(2, 3)"
       }
     },
     "shouldBlockPathfinding": true,
@@ -17,7 +17,7 @@
     ],
     "scriptVars": {
       "warp": {
-        "destination": "macabreCellar2-5:(3, 5)"
+        "destination": "macabreCellar2-5:(2, 3)"
       }
     },
     "shouldBlockPathfinding": true,
@@ -29,7 +29,7 @@
     ],
     "scriptVars": {
       "warp": {
-        "destination": "macabreCellar2-5:(3, 5)"
+        "destination": "macabreCellar2-5:(2, 3)"
       }
     },
     "shouldBlockPathfinding": true,
@@ -41,7 +41,7 @@
     ],
     "scriptVars": {
       "warp": {
-        "destination": "macabreCellar2-5:(3, 5)"
+        "destination": "macabreCellar2-5:(2, 3)"
       }
     },
     "shouldBlockPathfinding": true,

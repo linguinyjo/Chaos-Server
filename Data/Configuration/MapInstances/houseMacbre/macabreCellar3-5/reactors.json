@@ -33,18 +33,6 @@
       }
     },
     "shouldBlockPathfinding": true,
-    "source": "(2, 4)"
-  },
-  {
-    "scriptKeys": [
-      "warp"
-    ],
-    "scriptVars": {
-      "warp": {
-        "destination": "macabreStudy3-3:(5, 4)"
-      }
-    },
-    "shouldBlockPathfinding": true,
-    "source": "(1, 5)"
+    "source": "(1, 2)"
   }
 ]
