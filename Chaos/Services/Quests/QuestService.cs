@@ -554,7 +554,8 @@ public sealed class QuestService(
         {
             Pages = choice.Pages,
             Choices = [],
-            Outcome = choice.Outcome
+            Outcome = choice.Outcome,
+            Chosen = choice
         };
 
         //without a reply the dialog just closes
@@ -577,12 +578,32 @@ public sealed class QuestService(
             switch (talk.Outcome)
             {
                 case QuestChoiceOutcome.Continue:
-                    var succeeded = quest.GetStep(talk.Stage) is null
-                        ? Start(player, quest)
-                        : CompleteStep(player, quest, talk.Stage);
+                    var isStart = quest.GetStep(talk.Stage) is null;
+                    var cost = isStart ? 0 : talk.Chosen?.Gold ?? 0;
+
+                    //a choice that costs gold, such as paying an npc for something, does nothing if the player can't pay
+                    if ((cost > 0) && (player.Gold < cost))
+                    {
+                        player.SendOrangeBarMessage($"You need {cost} gold");
+                        player.ActiveDialog.Get()?.Close(player);
+
+                        return true;
+                    }
+
+                    var succeeded = isStart ? Start(player, quest) : CompleteStep(player, quest, talk.Stage);
 
                     if (succeeded)
+                    {
+                        if (!isStart && talk.Chosen is { } chosen)
+                        {
+                            if (cost > 0)
+                                player.TryTakeGold(cost);
+
+                            GiveRewards(player, chosen.Rewards);
+                        }
+
                         return true;
+                    }
 
                     break;
 
@@ -775,4 +796,10 @@ public sealed record QuestTalk(
     string Stage,
     IReadOnlyList<string> Pages,
     IReadOnlyList<QuestChoiceSchema> Choices,
-    QuestChoiceOutcome Outcome);
+    QuestChoiceOutcome Outcome)
+{
+    /// <summary>
+    ///     The choice the player picked, while its reply is shown
+    /// </summary>
+    public QuestChoiceSchema? Chosen { get; init; }
+}

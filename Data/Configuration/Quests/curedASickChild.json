@@ -49,12 +49,33 @@
         }
       ],
       "pages": [
-        "A Sevti Blossom! I will take it to her straight away.",
-        "She looks a little brighter already. One flower will not be enough, though. Come back tomorrow and see how she is."
+        "A Sevti Blossom! The servants won't let a stranger near her.",
+        "Will you hand it to me to take to her, or pay me to slip it to her quietly myself?"
       ],
-      "rewards": {
-        "experience": 6650
-      }
+      "choices": [
+        {
+          "text": "Give Sevti Blossom",
+          "outcome": "Continue",
+          "pages": [
+            "I'll pass it on. Come back tomorrow and I'll tell you how she is."
+          ]
+        },
+        {
+          "text": "Give Sevti Blossom and 5000 coins",
+          "outcome": "Continue",
+          "gold": 5000,
+          "rewards": {
+            "experience": 6650
+          },
+          "pages": [
+            "She took it gladly and is already a little brighter. Come back tomorrow."
+          ]
+        },
+        {
+          "text": "Not now",
+          "outcome": "Stop"
+        }
+      ]
     },
     {
       "key": "wait1",
@@ -94,12 +115,33 @@
         }
       ],
       "pages": [
-        "A Sevti Blossom! I will take it to her straight away.",
-        "She looks a little brighter already. One flower will not be enough, though. Come back tomorrow and see how she is."
+        "A Sevti Blossom! The servants won't let a stranger near her.",
+        "Will you hand it to me to take to her, or pay me to slip it to her quietly myself?"
       ],
-      "rewards": {
-        "experience": 6650
-      }
+      "choices": [
+        {
+          "text": "Give Sevti Blossom",
+          "outcome": "Continue",
+          "pages": [
+            "I'll pass it on. Come back tomorrow and I'll tell you how she is."
+          ]
+        },
+        {
+          "text": "Give Sevti Blossom and 5000 coins",
+          "outcome": "Continue",
+          "gold": 5000,
+          "rewards": {
+            "experience": 6650
+          },
+          "pages": [
+            "She took it gladly and is already a little brighter. Come back tomorrow."
+          ]
+        },
+        {
+          "text": "Not now",
+          "outcome": "Stop"
+        }
+      ]
     },
     {
       "key": "wait2",
@@ -139,12 +181,33 @@
         }
       ],
       "pages": [
-        "A Sevti Blossom! I will take it to her straight away.",
-        "She looks a little brighter already. One flower will not be enough, though. Come back tomorrow and see how she is."
+        "A Sevti Blossom! The servants won't let a stranger near her.",
+        "Will you hand it to me to take to her, or pay me to slip it to her quietly myself?"
       ],
-      "rewards": {
-        "experience": 6650
-      }
+      "choices": [
+        {
+          "text": "Give Sevti Blossom",
+          "outcome": "Continue",
+          "pages": [
+            "I'll pass it on. Come back tomorrow and I'll tell you how she is."
+          ]
+        },
+        {
+          "text": "Give Sevti Blossom and 5000 coins",
+          "outcome": "Continue",
+          "gold": 5000,
+          "rewards": {
+            "experience": 6650
+          },
+          "pages": [
+            "She took it gladly and is already a little brighter. Come back tomorrow."
+          ]
+        },
+        {
+          "text": "Not now",
+          "outcome": "Stop"
+        }
+      ]
     },
     {
       "key": "wait3",
@@ -184,12 +247,33 @@
         }
       ],
       "pages": [
-        "A Sevti Blossom! I will take it to her straight away.",
-        "She looks a little brighter already. One flower will not be enough, though. Come back tomorrow and see how she is."
+        "A Sevti Blossom! The servants won't let a stranger near her.",
+        "Will you hand it to me to take to her, or pay me to slip it to her quietly myself?"
       ],
-      "rewards": {
-        "experience": 6650
-      }
+      "choices": [
+        {
+          "text": "Give Sevti Blossom",
+          "outcome": "Continue",
+          "pages": [
+            "I'll pass it on. Come back tomorrow and I'll tell you how she is."
+          ]
+        },
+        {
+          "text": "Give Sevti Blossom and 5000 coins",
+          "outcome": "Continue",
+          "gold": 5000,
+          "rewards": {
+            "experience": 6650
+          },
+          "pages": [
+            "She took it gladly and is already a little brighter. Come back tomorrow."
+          ]
+        },
+        {
+          "text": "Not now",
+          "outcome": "Stop"
+        }
+      ]
     },
     {
       "key": "wait4",
@@ -229,13 +313,36 @@
         }
       ],
       "pages": [
-        "Another Sevti Blossom... she is sitting up and laughing again!",
-        "You have done what the messenger never could. Thank you, truly."
+        "Another Sevti Blossom... this may be the one that finally makes her well.",
+        "Will you hand it to me to take to her, or pay me to slip it to her quietly myself?"
+      ],
+      "choices": [
+        {
+          "text": "Give Sevti Blossom",
+          "outcome": "Continue",
+          "pages": [
+            "I'll see that she gets it. Thank you for all your help."
+          ]
+        },
+        {
+          "text": "Give Sevti Blossom and 5000 coins",
+          "outcome": "Continue",
+          "gold": 5000,
+          "rewards": {
+            "experience": 13300
+          },
+          "pages": [
+            "She is up and laughing again! You have done what the messenger never could."
+          ]
+        },
+        {
+          "text": "Not now",
+          "outcome": "Stop"
+        }
       ]
     }
   ],
   "rewards": {
-    "experience": 13300,
     "legendMark": {
       "key": "CuredASickChildInLoures",
       "text": "Cured a sick child in Loures",
@@ -249,6 +356,9 @@
         "sevtiBlossom"
       ],
       "text": "One Sevti Blossom grows at (2, 9) in Mehadi Heart West. It can only be picked while Paulin is waiting for one, so at most one a day."
+    },
+    {
+      "text": "Each hand-in counts whether or not the gold is paid, but only the paid hand-in gives experience: 6,650 for the first four and 13,300 for the fifth."
     }
   ]
 }

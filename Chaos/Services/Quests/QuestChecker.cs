@@ -246,6 +246,14 @@ public sealed class QuestChecker
             CheckConversation(where, step.Pages, step.Choices);
             CheckRewards(where, step.Rewards);
 
+            foreach (var choice in step.Choices)
+            {
+                CheckRewards($"{where}'s choice \"{choice.Text}\"", choice.Rewards);
+
+                if (choice.Gold < 0)
+                    Error($"{where}'s choice \"{choice.Text}\" costs less than no gold");
+            }
+
             foreach (var reminder in step.Reminders)
                 CheckNpc($"{where}'s reminder", reminder.Npc);
 

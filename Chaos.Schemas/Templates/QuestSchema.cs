@@ -397,6 +397,19 @@ public enum QuestChoiceOutcome
 public sealed record QuestChoiceSchema
 {
     /// <summary>
+    ///     Defaults to 0
+    ///     <br />
+    ///     If specified, the gold the player pays for this choice when the step is completed. If they don't have it, nothing
+    ///     happens
+    /// </summary>
+    public int Gold { get; set; }
+
+    /// <summary>
+    ///     Given when this choice completes the step, in addition to the step's own rewards
+    /// </summary>
+    public QuestRewardsSchema? Rewards { get; set; }
+
+    /// <summary>
     ///     What choosing this does
     /// </summary>
     [JsonRequired]
