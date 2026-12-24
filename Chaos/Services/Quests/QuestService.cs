@@ -217,6 +217,37 @@ public sealed class QuestService(
     }
 
     /// <summary>
+    ///     Gives up a quest the player is in the middle of. Progress is lost, and so are the items the quest would have taken
+    /// </summary>
+    /// <returns>
+    ///     Whether or not the player was in the middle of the quest
+    /// </returns>
+    public bool Abandon(Aisling player, string questKey)
+    {
+        if (!Registry.TryGetQuest(questKey, out var quest) || quest.GetStep(GetStage(player, quest)) is null)
+            return false;
+
+        SetStage(player, quest, Quest.NOT_STARTED);
+
+        var itemKeys = quest.Data.Steps
+                            .SelectMany(step => step.Items.Select(item => item.Item).Concat(step.Rewards?.TakeItems ?? []))
+                            .Distinct(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var itemKey in itemKeys)
+        {
+            player.Equipment.RemoveByTemplateKey(itemKey);
+
+            if (player.Inventory.CountOfByTemplateKey(itemKey) is > 0 and var count)
+                player.Inventory.RemoveQuantityByTemplateKey(itemKey, count);
+
+            if (player.Bank.FirstOrDefault(item => item.Template.TemplateKey.EqualsI(itemKey)) is { } banked)
+                player.Bank.TryWithdraw(banked.DisplayName, banked.Count, out _);
+        }
+
+        return true;
+    }
+
+    /// <summary>
     ///     Completes a step, if that is the step the player is at. Takes the items the step asked for, gives the rewards, and
     ///     moves the player to the next step or completes the quest
     /// </summary>
@@ -329,6 +360,8 @@ public sealed class QuestService(
         //taken first, so a reward can replace a quest item with another of the same kind
         foreach (var itemKey in rewards.TakeItems)
         {
+            player.Equipment.RemoveByTemplateKey(itemKey);
+
             var count = player.Inventory.CountOfByTemplateKey(itemKey);
 
             if (count > 0)
@@ -410,7 +443,21 @@ public sealed class QuestService(
         => Registry.Quests
                    .Select(quest => GetTalk(player, quest, npcKey))
                    .OfType<QuestTalk>()
+                   .Where(talk => talk.Quest.Data.Start.Dialog is null || !IsOffer(talk))
                    .ToList();
+
+    /// <summary>
+    ///     The quests an npc offers in a certain dialog, rather than in the first one they show
+    /// </summary>
+    public List<QuestTalk> GetOffers(Aisling player, string npcKey, string dialogKey)
+        => Registry.Quests
+                   .Where(quest => dialogKey.EqualsI(quest.Data.Start.Dialog))
+                   .Select(quest => GetTalk(player, quest, npcKey))
+                   .OfType<QuestTalk>()
+                   .Where(IsOffer)
+                   .ToList();
+
+    private static bool IsOffer(QuestTalk talk) => talk.Quest.GetStep(talk.Stage) is null;
 
     private QuestTalk? GetTalk(Aisling player, Quest quest, string npcKey)
     {
@@ -441,9 +488,7 @@ public sealed class QuestService(
 
         var isStepNpc = npcKey.EqualsI(step.Npc);
 
-        var reminder = step.Reminders
-                           .FirstOrDefault(reminder => reminder.Npc.EqualsI(npcKey))
-                           ?.Text;
+        var reminder = step.Reminders.FirstOrDefault(reminder => reminder.Npc.EqualsI(npcKey));
 
         if (offersQuest || isStepNpc || reminder is not null)
         {
@@ -465,7 +510,12 @@ public sealed class QuestService(
         if (isStepNpc && isGoalMet)
             return ForStep(quest, step);
 
-        return reminder is null ? null : Say(reminder);
+        return reminder is null
+            ? null
+            : Say(reminder.Text) with
+            {
+                ReplaceItem = reminder.ReplaceItem
+            };
 
         QuestTalk Say(string text, QuestChoiceOutcome outcome = QuestChoiceOutcome.Stop)
             => new(
@@ -571,7 +621,14 @@ public sealed class QuestService(
         var quest = talk.Quest;
 
         if (talk.Outcome == QuestChoiceOutcome.Stop)
+        {
+            if (talk.ReplaceItem is not null
+                && GetStage(player, quest)
+                    .EqualsI(talk.Stage))
+                ReplaceLostItem(player, talk.ReplaceItem);
+
             return true;
+        }
 
         //something else may have changed the quest while this conversation was open
         if (GetStage(player, quest)
@@ -640,6 +697,21 @@ public sealed class QuestService(
 
         return false;
     }
+
+    /// <summary>
+    ///     Gives a player another one of a quest item, unless they still have it in their bag, in their hands or in their bank
+    /// </summary>
+    private void ReplaceLostItem(Aisling player, string itemKey)
+    {
+        if (player.Inventory.ContainsByTemplateKey(itemKey)
+            || player.Equipment.ContainsByTemplateKey(itemKey)
+            || player.Bank.Any(item => item.Template.TemplateKey.EqualsI(itemKey)))
+            return;
+
+        var item = ItemFactory.Create(itemKey);
+        player.SendOrangeBarMessage($"You were given another {item.DisplayName}");
+        player.GiveItemOrSendToBank(item);
+    }
     #endregion
 
     #region Events
@@ -684,23 +756,61 @@ public sealed class QuestService(
 
         foreach ((var quest, var step) in GetActiveSteps(player, QuestStepType.Kill))
         {
-            if (!step.SharedWithGroup && !isKiller)
+            //these count for whoever lands the killing blow, see OnMonsterSlain
+            if (step.Weapon is not null)
                 continue;
 
-            foreach (var goal in step.Monsters)
-            {
-                var key = KillKey(quest, step, goal);
-
-                if (!goal.AnyOf.ContainsI(monsterKey) || player.Trackers.Counters.CounterGreaterThanOrEqualTo(key, goal.Count))
-                    continue;
-
-                var kills = player.Trackers.Counters.AddOrIncrement(key);
-                player.SendOrangeBarMessage($"{goal.Name}: {kills}/{goal.Count}");
-            }
-
-            if (step.Monsters.All(goal => player.Trackers.Counters.CounterGreaterThanOrEqualTo(KillKey(quest, step, goal), goal.Count)))
-                CompleteWithMessage(player, quest, step);
+            if (step.SharedWithGroup || isKiller)
+                CountKill(player, quest, step, monsterKey);
         }
+    }
+
+    /// <summary>
+    ///     Called when a monster that is part of a quest dies, for quests that ask for a certain weapon
+    /// </summary>
+    /// <param name="slayer">
+    ///     The player who landed the killing blow
+    /// </param>
+    /// <param name="monster">
+    ///     The monster that died
+    /// </param>
+    /// <param name="weaponsUsed">
+    ///     The template keys of every weapon that player hit the monster with
+    /// </param>
+    public void OnMonsterSlain(Aisling slayer, Monster monster, IReadOnlySet<string> weaponsUsed)
+    {
+        if (!ReferenceEquals(slayer.MapInstance, monster.MapInstance))
+            return;
+
+        var monsterKey = monster.Template.TemplateKey;
+
+        foreach ((var quest, var step) in GetActiveSteps(slayer, QuestStepType.Kill))
+        {
+            if (step.Weapon is null || !step.Monsters.Any(goal => goal.AnyOf.ContainsI(monsterKey)))
+                continue;
+
+            if (weaponsUsed.All(weapon => weapon.EqualsI(step.Weapon)))
+                CountKill(slayer, quest, step, monsterKey);
+            else
+                slayer.SendOrangeBarMessage($"That didn't count. Use only the {Cache.Get<ItemTemplate>(step.Weapon).Name}");
+        }
+    }
+
+    private void CountKill(Aisling player, Quest quest, QuestStepSchema step, string monsterKey)
+    {
+        foreach (var goal in step.Monsters)
+        {
+            var key = KillKey(quest, step, goal);
+
+            if (!goal.AnyOf.ContainsI(monsterKey) || player.Trackers.Counters.CounterGreaterThanOrEqualTo(key, goal.Count))
+                continue;
+
+            var kills = player.Trackers.Counters.AddOrIncrement(key);
+            player.SendOrangeBarMessage($"{goal.Name}: {kills}/{goal.Count}");
+        }
+
+        if (step.Monsters.All(goal => player.Trackers.Counters.CounterGreaterThanOrEqualTo(KillKey(quest, step, goal), goal.Count)))
+            CompleteWithMessage(player, quest, step);
     }
 
     /// <summary>
@@ -818,4 +928,9 @@ public sealed record QuestTalk(
     ///     The choice the player picked, while its reply is shown
     /// </summary>
     public QuestChoiceSchema? Chosen { get; init; }
+
+    /// <summary>
+    ///     An item the npc gives again if the player lost it
+    /// </summary>
+    public string? ReplaceItem { get; init; }
 }

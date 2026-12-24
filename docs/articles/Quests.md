@@ -72,6 +72,9 @@ If there are `choices`, they are shown on the last page. The `outcome` of each c
 - `Fail`: the player has to wait before trying this step again
 - `Restart`: the player has to wait, and then start the whole quest again
 
+If the npc should offer the quest as an answer in a menu further on in a conversation, put the key of that menu in the
+`dialog` of `start`.
+
 If the npc normally shows a menu, the quest's title is added to it as an option. Otherwise the npc starts talking about the
 quest straight away.
 
@@ -86,6 +89,14 @@ say something else to players who only have to retry a step.
 A kill belongs to whoever did the most damage, like experience and loot. It counts for every member of their group on the same
 map, unless the step has `"sharedWithGroup": false`. Quest items from `droppedBy` go straight into the bag of each player that still needs them, with a
 message such as "Goblin Armor: 12/50".
+
+A step with a `weapon` counts kills differently: only for the player who lands the killing blow, and only if they hit that
+monster with nothing but that weapon. Others can still help. See `pathOfTheGladiator.json`.
+
+## Items that can be lost
+
+Players drop what they carry when they die. If the quest can't go on without an item it gave them, add `replaceItem` to a
+reminder: that npc then gives another one to players who no longer have it.
 
 ## Mistakes
 

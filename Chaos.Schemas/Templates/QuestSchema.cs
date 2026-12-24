@@ -129,6 +129,14 @@ public sealed record QuestStartSchema
     public List<QuestChoiceSchema> Choices { get; set; } = [];
 
     /// <summary>
+    ///     Defaults to null, meaning the first dialog the npc shows
+    ///     <br />
+    ///     If specified, the template key of the menu that offers the quest, for a quest that is one of the answers in a
+    ///     conversation the npc already has
+    /// </summary>
+    public string? Dialog { get; set; }
+
+    /// <summary>
     ///     The gold the player pays when the quest starts. If they don't have it, the quest doesn't start
     /// </summary>
     public int Gold { get; set; }
@@ -320,6 +328,14 @@ public sealed record QuestStepSchema
     ///     Wait: how long the player has to wait
     /// </summary>
     public int? WaitMinutes { get; set; }
+
+    /// <summary>
+    ///     Kill: defaults to null, meaning any
+    ///     <br />
+    ///     If specified, the template key of the weapon to kill with. A kill then counts only for the player who lands the
+    ///     killing blow, and only if they hit that monster with nothing else. Others can help, with whatever they like
+    /// </summary>
+    public string? Weapon { get; set; }
 }
 
 /// <summary>
@@ -333,6 +349,13 @@ public sealed record QuestReminderSchema
     /// </summary>
     [JsonRequired]
     public string Npc { get; set; } = null!;
+
+    /// <summary>
+    ///     Defaults to null
+    ///     <br />
+    ///     If specified, the template key of an item the npc gives again if the player no longer has it, such as after dying
+    /// </summary>
+    public string? ReplaceItem { get; set; }
 
     /// <summary>
     ///     What the npc says

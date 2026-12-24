@@ -1,5 +1,6 @@
 #region
 using System.Text.RegularExpressions;
+using Chaos.DarkAges.Definitions;
 using Chaos.Extensions.Common;
 using Chaos.Models.Templates;
 using Chaos.Schemas.Content;
@@ -255,7 +256,12 @@ public sealed class QuestChecker
             }
 
             foreach (var reminder in step.Reminders)
+            {
                 CheckNpc($"{where}'s reminder", reminder.Npc);
+
+                if (reminder.ReplaceItem is not null)
+                    CheckTemplate<ItemTemplate>($"{where}'s reminder", "item", reminder.ReplaceItem);
+            }
 
             if (step.TimeLimitMinutes.HasValue)
             {
@@ -285,6 +291,10 @@ public sealed class QuestChecker
             CheckUnused(step.Animation.HasValue, "animation", step.Type is QuestStepType.Kill or QuestStepType.Visit);
             CheckUnused(!step.SharedWithGroup, "sharedWithGroup", step.Type == QuestStepType.Kill);
             CheckUnused(step.PickOne, "pickOne", step.Type == QuestStepType.Bring);
+            CheckUnused(step.Weapon is not null, "weapon", step.Type == QuestStepType.Kill);
+
+            if (step.Weapon is not null)
+                CheckTemplate<ItemTemplate>(where, "weapon", step.Weapon);
 
             switch (step.Type)
             {
@@ -442,6 +452,12 @@ public sealed class QuestChecker
                 Error($"it has more than one step called \"{group.Key}\"");
 
             CheckNpc("the start", quest.Start.Npc);
+
+            if (quest.Start.Dialog is not null
+                && CheckTemplate<DialogTemplate>("the start", "dialog", quest.Start.Dialog)
+                && checker.Cache.Get<DialogTemplate>(quest.Start.Dialog).Type is not (ChaosDialogType.Menu or ChaosDialogType.DialogMenu))
+                Error($"the start uses the dialog \"{quest.Start.Dialog}\", which isn't a menu");
+
             CheckConversation("the start", quest.Start.Pages, quest.Start.Choices);
             CheckRewards("the quest", quest.Rewards);
 

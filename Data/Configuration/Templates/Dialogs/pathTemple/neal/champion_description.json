@@ -1,8 +1,8 @@
 {
-  "nextDialogKey": "Top",
+  "nextDialogKey": "neal_advanced_class",
   "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "champion_description",
-  "text": "The path of the Champion...",
+  "text": "Champions stand between their friends and the enemy. They provoke monsters into attacking them, stun them with their shields, and harden their own armor to endure it. They still hit hard, but not as hard as a Gladiator. Choose this path if you want to protect your group.",
   "type": "Normal"
 }
