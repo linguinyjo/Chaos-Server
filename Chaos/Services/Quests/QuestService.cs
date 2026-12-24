@@ -44,6 +44,7 @@ public sealed class QuestService(
     private const string REPEAT_AT = "repeatAt";
     private const string RETRY_AT = "retryAt";
     private const string WAIT_UNTIL = "waitUntil";
+    private const string PICKED = "pickAgainAt";
     private const byte STEP_COMPLETED_SOUND = 29;
 
     private readonly ISimpleCache Cache = cache;
@@ -705,18 +706,19 @@ public sealed class QuestService(
     /// <summary>
     ///     Gives a player one of the items they have to bring, if they still need more and the drop chance allows it
     /// </summary>
-    private void TryGiveQuestItem(Aisling player, QuestItemSchema item)
+    private bool TryGiveQuestItem(Aisling player, QuestItemSchema item)
     {
         if (player.Inventory.HasCountByTemplateKey(item.Item, item.Count) || !IntegerRandomizer.RollChance(item.DropChancePct))
-            return;
+            return false;
 
         var drop = ItemFactory.Create(item.Item);
         var name = drop.DisplayName;
+        var added = player.Inventory.TryAddToNextSlot(drop);
 
         player.SendOrangeBarMessage(
-            player.Inventory.TryAddToNextSlot(drop)
-                ? $"{name}: {player.Inventory.CountOfByTemplateKey(item.Item)}/{item.Count}"
-                : $"You have no room for {name}");
+            added ? $"{name}: {player.Inventory.CountOfByTemplateKey(item.Item)}/{item.Count}" : $"You have no room for {name}");
+
+        return added;
     }
 
     /// <summary>
@@ -741,7 +743,21 @@ public sealed class QuestService(
         foreach ((var quest, var step) in GetActiveSteps(player, QuestStepType.Bring))
             foreach (var item in GetRequiredItems(player, quest, step)
                          .Where(item => item.FoundOn is { } place && mapInstanceId.EqualsI(place.Map) && place.Tiles.Contains(point)))
-                TryGiveQuestItem(player, item);
+            {
+                //some things, such as a flower, only grow back after a while
+                var cooldown = item.FoundOn!.CooldownMinutes;
+                var pickKey = $"{PICKED}.{item.Item}";
+
+                if (cooldown.HasValue && (GetTime(player, quest, pickKey) > DateTime.UtcNow))
+                {
+                    player.SendOrangeBarMessage("Nothing here is ready to pick yet");
+
+                    continue;
+                }
+
+                if (TryGiveQuestItem(player, item) && cooldown.HasValue)
+                    SetTime(player, quest, pickKey, cooldown.Value);
+            }
 
         foreach ((var quest, var step) in GetActiveSteps(player, QuestStepType.Visit))
         {

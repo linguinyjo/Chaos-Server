@@ -630,6 +630,13 @@ public sealed record QuestProgressImportSchema
 public sealed record QuestPlacesSchema
 {
     /// <summary>
+    ///     Defaults to null, meaning no limit
+    ///     <br />
+    ///     If specified, how long a player has to wait after picking the item up before they can pick it up here again
+    /// </summary>
+    public int? CooldownMinutes { get; set; }
+
+    /// <summary>
     ///     The instance id of the map
     /// </summary>
     [JsonRequired]
