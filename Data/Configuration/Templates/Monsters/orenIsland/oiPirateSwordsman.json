@@ -1,0 +1,41 @@
+{
+    "assailIntervalMs": 1500,
+    "expReward": 166044,
+    "minGoldDrop": 500,
+    "maxGoldDrop": 1000,
+    "moveIntervalMs": 900,
+    "name": "Pirate",
+    "lootTableKeys": [],
+    "scriptKeys": [
+        "default",
+        "SetRandomElement"
+    ],
+    "scriptVars": {},
+    "skillIntervalMs": 1500,
+    "skillTemplateKeys": [
+        "Assail"
+    ],
+    "spellIntervalMs": 15000,
+    "spellTemplateKeys": [
+        "mor_cradh"
+    ],
+    "sprite": 331,
+    "statSheet": {
+        "level": 85,
+        "ac": -58,
+        "maximumHp": 70000,
+        "maximumMp": 5000,
+        "physicalAttack": 650,
+        "magicAttack": 550,
+        "con": 60,
+        "dex": 50,
+        "int": 60,
+        "str": 90,
+        "wis": 35,
+        "magicResistance": 20,
+        "regen": 8
+    },
+    "templateKey": "oiPirateSwordsman",
+    "type": "Normal",
+    "wanderIntervalMs": 900
+}
