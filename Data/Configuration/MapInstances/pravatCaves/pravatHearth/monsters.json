@@ -32,8 +32,8 @@
   {
     "blackList": [],
     "extraScriptKeys": [],
-    "intervalSecs": 28800,
-    "intervalVariancePct": 50,
+    "intervalSecs": 16200,
+    "intervalVariancePct": 33,
     "extraLootTableKeys": [],
     "maxAmount": 1,
     "maxPerSpawn": 1,
