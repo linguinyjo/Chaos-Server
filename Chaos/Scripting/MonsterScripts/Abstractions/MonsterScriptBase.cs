@@ -31,6 +31,9 @@ public abstract class MonsterScriptBase : SubjectiveScriptBase<Monster>, IMonste
         : base(subject) { }
 
     /// <inheritdoc />
+    public virtual bool CanBeTargetedBy(Creature source) => true;
+
+    /// <inheritdoc />
     public virtual bool CanDropItemOn(Aisling source, Item item) => source.IsAlive;
 
     /// <inheritdoc />

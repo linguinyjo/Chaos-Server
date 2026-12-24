@@ -1,0 +1,10 @@
+{
+  "flags": "None",
+  "instanceId": "warriorTrainingRoom",
+  "music": 1,
+  "name": "Warrior Training Room",
+  "scriptKeys": [
+    "warriorTrainingRoom"
+  ],
+  "templateKey": "5258"
+}

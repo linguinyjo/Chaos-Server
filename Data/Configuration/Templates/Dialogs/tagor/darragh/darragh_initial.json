@@ -1,0 +1,10 @@
+{
+  "options": [],
+  "scriptKeys": [
+    "trainingDummies"
+  ],
+  "scriptVars": {},
+  "templateKey": "darragh_initial",
+  "text": "The dummies behind that fence can take anything you throw at them. How long do you want in there?",
+  "type": "Menu"
+}

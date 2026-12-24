@@ -1,0 +1,130 @@
+[
+  {
+    "blackList": [],
+    "direction": "Down",
+    "extraLootTableKeys": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 10,
+    "maxAmount": 1,
+    "maxPerSpawn": 1,
+    "monsterTemplateKey": "trainingDummy",
+    "spawnArea": {
+      "top": 13,
+      "left": 13,
+      "width": 1,
+      "height": 1
+    }
+  },
+  {
+    "blackList": [],
+    "direction": "Down",
+    "extraLootTableKeys": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 10,
+    "maxAmount": 2,
+    "maxPerSpawn": 1,
+    "monsterTemplateKey": "trainingDummy",
+    "spawnArea": {
+      "top": 13,
+      "left": 22,
+      "width": 1,
+      "height": 1
+    }
+  },
+  {
+    "blackList": [],
+    "direction": "Down",
+    "extraLootTableKeys": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 10,
+    "maxAmount": 3,
+    "maxPerSpawn": 1,
+    "monsterTemplateKey": "trainingDummy",
+    "spawnArea": {
+      "top": 16,
+      "left": 16,
+      "width": 1,
+      "height": 1
+    }
+  },
+  {
+    "blackList": [],
+    "direction": "Down",
+    "extraLootTableKeys": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 10,
+    "maxAmount": 4,
+    "maxPerSpawn": 1,
+    "monsterTemplateKey": "trainingDummy",
+    "spawnArea": {
+      "top": 16,
+      "left": 19,
+      "width": 1,
+      "height": 1
+    }
+  },
+  {
+    "blackList": [],
+    "direction": "Down",
+    "extraLootTableKeys": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 10,
+    "maxAmount": 5,
+    "maxPerSpawn": 1,
+    "monsterTemplateKey": "trainingDummy",
+    "spawnArea": {
+      "top": 19,
+      "left": 16,
+      "width": 1,
+      "height": 1
+    }
+  },
+  {
+    "blackList": [],
+    "direction": "Down",
+    "extraLootTableKeys": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 10,
+    "maxAmount": 6,
+    "maxPerSpawn": 1,
+    "monsterTemplateKey": "trainingDummy",
+    "spawnArea": {
+      "top": 19,
+      "left": 19,
+      "width": 1,
+      "height": 1
+    }
+  },
+  {
+    "blackList": [],
+    "direction": "Down",
+    "extraLootTableKeys": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 10,
+    "maxAmount": 7,
+    "maxPerSpawn": 1,
+    "monsterTemplateKey": "trainingDummy",
+    "spawnArea": {
+      "top": 22,
+      "left": 13,
+      "width": 1,
+      "height": 1
+    }
+  },
+  {
+    "blackList": [],
+    "direction": "Down",
+    "extraLootTableKeys": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 10,
+    "maxAmount": 8,
+    "maxPerSpawn": 1,
+    "monsterTemplateKey": "trainingDummy",
+    "spawnArea": {
+      "top": 22,
+      "left": 22,
+      "width": 1,
+      "height": 1
+    }
+  }
+]
