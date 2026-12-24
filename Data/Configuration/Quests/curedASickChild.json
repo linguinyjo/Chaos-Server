@@ -65,7 +65,7 @@
           "outcome": "Continue",
           "gold": 5000,
           "rewards": {
-            "experience": 6650
+            "experience": 15000
           },
           "pages": [
             "She took it gladly and is already a little brighter. Come back tomorrow."
@@ -131,7 +131,7 @@
           "outcome": "Continue",
           "gold": 5000,
           "rewards": {
-            "experience": 6650
+            "experience": 15000
           },
           "pages": [
             "She took it gladly and is already a little brighter. Come back tomorrow."
@@ -197,7 +197,7 @@
           "outcome": "Continue",
           "gold": 5000,
           "rewards": {
-            "experience": 6650
+            "experience": 15000
           },
           "pages": [
             "She took it gladly and is already a little brighter. Come back tomorrow."
@@ -263,7 +263,7 @@
           "outcome": "Continue",
           "gold": 5000,
           "rewards": {
-            "experience": 6650
+            "experience": 15000
           },
           "pages": [
             "She took it gladly and is already a little brighter. Come back tomorrow."
@@ -329,7 +329,7 @@
           "outcome": "Continue",
           "gold": 5000,
           "rewards": {
-            "experience": 13300
+            "experience": 50000
           },
           "pages": [
             "She is up and laughing again! You have done what the messenger never could."
@@ -358,7 +358,7 @@
       "text": "One Sevti Blossom grows at (2, 9) in Mehadi Heart West. It can only be picked while Paulin is waiting for one, so at most one a day."
     },
     {
-      "text": "Each hand-in counts whether or not the gold is paid, but only the paid hand-in gives experience: 6,650 for the first four and 13,300 for the fifth."
+      "text": "Each hand-in counts whether or not the gold is paid, but only the paid hand-in gives experience: 15,000 for the first four and 50,000 for the fifth."
     }
   ]
 }
