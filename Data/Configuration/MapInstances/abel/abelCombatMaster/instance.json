@@ -1,0 +1,9 @@
+{
+    "flags": "None",
+    "instanceId": "abelCombatMaster",
+    "music": 1,
+    "name": "Abel Combat Skill Master",
+    "scriptKeys": [],
+    "templateKey": "305",
+    "autoDayNightCycle": true
+}

@@ -2,7 +2,7 @@
     "isAssail": true,
     "learningRequirements": {
         "itemRequirements": [],
-        "requiredGold": 5000,
+        "requiredGold": 200000,
         "requiredStats": {
             "con": 10,
             "dex": 3,
@@ -13,7 +13,7 @@
         "prerequisiteSkills": [],
         "prerequisiteSpells": []
     },
-    "description": "Requires a two handed weapon\n\nGold required: 5000\nItems required: \nLocation: Mileth Combat Skill Master",
+    "description": "Requires a two handed weapon\n\nGold required: 200000\nItems required: \nLocation: Tagor Warrior Trainer",
     "level": 71,
     "levelsUp": true,
     "name": "Two-Handed Attack",

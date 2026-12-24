@@ -1,9 +1,9 @@
 {
   "isAssail": false,
-  "description": "Charge to your foe and deal minor damage",
+  "description": "Charge to your foe and deal minor damage\n\nGold required: 200000\nItems required: \nLocation: Tagor Warrior Trainer",
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 0,
+    "requiredGold": 200000,
     "requiredStats": {
       "str": 42,
       "int": 4,
@@ -16,7 +16,7 @@
   },
   "level": 71,
   "levelsUp": true,
-  "name": "Shield Charge",
+  "name": "Charge",
   "panelSprite": 49,
   "cooldownMs": 24000,
   "class": "champion",

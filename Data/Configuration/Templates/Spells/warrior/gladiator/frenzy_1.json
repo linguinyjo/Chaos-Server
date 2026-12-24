@@ -1,7 +1,7 @@
 {
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 50000,
+    "requiredGold": 20000,
     "requiredStats": {
       "con": 4,
       "dex": 3,
@@ -13,10 +13,10 @@
     "prerequisiteSpells": []
   },
   "class": "gladiator",
-  "description": "Take 20% more damage, but deal 10% more damage\n\nGold required: 50000\nItems required: \nLocation: ",
+  "description": "Take 20% more damage, but deal 10% more damage\n\nGold required: 20000\nItems required: \nLocation: Abel Combat Skill Master",
   "level": 11,
   "castLines": 1,
-  "name": "frenzy 1",
+  "name": "Frenzy 1",
   "panelSprite": 135,
   "cooldownMs": 30000,
   "scriptKeys": [

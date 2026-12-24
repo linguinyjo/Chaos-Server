@@ -1,7 +1,7 @@
 {
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 1000,
+    "requiredGold": 200000,
     "requiredStats": {
       "con": 4,
       "dex": 3,
@@ -15,9 +15,9 @@
   "castLines": 1,
   "spellType": "NoTarget",
   "class": "Champion",
-  "description": "Applies a small armor buff.\n\nGold required: 1000\nItems required: \nLocation: Mileth White Magic Master",
+  "description": "Applies a small armor buff.\n\nGold required: 200000\nItems required: \nLocation: Tagor Warrior Trainer",
   "level": 71,
-  "name": "aura of hate 2",
+  "name": "Aura of Hate 2",
   "panelSprite": 132,
   "cooldownMs": 10000,
   "scriptKeys": [
