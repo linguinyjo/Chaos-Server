@@ -125,6 +125,16 @@ public sealed class FromTheHeartTests
         var shown = player.Dialogs.Count;
         player.WalkOn("heartOfStone", 8, 8);
         player.Dialogs.Count.Should().Be(shown);
+
+        //one door leads back into the maze, where the stone still lets the player out again
+        player.WalkOn("heartOfStone", 1, 7);
+        player.WaitForMap("chamber2East");
+        player.Aisling.MapInstance.LoadedFromInstanceId.Should().Be("chamber2East");
+
+        player.WalkOn("chamber2East", 25, 13);
+        player.Pick("Touch the stone");
+        player.WaitForMap("heartOfStone");
+        player.Aisling.MapInstance.LoadedFromInstanceId.Should().Be("heartOfStone");
     }
 
     private static void StepIntoTheCircle(TestPlayer player)

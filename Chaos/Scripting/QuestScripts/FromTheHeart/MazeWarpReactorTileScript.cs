@@ -24,7 +24,11 @@ public class MazeWarpReactorTileScript :  ReactorTileScriptBase
     public override void OnWalkedOn(Creature source)
     {
         if (source is not Aisling aisling) return;
-        if (!QuestService.IsAtStep(aisling, FromTheHeartQuestScript.QUEST, "findBella")) return;
+
+        //the maze has no other way out, so the stone keeps working after the quest
+        if (!QuestService.IsAtStep(aisling, FromTheHeartQuestScript.QUEST, "findBella")
+            && !QuestService.HasCompleted(aisling, FromTheHeartQuestScript.QUEST)) return;
+
         var randomItem = ItemFactory.Create("strangeStone");
         var template = DialogFactory.Create("maze_secret_warp", randomItem);
         template.Display(aisling);

@@ -3,7 +3,7 @@
         "scriptKeys": ["warp"],
         "scriptVars": {
             "warp": {
-                "destination": "loures2FloorHall:(14, 14)"
+                "destination": "chamber2East:(24, 14)"
             }
         },
         "shouldBlockPathfinding": true,
