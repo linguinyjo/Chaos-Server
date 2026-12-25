@@ -103,6 +103,9 @@ public class DamageScript : ConfigurableSpellScriptBase,
     public bool? UseMatk { get; init; }
 
     /// <inheritdoc />
+    public decimal? MatkMultiplier { get; init; }
+
+    /// <inheritdoc />
     public int? FistBonus { get; init; }
 
     /// <inheritdoc />

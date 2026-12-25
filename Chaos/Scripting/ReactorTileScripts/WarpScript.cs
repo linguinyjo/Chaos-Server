@@ -27,7 +27,11 @@ public class WarpScript : ConfigurableReactorTileScriptBase
         var targetMap = SimpleCache.Get<MapInstance>(Destination.Map);
         var aisling = source as Aisling;
 
-        if (source.StatSheet.Level < (targetMap.MinimumLevel ?? 0))
+        //the limits are for coming in. Whoever outgrows them inside can still walk around the area, and out of it
+        var isSameArea = (source.MapInstance.MinimumLevel == targetMap.MinimumLevel)
+                         && (source.MapInstance.MaximumLevel == targetMap.MaximumLevel);
+
+        if (!isSameArea && (source.StatSheet.Level < (targetMap.MinimumLevel ?? 0)))
         {
             aisling?.SendOrangeBarMessage($"You must be at least level {targetMap.MinimumLevel} to enter this area.");
             var point = source.DirectionalOffset(source.Direction.Reverse());
@@ -36,7 +40,7 @@ public class WarpScript : ConfigurableReactorTileScriptBase
             return;
         }
 
-        if (source.StatSheet.Level > (targetMap.MaximumLevel ?? int.MaxValue))
+        if (!isSameArea && (source.StatSheet.Level > (targetMap.MaximumLevel ?? int.MaxValue)))
         {
             aisling?.SendOrangeBarMessage($"You must be at most level {targetMap.MaximumLevel} to enter this area.");
 

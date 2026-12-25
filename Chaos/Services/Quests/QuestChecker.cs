@@ -1,5 +1,6 @@
 #region
 using System.Text.RegularExpressions;
+using Chaos.DarkAges.Definitions;
 using Chaos.Extensions.Common;
 using Chaos.Models.Templates;
 using Chaos.Schemas.Content;
@@ -246,8 +247,21 @@ public sealed class QuestChecker
             CheckConversation(where, step.Pages, step.Choices);
             CheckRewards(where, step.Rewards);
 
+            foreach (var choice in step.Choices)
+            {
+                CheckRewards($"{where}'s choice \"{choice.Text}\"", choice.Rewards);
+
+                if (choice.Gold < 0)
+                    Error($"{where}'s choice \"{choice.Text}\" costs less than no gold");
+            }
+
             foreach (var reminder in step.Reminders)
+            {
                 CheckNpc($"{where}'s reminder", reminder.Npc);
+
+                if (reminder.ReplaceItem is not null)
+                    CheckTemplate<ItemTemplate>($"{where}'s reminder", "item", reminder.ReplaceItem);
+            }
 
             if (step.TimeLimitMinutes.HasValue)
             {
@@ -267,7 +281,7 @@ public sealed class QuestChecker
 
             CheckUnused(step.Npc is not null, "npc", needsNpc);
             CheckUnused(step.Pages.Count > 0, "pages", needsNpc || (step.Type == QuestStepType.Visit));
-            CheckUnused(step.Items.Count > 0, "items", step.Type == QuestStepType.Bring);
+            CheckUnused(step.Items.Count > 0, "items", step.Type is QuestStepType.Bring or QuestStepType.Visit);
             CheckUnused(step.Monsters.Count > 0, "monsters", step.Type == QuestStepType.Kill);
             CheckUnused(step.Phrases.Count > 0, "phrases", step.Type == QuestStepType.Say);
             CheckUnused(step.WaitMinutes.HasValue, "waitMinutes", step.Type == QuestStepType.Wait);
@@ -277,6 +291,27 @@ public sealed class QuestChecker
             CheckUnused(step.Animation.HasValue, "animation", step.Type is QuestStepType.Kill or QuestStepType.Visit);
             CheckUnused(!step.SharedWithGroup, "sharedWithGroup", step.Type == QuestStepType.Kill);
             CheckUnused(step.PickOne, "pickOne", step.Type == QuestStepType.Bring);
+            CheckUnused(step.Weapon is not null, "weapon", step.Type == QuestStepType.Kill);
+
+            CheckUnused(step.Summon is not null, "summon", step.Type == QuestStepType.Kill);
+
+            if (step.Weapon is not null)
+                CheckTemplate<ItemTemplate>(where, "weapon", step.Weapon);
+
+            foreach (var item in step.Items)
+            {
+                CheckTemplate<ItemTemplate>(where, "item", item.Item);
+                CheckPositive($"{where}'s amount of \"{item.Item}\"", item.Count);
+
+                if (item.DropChancePct is < 1 or > 100)
+                    Error($"{where}'s item \"{item.Item}\" has a drop chance of {item.DropChancePct}%");
+
+                foreach (var monster in item.DroppedBy)
+                    CheckMonster(where, monster);
+
+                if (item.FoundOn is { } place)
+                    CheckPoints($"{where}'s item \"{item.Item}\"", place.Map, place.Tiles);
+            }
 
             switch (step.Type)
             {
@@ -289,21 +324,6 @@ public sealed class QuestChecker
 
                     if (!step.Reminders.Any(reminder => reminder.Npc.EqualsI(step.Npc)))
                         Error($"{where} needs a reminder from \"{step.Npc}\", for players who don't have the items yet");
-
-                    foreach (var item in step.Items)
-                    {
-                        CheckTemplate<ItemTemplate>(where, "item", item.Item);
-                        CheckPositive($"{where}'s amount of \"{item.Item}\"", item.Count);
-
-                        if (item.DropChancePct is < 1 or > 100)
-                            Error($"{where}'s item \"{item.Item}\" has a drop chance of {item.DropChancePct}%");
-
-                        foreach (var monster in item.DroppedBy)
-                            CheckMonster(where, monster);
-
-                        if (item.FoundOn is { } place)
-                            CheckPoints($"{where}'s item \"{item.Item}\"", place.Map, place.Tiles);
-                    }
 
                     if (step.PickOne && (step.Items.Count < 2))
                         Error($"{where} picks one of its items, but has fewer than two");
@@ -328,7 +348,21 @@ public sealed class QuestChecker
                             Error($"{where}'s goal \"{goal.Name}\" doesn't list any monsters");
 
                         foreach (var monster in goal.AnyOf)
-                            CheckMonster(where, monster);
+                            if (monster.EqualsI(step.Summon?.Monster))
+                                CheckTemplate<MonsterTemplate>(where, "monster", monster);
+                            else
+                                CheckMonster(where, monster);
+                    }
+
+                    if (step.Summon is { } summon)
+                    {
+                        if (!step.Monsters.Any(goal => goal.AnyOf.ContainsI(summon.Monster)))
+                            Error($"{where} summons \"{summon.Monster}\", which isn't one of the monsters to kill");
+
+                        if (summon.Tiles.Count == 0)
+                            Error($"{where} summons a monster, but no tile makes it appear");
+
+                        CheckPoints(where, summon.Map, summon.Tiles.Append(summon.At));
                     }
 
                     break;
@@ -434,6 +468,12 @@ public sealed class QuestChecker
                 Error($"it has more than one step called \"{group.Key}\"");
 
             CheckNpc("the start", quest.Start.Npc);
+
+            if (quest.Start.Dialog is not null
+                && CheckTemplate<DialogTemplate>("the start", "dialog", quest.Start.Dialog)
+                && checker.Cache.Get<DialogTemplate>(quest.Start.Dialog).Type is not (ChaosDialogType.Menu or ChaosDialogType.DialogMenu))
+                Error($"the start uses the dialog \"{quest.Start.Dialog}\", which isn't a menu");
+
             CheckConversation("the start", quest.Start.Pages, quest.Start.Choices);
             CheckRewards("the quest", quest.Rewards);
 

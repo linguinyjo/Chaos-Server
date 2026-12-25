@@ -1,6 +1,6 @@
 {
   "assailIntervalMs": 1500,
-  "expReward": 17602,
+  "expReward": 19370,
   "moveIntervalMs": 1500,
   "aggroRange": 12,
   "name": "Nagetier Dieter",
@@ -29,7 +29,7 @@
     "maximumHp": 13045,
     "maximumMp": 5000,
     "physicalAttack": 245,
-    "magicAttack": 80,
+    "magicAttack": 40,
     "con": 40,
     "dex": 30,
     "int": 48,

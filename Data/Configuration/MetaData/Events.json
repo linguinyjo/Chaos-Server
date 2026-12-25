@@ -58,7 +58,7 @@
     },
     {
         "title": "The Beggar's Terror",
-        "summary": "Speak with the beggar in Mileth's tavern. \nLevel 11-40",
+        "summary": "Speak with the beggar in Mileth's tavern.\nLevel 11-40",
         "rewards": "Experience",
         "qualifyingCircles": ["two"],
         "id": "terrorOfTheBeggar",
@@ -66,7 +66,7 @@
     },
     {
         "title": "From the Heart",
-        "summary": "Speak with Marlin in the jails of Loures Castle. \nLevel 11-40",
+        "summary": "Speak with Marlin in the jails of Loures Castle.\nLevel 11-40",
         "rewards": "Experience",
         "qualifyingCircles": ["two"],
         "id": "fromTheHeart",
@@ -82,10 +82,10 @@
     },
     {
         "title": "The Generals of Darkness",
-        "summary": "Speak with Thibault in Loures Castle.\nLevel requirement: 21-50",
+        "summary": "Speak with Thibault in Loures Castle.\nLevel 21-50",
         "rewards": "Experience and Gold",
         "qualifyingCircles": ["two", "three"],
-        "id": "generalsOfDarkness",
+        "id": "GeneralsOfDarkness",
         "result": "Completed"
     },
     {
@@ -94,6 +94,39 @@
         "rewards": "Experience",
         "qualifyingCircles": ["two"],
         "id": "conixStones",
+        "result": "Completed"
+    },
+    {
+        "title": "The Sick Child",
+        "summary": "Speak with Paulin in the Cyril Corridor of Loures Castle.\nLevel 11+",
+        "rewards": "Experience",
+        "qualifyingCircles": ["two", "three", "four"],
+        "id": "CuredASickChildInLoures",
+        "result": "Completed"
+    },
+    {
+        "title": "Dragon Scale Sword",
+        "summary": "Speak with Theradus in Mileth's tavern.",
+        "rewards": "Dragon Scale Sword",
+        "qualifyingCircles": ["two", "three"],
+        "id": "dragonScaleSword",
+        "result": "Completed"
+    },
+    {
+        "title": "Oren Tower Maze",
+        "summary": "Speak with Filippo the Jester in the tower on Oren Island.",
+        "rewards": "Experience and a red pirate garment",
+        "qualifyingCircles": ["two", "three", "four"],
+        "id": "orenTowerMaze",
+        "result": "Completed"
+    },
+    {
+        "title": "Path Advancement",
+        "summary": "Speak with the trainer of your class in the Temple of Paths to choose your advanced class.\nLevel 50",
+        "rewards": "Your advanced class",
+        "prerequisiteEventId": "choosingAClass",
+        "qualifyingCircles": ["three"],
+        "id": "pathAdvancement",
         "result": "Completed"
     }
 ]

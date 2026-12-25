@@ -65,10 +65,10 @@ You have gained 46,000 experience!
 hearts: 1, 1
 You have gained 300,000 experience!
 [sound 42]
-You have gained 776 experience!
+You have gained 1,035 experience!
 hearts: 0, 0
 goblin armor: 0
-earned experience: 621097
+earned experience: 621356
 item: 2 Circle 2 Weapon Scroll
 item: 3 Circle 2 Armor Scroll
 legend mark: Champion of Loures, slayed the generals of darkness, GeneralsOfDarkness, Victory, Blue, 1

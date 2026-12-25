@@ -16,7 +16,7 @@ public class ArdCradhEffect : EffectBase,
     AnimationAbilityComponent.IAnimationComponentOptions,
     SoundAbilityComponent.ISoundComponentOptions
 {
-    private const int AcDeduction = 50;
+    private const int AcDeduction = 60;
     private const int MrDeduction = 20;
 
     /// <inheritdoc />

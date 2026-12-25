@@ -12,7 +12,7 @@
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],
     "spellIntervalMs": 20000,
-    "spellTemplateKeys": ["sal", "athar", "creag", "srad", "cradh", "puinsein"],
+    "spellTemplateKeys": ["sal", "athar", "creag", "srad", "cradh"],
     "sprite": 17,
     "statSheet": {
         "level": 32,
@@ -20,7 +20,7 @@
         "maximumHp": 3400,
         "maximumMp": 1000,
         "physicalAttack": 53,
-        "magicAttack": 50,
+        "magicAttack": 33,
         "con": 4,
         "dex": 1,
         "int": 20,

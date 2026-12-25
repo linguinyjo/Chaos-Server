@@ -1,0 +1,29 @@
+{
+  "accountBound": true,
+  "buyCost": 1,
+  "category": "Sword",
+  "class": "warrior",
+  "color": "Default",
+  "description": "Class: Warrior\nLevel: 50\nP.Atk 40\nColan's old sword, snapped in half. A Gladiator can fight with anything.",
+  "displaySprite": 4,
+  "equipmentType": "Weapon",
+  "gender": "Unisex",
+  "isModifiable": false,
+  "level": 50,
+  "maxStacks": 1,
+  "modifiers": {
+    "physicalAttack": 40
+  },
+  "name": "Broken Blade",
+  "noTrade": true,
+  "panelSprite": 504,
+  "scriptKeys": [
+    "Equipment"
+  ],
+  "scriptVars": {
+    "equipment": {}
+  },
+  "sellValue": 1,
+  "templateKey": "brokenBlade",
+  "weight": 5
+}

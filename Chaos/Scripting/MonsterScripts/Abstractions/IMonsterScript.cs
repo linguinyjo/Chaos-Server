@@ -11,6 +11,11 @@ namespace Chaos.Scripting.MonsterScripts.Abstractions;
 public interface IMonsterScript : ICreatureScript
 {
     /// <summary>
+    ///     Whether a creature is able to target this monster with skills and spells
+    /// </summary>
+    bool CanBeTargetedBy(Creature source) => true;
+
+    /// <summary>
     ///     Triggers when the monster is attacked by a creature. Monsters can have "aggro", so an aggro override is provided
     /// </summary>
     /// <param name="source">

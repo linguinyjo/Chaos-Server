@@ -1,0 +1,9 @@
+{
+    "flags": "None",
+    "instanceId": "mehadiEntrance",
+    "music": 1,
+    "name": "Mehadi Entrance",
+    "scriptKeys": [],
+    "templateKey": "3071",
+    "autoDayNightCycle": true
+}

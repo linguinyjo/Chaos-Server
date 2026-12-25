@@ -1,0 +1,52 @@
+[
+    {
+        "blackList": [],
+        "extraScriptKeys": [],
+        "intervalSecs": 600,
+        "intervalVariancePct": 10,
+        "extraLootTableKeys": [],
+        "maxAmount": 2,
+        "maxPerSpawn": 2,
+        "monsterTemplateKey": "msChandiMukul"
+    },
+    {
+        "blackList": [],
+        "extraScriptKeys": [],
+        "intervalSecs": 600,
+        "intervalVariancePct": 10,
+        "extraLootTableKeys": [],
+        "maxAmount": 2,
+        "maxPerSpawn": 2,
+        "monsterTemplateKey": "msGruesomefly"
+    },
+    {
+        "blackList": [],
+        "extraScriptKeys": [],
+        "intervalSecs": 600,
+        "intervalVariancePct": 10,
+        "extraLootTableKeys": [],
+        "maxAmount": 2,
+        "maxPerSpawn": 2,
+        "monsterTemplateKey": "msLeech"
+    },
+    {
+        "blackList": [],
+        "extraScriptKeys": [],
+        "intervalSecs": 600,
+        "intervalVariancePct": 10,
+        "extraLootTableKeys": [],
+        "maxAmount": 2,
+        "maxPerSpawn": 2,
+        "monsterTemplateKey": "msShrieker"
+    },
+    {
+        "blackList": [],
+        "extraScriptKeys": [],
+        "intervalSecs": 600,
+        "intervalVariancePct": 10,
+        "extraLootTableKeys": [],
+        "maxAmount": 2,
+        "maxPerSpawn": 2,
+        "monsterTemplateKey": "msTurtle"
+    }
+]

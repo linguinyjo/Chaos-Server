@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 600,
+    "intervalVariancePct": 5,
+    "extraLootTableKeys": [],
+    "maxAmount": 14,
+    "maxPerSpawn": 14,
+    "monsterTemplateKey": "karl2Crab"
+  },
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 600,
+    "intervalVariancePct": 5,
+    "extraLootTableKeys": [],
+    "maxAmount": 12,
+    "maxPerSpawn": 12,
+    "monsterTemplateKey": "karl2Turtle"
+  }
+]

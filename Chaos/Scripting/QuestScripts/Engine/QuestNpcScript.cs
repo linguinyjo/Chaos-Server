@@ -23,7 +23,12 @@ public sealed class QuestNpcScript(Dialog subject, QuestService questService) : 
         if (Subject.DialogSource is not Merchant merchant)
             return;
 
-        var talks = questService.GetTalks(source, merchant.Template.TemplateKey);
+        var npcKey = merchant.Template.TemplateKey;
+        var dialogKey = Subject.Template.TemplateKey;
+
+        var talks = dialogKey.EqualsI(QuestRegistry.GetFirstDialogKey(merchant.Template))
+            ? questService.GetTalks(source, npcKey)
+            : questService.GetOffers(source, npcKey, dialogKey);
 
         if (talks.Count == 0)
             return;

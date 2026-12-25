@@ -19,6 +19,7 @@ public sealed class QuestRegistry
     private readonly HashSet<string> ListeningNpcs = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> Monsters = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> Npcs = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> OfferDialogs = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, Quest> QuestLookup = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, HashSet<Point>> Tiles = new(StringComparer.OrdinalIgnoreCase);
 
@@ -56,6 +57,11 @@ public sealed class QuestRegistry
     public bool InvolvesNpc(string templateKey) => Npcs.Contains(templateKey);
 
     /// <summary>
+    ///     Whether or not a quest is offered in this dialog, rather than in the first dialog of its npc
+    /// </summary>
+    public bool IsOfferDialog(string templateKey) => OfferDialogs.Contains(templateKey);
+
+    /// <summary>
     ///     Whether or not a quest needs to know what players say near the npc
     /// </summary>
     public bool IsListeningNpc(string templateKey) => ListeningNpcs.Contains(templateKey);
@@ -67,6 +73,9 @@ public sealed class QuestRegistry
     {
         QuestLookup[quest.Key] = quest;
         Npcs.Add(quest.Data.Start.Npc);
+
+        if (quest.Data.Start.Dialog is not null)
+            OfferDialogs.Add(quest.Data.Start.Dialog);
 
         foreach (var step in quest.Data.Steps)
         {
@@ -84,6 +93,9 @@ public sealed class QuestRegistry
 
             if (step.Map is not null)
                 AddTiles(step.Map, step.Tiles);
+
+            if (step.Summon is not null)
+                AddTiles(step.Summon.Map, step.Summon.Tiles);
 
             foreach (var place in step.Items.Select(item => item.FoundOn).OfType<QuestPlacesSchema>())
                 AddTiles(place.Map, place.Tiles);

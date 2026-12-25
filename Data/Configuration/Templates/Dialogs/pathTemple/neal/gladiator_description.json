@@ -1,8 +1,8 @@
 {
-  "nextDialogKey": "Top",
+  "nextDialogKey": "neal_advanced_class",
   "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "gladiator_description",
-  "text": "The path of the Gladiator...",
+  "text": "Gladiators live for damage. No one strikes more often, and only they can wield the great two-handed weapons. They leap into a fight, slip behind their enemies, and enter a frenzy that trades safety for strength. Choose this path if you want to be the one who brings monsters down.",
   "type": "Normal"
 }

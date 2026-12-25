@@ -1,6 +1,8 @@
 [
   {
-    "scriptKeys": ["warp"],
+    "scriptKeys": [
+      "warp"
+    ],
     "scriptVars": {
       "warp": {
         "destination": "houseMacabreYard4:(11, 28)"
@@ -10,7 +12,9 @@
     "source": "(19, 17)"
   },
   {
-    "scriptKeys": ["warp"],
+    "scriptKeys": [
+      "warp"
+    ],
     "scriptVars": {
       "warp": {
         "destination": "houseMacabreYard4:(11, 28)"

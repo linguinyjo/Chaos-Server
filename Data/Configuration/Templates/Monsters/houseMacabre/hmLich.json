@@ -1,0 +1,36 @@
+{
+    "assailIntervalMs": 1500,
+    "expReward": 10380,
+    "moveIntervalMs": 1500,
+    "aggroRange": 12,
+    "name": "Lich",
+    "lootTableKeys": [],
+    "scriptKeys": [
+        "default",
+        "SetRandomElement"
+    ],
+    "scriptVars": {},
+    "skillIntervalMs": 1500,
+    "skillTemplateKeys": [
+        "Assail"
+    ],
+    "spellIntervalMs": 15000,
+    "spellTemplateKeys": ["mor_sal", "mor_athar", "mor_creag", "mor_srad", "mor_cradh"],
+    "sprite": 168,
+    "statSheet": {
+        "level": 58,
+        "ac": -7,
+        "maximumHp": 9600,
+        "maximumMp": 5000,
+        "physicalAttack": 130,
+        "magicAttack": 70,
+        "con": 33,
+        "dex": 26,
+        "int": 61,
+        "str": 63,
+        "wis": 61
+    },
+    "templateKey": "hmLich",
+    "type": "Normal",
+    "wanderIntervalMs": 1500
+}

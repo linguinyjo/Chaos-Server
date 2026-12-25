@@ -47,11 +47,17 @@ Steps are done in order. The player moves to the next one as soon as a step is c
 |----------|--------------------------------------------------------------|---------------------------------------|
 | `Talk`   | Talks to an npc                                              | `npc`, `pages`                        |
 | `Bring`  | Brings items to an npc, who takes them                       | `npc`, `pages`, `items`, `reminders`  |
-| `Kill`   | Kills a number of monsters                                   | `monsters`, `message`                 |
+| `Kill`   | Kills a number of monsters                                   | `monsters`, `message`, `summon`       |
 | `Visit`  | Walks onto a tile, optionally starting a conversation        | `map`, `tiles`, `message` or `pages`  |
 | `Wait`   | Comes back to an npc later                                   | `npc`, `pages`, `waitMinutes`         |
 | `Say`    | Says something out loud near an npc                          | `npc`, `pages`, `phrases`             |
 | `Custom` | Anything else, completed by code (see [below](#custom-code)) |                                       |
+
+A `Visit` step can have `items` too. The player then has to carry them there, and they are taken. They can drop from
+monsters just like those of a `Bring` step.
+
+If the monster of a `Kill` step isn't normally there, use `summon` to make it appear when a player at that step walks onto
+certain tiles. Walking onto them again brings it back if it is gone. See `pathOfTheChampion.json`.
 
 `Kill` and `Visit` steps can also have their own `sound` and `animation`.
 
@@ -72,6 +78,9 @@ If there are `choices`, they are shown on the last page. The `outcome` of each c
 - `Fail`: the player has to wait before trying this step again
 - `Restart`: the player has to wait, and then start the whole quest again
 
+If the npc should offer the quest as an answer in a menu further on in a conversation, put the key of that menu in the
+`dialog` of `start`.
+
 If the npc normally shows a menu, the quest's title is added to it as an option. Otherwise the npc starts talking about the
 quest straight away.
 
@@ -86,6 +95,14 @@ say something else to players who only have to retry a step.
 A kill belongs to whoever did the most damage, like experience and loot. It counts for every member of their group on the same
 map, unless the step has `"sharedWithGroup": false`. Quest items from `droppedBy` go straight into the bag of each player that still needs them, with a
 message such as "Goblin Armor: 12/50".
+
+A step with a `weapon` counts kills differently: only for the player who lands the killing blow, and only if they hit that
+monster with nothing but that weapon. Others can still help. See `pathOfTheGladiator.json`.
+
+## Items that can be lost
+
+Players drop what they carry when they die. If the quest can't go on without an item it gave them, add `replaceItem` to a
+reminder: that npc then gives another one to players who no longer have it.
 
 ## Mistakes
 
@@ -104,5 +121,5 @@ enum in the code, because characters that have it saved can't be loaded without 
 ## Custom code
 
 For the rare quest that needs something special, derive a class from `QuestHook` and put its name, without `QuestHook` at the
-end, in the quest's `script` property. It can add a requirement, and is told when a step or the quest is completed. To complete
+end, in the quest's `script` property. It can add a requirement, and is told when the quest is started and when a step or the quest is completed. To complete
 a `Custom` step, call `QuestService.CompleteStep`.

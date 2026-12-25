@@ -24,10 +24,10 @@ public sealed class DialogFactory(ISimpleCache simpleCache, IScriptProvider scri
     {
         var template = SimpleCache.Get<DialogTemplate>(templateKey);
 
-        //npcs that are part of a quest bring it up in the first dialog they show
+        //npcs that are part of a quest bring it up in the first dialog they show, or in the dialog the quest asks for
         if (source is Merchant merchant
             && QuestRegistry.InvolvesNpc(merchant.Template.TemplateKey)
-            && templateKey.EqualsI(QuestRegistry.GetFirstDialogKey(merchant.Template)))
+            && (templateKey.EqualsI(QuestRegistry.GetFirstDialogKey(merchant.Template)) || QuestRegistry.IsOfferDialog(templateKey)))
             extraScriptKeys = [.. extraScriptKeys ?? [], ScriptBase.GetScriptKey(typeof(QuestNpcScript))];
 
         var dialog = new Dialog(

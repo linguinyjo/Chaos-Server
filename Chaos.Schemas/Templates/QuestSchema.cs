@@ -129,6 +129,14 @@ public sealed record QuestStartSchema
     public List<QuestChoiceSchema> Choices { get; set; } = [];
 
     /// <summary>
+    ///     Defaults to null, meaning the first dialog the npc shows
+    ///     <br />
+    ///     If specified, the template key of the menu that offers the quest, for a quest that is one of the answers in a
+    ///     conversation the npc already has
+    /// </summary>
+    public string? Dialog { get; set; }
+
+    /// <summary>
     ///     The gold the player pays when the quest starts. If they don't have it, the quest doesn't start
     /// </summary>
     public int Gold { get; set; }
@@ -240,6 +248,8 @@ public sealed record QuestStepSchema
 
     /// <summary>
     ///     Bring: what to bring
+    ///     <br />
+    ///     Visit: what the player has to carry when they get there, which is taken
     /// </summary>
     public List<QuestItemSchema> Items { get; set; } = [];
 
@@ -299,6 +309,14 @@ public sealed record QuestStepSchema
     public QuestRewardsSchema? Rewards { get; set; }
 
     /// <summary>
+    ///     Kill: defaults to null
+    ///     <br />
+    ///     If specified, the monster appears when a player at this step walks onto certain tiles, for monsters that aren't
+    ///     normally there
+    /// </summary>
+    public QuestSummonSchema? Summon { get; set; }
+
+    /// <summary>
     ///     Visit: the tiles that complete the step
     /// </summary>
     public List<Point> Tiles { get; set; } = [];
@@ -320,6 +338,14 @@ public sealed record QuestStepSchema
     ///     Wait: how long the player has to wait
     /// </summary>
     public int? WaitMinutes { get; set; }
+
+    /// <summary>
+    ///     Kill: defaults to null, meaning any
+    ///     <br />
+    ///     If specified, the template key of the weapon to kill with. A kill then counts only for the player who lands the
+    ///     killing blow, and only if they hit that monster with nothing else. Others can help, with whatever they like
+    /// </summary>
+    public string? Weapon { get; set; }
 }
 
 /// <summary>
@@ -333,6 +359,13 @@ public sealed record QuestReminderSchema
     /// </summary>
     [JsonRequired]
     public string Npc { get; set; } = null!;
+
+    /// <summary>
+    ///     Defaults to null
+    ///     <br />
+    ///     If specified, the template key of an item the npc gives again if the player no longer has it, such as after dying
+    /// </summary>
+    public string? ReplaceItem { get; set; }
 
     /// <summary>
     ///     What the npc says
@@ -396,6 +429,19 @@ public enum QuestChoiceOutcome
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record QuestChoiceSchema
 {
+    /// <summary>
+    ///     Defaults to 0
+    ///     <br />
+    ///     If specified, the gold the player pays for this choice when the step is completed. If they don't have it, nothing
+    ///     happens
+    /// </summary>
+    public int Gold { get; set; }
+
+    /// <summary>
+    ///     Given when this choice completes the step, in addition to the step's own rewards
+    /// </summary>
+    public QuestRewardsSchema? Rewards { get; set; }
+
     /// <summary>
     ///     What choosing this does
     /// </summary>
@@ -470,6 +516,44 @@ public sealed record QuestMonsterSchema
     /// </summary>
     [JsonRequired]
     public string Name { get; set; } = null!;
+}
+
+/// <summary>
+///     Makes a monster appear for players who have to kill it
+/// </summary>
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record QuestSummonSchema
+{
+    /// <summary>
+    ///     Where the monster appears
+    /// </summary>
+    [JsonRequired]
+    public Point At { get; set; }
+
+    /// <summary>
+    ///     The instance id of the map
+    /// </summary>
+    [JsonRequired]
+    public string Map { get; set; } = null!;
+
+    /// <summary>
+    ///     Defaults to null
+    ///     <br />
+    ///     If specified, shown in the orange bar when the monster appears
+    /// </summary>
+    public string? Message { get; set; }
+
+    /// <summary>
+    ///     The template key of the monster. There is only ever one of them on the map, which players can fight together
+    /// </summary>
+    [JsonRequired]
+    public string Monster { get; set; } = null!;
+
+    /// <summary>
+    ///     The tiles that make it appear. If it is gone, such as after a restart, walking onto them again brings it back
+    /// </summary>
+    [JsonRequired]
+    public List<Point> Tiles { get; set; } = null!;
 }
 
 /// <summary>
@@ -616,6 +700,13 @@ public sealed record QuestProgressImportSchema
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record QuestPlacesSchema
 {
+    /// <summary>
+    ///     Defaults to null, meaning no limit
+    ///     <br />
+    ///     If specified, how long a player has to wait after picking the item up before they can pick it up here again
+    /// </summary>
+    public int? CooldownMinutes { get; set; }
+
     /// <summary>
     ///     The instance id of the map
     /// </summary>

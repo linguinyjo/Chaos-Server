@@ -1,7 +1,7 @@
 {
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 75000,
+    "requiredGold": 100000,
     "requiredStats": {
       "con": 5,
       "dex": 3,
@@ -16,9 +16,9 @@
   "class": "champion",
   "castLines": 0,
   "cooldownMs": 18000,
-  "description": "Attracts enemy attention.\n\nGold required: 5000\nItems required: \nLocation: Mileth Special Combat Master",
+  "description": "Attracts enemy attention.\n\nGold required: 100000\nItems required: \nLocation: Abel Combat Skill Master",
   "level": 41,
-  "name": "Taunt",
+  "name": "Provoke",
   "panelSprite": 14,
   "scriptKeys": [
     "taunt"

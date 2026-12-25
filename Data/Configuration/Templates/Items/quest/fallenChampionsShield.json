@@ -1,0 +1,17 @@
+{
+  "accountBound": true,
+  "buyCost": 1,
+  "category": "quest",
+  "color": "Default",
+  "description": "A dented shield, dropped by a Champion who ran. It belongs in the deepest cellar of House Macabre.",
+  "isModifiable": false,
+  "maxStacks": 1,
+  "name": "Fallen Champion's Shield",
+  "noTrade": true,
+  "panelSprite": 190,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "sellValue": 1,
+  "templateKey": "fallenChampionsShield",
+  "weight": 5
+}

@@ -1,0 +1,13 @@
+{
+  "options": [
+    {
+      "dialogKey": "close",
+      "optionText": "Close"
+    }
+  ],
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "paulin_initial",
+  "text": "Welcome to the castle, Aisling. Forgive me if I seem distracted.",
+  "type": "Menu"
+}

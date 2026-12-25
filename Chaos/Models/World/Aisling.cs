@@ -434,6 +434,13 @@ public sealed class Aisling : Creature, IScripted<IAislingScript>, IDialogSource
         if (!SpellThrottle.CanIncrement)
             return false;
 
+        if (target is Monster monster && !monster.Script.CanBeTargetedBy(this))
+        {
+            SendOrangeBarMessage("You can't target that from here.");
+
+            return false;
+        }
+
         return base.CanUse(
             spell,
             target,

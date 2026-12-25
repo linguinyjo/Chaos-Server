@@ -1,0 +1,98 @@
+[
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "macabreCellar3-7:(2, 3)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(1, 1)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "macabreCellar3-7:(2, 3)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(2, 1)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "macabreCellar3-7:(2, 3)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(1, 2)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "macabreCellar3-7:(2, 3)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(2, 2)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "houseMacabreYard3:(90, 8)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(19, 4)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "houseMacabreYard3:(90, 8)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(19, 5)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "houseMacabreYard3:(90, 8)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(17, 19)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "houseMacabreYard3:(90, 8)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(18, 19)"
+  }
+]

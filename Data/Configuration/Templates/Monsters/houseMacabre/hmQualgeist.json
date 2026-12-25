@@ -1,0 +1,45 @@
+{
+  "assailIntervalMs": 1500,
+  "expReward": 39050,
+  "moveIntervalMs": 1500,
+  "aggroRange": 12,
+  "name": "Qualgeist",
+  "lootTableKeys": [],
+  "scriptKeys": [
+    "default",
+    "SetRandomElement"
+  ],
+  "scriptVars": {},
+  "skillIntervalMs": 1500,
+  "skillTemplateKeys": [
+    "Assail"
+  ],
+  "spellIntervalMs": 15000,
+  "spellTemplateKeys": [
+    "mor_sal",
+    "mor_athar",
+    "mor_creag",
+    "mor_srad",
+    "mor_cradh",
+    "pramh"
+  ],
+  "sprite": 185,
+  "statSheet": {
+    "level": 72,
+    "ac": -28,
+    "maximumHp": 23123,
+    "maximumMp": 5000,
+    "physicalAttack": 280,
+    "magicAttack": 140,
+    "con": 50,
+    "dex": 34,
+    "int": 48,
+    "str": 45,
+    "wis": 48,
+    "regen": 5,
+    "magicResistance": 10
+  },
+  "templateKey": "hmQualgeist",
+  "type": "Normal",
+  "wanderIntervalMs": 1500
+}

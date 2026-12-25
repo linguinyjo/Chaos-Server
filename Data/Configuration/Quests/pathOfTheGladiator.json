@@ -1,0 +1,147 @@
+{
+  "templateKey": "pathOfTheGladiator",
+  "title": "Path of the Gladiator",
+  "requires": {
+    "classes": [
+      "Warrior"
+    ],
+    "minLevel": 50
+  },
+  "start": {
+    "npc": "neal",
+    "dialog": "neal_advanced_class_proceed",
+    "optionText": "I want to become a Gladiator",
+    "pages": [
+      "A Gladiator is a master of every weapon, and that is not something I can teach you here. You will have to prove yourself to one of them first. If you change your mind before you are done, come back to me."
+    ],
+    "choices": [
+      {
+        "text": "I will prove myself",
+        "outcome": "Continue",
+        "pages": [
+          "Then find {=sColan{=a at the warrior training grounds in Tagor. If they think you are worthy, they will say so in writing."
+        ]
+      },
+      {
+        "text": "I need more time",
+        "outcome": "Stop"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "findColan",
+      "type": "Talk",
+      "npc": "colan",
+      "pages": [
+        "Neal sent you, did they? Everyone who comes here wants to show me their finest sword. I don't care about your sword.",
+        "Take this one instead. It snapped years ago, and I never threw it away. In the hands of a Gladiator, even half a blade is enough.",
+        "There are {=sMimics{=a deep in the Mileth Crypt. Finish off {=s20{=a of them with the broken blade. Bring friends if you like, but the killing blow must be yours, and if you touch a Mimic with anything else, it doesn't count."
+      ],
+      "reminders": [
+        {
+          "npc": "neal",
+          "text": "Look for Colan at the warrior training grounds in Tagor."
+        }
+      ],
+      "rewards": {
+        "items": {
+          "brokenBlade": 1
+        }
+      }
+    },
+    {
+      "key": "slayMimics",
+      "type": "Kill",
+      "weapon": "brokenBlade",
+      "monsters": [
+        {
+          "name": "Mimic",
+          "count": 20,
+          "anyOf": [
+            "crypt9Mimic"
+          ]
+        }
+      ],
+      "message": "20 Mimics have fallen to the broken blade. Return to Colan.",
+      "reminders": [
+        {
+          "npc": "colan",
+          "replaceItem": "brokenBlade",
+          "text": "20 Mimics, in the ninth level of the Mileth Crypt. Land the killing blow with the broken blade, and don't touch them with anything else. If you've lost it, here's the other half."
+        },
+        {
+          "npc": "neal",
+          "text": "Colan has given you your task. See it through."
+        }
+      ]
+    },
+    {
+      "key": "returnToColan",
+      "type": "Talk",
+      "npc": "colan",
+      "pages": [
+        "20 Mimics, with that? Ha! I'd have been impressed by ten.",
+        "I'll have the blade back. Take this letter to {=sAoife{=a, at the entrance of the Temple of Paths. It says you're one of us."
+      ],
+      "reminders": [
+        {
+          "npc": "neal",
+          "text": "Go back to Colan and tell them what you've done."
+        }
+      ],
+      "rewards": {
+        "takeItems": [
+          "brokenBlade"
+        ],
+        "items": {
+          "warriorLetterOfRecommendation": 1
+        }
+      }
+    },
+    {
+      "key": "bringLetter",
+      "type": "Bring",
+      "npc": "aoife",
+      "items": [
+        {
+          "item": "warriorLetterOfRecommendation",
+          "count": 1
+        }
+      ],
+      "pages": [
+        "A letter from Colan? They don't write many of these. You have earned the path of the {=sGladiator{=a.",
+        "You will begin again from the first insight, and anything you are wearing will be sent to your bank. Are you ready?"
+      ],
+      "choices": [
+        {
+          "text": "I am ready",
+          "outcome": "Continue",
+          "pages": [
+            "Then rise, Gladiator."
+          ]
+        },
+        {
+          "text": "Not yet",
+          "outcome": "Stop"
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "aoife",
+          "text": "You wish to become a Gladiator? I will need a letter of recommendation from Colan."
+        },
+        {
+          "npc": "colan",
+          "replaceItem": "warriorLetterOfRecommendation",
+          "text": "Take my letter to Aoife, at the entrance of the Temple of Paths. If you've lost it, I'll write you another."
+        },
+        {
+          "npc": "neal",
+          "text": "You have done well. Aoife is waiting for Colan's letter."
+        }
+      ]
+    }
+  ],
+  "script": "pathOfTheGladiator"
+}

@@ -4,6 +4,8 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using Chaos.Collections;
 using Chaos.Geometry;
+using Chaos.Models.World;
+using Chaos.Services.Factories.Abstractions;
 using Chaos.Storage.Abstractions;
 using FluentAssertions;
 #endregion
@@ -167,5 +169,44 @@ public sealed partial class KarloposTests
 
         foreach (var warp in warps.Where(w => w.To.StartsWith("karlopos", StringComparison.Ordinal)))
             sources.Should().NotContain((warp.To, warp.Landing), $"{warp.From} {warp.Source} lands on another warp in {warp.To}");
+    }
+
+    private static Monster[] MonstersOf(string area)
+    {
+        var folder = Path.Combine(QuestWorld.RepositoryRoot, "Data", "Configuration", "MapInstances", "karlopos");
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(folder, area, "monsters.json")));
+
+        return json.RootElement
+                   .EnumerateArray()
+                   .Select(spawn => World.Get<IMonsterFactory>()
+                                         .Create(spawn.GetProperty("monsterTemplateKey").GetString()!, Area(area), new Point(10, 10)))
+                   .ToArray();
+    }
+
+    [Test]
+    public void EachBandShouldBeHarderThanTheLast_AndBringSomethingNew()
+    {
+        var bands = Enumerable.Range(1, 4)
+                              .Select(band => Areas.Where(area => area.StartsWith($"karlopos{band}", StringComparison.Ordinal))
+                                                   .SelectMany(MonstersOf)
+                                                   .ToArray())
+                              .ToArray();
+
+        for (var i = 1; i < bands.Length; i++)
+        {
+            bands[i].Min(m => m.StatSheet.Level).Should().BeGreaterThan(bands[i - 1].Max(m => m.StatSheet.Level));
+            bands[i].Min(m => m.StatSheet.MaximumHp).Should().BeGreaterThan(bands[i - 1].Max(m => m.StatSheet.MaximumHp) - 1000);
+            bands[i].Min(m => m.Experience).Should().BeGreaterThan(bands[i - 1].Max(m => m.Experience));
+            bands[i].Select(m => m.Name).Except(bands[i - 1].Select(m => m.Name)).Should().NotBeEmpty();
+        }
+    }
+
+    [Test]
+    public void OnlyTheBeachShouldBeOpenToEveryLevel()
+    {
+        foreach (var area in Areas)
+            (Area(area).MinimumLevel, Area(area).MaximumLevel)
+                .Should()
+                .Be(area == "karloposIsland" ? (null, null) : (41, 70), area);
     }
 }

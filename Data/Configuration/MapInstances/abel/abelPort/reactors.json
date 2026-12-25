@@ -90,5 +90,15 @@
         },
         "shouldBlockPathfinding": false,
         "source": "(3, 45)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
+                "destination": "abelCombatMaster:(6, 13)"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(44, 49)"
     }
 ]

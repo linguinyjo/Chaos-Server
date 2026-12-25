@@ -163,7 +163,8 @@ public struct DamageAbilityComponent : IComponent
         // Apply magic attack if specified
         if (components.UseMatk.HasValue)
         {
-            currentDamage += Convert.ToInt32(source.StatSheet.EffectiveMagicAttack * statMultiplier);
+            currentDamage += Convert.ToInt32(
+                source.StatSheet.EffectiveMagicAttack * statMultiplier * (components.MatkMultiplier ?? 1));
         }
 
         // Apply fist bonus for unarmed Aisling
@@ -276,6 +277,12 @@ public struct DamageAbilityComponent : IComponent
         decimal? PctHpDamage { get; init; }
         decimal? PAtkMultiplier { get; init; }
         bool? UseMatk { get; init; }
+
+        /// <summary>
+        ///     How many times magic attack counts, so stronger spells gain more from it. Defaults to 1
+        /// </summary>
+        decimal? MatkMultiplier => null;
+
         int? FistBonus { get; init; }
         string? AbilityTemplateKey { get; init; }
         bool? IsSpell { get; init; }

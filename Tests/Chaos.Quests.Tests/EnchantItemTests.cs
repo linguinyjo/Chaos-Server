@@ -345,7 +345,8 @@ public sealed class EnchantItemTests
     [Arguments("stilla", 16, 436)]
     //circle 2 adds 6, circle 1 adds 3
     [Arguments("masquerade", 9, 126)]
-    [Arguments("hatchet", 9, 59)]
+    [Arguments("hatchet", 9, 110)]
+    [Arguments("louresSabre", 9, 51)]
     public void WeaponEnchantsShouldAddAttackByCircle(string itemKey, int level, int attack)
     {
         var weapon = World.Get<Chaos.Services.Factories.Abstractions.IItemFactory>().Create(itemKey);

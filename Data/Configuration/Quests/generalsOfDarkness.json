@@ -3,7 +3,7 @@
   "title": "Generals of Darkness",
   "requires": {
     "minLevel": 21,
-    "maxLevel": 49
+    "maxLevel": 50
   },
   "start": {
     "npc": "thibault",

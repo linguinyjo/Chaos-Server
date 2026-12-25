@@ -1,0 +1,36 @@
+{
+    "assailIntervalMs": 1500,
+    "expReward": 6740,
+    "moveIntervalMs": 1500,
+    "aggroRange": 12,
+    "name": "Zombi Beggar",
+    "lootTableKeys": [],
+    "scriptKeys": [
+        "default",
+        "SetRandomElement"
+    ],
+    "scriptVars": {},
+    "skillIntervalMs": 1500,
+    "skillTemplateKeys": [
+        "Assail"
+    ],
+    "spellIntervalMs": 15000,
+    "spellTemplateKeys": [],
+    "sprite": 164,
+    "statSheet": {
+        "level": 52,
+        "ac": 4,
+        "maximumHp": 7900,
+        "maximumMp": 5000,
+        "physicalAttack": 100,
+        "magicAttack": 70,
+        "con": 27,
+        "dex": 23,
+        "int": 55,
+        "str": 57,
+        "wis": 55
+    },
+    "templateKey": "hmZombiBeggar",
+    "type": "Normal",
+    "wanderIntervalMs": 1500
+}

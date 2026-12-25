@@ -1,0 +1,31 @@
+{
+    "assailIntervalMs": 1500,
+    "expReward": 17400,
+    "moveIntervalMs": 1200,
+    "aggroRange": 12,
+    "name": "Gog",
+    "lootTableKeys": ["karl4Gogs"],
+    "scriptKeys": ["default", "SetRandomElement"],
+    "scriptVars": {},
+    "skillIntervalMs": 1500,
+    "skillTemplateKeys": ["Assail", "assault"],
+    "spellIntervalMs": 15000,
+    "spellTemplateKeys": ["sal", "athar", "creag", "srad", "cradh", "puinsein", "pramh", "suain"],
+    "sprite": 105,
+    "statSheet": {
+        "level": 67,
+        "ac": -10,
+        "maximumHp": 12800,
+        "maximumMp": 5000,
+        "physicalAttack": 205,
+        "magicAttack": 100,
+        "con": 37,
+        "dex": 28,
+        "int": 65,
+        "str": 67,
+        "wis": 65
+    },
+    "templateKey": "karl4Gog",
+    "type": "Normal",
+    "wanderIntervalMs": 1500
+}

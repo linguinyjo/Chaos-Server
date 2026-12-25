@@ -54,6 +54,12 @@ public sealed class QuestCheckerTests
         ("\"reminders\": [{ \"npc\": \"edric\", \"text\": \"Bring it\" }],", "", "needs a reminder from \"edric\""),
         ("\"type\": \"Visit\"", "\"type\": \"Kill\"", "doesn't say what to kill"),
         ("\"type\": \"Visit\"", "\"type\": \"Talk\"", "Talk steps don't use that"),
+        ("\"tiles\": [\"(14, 10)\"]", "\"tiles\": [\"(14, 10)\"], \"items\": [{ \"item\": \"nothing\" }]", "uses the item \"nothing\""),
+        (
+            "\"type\": \"Visit\", \"map\": \"pravatHearth\", \"tiles\": [\"(14, 10)\"]",
+            "\"type\": \"Kill\", \"monsters\": [{ \"name\": \"Goblin\", \"anyOf\": [\"ew6GoblinSoldier\"] }], "
+            + "\"summon\": { \"monster\": \"crypt9Mimic\", \"map\": \"pravatHearth\", \"at\": \"(14, 10)\", \"tiles\": [\"(14, 10)\"] }",
+            "which isn't one of the monsters to kill"),
         ("\"type\": \"Visit\"", "\"type\": \"Vist\"", "can't be read"),
         ("\"minLevel\": 5", "\"completedQuests\": [\"other\"]", "requires quests that don't exist"),
         ("\"minLevel\": 5", "\"completedQuests\": [\"KEY\"]", "requires quests that don't exist"),

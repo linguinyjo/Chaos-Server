@@ -106,8 +106,41 @@ public sealed class FromTheHeartTests
         player.WaitForMap("heartOfStone");
         player.Aisling.MapInstance.LoadedFromInstanceId.Should().Be("heartOfStone");
 
-        //the quest isn't written past this point yet
+        //coughing breaks the rite off, and it can be tried again
+        StepIntoTheCircle(player);
+        player.Pick("*coughs*");
         Stage(player).Should().Be("findBella");
+        player.Aisling.Legend.ContainsKey("fromTheHeart").Should().BeFalse();
+
+        StepIntoTheCircle(player);
+        player.Pick("I will be the moon");
+        player.Next(4);
+
+        Quests.HasCompleted(player.Aisling, "fromTheHeart").Should().BeTrue();
+        player.Aisling.Legend.TryGetValue("fromTheHeart", out var mark).Should().BeTrue();
+        mark!.Text.Should().Be("Small Heart of Moon");
+        player.Aisling.UserStatSheet.TotalExp.Should().Be(100000);
+
+        //only once
+        var shown = player.Dialogs.Count;
+        player.WalkOn("heartOfStone", 8, 8);
+        player.Dialogs.Count.Should().Be(shown);
+
+        //one door leads back into the maze, where the stone still lets the player out again
+        player.WalkOn("heartOfStone", 1, 7);
+        player.WaitForMap("chamber2East");
+        player.Aisling.MapInstance.LoadedFromInstanceId.Should().Be("chamber2East");
+
+        player.WalkOn("chamber2East", 25, 13);
+        player.Pick("Touch the stone");
+        player.WaitForMap("heartOfStone");
+        player.Aisling.MapInstance.LoadedFromInstanceId.Should().Be("heartOfStone");
+    }
+
+    private static void StepIntoTheCircle(TestPlayer player)
+    {
+        player.WalkOn("heartOfStone", 8, 8);
+        player.Next(2);
     }
 
     [Test]
@@ -145,9 +178,11 @@ public sealed class FromTheHeartTests
     }
 
     [Test]
-    [Arguments(11, false)]
-    [Arguments(12, true)]
-    public void Marlin_ShouldAskForHelp_FromLevel12(int level, bool asks)
+    [Arguments(10, false)]
+    [Arguments(11, true)]
+    [Arguments(40, true)]
+    [Arguments(41, false)] //the maze doesn't let anyone in above level 40
+    public void Marlin_ShouldAskForHelp_FromLevel11To40(int level, bool asks)
     {
         var loures = CreateLoures(level);
 

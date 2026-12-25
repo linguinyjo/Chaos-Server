@@ -1,0 +1,32 @@
+{
+  "assailIntervalMs": 1500,
+  "expReward": 0,
+  "moveIntervalMs": 1500,
+  "name": "Training Dummy",
+  "lootTableKeys": [],
+  "scriptKeys": [
+    "defaultBehaviors",
+    "trainingDummy"
+  ],
+  "scriptVars": {},
+  "skillIntervalMs": 1500,
+  "skillTemplateKeys": [],
+  "spellIntervalMs": 10000,
+  "spellTemplateKeys": [],
+  "sprite": 133,
+  "statSheet": {
+    "level": 1,
+    "ac": -99,
+    "maximumHp": 1000000,
+    "maximumMp": 100,
+    "con": 200,
+    "dex": 1,
+    "int": 1,
+    "str": 1,
+    "wis": 1,
+    "regen": 30
+  },
+  "templateKey": "trainingDummy",
+  "type": "Normal",
+  "wanderIntervalMs": 2000
+}

@@ -38,9 +38,10 @@ public static class TargetFilterExtensions
             };
 
         public bool IsValidTarget(Creature source, Creature target)
-            => (filter == TargetFilter.None)
-               || filter.GetFlags()
-                        .All(flag => InnerIsValidTarget(flag, source, target));
+            => (target is not Monster monster || monster.Script.CanBeTargetedBy(source))
+               && ((filter == TargetFilter.None)
+                   || filter.GetFlags()
+                            .All(flag => InnerIsValidTarget(flag, source, target)));
     }
 
     //iterate over all flags present in the enum value

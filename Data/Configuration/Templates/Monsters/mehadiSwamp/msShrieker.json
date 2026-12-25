@@ -1,0 +1,42 @@
+{
+    "assailIntervalMs": 1500,
+    "expReward": 280,
+    "moveIntervalMs": 1500,
+    "aggroRange": 12,
+    "name": "Shrieker",
+    "lootTableKeys": [],
+    "scriptKeys": [
+        "default",
+        "SetRandomElement"
+    ],
+    "scriptVars": {},
+    "skillIntervalMs": 1500,
+    "skillTemplateKeys": [
+        "Assail"
+    ],
+    "spellIntervalMs": 24000,
+    "spellTemplateKeys": [
+        "beag_sal",
+        "beag_athar",
+        "beag_creag",
+        "beag_srad",
+        "beag_cradh"
+    ],
+    "sprite": 89,
+    "statSheet": {
+        "level": 13,
+        "ac": 85,
+        "maximumHp": 1000,
+        "maximumMp": 1000,
+        "physicalAttack": 20,
+        "magicAttack": 30,
+        "con": 4,
+        "dex": 1,
+        "int": 14,
+        "str": 12,
+        "wis": 1
+    },
+    "templateKey": "msShrieker",
+    "type": "Normal",
+    "wanderIntervalMs": 1500
+}

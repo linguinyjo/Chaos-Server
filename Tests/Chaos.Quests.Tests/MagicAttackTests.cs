@@ -1,0 +1,63 @@
+#region
+using System.Text;
+using Chaos.Geometry;
+using Chaos.Models.Data;
+using Chaos.Services.Factories.Abstractions;
+using FluentAssertions;
+#endregion
+
+namespace Chaos.Quests.Tests;
+
+/// <summary>
+///     Magic attack counts for more in stronger spells
+/// </summary>
+[NotInParallel]
+public sealed class MagicAttackTests
+{
+    private static QuestWorld World = null!;
+
+    [Before(Class)]
+    public static void CreateWorld()
+    {
+        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+        World = new QuestWorld();
+    }
+
+    [After(Class)]
+    public static void DisposeWorld() => World.Dispose();
+
+    private static int Cast(string spellKey, int magicAttack)
+    {
+        var map = World.CreateMap();
+        var aisling = World.CreatePlayer(map, 50).Aisling;
+        aisling.UserStatSheet.AddBonus(new Attributes { Int = 97, MagicAttack = magicAttack, MaximumMp = 10_000 });
+        aisling.UserStatSheet.SetMp(10_000);
+        aisling.UserStatSheet.SetHp(100);
+
+        var monster = World.Get<IMonsterFactory>().Create("common_rat", map, new Point(aisling.X + 1, aisling.Y));
+        map.SimpleAdd(monster);
+        monster.StatSheet.AddBonus(new Attributes { MaximumHp = 100_000, Ac = -monster.StatSheet.EffectiveAc });
+        monster.StatSheet.SetHp(100_000);
+
+        //a monster resists 1 in 100 spells even at full accuracy, so cast again if nothing happened
+        for (var tries = 0; (tries < 10) && (monster.StatSheet.CurrentHp == 100_000); tries++)
+            aisling.TryUseSpell(World.Get<ISpellFactory>().Create(spellKey), monster.Id).Should().BeTrue();
+
+        return 100_000 - monster.StatSheet.CurrentHp;
+    }
+
+    [Test]
+    [Arguments("beag_sal", 1)]
+    [Arguments("sal", 1.5)]
+    [Arguments("mor_sal", 2)]
+    [Arguments("ard_sal", 3)]
+    public void StrongerSpellsShouldGainMoreFromMagicAttack(string spellKey, double times)
+    {
+        var without = Cast(spellKey, 0);
+        var with = Cast(spellKey, 1200);
+        var beag = Cast("beag_sal", 1200) - Cast("beag_sal", 0);
+
+        without.Should().BePositive();
+        ((double)(with - without) / beag).Should().BeApproximately(times, 0.02);
+    }
+}

@@ -1,0 +1,36 @@
+{
+    "assailIntervalMs": 1500,
+    "expReward": 7020,
+    "moveIntervalMs": 1500,
+    "aggroRange": 12,
+    "name": "Unseelie Wisp",
+    "lootTableKeys": [],
+    "scriptKeys": [
+        "default",
+        "SetRandomElement"
+    ],
+    "scriptVars": {},
+    "skillIntervalMs": 1500,
+    "skillTemplateKeys": [
+        "Assail"
+    ],
+    "spellIntervalMs": 15000,
+    "spellTemplateKeys": ["sal", "athar", "creag", "srad", "cradh"],
+    "sprite": 179,
+    "statSheet": {
+        "level": 54,
+        "ac": -2,
+        "maximumHp": 7800,
+        "maximumMp": 5000,
+        "physicalAttack": 90,
+        "magicAttack": 73,
+        "con": 29,
+        "dex": 24,
+        "int": 57,
+        "str": 59,
+        "wis": 57
+    },
+    "templateKey": "hmUnseelieWisp",
+    "type": "Normal",
+    "wanderIntervalMs": 1500
+}

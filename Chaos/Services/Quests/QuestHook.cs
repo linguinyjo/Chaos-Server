@@ -25,6 +25,11 @@ public abstract class QuestHook
     public virtual void OnCompleted(Aisling player) { }
 
     /// <summary>
+    ///     Called after a player started the quest
+    /// </summary>
+    public virtual void OnStarted(Aisling player) { }
+
+    /// <summary>
     ///     Called after a player completed a step and received its rewards
     /// </summary>
     public virtual void OnStepCompleted(Aisling player, QuestStepSchema step) { }
