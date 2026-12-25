@@ -9,14 +9,13 @@
     "maxDurability": 15000,
     "maxStacks": 1,
     "modifiers": {
-        "physicalAttack": 32,
-        "maximumMp": -500
+        "physicalAttack": 56
     },
     "level": 1,
     "levelCircle": 1,
     "sellValue": 10000,
     "weight": 7,
-    "description": "Class: All\nLevel: 1\nP.Atk 32",
+    "description": "Class: All\nLevel: 11\nP.Atk 56",
     "name": "Hatchet",
     "panelSprite": 527,
     "scriptKeys": ["Equipment"],

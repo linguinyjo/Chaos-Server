@@ -39,7 +39,9 @@ public sealed class MagicAttackTests
         monster.StatSheet.AddBonus(new Attributes { MaximumHp = 100_000, Ac = -monster.StatSheet.EffectiveAc });
         monster.StatSheet.SetHp(100_000);
 
-        aisling.TryUseSpell(World.Get<ISpellFactory>().Create(spellKey), monster.Id).Should().BeTrue();
+        //a monster resists 1 in 100 spells even at full accuracy, so cast again if nothing happened
+        for (var tries = 0; (tries < 10) && (monster.StatSheet.CurrentHp == 100_000); tries++)
+            aisling.TryUseSpell(World.Get<ISpellFactory>().Create(spellKey), monster.Id).Should().BeTrue();
 
         return 100_000 - monster.StatSheet.CurrentHp;
     }
