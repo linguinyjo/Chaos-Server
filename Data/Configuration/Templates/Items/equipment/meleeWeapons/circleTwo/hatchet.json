@@ -11,8 +11,8 @@
     "modifiers": {
         "physicalAttack": 56
     },
-    "level": 1,
-    "levelCircle": 1,
+    "level": 11,
+    "levelCircle": 2,
     "sellValue": 10000,
     "weight": 7,
     "description": "Class: All\nLevel: 11\nP.Atk 56",
