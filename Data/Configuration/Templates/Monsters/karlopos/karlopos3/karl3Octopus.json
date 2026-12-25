@@ -1,0 +1,31 @@
+{
+    "assailIntervalMs": 1500,
+    "expReward": 12230,
+    "moveIntervalMs": 1200,
+    "aggroRange": 12,
+    "name": "Octopus",
+    "lootTableKeys": ["karl3Octopuses"],
+    "scriptKeys": ["default", "SetRandomElement"],
+    "scriptVars": {},
+    "skillIntervalMs": 1500,
+    "skillTemplateKeys": ["Assail"],
+    "spellIntervalMs": 15000,
+    "spellTemplateKeys": ["sal", "athar", "creag", "srad", "cradh", "puinsein"],
+    "sprite": 237,
+    "statSheet": {
+        "level": 64,
+        "ac": -8,
+        "maximumHp": 10300,
+        "maximumMp": 5000,
+        "physicalAttack": 150,
+        "magicAttack": 110,
+        "con": 31,
+        "dex": 25,
+        "int": 59,
+        "str": 61,
+        "wis": 59
+    },
+    "templateKey": "karl3Octopus",
+    "type": "Normal",
+    "wanderIntervalMs": 1500
+}

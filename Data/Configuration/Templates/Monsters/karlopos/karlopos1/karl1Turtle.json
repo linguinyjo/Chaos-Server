@@ -1,6 +1,6 @@
 {
     "assailIntervalMs": 1500,
-    "expReward": 6505,
+    "expReward": 5910,
     "moveIntervalMs": 1200,
     "aggroRange": 12,
     "name": "Turtle",
@@ -13,7 +13,7 @@
     "spellTemplateKeys": ["sal", "athar", "creag", "srad", "cradh"],
     "sprite": 88,
     "statSheet": {
-        "level": 45,
+        "level": 48,
         "ac": 2,
         "maximumHp": 7450,
         "maximumMp": 5000,

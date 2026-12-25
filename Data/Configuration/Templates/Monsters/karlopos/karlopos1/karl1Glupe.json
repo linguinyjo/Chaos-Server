@@ -1,6 +1,6 @@
 {
     "assailIntervalMs": 1500,
-    "expReward": 6592,
+    "expReward": 6470,
     "moveIntervalMs": 1500,
     "aggroRange": 12,
     "name": "Glupe",
@@ -13,8 +13,8 @@
     "spellTemplateKeys": ["sal", "athar", "creag", "srad", "cradh", "puinsein"],
     "sprite": 54,
     "statSheet": {
-        "level": 45,
-        "ac": 15,
+        "level": 48,
+        "ac": 9,
         "maximumHp": 7100,
         "maximumMp": 5000,
         "physicalAttack": 100,

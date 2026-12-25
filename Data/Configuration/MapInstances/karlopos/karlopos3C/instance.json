@@ -4,5 +4,7 @@
   "name": "karlopos 3C",
   "scriptKeys": [],
   "templateKey": "4728",
-  "autoDayNightCycle": true
+  "autoDayNightCycle": true,
+    "MinimumLevel": 41,
+    "MaximumLevel": 70
 }

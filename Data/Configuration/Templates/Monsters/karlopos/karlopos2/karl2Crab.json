@@ -1,0 +1,31 @@
+{
+    "assailIntervalMs": 1500,
+    "expReward": 9450,
+    "moveIntervalMs": 1200,
+    "aggroRange": 12,
+    "name": "Crab",
+    "lootTableKeys": ["karl2Crabs"],
+    "scriptKeys": ["default", "SetRandomElement"],
+    "scriptVars": {},
+    "skillIntervalMs": 1500,
+    "skillTemplateKeys": ["Assail"],
+    "spellIntervalMs": 15000,
+    "spellTemplateKeys": ["sal", "athar", "creag", "srad", "cradh", "puinsein"],
+    "sprite": 99,
+    "statSheet": {
+        "level": 56,
+        "ac": -8,
+        "maximumHp": 8600,
+        "maximumMp": 5000,
+        "physicalAttack": 120,
+        "magicAttack": 90,
+        "con": 25,
+        "dex": 22,
+        "int": 53,
+        "str": 55,
+        "wis": 53
+    },
+    "templateKey": "karl2Crab",
+    "type": "Normal",
+    "wanderIntervalMs": 1500
+}
