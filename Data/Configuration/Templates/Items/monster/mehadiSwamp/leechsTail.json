@@ -1,0 +1,15 @@
+{
+  "buyCost": 6000,
+  "category": "monster",
+  "color": "Default",
+  "isModifiable": false,
+  "maxStacks": 50,
+  "sellValue": 3000,
+  "weight": 1,
+  "description": "",
+  "name": "Leech's Tail",
+  "panelSprite": 567,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "leechsTail"
+}

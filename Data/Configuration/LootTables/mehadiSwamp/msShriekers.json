@@ -1,0 +1,9 @@
+{
+  "key": "msShriekers",
+  "lootDrops": [
+    {
+      "dropChance": 0.01,
+      "itemTemplateKey": "mushroom"
+    }
+  ]
+}

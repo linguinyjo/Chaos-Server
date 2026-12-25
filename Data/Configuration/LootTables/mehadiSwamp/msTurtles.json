@@ -1,0 +1,9 @@
+{
+  "key": "msTurtles",
+  "lootDrops": [
+    {
+      "dropChance": 0.02,
+      "itemTemplateKey": "turtleShell"
+    }
+  ]
+}

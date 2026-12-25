@@ -1,0 +1,9 @@
+{
+  "key": "msLeeches",
+  "lootDrops": [
+    {
+      "dropChance": 0.01,
+      "itemTemplateKey": "leechsTail"
+    }
+  ]
+}

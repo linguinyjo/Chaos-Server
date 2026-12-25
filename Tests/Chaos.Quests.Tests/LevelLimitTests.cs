@@ -102,6 +102,85 @@ public sealed class LevelLimitTests
             (GetMap($"cthonicRemains{floor}").MinimumLevel, GetMap($"cthonicRemains{floor}").MaximumLevel).Should().Be((60, null));
     }
 
+    //the blossom for The Sick Child grows in the swamp, and that quest starts at level 11
+    [Test]
+    [Arguments(11)]
+    [Arguments(99)]
+    public void MehadiSwamp_ShouldLetInEveryone_OnTheSickChildQuest(int level)
+    {
+        var player = World.CreatePlayer(World.CreateMap(), level);
+
+        Warp(player, "mehadiEntrance", "mehadiHema");
+        Settle(player, "mehadiHema", true);
+
+        Warp(player, "shiftingSwampSouth", "mehadiHeartWest");
+        Settle(player, "mehadiHeartWest", true);
+    }
+
+    //players walk through the swamp, past the vipers and around everything else
+    [Test]
+    [Arguments("msMaliniViper", false)]
+    [Arguments("msAnalaViper", false)]
+    [Arguments("msFrog", true)]
+    [Arguments("msGruesomefly", true)]
+    public void MehadiVipers_ShouldLeavePlayersAlone_UntilAttacked(string monsterKey, bool attacksOnSight)
+    {
+        var map = World.CreateMap();
+        var player = World.CreatePlayer(map, 11);
+        player.Aisling.UserStatSheet.SetHp(100);
+
+        var monster = World.Get<Chaos.Services.Factories.Abstractions.IMonsterFactory>()
+                           .Create(monsterKey, map, new Chaos.Geometry.Point(player.Aisling.X + 2, player.Aisling.Y));
+
+        map.SimpleAdd(monster);
+
+        //monsters notice a player after a moment. Only the targeting runs, because this map has nowhere to walk
+        monster.ApproachTime[player.Aisling] = DateTime.UtcNow.AddSeconds(-5);
+        var targeting = new Chaos.Scripting.MonsterScripts.AggroTargetingScript(monster);
+        targeting.Update(TimeSpan.FromSeconds(1));
+
+        (monster.Target is not null).Should().Be(attacksOnSight);
+
+        targeting.OnAttacked(player.Aisling, 1, null);
+        targeting.Update(TimeSpan.FromSeconds(1));
+
+        monster.Target.Should().Be(player.Aisling);
+    }
+
+    [Test]
+    [Arguments("msFrog", "frogLeg")]
+    [Arguments("msLeech", "leechsTail")]
+    [Arguments("msGruesomefly", "gruesomeflyWing", "gruesomeflyAntenna")]
+    [Arguments("msTurtle", "turtleShell")]
+    [Arguments("msShrieker", "mushroom")]
+    [Arguments("msMaliniViper", "vipersGland", "vipersEgg")]
+    [Arguments("msAnalaViper", "vipersGland", "vipersEgg")]
+    [Arguments("msChandiMukul", "magusKronos")]
+    public void MehadiMonsters_ShouldDropOnlyTheirOwnParts_AndRarely(string monsterKey, params string[] itemKeys)
+    {
+        var monster = World.Get<Chaos.Services.Factories.Abstractions.IMonsterFactory>()
+                           .Create(monsterKey, World.CreateMap(), new Chaos.Geometry.Point(5, 5));
+
+        var drops = Enumerable.Range(0, 20_000)
+                              .SelectMany(_ => monster.LootTable!.GenerateLoot())
+                              .ToList();
+
+        drops.Select(item => item.Template.TemplateKey)
+             .Distinct(StringComparer.OrdinalIgnoreCase)
+             .Should()
+             .BeEquivalentTo(itemKeys);
+
+        drops.Count.Should().BeLessThan(20_000 * 4 / 100);
+
+        //Dar buys all the creature parts
+        if (monsterKey != "msChandiMukul")
+            World.CreateNpc(World.CreateMap(), "dar")
+                 .Template
+                 .ItemsToBuy
+                 .Should()
+                 .Contain(itemKeys);
+    }
+
     private static MapInstance GetMap(string key)
         => World.Get<ISimpleCache>()
                 .Get<MapInstance>(key);
