@@ -41,7 +41,7 @@ public struct CheckResistAbilityComponent : IConditionalComponent
         var random = new Random();
         var chance = random.Next(1, 101);
         Console.WriteLine($"Accuracy: {chanceToHit} You rolled: {chance}");
-        return chance >= chanceToHit;
+        return chance > chanceToHit;
     }
     
     private static bool ShouldPlayerResist(Creature target)
