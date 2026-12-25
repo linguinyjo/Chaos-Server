@@ -94,6 +94,9 @@ public sealed class QuestRegistry
             if (step.Map is not null)
                 AddTiles(step.Map, step.Tiles);
 
+            if (step.Summon is not null)
+                AddTiles(step.Summon.Map, step.Summon.Tiles);
+
             foreach (var place in step.Items.Select(item => item.FoundOn).OfType<QuestPlacesSchema>())
                 AddTiles(place.Map, place.Tiles);
         }

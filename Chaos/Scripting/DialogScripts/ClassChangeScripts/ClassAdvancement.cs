@@ -37,7 +37,7 @@ public static class ClassAdvancement
 
         var legendMark = new LegendMark(
             $"Dedicated to the path of the {advancedClass}",
-            "choosingAClass",
+            "pathAdvancement",
             MarkIcon.Victory,
             MarkColor.Blue,
             1,

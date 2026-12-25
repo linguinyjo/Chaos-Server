@@ -42,6 +42,16 @@ public class FromTheHeartQuestScript(Dialog subject, QuestService questService, 
 
             //"Feel it"
             case "into_the_maze_initial" when optionIndex is 2:
+                var maximumLevel = simpleCache.Get<MapInstance>("chamber2West")
+                                              .MaximumLevel;
+
+                if (source.StatSheet.Level > (maximumLevel ?? int.MaxValue))
+                {
+                    source.SendOrangeBarMessage($"You must be at most level {maximumLevel} to enter this area.");
+
+                    return;
+                }
+
                 Traverse(source, new Location("chamber2West", 13, 26), "A large pulse sucks you in");
 
                 break;

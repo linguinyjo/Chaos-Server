@@ -1,10 +1,5 @@
 {
-  "options": [
-    {
-      "dialogKey": "select_champion",
-      "optionText": "I want to become a Champion"
-    }
-  ],
+  "options": [],
   "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "neal_advanced_class_proceed",

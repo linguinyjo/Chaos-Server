@@ -1,4 +1,6 @@
 {
+    "minimumLevel": 21,
+    "maximumLevel": 40,
     "flags": "None",
     "instanceId": "PorteForest3R",
     "name": "Porte Forest 3-R",

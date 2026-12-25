@@ -310,8 +310,8 @@ function stepSummary(step) {
     switch (step.type) {
         case "Talk": return `Talk to ${link("npc", step.npc)}`;
         case "Say": return `Say to ${link("npc", step.npc)}: ${(step.phrases ?? []).map(p => `<q>${esc(plain(p))}</q>`).join(" or ")}`;
-        case "Visit": return `Go to ${step.map ? mapLink(step.map, step.tiles?.length === 1 ? step.tiles[0] : null) : "a place"}${step.tiles?.length > 1 ? ` <span class="muted">(any of ${step.tiles.length} tiles)</span>` : ""}`;
-        case "Kill": return `Kill ${(step.monsters ?? []).map(m => `${m.count ?? 1} × ${(m.anyOf ?? []).length === 1 ? link("monster", m.anyOf[0], m.name) : esc(m.name ?? "monster")}`).join(", ")}${step.weapon ? ` using only ${link("item", step.weapon)}` : ""}`;
+        case "Visit": return `Go to ${step.map ? mapLink(step.map, step.tiles?.length === 1 ? step.tiles[0] : null) : "a place"}${step.tiles?.length > 1 ? ` <span class="muted">(any of ${step.tiles.length} tiles)</span>` : ""}${step.items?.length ? ` with ${step.items.map(i => `${i.count ?? 1} × ${link("item", i.item)}`).join(", ")}` : ""}`;
+        case "Kill": return `Kill ${(step.monsters ?? []).map(m => `${m.count ?? 1} × ${(m.anyOf ?? []).length === 1 ? link("monster", m.anyOf[0], m.name) : esc(m.name ?? "monster")}`).join(", ")}${step.weapon ? ` using only ${link("item", step.weapon)}` : ""}${step.summon ? `, who appears at ${mapLink(step.summon.map, step.summon.at)}` : ""}`;
         case "Bring": return `Bring ${link("npc", step.npc)} ${(step.items ?? []).map(i => `${i.count ?? 1} × ${link("item", i.item)}`).join(", ")}`;
         default: return esc(step.type);
     }

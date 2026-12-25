@@ -47,11 +47,17 @@ Steps are done in order. The player moves to the next one as soon as a step is c
 |----------|--------------------------------------------------------------|---------------------------------------|
 | `Talk`   | Talks to an npc                                              | `npc`, `pages`                        |
 | `Bring`  | Brings items to an npc, who takes them                       | `npc`, `pages`, `items`, `reminders`  |
-| `Kill`   | Kills a number of monsters                                   | `monsters`, `message`                 |
+| `Kill`   | Kills a number of monsters                                   | `monsters`, `message`, `summon`       |
 | `Visit`  | Walks onto a tile, optionally starting a conversation        | `map`, `tiles`, `message` or `pages`  |
 | `Wait`   | Comes back to an npc later                                   | `npc`, `pages`, `waitMinutes`         |
 | `Say`    | Says something out loud near an npc                          | `npc`, `pages`, `phrases`             |
 | `Custom` | Anything else, completed by code (see [below](#custom-code)) |                                       |
+
+A `Visit` step can have `items` too. The player then has to carry them there, and they are taken. They can drop from
+monsters just like those of a `Bring` step.
+
+If the monster of a `Kill` step isn't normally there, use `summon` to make it appear when a player at that step walks onto
+certain tiles. Walking onto them again brings it back if it is gone. See `pathOfTheChampion.json`.
 
 `Kill` and `Visit` steps can also have their own `sound` and `animation`.
 
@@ -115,5 +121,5 @@ enum in the code, because characters that have it saved can't be loaded without 
 ## Custom code
 
 For the rare quest that needs something special, derive a class from `QuestHook` and put its name, without `QuestHook` at the
-end, in the quest's `script` property. It can add a requirement, and is told when a step or the quest is completed. To complete
+end, in the quest's `script` property. It can add a requirement, and is told when the quest is started and when a step or the quest is completed. To complete
 a `Custom` step, call `QuestService.CompleteStep`.

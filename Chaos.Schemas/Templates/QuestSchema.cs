@@ -248,6 +248,8 @@ public sealed record QuestStepSchema
 
     /// <summary>
     ///     Bring: what to bring
+    ///     <br />
+    ///     Visit: what the player has to carry when they get there, which is taken
     /// </summary>
     public List<QuestItemSchema> Items { get; set; } = [];
 
@@ -305,6 +307,14 @@ public sealed record QuestStepSchema
     ///     Given when this step is completed, in addition to the quest's own rewards
     /// </summary>
     public QuestRewardsSchema? Rewards { get; set; }
+
+    /// <summary>
+    ///     Kill: defaults to null
+    ///     <br />
+    ///     If specified, the monster appears when a player at this step walks onto certain tiles, for monsters that aren't
+    ///     normally there
+    /// </summary>
+    public QuestSummonSchema? Summon { get; set; }
 
     /// <summary>
     ///     Visit: the tiles that complete the step
@@ -506,6 +516,44 @@ public sealed record QuestMonsterSchema
     /// </summary>
     [JsonRequired]
     public string Name { get; set; } = null!;
+}
+
+/// <summary>
+///     Makes a monster appear for players who have to kill it
+/// </summary>
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record QuestSummonSchema
+{
+    /// <summary>
+    ///     Where the monster appears
+    /// </summary>
+    [JsonRequired]
+    public Point At { get; set; }
+
+    /// <summary>
+    ///     The instance id of the map
+    /// </summary>
+    [JsonRequired]
+    public string Map { get; set; } = null!;
+
+    /// <summary>
+    ///     Defaults to null
+    ///     <br />
+    ///     If specified, shown in the orange bar when the monster appears
+    /// </summary>
+    public string? Message { get; set; }
+
+    /// <summary>
+    ///     The template key of the monster. There is only ever one of them on the map, which players can fight together
+    /// </summary>
+    [JsonRequired]
+    public string Monster { get; set; } = null!;
+
+    /// <summary>
+    ///     The tiles that make it appear. If it is gone, such as after a restart, walking onto them again brings it back
+    /// </summary>
+    [JsonRequired]
+    public List<Point> Tiles { get; set; } = null!;
 }
 
 /// <summary>

@@ -260,7 +260,7 @@ public sealed class PathOfTheGladiatorTests
     [Test]
     [Arguments(false)]
     [Arguments(true)]
-    public void ChangingYourMind_ShouldStillLetYouBecomeAChampion(bool isBladeInBank)
+    public void ChangingYourMind_ShouldStartThePathOfTheChampionInstead(bool isBladeInBank)
     {
         (var player, var colan) = StartHunt();
         var neal = World.CreateNpc(player.Aisling.MapInstance, "neal");
@@ -274,8 +274,11 @@ public sealed class PathOfTheGladiatorTests
         player.Pick("I want to dedicate myself to the path");
         player.Pick("I have made my decision");
         player.Pick("I want to become a Champion");
+        StageOf(player).Should().Be("slayMimics");
+        player.Pick("I will not step aside");
 
-        player.Aisling.UserStatSheet.BaseClass.Should().Be(BaseClass.Champion);
+        player.Aisling.UserStatSheet.BaseClass.Should().Be(BaseClass.Warrior);
+        World.Get<QuestService>().GetStage(player.Aisling, "pathOfTheChampion").Should().Be("findThibault");
         StageOf(player).Should().Be(Quest.NOT_STARTED);
         Kills(player).Should().Be(0);
         player.Count(BLADE).Should().Be(0);

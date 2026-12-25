@@ -1,0 +1,225 @@
+{
+  "templateKey": "pathOfTheChampion",
+  "title": "Path of the Champion",
+  "requires": {
+    "classes": [
+      "Warrior"
+    ],
+    "minLevel": 50
+  },
+  "start": {
+    "npc": "neal",
+    "dialog": "neal_advanced_class_proceed",
+    "optionText": "I want to become a Champion",
+    "pages": [
+      "A Champion stands between their friends and the enemy, and does not step aside. I can teach you to fight, but not that. If you change your mind before you are done, come back to me."
+    ],
+    "choices": [
+      {
+        "text": "I will not step aside",
+        "outcome": "Continue",
+        "pages": [
+          "Then find {=sThibault{=a in Loures Castle. Ask them what it costs when a Champion does."
+        ]
+      },
+      {
+        "text": "I need more time",
+        "outcome": "Stop"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "findThibault",
+      "type": "Talk",
+      "npc": "thibault",
+      "pages": [
+        "Neal sent you? Then before you ask to become a Champion, hear about one who failed.",
+        "They led a group into {=sHouse Macabre{=a, all the way down to the deepest cellar. When it went wrong, the Champion ran. Nobody else came out.",
+        "They were ashamed, and went back alone. They never reached the bottom. Their shield is still somewhere in those cellars, and whatever crawls down there has dragged it off.",
+        "Find the {=sshield{=a, and carry it to the middle of the deepest cellar, where their friends fell. I don't think the Champion is at rest, so take a group with you. Nobody could face them alone."
+      ],
+      "reminders": [
+        {
+          "npc": "neal",
+          "text": "Look for Thibault in Loures Castle."
+        }
+      ]
+    },
+    {
+      "key": "returnTheShield",
+      "type": "Visit",
+      "map": "macabreCellar4-5",
+      "tiles": [
+        "(8, 5)",
+        "(9, 5)",
+        "(10, 5)",
+        "(11, 5)",
+        "(12, 5)",
+        "(8, 6)",
+        "(9, 6)",
+        "(10, 6)",
+        "(11, 6)",
+        "(12, 6)",
+        "(8, 7)",
+        "(9, 7)",
+        "(11, 7)",
+        "(12, 7)",
+        "(8, 8)",
+        "(9, 8)",
+        "(10, 8)",
+        "(11, 8)",
+        "(12, 8)",
+        "(8, 9)",
+        "(9, 9)",
+        "(10, 9)",
+        "(11, 9)",
+        "(12, 9)"
+      ],
+      "items": [
+        {
+          "item": "fallenChampionsShield",
+          "dropChancePct": 10,
+          "droppedBy": [
+            "hmGreenWidow",
+            "hmNagetier",
+            "hmNikuru",
+            "hmLich"
+          ]
+        }
+      ],
+      "message": "You lay the shield down where they fell",
+      "reminders": [
+        {
+          "npc": "thibault",
+          "text": "Search the creatures in the cellars of House Macabre for the shield. Then carry it to the middle of the deepest cellar. Keep going down until there is nowhere left to go."
+        },
+        {
+          "npc": "neal",
+          "text": "Thibault has given you your task. See it through."
+        }
+      ]
+    },
+    {
+      "key": "layToRest",
+      "type": "Kill",
+      "monsters": [
+        {
+          "name": "Qualgeist",
+          "count": 1,
+          "anyOf": [
+            "hmQualgeist"
+          ]
+        }
+      ],
+      "summon": {
+        "monster": "hmQualgeist",
+        "map": "macabreCellar4-5",
+        "at": "(10, 7)",
+        "tiles": [
+          "(8, 5)",
+          "(9, 5)",
+          "(10, 5)",
+          "(11, 5)",
+          "(12, 5)",
+          "(8, 6)",
+          "(9, 6)",
+          "(10, 6)",
+          "(11, 6)",
+          "(12, 6)",
+          "(8, 7)",
+          "(9, 7)",
+          "(11, 7)",
+          "(12, 7)",
+          "(8, 8)",
+          "(9, 8)",
+          "(10, 8)",
+          "(11, 8)",
+          "(12, 8)",
+          "(8, 9)",
+          "(9, 9)",
+          "(10, 9)",
+          "(11, 9)",
+          "(12, 9)"
+        ],
+        "message": "The fallen Champion rises to take back their post"
+      },
+      "message": "The Champion is at rest. Return to Thibault.",
+      "reminders": [
+        {
+          "npc": "thibault",
+          "text": "So the Champion did rise. Go back to the middle of the deepest cellar and give them peace. Don't go alone."
+        },
+        {
+          "npc": "neal",
+          "text": "Thibault has given you your task. See it through."
+        }
+      ]
+    },
+    {
+      "key": "returnToThibault",
+      "type": "Talk",
+      "npc": "thibault",
+      "pages": [
+        "It's done? Then they finally held their ground, right where they should have the first time.",
+        "I knew them. I was too late to say so. Thank you.",
+        "You went to the place where they ran, and you didn't. Take this letter to {=sAoife{=a, at the entrance of the Temple of Paths."
+      ],
+      "reminders": [
+        {
+          "npc": "neal",
+          "text": "Go back to Thibault and tell them what you've done."
+        }
+      ],
+      "rewards": {
+        "items": {
+          "warriorLetterOfRecommendation": 1
+        }
+      }
+    },
+    {
+      "key": "bringLetter",
+      "type": "Bring",
+      "npc": "aoife",
+      "items": [
+        {
+          "item": "warriorLetterOfRecommendation",
+          "count": 1
+        }
+      ],
+      "pages": [
+        "A letter from Thibault? Then I know what they asked of you. You have earned the path of the {=sChampion{=a.",
+        "You will begin again from the first insight, and anything you are wearing will be sent to your bank. Are you ready?"
+      ],
+      "choices": [
+        {
+          "text": "I am ready",
+          "outcome": "Continue",
+          "pages": [
+            "Then rise, Champion."
+          ]
+        },
+        {
+          "text": "Not yet",
+          "outcome": "Stop"
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "aoife",
+          "text": "You wish to become a Champion? I will need a letter of recommendation from Thibault."
+        },
+        {
+          "npc": "thibault",
+          "replaceItem": "warriorLetterOfRecommendation",
+          "text": "Take my letter to Aoife, at the entrance of the Temple of Paths. If you've lost it, I'll write you another."
+        },
+        {
+          "npc": "neal",
+          "text": "You have done well. Aoife is waiting for Thibault's letter."
+        }
+      ]
+    }
+  ],
+  "script": "pathOfTheChampion"
+}

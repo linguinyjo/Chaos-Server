@@ -2,7 +2,8 @@
   "templateKey": "fromTheHeart",
   "title": "From the Heart",
   "requires": {
-    "minLevel": 12
+    "minLevel": 11,
+    "maxLevel": 40
   },
   "start": {
     "npc": "marlin",
@@ -115,8 +116,89 @@
     },
     {
       "key": "findBella",
-      "type": "Custom",
-      "description": "Follow the shadow under the bed in Loures Castle, through the maze, to the Heart of Stone. The quest isn't written past here yet",
+      "type": "Visit",
+      "map": "heartOfStone",
+      "tiles": [
+        "(6, 6)",
+        "(7, 6)",
+        "(8, 6)",
+        "(9, 6)",
+        "(10, 6)",
+        "(6, 7)",
+        "(7, 7)",
+        "(8, 7)",
+        "(9, 7)",
+        "(10, 7)",
+        "(6, 8)",
+        "(7, 8)",
+        "(8, 8)",
+        "(9, 8)",
+        "(10, 8)",
+        "(6, 9)",
+        "(7, 9)",
+        "(8, 9)",
+        "(9, 9)",
+        "(10, 9)",
+        "(6, 10)",
+        "(7, 10)",
+        "(8, 10)",
+        "(9, 10)",
+        "(10, 10)"
+      ],
+      "pages": [
+        "White circles pulse beneath your feet, to the movement of the stars. This is the place of Marlin's dream.",
+        "Words rise in your mind, older than the castle above. They are the first rite: the Conjunction of the Flame and the Moon.",
+        "The heart is bruised and bleeding. What will you be to it?"
+      ],
+      "choices": [
+        {
+          "text": "Fire, consecrate me",
+          "outcome": "Continue",
+          "pages": [
+            "You raise your hands high, and warmth runs through them.",
+            "Fresh pain from separation lives. At this holy moment, jealous fire becomes nourishing blood. As it is in divinity, love is kindled. So may it be for all aislings.",
+            "The circle pulses, and a woman's voice rises from the stone.\n\"Marlin? You carry his words. Tell me.\"",
+            "You speak Marlin's message into the stone: though age claims his bones, his heart is eternally with her.",
+            "\"Then the dark wings hold only my shadow. My heart was never theirs to take.\"\nLight surrounds you, and the pulse below the castle grows quiet."
+          ],
+          "rewards": {
+            "legendMark": {
+              "key": "fromTheHeart",
+              "text": "Small Heart of Fire",
+              "icon": "Heart",
+              "color": "Orange"
+            }
+          }
+        },
+        {
+          "text": "I will be the moon",
+          "outcome": "Continue",
+          "pages": [
+            "You lower your head reverently, and cool light settles on your brow.",
+            "Fresh pain from separation lives. At this holy moment, jealous fire becomes nourishing blood. As it is in divinity, love is kindled. So may it be for all aislings.",
+            "The circle pulses, and a woman's voice rises from the stone.\n\"Marlin? You carry his words. Tell me.\"",
+            "You speak Marlin's message into the stone: though age claims his bones, his heart is eternally with her.",
+            "\"Then the dark wings hold only my shadow. My heart was never theirs to take.\"\nLight surrounds you, and the pulse below the castle grows quiet."
+          ],
+          "rewards": {
+            "legendMark": {
+              "key": "fromTheHeart",
+              "text": "Small Heart of Moon",
+              "icon": "Heart",
+              "color": "Blue"
+            }
+          }
+        },
+        {
+          "text": "*coughs*",
+          "outcome": "Stop",
+          "pages": [
+            "The words scatter, and the circles fade. Step into them again when you are ready."
+          ]
+        }
+      ],
+      "sound": 30,
+      "animation": 20,
       "reminders": [
         {
           "npc": "marlin",
@@ -125,6 +207,9 @@
       ]
     }
   ],
+  "rewards": {
+    "experience": 100000
+  },
   "importProgress": {
     "enum": "FromTheHeartQuestStatus",
     "stages": {

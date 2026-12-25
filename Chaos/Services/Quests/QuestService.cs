@@ -36,6 +36,7 @@ public sealed class QuestService(
     IItemFactory itemFactory,
     ISkillFactory skillFactory,
     ISpellFactory spellFactory,
+    IMonsterFactory monsterFactory,
     ISimpleCache cache,
     ILogger<QuestService> logger)
 {
@@ -51,6 +52,7 @@ public sealed class QuestService(
     private readonly IDialogFactory DialogFactory = dialogFactory;
     private readonly IItemFactory ItemFactory = itemFactory;
     private readonly ILogger<QuestService> Logger = logger;
+    private readonly IMonsterFactory MonsterFactory = monsterFactory;
     private readonly QuestRegistry Registry = registry;
     private readonly ISkillFactory SkillFactory = skillFactory;
     private readonly ISpellFactory SpellFactory = spellFactory;
@@ -212,6 +214,8 @@ public sealed class QuestService(
 
         if (quest.Data.Start.Message is not null)
             player.SendOrangeBarMessage(Fill(player, quest, quest.Data.Start.Message));
+
+        quest.Hook?.OnStarted(player);
 
         return true;
     }
@@ -715,10 +719,11 @@ public sealed class QuestService(
     #endregion
 
     #region Events
-    private IEnumerable<(Quest Quest, QuestStepSchema Step)> GetActiveSteps(Aisling player, QuestStepType type)
+    private IEnumerable<(Quest Quest, QuestStepSchema Step)> GetActiveSteps(Aisling player, params QuestStepType[] types)
         => Registry.Quests
                    .Select(quest => (quest, step: quest.GetStep(GetStage(player, quest))))
-                   .Where(active => (active.step?.Type == type)
+                   .Where(active => active.step is not null
+                                    && types.Contains(active.step.Type)
                                     && !IsOutOfTime(player, active.quest)
                                     && !IsCoolingDown(player, active.quest))
                    .Select(active => (active.quest, active.step!))
@@ -750,7 +755,7 @@ public sealed class QuestService(
 
     private void OnMonsterKilled(Aisling player, string monsterKey, bool isKiller)
     {
-        foreach ((var quest, var step) in GetActiveSteps(player, QuestStepType.Bring))
+        foreach ((var quest, var step) in GetActiveSteps(player, QuestStepType.Bring, QuestStepType.Visit))
             foreach (var item in GetRequiredItems(player, quest, step).Where(item => item.DroppedBy.ContainsI(monsterKey)))
                 TryGiveQuestItem(player, item);
 
@@ -850,7 +855,7 @@ public sealed class QuestService(
     /// </summary>
     public void OnWalkedOn(Aisling player, string mapInstanceId, Point point)
     {
-        foreach ((var quest, var step) in GetActiveSteps(player, QuestStepType.Bring))
+        foreach ((var quest, var step) in GetActiveSteps(player, QuestStepType.Bring, QuestStepType.Visit))
             foreach (var item in GetRequiredItems(player, quest, step)
                          .Where(item => item.FoundOn is { } place && mapInstanceId.EqualsI(place.Map) && place.Tiles.Contains(point)))
             {
@@ -871,7 +876,7 @@ public sealed class QuestService(
 
         foreach ((var quest, var step) in GetActiveSteps(player, QuestStepType.Visit))
         {
-            if (!mapInstanceId.EqualsI(step.Map!) || !step.Tiles.Contains(point))
+            if (!mapInstanceId.EqualsI(step.Map!) || !step.Tiles.Contains(point) || !HasItems(player, quest, step))
                 continue;
 
             if (step.Pages.Count == 0)
@@ -879,6 +884,26 @@ public sealed class QuestService(
             else
                 ShowPage(player, player, ForStep(quest, step));
         }
+
+        //after the visits, because getting here may be what the monster was waiting for
+        foreach ((_, var step) in GetActiveSteps(player, QuestStepType.Kill))
+            if (step.Summon is { } summon && mapInstanceId.EqualsI(summon.Map) && summon.Tiles.Contains(point))
+                Summon(player, summon);
+    }
+
+    private void Summon(Aisling player, QuestSummonSchema summon)
+    {
+        var map = player.MapInstance;
+
+        //one at a time, so players who come together fight the same one
+        if (map.GetEntities<Monster>()
+               .Any(monster => monster.Template.TemplateKey.EqualsI(summon.Monster)))
+            return;
+
+        map.AddEntity(MonsterFactory.Create(summon.Monster, map, summon.At), summon.At);
+
+        if (summon.Message is not null)
+            player.SendOrangeBarMessage(summon.Message);
     }
 
     private void CompleteWithMessage(Aisling player, Quest quest, QuestStepSchema step)
