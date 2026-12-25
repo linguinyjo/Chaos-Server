@@ -1,10 +1,10 @@
 {
     "assailIntervalMs": 1500,
-    "expReward": 280,
+    "expReward": 4730,
     "moveIntervalMs": 1500,
     "aggroRange": 12,
     "name": "Turtle",
-    "lootTableKeys": [],
+    "lootTableKeys": ["msTurtles"],
     "scriptKeys": [
         "default",
         "SetRandomElement"
@@ -14,26 +14,26 @@
     "skillTemplateKeys": [
         "Assail"
     ],
-    "spellIntervalMs": 24000,
+    "spellIntervalMs": 15000,
     "spellTemplateKeys": [
-        "beag_sal",
-        "beag_athar",
-        "beag_creag",
-        "beag_srad",
-        "beag_cradh"
+        "sal",
+        "athar",
+        "creag",
+        "srad",
+        "cradh"
     ],
     "sprite": 88,
     "statSheet": {
-        "level": 13,
-        "ac": 85,
-        "maximumHp": 1000,
+        "level": 49,
+        "ac": 4,
+        "maximumHp": 7400,
         "maximumMp": 1000,
-        "physicalAttack": 20,
-        "magicAttack": 30,
-        "con": 4,
+        "physicalAttack": 88,
+        "magicAttack": 60,
+        "con": 26,
         "dex": 1,
-        "int": 14,
-        "str": 12,
+        "int": 46,
+        "str": 50,
         "wis": 1
     },
     "templateKey": "msTurtle",

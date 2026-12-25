@@ -1,10 +1,10 @@
 {
     "assailIntervalMs": 1500,
-    "expReward": 280,
+    "expReward": 1670,
     "moveIntervalMs": 1500,
-    "aggroRange": 12,
+    "aggroRange": 0,
     "name": "Malini Viper",
-    "lootTableKeys": [],
+    "lootTableKeys": ["msVipers"],
     "scriptKeys": [
         "default",
         "SetRandomElement"
@@ -14,26 +14,26 @@
     "skillTemplateKeys": [
         "Assail"
     ],
-    "spellIntervalMs": 24000,
+    "spellIntervalMs": 15000,
     "spellTemplateKeys": [
-        "beag_sal",
-        "beag_athar",
-        "beag_creag",
-        "beag_srad",
-        "beag_cradh"
+        "sal",
+        "athar",
+        "creag",
+        "srad",
+        "cradh"
     ],
     "sprite": 49,
     "statSheet": {
-        "level": 13,
-        "ac": 85,
-        "maximumHp": 1000,
+        "level": 32,
+        "ac": 30,
+        "maximumHp": 3400,
         "maximumMp": 1000,
-        "physicalAttack": 20,
-        "magicAttack": 30,
+        "physicalAttack": 54,
+        "magicAttack": 33,
         "con": 4,
         "dex": 1,
-        "int": 14,
-        "str": 12,
+        "int": 20,
+        "str": 34,
         "wis": 1
     },
     "templateKey": "msMaliniViper",

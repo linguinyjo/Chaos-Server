@@ -1,0 +1,13 @@
+{
+  "key": "msVipers",
+  "lootDrops": [
+    {
+      "dropChance": 0.02,
+      "itemTemplateKey": "vipersGland"
+    },
+    {
+      "dropChance": 0.01,
+      "itemTemplateKey": "vipersEgg"
+    }
+  ]
+}

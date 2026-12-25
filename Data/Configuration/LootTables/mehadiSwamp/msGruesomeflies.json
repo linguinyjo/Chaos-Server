@@ -1,0 +1,13 @@
+{
+  "key": "msGruesomeflies",
+  "lootDrops": [
+    {
+      "dropChance": 0.02,
+      "itemTemplateKey": "gruesomeflyWing"
+    },
+    {
+      "dropChance": 0.01,
+      "itemTemplateKey": "gruesomeflyAntenna"
+    }
+  ]
+}

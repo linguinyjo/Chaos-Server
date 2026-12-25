@@ -4,7 +4,8 @@
     "mold", "rottenApple", "spidersEye", "centipedeGland",
     "batWing", "spidersLeg", "spidersSilk", "greatBatWing", "scorpionSting",
     "vipersGland",  "mantisEye", "rawHoney", "rawWax", "beeWing", "vipersEgg",
-    "wolfTeeth", "wolfSkin", "goblinSkull", "koboldSkull"
+    "wolfTeeth", "wolfSkin", "goblinSkull", "koboldSkull",
+    "frogLeg", "turtleShell", "leechsTail", "mushroom", "gruesomeflyWing", "gruesomeflyAntenna"
   ],
   "name": "Dar",
   "scriptKeys": [

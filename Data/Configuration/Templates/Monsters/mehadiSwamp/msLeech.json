@@ -1,10 +1,10 @@
 {
     "assailIntervalMs": 1500,
-    "expReward": 280,
+    "expReward": 3600,
     "moveIntervalMs": 1500,
     "aggroRange": 12,
     "name": "Leech",
-    "lootTableKeys": [],
+    "lootTableKeys": ["msLeeches"],
     "scriptKeys": [
         "default",
         "SetRandomElement"
@@ -14,26 +14,26 @@
     "skillTemplateKeys": [
         "Assail"
     ],
-    "spellIntervalMs": 24000,
+    "spellIntervalMs": 15000,
     "spellTemplateKeys": [
-        "beag_sal",
-        "beag_athar",
-        "beag_creag",
-        "beag_srad",
-        "beag_cradh"
+        "sal",
+        "athar",
+        "creag",
+        "srad",
+        "cradh"
     ],
     "sprite": 85,
     "statSheet": {
-        "level": 13,
-        "ac": 85,
-        "maximumHp": 1000,
+        "level": 43,
+        "ac": 12,
+        "maximumHp": 5800,
         "maximumMp": 1000,
-        "physicalAttack": 20,
-        "magicAttack": 30,
-        "con": 4,
+        "physicalAttack": 84,
+        "magicAttack": 53,
+        "con": 18,
         "dex": 1,
-        "int": 14,
-        "str": 12,
+        "int": 36,
+        "str": 44,
         "wis": 1
     },
     "templateKey": "msLeech",

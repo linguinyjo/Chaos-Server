@@ -1,10 +1,10 @@
 {
     "assailIntervalMs": 1500,
-    "expReward": 280,
+    "expReward": 7700,
     "moveIntervalMs": 1500,
     "aggroRange": 12,
     "name": "Chandi Mukul",
-    "lootTableKeys": [],
+    "lootTableKeys": ["msChandiMukuls"],
     "scriptKeys": [
         "default",
         "SetRandomElement"
@@ -14,26 +14,26 @@
     "skillTemplateKeys": [
         "Assail"
     ],
-    "spellIntervalMs": 24000,
+    "spellIntervalMs": 15000,
     "spellTemplateKeys": [
-        "beag_sal",
-        "beag_athar",
-        "beag_creag",
-        "beag_srad",
-        "beag_cradh"
+        "sal",
+        "athar",
+        "creag",
+        "srad",
+        "cradh"
     ],
     "sprite": 102,
     "statSheet": {
-        "level": 13,
-        "ac": 85,
-        "maximumHp": 1000,
+        "level": 58,
+        "ac": -6,
+        "maximumHp": 9600,
         "maximumMp": 1000,
-        "physicalAttack": 20,
-        "magicAttack": 30,
-        "con": 4,
+        "physicalAttack": 132,
+        "magicAttack": 75,
+        "con": 32,
         "dex": 1,
-        "int": 14,
-        "str": 12,
+        "int": 58,
+        "str": 62,
         "wis": 1
     },
     "templateKey": "msChandiMukul",

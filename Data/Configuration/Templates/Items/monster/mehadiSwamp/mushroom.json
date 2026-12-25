@@ -1,0 +1,15 @@
+{
+  "buyCost": 5000,
+  "category": "monster",
+  "color": "Default",
+  "isModifiable": false,
+  "maxStacks": 50,
+  "sellValue": 2500,
+  "weight": 1,
+  "description": "",
+  "name": "Mushroom",
+  "panelSprite": 569,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "mushroom"
+}
