@@ -15,7 +15,7 @@
         "Assail"
     ],
     "spellIntervalMs": 15000,
-    "spellTemplateKeys": ["sal", "athar", "creag", "srad", "cradh", "puinsein"],
+    "spellTemplateKeys": ["mor_sal", "mor_athar", "mor_creag", "mor_srad", "mor_cradh"],
     "sprite": 168,
     "statSheet": {
         "level": 58,

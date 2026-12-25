@@ -4,5 +4,6 @@
   "music": 1,
   "name": "Cthonic Remains 5",
   "scriptKeys": [],
-  "templateKey": "5005"
+  "templateKey": "5005",
+  "minimumLevel": 60
 }

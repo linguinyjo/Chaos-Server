@@ -83,6 +83,25 @@ public sealed class LevelLimitTests
         Settle(player, "chamber2West", letsIn);
     }
 
+    [Test]
+    [Arguments(59, false)]
+    [Arguments(60, true)]
+    public void CthonicRemains_ShouldLetNobodyIn_BelowLevel60(int level, bool letsIn)
+    {
+        var player = World.CreatePlayer(GetMap("macabreCellar4-5"), level);
+
+        Warp(player, "macabreCellar4-5", "cthonicRemains1");
+
+        Settle(player, "cthonicRemains1", letsIn);
+    }
+
+    [Test]
+    public void EveryCthonicFloor_ShouldHaveTheSameLimit()
+    {
+        for (var floor = 1; floor <= 15; floor++)
+            (GetMap($"cthonicRemains{floor}").MinimumLevel, GetMap($"cthonicRemains{floor}").MaximumLevel).Should().Be((60, null));
+    }
+
     private static MapInstance GetMap(string key)
         => World.Get<ISimpleCache>()
                 .Get<MapInstance>(key);
