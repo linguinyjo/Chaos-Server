@@ -20,7 +20,7 @@
         "maximumHp": 4100,
         "maximumMp": 1000,
         "physicalAttack": 57,
-        "magicAttack": 60,
+        "magicAttack": 40,
         "con": 4,
         "dex": 1,
         "int": 38,

@@ -33,13 +33,14 @@
             "sound": 24,
             "filter": "hostileOnly, aliveOnly, othersOnly",
             "minSoundIntervalMs": 900,
-            "baseDamage": 150,
-            "damageStatMultiplier": 5,
+            "baseDamage": 400,
+            "damageStatMultiplier": 6,
             "animation": {
                 "targetAnimation": 11,
                 "animationSpeed": 150
             },
             "useMatk": true,
+            "matkMultiplier": 2,
             "canResist": true,
             "levelUpRate": "medium"
         }

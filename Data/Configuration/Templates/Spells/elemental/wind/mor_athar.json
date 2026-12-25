@@ -14,7 +14,7 @@
     },
     "spellType": "Targeted",
     "class": "Elementalist",
-    "description": "Deals moderate water damage to target.\n\nGold required: 5000\nItems required: \nLocation: Mileth Black Magic Master",
+    "description": "Deals moderate wind damage to target.\n\nGold required: 5000\nItems required: \nLocation: Mileth Black Magic Master",
     "level": 41,
     "castLines": 3,
     "name": "mor athar",
@@ -33,13 +33,14 @@
             "sound": 78,
             "filter": "hostileOnly, aliveOnly, othersOnly",
             "minSoundIntervalMs": 900,
-            "baseDamage": 150,
-            "damageStatMultiplier": 5,
+            "baseDamage": 400,
+            "damageStatMultiplier": 6,
             "animation": {
                 "targetAnimation": 17,
                 "animationSpeed": 150
             },
             "useMatk": true,
+            "matkMultiplier": 2,
             "canResist": true,
             "levelUpRate": "medium"
         }
