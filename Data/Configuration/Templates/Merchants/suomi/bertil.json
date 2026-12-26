@@ -11,7 +11,7 @@
         }
     },
     "skillsToTeach": [],
-    "spellsToTeach": [],
+    "spellsToTeach": ["ard_ioc", "mor_ioc_comlha", "luth_ioc_2", "ao_ard_cradh"],
     "sprite": 42,
     "templateKey": "bertil"
 }

@@ -8,14 +8,14 @@
             "str": 4,
             "wis": 18
         },
-        "requiredGold": 50000,
+        "requiredGold": 250000,
         "prerequisiteSkills": [],
         "prerequisiteSpells": []
     },
     "spellType": "Targeted",
     "class": "Elementalist",
-    "description": "Deals moderate water damage to target.\n\nGold required: 5000\nItems required: \nLocation: Mileth Black Magic Master",
-    "level": 41,
+    "description": "Deals moderate water damage to target.\n\nGold required: 250000\nItems required: \nLocation: Mileth Black Magic Master",
+    "level": 71,
     "castLines": 3,
     "name": "ard athar",
     "levelsUp": true,

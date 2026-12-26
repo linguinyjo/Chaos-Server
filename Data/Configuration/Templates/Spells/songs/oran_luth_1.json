@@ -1,7 +1,7 @@
 {
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 5000,
+    "requiredGold": 100000,
     "requiredStats": {
       "con": 3,
       "dex": 5,
@@ -15,7 +15,7 @@
   "spellType": "NoTarget",
   "castLines": 3,
   "class": "Bard",
-  "description": "Offensive song. Applies an attack speed buff to your group\nGold required: 5000\nItems required: \nLocation: Mileth Black Magic Master",
+  "description": "Offensive song. Applies an attack speed buff to your group\nGold required: 100000\nItems required: \nLocation: Suomi Tavern",
   "level": 41,
   "levelsUp": true,
   "name": "oran luth 1",

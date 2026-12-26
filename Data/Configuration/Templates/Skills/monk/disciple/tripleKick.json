@@ -2,7 +2,7 @@
   "isAssail": true,
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 10000,
+    "requiredGold": 100000,
     "requiredStats": {
       "con": 12,
       "dex": 8,
@@ -13,7 +13,7 @@
     "prerequisiteSkills": [],
     "prerequisiteSpells": []
   },
-  "description": "A disciple's third assail.\n\nGold required: 5000\nItems required: \nLocation: Mileth Combat Skill Master",
+  "description": "A disciple's third assail.\n\nGold required: 100000\nItems required: \nLocation: Mileth Combat Skill Master",
   "level": 41,
   "levelsUp": true,
   "name": "Triple Kick",

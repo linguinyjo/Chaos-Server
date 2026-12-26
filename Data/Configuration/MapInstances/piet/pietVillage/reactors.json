@@ -139,5 +139,17 @@
         },
         "shouldBlockPathfinding": false,
         "source": "(57, 58)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "pietWhiteMagicMaster:(13, 8)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(29, 55)"
     }
 ]

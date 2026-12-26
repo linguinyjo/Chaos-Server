@@ -8,7 +8,7 @@
             "str": 3,
             "wis": 3
         },
-        "requiredGold": 1000,
+        "requiredGold": 250000,
         "prerequisiteSkills": [],
         "prerequisiteSpells": [
            
@@ -18,7 +18,7 @@
     "class": "Elementalist",
     "castLines": 8,
     "levelsUp": false,
-    "description": "Teleports group to selected location\n\nGold required: 1000\nItems required: \nLocation: Mileth Black Magic Master",
+    "description": "Teleports group to selected location\n\nGold required: 250000\nItems required: \nLocation: Mileth Black Magic Master",
     "level": 71,
     "name": "teleport",
     "spellCategory": "misc",

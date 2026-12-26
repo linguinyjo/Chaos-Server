@@ -3,7 +3,7 @@
   "description": "Charge to your foe and deal minor damage",
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 0,
+    "requiredGold": 250000,
     "requiredStats": {
       "str": 42,
       "int": 5,

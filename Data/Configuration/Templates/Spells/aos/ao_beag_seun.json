@@ -15,7 +15,7 @@
   },
   "spellType": "Targeted",
   "class": "Elementalist",
-  "description": "Remove beag seun effect\n\nGold required: 1000\nItems required: \nLocation: Mileth White Magic Master",
+  "description": "Remove beag seun effect\n\nGold required: 25000\nItems required: \nLocation: Mileth White Magic Master",
   "level": 11,
   "name": "ao beag seun",
   "panelSprite": 23,

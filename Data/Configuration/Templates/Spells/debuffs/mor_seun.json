@@ -1,7 +1,7 @@
 {
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 100000,
+    "requiredGold": 250000,
     "requiredStats": {
       "str": 4,
       "int": 27,
@@ -14,7 +14,7 @@
   },
   "spellType": "Targeted",
   "class": "enchanter",
-  "description": "Enchants a monster to fight for you.\n\nGold required: 50000\nItems required: \nLocation: Mileth Black Magic Master",
+  "description": "Enchants a monster to fight for you.\n\nGold required: 250000\nItems required: \nLocation: Mileth Black Magic Master",
   "level": 71,
   "castLines": 4,
   "spellCategory": "Debuff",

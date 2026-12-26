@@ -5,9 +5,11 @@
       "optionText": "Close"
     }
   ],
-  "scriptKeys": [],
+  "scriptKeys": [
+    "mioas"
+  ],
   "scriptVars": {},
   "templateKey": "mioas_initial",
-  "text": "Pull up a stool, traveller. The songs are free, but the ale isn't.",
+  "text": "Pull up a stool, traveller. Listening costs you nothing.",
   "type": "Menu"
 }

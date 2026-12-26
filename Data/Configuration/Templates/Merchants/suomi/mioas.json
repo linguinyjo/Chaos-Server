@@ -12,7 +12,22 @@
     }
   },
   "skillsToTeach": [],
-  "spellsToTeach": [],
+  "spellsToTeach": [
+    "cursed_tune_1",
+    "oran_beatha_1",
+    "oran_cadail_1",
+    "oran_cruinn",
+    "oran_cadail_2",
+    "oran_dionach_1",
+    "oran_luth_1",
+    "cursed_tune_2",
+    "oran_beatha_2",
+    "oran_draoidheil",
+    "oran_neart",
+    "song_of_wind",
+    "oran_dionach_2",
+    "oran_slan"
+  ],
   "sprite": 502,
   "templateKey": "mioas"
 }

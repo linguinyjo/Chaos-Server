@@ -3,7 +3,7 @@
   "description": "Flying kick for moderate damage",
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 0,
+    "requiredGold": 100000,
     "requiredStats": {
       "str": 12,
       "int": 4,

@@ -1,0 +1,26 @@
+{
+  "itemsForSale": [],
+  "itemsToBuy": [],
+  "name": "Narve",
+  "restockIntervalHours": 6,
+  "restockPercent": 100,
+  "scriptKeys": [
+    "showdialog",
+    "defaultBehaviors"
+  ],
+  "scriptVars": {
+    "showdialog": {
+      "dialogKey": "narve_initial"
+    }
+  },
+  "skillsToTeach": [],
+  "spellsToTeach": [
+    "ao_suain",
+    "ao_pramh",
+    "mor_ioc",
+    "solas",
+    "ao_mor_cradh"
+  ],
+  "sprite": 42,
+  "templateKey": "narve"
+}

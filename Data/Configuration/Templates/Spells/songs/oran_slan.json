@@ -1,7 +1,7 @@
 {
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 5000,
+    "requiredGold": 500000,
     "requiredStats": {
       "con": 3,
       "dex": 5,
@@ -15,8 +15,8 @@
   "spellType": "NoTarget",
   "castLines": 3,
   "class": "Bard",
-  "description": "Utility song. Applies a regeneration buff to your group\nGold required: 5000\nItems required: \nLocation: Mileth Black Magic Master",
-  "level": 99,
+  "description": "Utility song. Applies a regeneration buff to your group\nGold required: 500000\nItems required: \nLocation: Suomi Tavern",
+  "level": 97,
   "levelsUp": true,
   "name": "oran slan",
   "spellCategory": "Song",

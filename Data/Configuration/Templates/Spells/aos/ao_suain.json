@@ -15,7 +15,7 @@
   },
   "spellType": "Targeted",
   "class": "Priest",
-  "description": "Removes suain effect.\n\nGold required: 75000\nItems required: \nLocation: Mileth White Magic Master",
+  "description": "Removes suain effect.\n\nGold required: 50000\nItems required: \nLocation: Piet White Magic Master",
   "level": 41,
   "name": "ao suain",
   "panelSprite": 51,

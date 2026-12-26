@@ -2,7 +2,7 @@
   "castLines": 1,
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 200000,
+    "requiredGold": 250000,
     "requiredStats": {
       "con": 3,
       "dex": 3,
@@ -17,7 +17,7 @@
   "spellType": "Targeted",
   "spellCategory": "Heal",
   "class": "bishop",
-  "description": "Applies a moderate heal to your target.\n\nGold required: 5000\nItems required: \nLocation: Mileth White Magic Master",
+  "description": "Applies a moderate heal to your target.\n\nGold required: 250000\nItems required: \nLocation: Suomi White Magic Master",
   "level": 71,
   "name": "luth ioc 2",
   "panelSprite": 107,

@@ -1,9 +1,9 @@
 {
   "isAssail": false,
-  "description": "Charge to your foe and deal minor damage\n\nGold required: 200000\nItems required: \nLocation: Tagor Warrior Trainer",
+  "description": "Charge to your foe and deal minor damage\n\nGold required: 250000\nItems required: \nLocation: Tagor Warrior Trainer",
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 200000,
+    "requiredGold": 250000,
     "requiredStats": {
       "str": 42,
       "int": 4,
