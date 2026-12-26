@@ -1,14 +1,5 @@
 {
-  "options": [
-    {
-      "dialogKey": "select_bard",
-      "optionText": "I want to become a Bard"
-    },
-    {
-      "dialogKey": "select_bishop",
-      "optionText": "I want to become a Bishop"
-    }
-  ],
+  "options": [],
   "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "erin_advanced_class_proceed",

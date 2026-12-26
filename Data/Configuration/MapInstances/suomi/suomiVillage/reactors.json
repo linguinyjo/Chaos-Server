@@ -138,5 +138,29 @@
     },
     "shouldBlockPathfinding": false,
     "source": "(99, 23)"
-  }
+  },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "suomiTavern:(10, 13)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(74, 21)"
+    },
+    {
+        "scriptKeys": [
+            "warp"
+        ],
+        "scriptVars": {
+            "warp": {
+                "destination": "suomiTavern:(13, 4)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(81, 15)"
+    }
 ]

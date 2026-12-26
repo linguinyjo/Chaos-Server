@@ -1,0 +1,13 @@
+{
+  "options": [
+    {
+      "dialogKey": "close",
+      "optionText": "Close"
+    }
+  ],
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "mioas_initial",
+  "text": "Pull up a stool, traveller. The songs are free, but the ale isn't.",
+  "type": "Menu"
+}

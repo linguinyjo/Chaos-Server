@@ -1,0 +1,172 @@
+{
+  "templateKey": "pathOfTheBard",
+  "title": "Path of the Bard",
+  "requires": {
+    "classes": [
+      "Priest"
+    ],
+    "minLevel": 50
+  },
+  "start": {
+    "npc": "erin",
+    "dialog": "erin_advanced_class_proceed",
+    "optionText": "I want to become a Bard",
+    "pages": [
+      "Bards learn from other Bards, not from me. There is one who plays in the tavern in Suomi. If you change your mind before you are done, come back to me."
+    ],
+    "choices": [
+      {
+        "text": "I will go and listen",
+        "outcome": "Continue",
+        "pages": [
+          "Then find {=sMioas{=a in Suomi Tavern. Just follow the music."
+        ]
+      },
+      {
+        "text": "I need more time",
+        "outcome": "Stop"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "hearTheTale",
+      "type": "Talk",
+      "npc": "mioas",
+      "pages": [
+        "So you want to be a Bard? Then sit down. This is a story every Bard should know.",
+        "There was once a wandering Bard, the finest any of us ever heard. No home, no coin, only a lute. But one place always called them back: {=sKarlopos Island{=a.",
+        "There is an old bench there, in the shade of the palms, beside some barrels and a tub of water. It was their favourite spot. They would sit there for days, playing to the sea.",
+        "One evening the music stopped. Nobody saw them again, and nobody ever found the lute.",
+        "If you want to be one of us, go and find that bench. Sit where they sat, and look at what they saw."
+      ],
+      "reminders": [
+        {
+          "npc": "erin",
+          "text": "Mioas plays in Suomi Tavern. Go and listen."
+        }
+      ]
+    },
+    {
+      "key": "digUpTheLute",
+      "type": "Visit",
+      "map": "karlopos3A",
+      "tiles": [
+        "(31, 26)"
+      ],
+      "pages": [
+        "Something is sticking out of the sand next to the bench."
+      ],
+      "choices": [
+        {
+          "text": "Dig it up",
+          "outcome": "Continue",
+          "pages": [
+            "You dig with your hands until you feel wood, and then strings. It is an old lute, worn smooth where a hand used to rest."
+          ]
+        },
+        {
+          "text": "Leave it alone",
+          "outcome": "Stop"
+        }
+      ],
+      "rewards": {
+        "items": {
+          "wanderersLute": 1
+        }
+      },
+      "reminders": [
+        {
+          "npc": "mioas",
+          "text": "Have you found the bench? It is somewhere on Karlopos Island, in the shade of the palms, beside some barrels and a tub of water."
+        },
+        {
+          "npc": "erin",
+          "text": "Mioas told you about the wandering Bard? Then go and find that bench."
+        }
+      ]
+    },
+    {
+      "key": "returnToMioas",
+      "type": "Bring",
+      "npc": "mioas",
+      "items": [
+        {
+          "item": "wanderersLute",
+          "count": 1,
+          "foundOn": {
+            "map": "karlopos3A",
+            "tiles": [
+              "(31, 26)"
+            ]
+          }
+        }
+      ],
+      "pages": [
+        "Is that... Let me see it. Yes. I would know this lute anywhere.",
+        "Mioas plays a few quiet notes. \"Still in tune, after all these years. The sea took good care of it.\"",
+        "No, don't leave it with me. A lute like this belongs on the road, with someone who will play it. Take it, and take this letter to {=sAoife{=a, at the entrance of the Temple of Paths."
+      ],
+      "rewards": {
+        "items": {
+          "wanderersLute": 1,
+          "priestLetterOfRecommendation": 1
+        }
+      },
+      "reminders": [
+        {
+          "npc": "mioas",
+          "text": "You found the lute, and you don't have it with you? If you lost it, look in the sand by the bench again."
+        },
+        {
+          "npc": "erin",
+          "text": "You found the lute? Mioas will want to see it."
+        }
+      ]
+    },
+    {
+      "key": "bringLetter",
+      "type": "Bring",
+      "npc": "aoife",
+      "items": [
+        {
+          "item": "priestLetterOfRecommendation",
+          "count": 1
+        }
+      ],
+      "pages": [
+        "A letter from Mioas, with half a song scribbled on the back. You have earned the path of the {=sBard{=a.",
+        "You will begin again from the first insight, and anything you are wearing will be sent to your bank. Are you ready?"
+      ],
+      "choices": [
+        {
+          "text": "I am ready",
+          "outcome": "Continue",
+          "pages": [
+            "Then rise, Bard."
+          ]
+        },
+        {
+          "text": "Not yet",
+          "outcome": "Stop"
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "aoife",
+          "text": "You wish to become a Bard? I will need a letter of recommendation from Mioas."
+        },
+        {
+          "npc": "mioas",
+          "replaceItem": "priestLetterOfRecommendation",
+          "text": "Take my letter to Aoife, at the entrance of the Temple of Paths. If you've lost it, I'll write you another."
+        },
+        {
+          "npc": "erin",
+          "text": "You have done well. Aoife is waiting for Mioas's letter."
+        }
+      ]
+    }
+  ],
+  "script": "pathOfTheBard"
+}

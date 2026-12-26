@@ -1,0 +1,50 @@
+[
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "suomiVillage:(74, 22)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(10, 14)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "suomiVillage:(74, 22)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(11, 14)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "suomiVillage:(82, 15)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(14, 4)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "suomiVillage:(82, 15)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(14, 5)"
+  }
+]

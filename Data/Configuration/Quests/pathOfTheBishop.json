@@ -1,0 +1,226 @@
+{
+  "templateKey": "pathOfTheBishop",
+  "title": "Path of the Bishop",
+  "requires": {
+    "classes": [
+      "Priest"
+    ],
+    "minLevel": 50
+  },
+  "start": {
+    "npc": "erin",
+    "dialog": "erin_advanced_class_proceed",
+    "optionText": "I want to become a Bishop",
+    "pages": [
+      "A Bishop serves the Church, and it is the Church that decides who may wear the robes. All I can do is send you to them. If you change your mind before you are done, come back to me."
+    ],
+    "choices": [
+      {
+        "text": "I will serve the Church",
+        "outcome": "Continue",
+        "pages": [
+          "Then speak to {=sCormac{=a in Mileth Church. He has guided many priests before you."
+        ]
+      },
+      {
+        "text": "I need more time",
+        "outcome": "Stop"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "visitMilethChurch",
+      "type": "Talk",
+      "npc": "cormac",
+      "pages": [
+        "Another soul called to serve! Faith is a wonderful thing, child. It lifts the spirit and warms the heart.",
+        "But a Bishop speaks for the whole Church, and I am only one voice in it. I cannot raise you up on my word alone.",
+        "You will need the approval of {=sAurel{=a, in Tagor Church. He is a humble man, and a fine judge of character. Return to me once you have it."
+      ],
+      "reminders": [
+        {
+          "npc": "erin",
+          "text": "Cormac is waiting for you in Mileth Church."
+        }
+      ]
+    },
+    {
+      "key": "donateInTagor",
+      "type": "Talk",
+      "npc": "aurel",
+      "pages": [
+        "Cormac sent you for my approval? Hmm. You have kind eyes. That is a good start.",
+        "But kindness is easily said, and a Bishop must be generous. Our roof leaks, our candles are stubs, and the gods so rarely carry coin.",
+        "A donation would tell me all I need to know about you. How much would you like to give?"
+      ],
+      "choices": [
+        {
+          "text": "Donate 25,000 gold",
+          "outcome": "Stop",
+          "pages": [
+            "25,000? That's not nearly enough. It would barely keep us in candles."
+          ]
+        },
+        {
+          "text": "Donate 50,000 gold",
+          "outcome": "Stop",
+          "pages": [
+            "50,000? That's not nearly enough. Half a gift comes from half a heart."
+          ]
+        },
+        {
+          "text": "Donate 100,000 gold",
+          "outcome": "Continue",
+          "gold": 100000,
+          "pages": [
+            "100,000 gold! Now that is devotion. You have my approval, child. Go back to Cormac and tell him so."
+          ]
+        },
+        {
+          "text": "Not today",
+          "outcome": "Stop"
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "cormac",
+          "text": "You need Aurel's approval before I can help you. You will find him in Tagor Church."
+        },
+        {
+          "npc": "erin",
+          "text": "Cormac wants you to have Aurel's approval? Then you had better go to Tagor Church."
+        }
+      ]
+    },
+    {
+      "key": "reportToCormac",
+      "type": "Talk",
+      "npc": "cormac",
+      "pages": [
+        "You have returned! Tell me, did Aurel give you his approval?"
+      ],
+      "choices": [
+        {
+          "text": "Yes, after I donated 100,000 gold",
+          "outcome": "Continue",
+          "pages": [
+            "That is wonderful n... I'm sorry. How much?"
+          ]
+        },
+        {
+          "text": "I will tell you later",
+          "outcome": "Stop"
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "aurel",
+          "text": "You have my approval, child. Go and tell Cormac."
+        },
+        {
+          "npc": "erin",
+          "text": "You have Aurel's approval? Then go back to Cormac in Mileth Church."
+        }
+      ]
+    },
+    {
+      "key": "donateInMileth",
+      "type": "Talk",
+      "npc": "cormac",
+      "pages": [
+        "100,000 gold. To Tagor. Well! How... generous. I expect Aurel will be buying a new altar.",
+        "Ours is rather old, you know. And there is a terrible draught. Not that I would ever ask, of course. But people might think Tagor is the only church you care about.",
+        "Now, if the spirit were to move you, how much would it move you to give?"
+      ],
+      "choices": [
+        {
+          "text": "Donate 25,000 gold",
+          "outcome": "Stop",
+          "pages": [
+            "25,000? That's not nearly enough. I've had more from beggars."
+          ]
+        },
+        {
+          "text": "Donate 50,000 gold",
+          "outcome": "Stop",
+          "pages": [
+            "50,000? That's not nearly enough. Tagor got twice that, and they don't even have flowers."
+          ]
+        },
+        {
+          "text": "Donate 100,000 gold",
+          "outcome": "Continue",
+          "gold": 100000,
+          "pages": [
+            "100,000 gold! I never doubted you, child. You have the heart of a Bishop, and the purse of one too.",
+            "Take this letter to {=sAoife{=a, at the entrance of the Temple of Paths. It says the Church is very pleased with you."
+          ]
+        },
+        {
+          "text": "Not today",
+          "outcome": "Stop"
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "aurel",
+          "text": "Cormac wants a donation as well? I can't imagine where he got that idea."
+        },
+        {
+          "npc": "erin",
+          "text": "You told Cormac about the donation? Oh dear. Then go and see what he wants."
+        }
+      ],
+      "rewards": {
+        "items": {
+          "priestLetterOfRecommendation": 1
+        }
+      }
+    },
+    {
+      "key": "bringLetter",
+      "type": "Bring",
+      "npc": "aoife",
+      "items": [
+        {
+          "item": "priestLetterOfRecommendation",
+          "count": 1
+        }
+      ],
+      "pages": [
+        "A letter from Cormac? It smells of coin. Still, the Church has spoken. You have earned the path of the {=sBishop{=a.",
+        "You will begin again from the first insight, and anything you are wearing will be sent to your bank. Are you ready?"
+      ],
+      "choices": [
+        {
+          "text": "I am ready",
+          "outcome": "Continue",
+          "pages": [
+            "Then rise, Bishop."
+          ]
+        },
+        {
+          "text": "Not yet",
+          "outcome": "Stop"
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "aoife",
+          "text": "You wish to become a Bishop? I will need a letter of recommendation from Cormac."
+        },
+        {
+          "npc": "cormac",
+          "replaceItem": "priestLetterOfRecommendation",
+          "text": "Take my letter to Aoife, at the entrance of the Temple of Paths. If you've lost it, I'll write you another. No charge, this time."
+        },
+        {
+          "npc": "erin",
+          "text": "You have done well. Aoife is waiting for Cormac's letter."
+        }
+      ]
+    }
+  ],
+  "script": "pathOfTheBishop"
+}

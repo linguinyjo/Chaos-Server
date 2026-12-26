@@ -1,0 +1,32 @@
+{
+  "accountBound": true,
+  "buyCost": 1,
+  "category": "Staff",
+  "class": "bard",
+  "color": "Default",
+  "description": "Class: Bard\nLevel: 1\nMagic Attack 30, Mana 150\nIt still smells of the sea",
+  "displaySprite": 173,
+  "equipmentType": "Weapon",
+  "gender": "Unisex",
+  "isModifiable": true,
+  "level": 1,
+  "levelCircle": 1,
+  "maxDurability": 3000,
+  "maxStacks": 1,
+  "modifiers": {
+    "magicAttack": 30,
+    "maximumMp": 150
+  },
+  "name": "Wanderer's Lute",
+  "noTrade": true,
+  "panelSprite": 2371,
+  "scriptKeys": [
+    "Equipment"
+  ],
+  "scriptVars": {
+    "equipment": {}
+  },
+  "sellValue": 1,
+  "templateKey": "wanderersLute",
+  "weight": 2
+}
