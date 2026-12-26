@@ -104,9 +104,7 @@ public abstract class Creature : NamedEntity, IAffected, IScripted<ICreatureScri
 
     public bool HasSow(out string? effectName)
     {
-        effectName = Effects.Contains("Spirit of wolf")
-            ? "Spirit of wolf"
-            : null;
+        effectName = new[] { "Spirit of wolf", "song of wind" }.FirstOrDefault(Effects.Contains);
 
         return effectName != null;
     }

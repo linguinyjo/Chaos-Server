@@ -9,14 +9,14 @@ using FluentAssertions;
 namespace Chaos.Quests.Tests;
 
 /// <summary>
-///     Becoming a Bard: Erin sends a priest to Mioas in Suomi Tavern, who tells of a wandering Bard. The Bard's lute is
+///     Becoming a Bard: Erin sends a priest to Mioas in Suomi Tavern, who tells of a wandering Bard. The Bard's harp is
 ///     buried next to a bench on Karlopos Island. The player keeps it, and Aoife makes the change for Mioas's letter
 /// </summary>
 [NotInParallel]
 public sealed class PathOfTheBardTests
 {
     private const string QUEST = "pathOfTheBard";
-    private const string LUTE = "wanderersLute";
+    private const string HARP = "woodenHarp";
     private const string LETTER = "priestLetterOfRecommendation";
     private const string ISLAND = "karlopos3A";
     private static QuestWorld World = null!;
@@ -62,32 +62,32 @@ public sealed class PathOfTheBardTests
 
         AskErin(player, "Bard", "I will go and listen");
         Ask(player, mioas, 4);
-        StageOf(player).Should().Be("digUpTheLute");
+        StageOf(player).Should().Be("digUpTheHarp");
 
         return (player, mioas);
     }
 
     [Test]
-    public void TheWholeQuest_ShouldMakeAPriestABard_WhoKeepsTheLute()
+    public void TheWholeQuest_ShouldMakeAPriestABard_WhoKeepsTheHarp()
     {
         (var player, var mioas) = StartSearch();
 
         player.WalkOn(ISLAND, 31, 26);
         player.LastDialog.Should().Contain("sticking out of the sand");
         player.Pick("Leave it alone");
-        player.Count(LUTE).Should().Be(0);
+        player.Count(HARP).Should().Be(0);
 
         player.WalkOn(ISLAND, 31, 26);
         player.Pick("Dig it up");
-        player.LastDialog.Should().Contain("old lute");
-        player.Count(LUTE).Should().Be(1);
+        player.LastDialog.Should().Contain("old harp");
+        player.Count(HARP).Should().Be(1);
 
         //there is only one
         player.WalkOn(ISLAND, 31, 26);
-        player.Count(LUTE).Should().Be(1);
+        player.Count(HARP).Should().Be(1);
 
         Ask(player, mioas, 2);
-        player.Count(LUTE).Should().Be(1);
+        player.Count(HARP).Should().Be(1);
         player.Count(LETTER).Should().Be(1);
 
         Ask(player, World.CreateNpc(player.Aisling.MapInstance, "aoife"), 1);
@@ -98,36 +98,36 @@ public sealed class PathOfTheBardTests
         player.Count(LETTER).Should().Be(0);
 
         //they can play it straight away
-        EquipLute(player).Should().BeTrue();
+        EquipHarp(player).Should().BeTrue();
     }
 
     [Test]
-    public void ALostLute_ShouldBeInTheSandAgain()
+    public void ALostHarp_ShouldBeInTheSandAgain()
     {
         (var player, var mioas) = StartSearch();
         player.WalkOn(ISLAND, 31, 26);
         player.Pick("Dig it up");
-        player.Drop(LUTE, 1);
+        player.Drop(HARP, 1);
 
         Ask(player, mioas, 0);
         player.LastDialog.Should().Contain("look in the sand");
         StageOf(player).Should().Be("returnToMioas");
 
         player.WalkOn(ISLAND, 31, 26);
-        player.Count(LUTE).Should().Be(1);
+        player.Count(HARP).Should().Be(1);
     }
 
     [Test]
-    public void ChoosingBishopInstead_ShouldGiveUpTheLute()
+    public void ChoosingBishopInstead_ShouldGiveUpTheHarp()
     {
         (var player, _) = StartSearch();
         player.WalkOn(ISLAND, 31, 26);
         player.Pick("Dig it up");
-        EquipLute(player).Should().BeFalse();
+        EquipHarp(player).Should().BeFalse();
 
         AskErin(player, "Bishop", "I will serve the Church");
 
-        player.Count(LUTE).Should().Be(0);
+        player.Count(HARP).Should().Be(0);
         StageOf(player, "pathOfTheBishop").Should().Be("visitMilethChurch");
 
         AskErin(player, "Bard", "I will go and listen");
@@ -156,15 +156,15 @@ public sealed class PathOfTheBardTests
         (player.Aisling.X, player.Aisling.Y).Should().Be((outX, outY));
     }
 
-    //uses the lute from the bag, as a double click would
-    private static bool EquipLute(TestPlayer player)
+    //uses the harp from the bag, as a double click would
+    private static bool EquipHarp(TestPlayer player)
     {
         player.Aisling
               .Inventory
-              .First(item => item.Template.TemplateKey == LUTE)
+              .First(item => item.Template.TemplateKey == HARP)
               .Script
               .OnUse(player.Aisling);
 
-        return player.Aisling.Equipment.Any(item => item.Template.TemplateKey == LUTE);
+        return player.Aisling.Equipment.Any(item => item.Template.TemplateKey == HARP);
     }
 }

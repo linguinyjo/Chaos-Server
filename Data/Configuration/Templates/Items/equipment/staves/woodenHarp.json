@@ -1,11 +1,11 @@
 {
   "accountBound": true,
   "buyCost": 1,
-  "category": "Staff",
+  "category": "Harp",
   "class": "bard",
   "color": "Default",
   "description": "Class: Bard\nLevel: 1\nMagic Attack 30, Mana 150\nIt still smells of the sea",
-  "displaySprite": 173,
+  "displaySprite": 132,
   "equipmentType": "Weapon",
   "gender": "Unisex",
   "isModifiable": true,
@@ -17,9 +17,9 @@
     "magicAttack": 30,
     "maximumMp": 150
   },
-  "name": "Wanderer's Lute",
+  "name": "Wooden Harp",
   "noTrade": true,
-  "panelSprite": 2371,
+  "panelSprite": 1778,
   "scriptKeys": [
     "Equipment"
   ],
@@ -27,6 +27,6 @@
     "equipment": {}
   },
   "sellValue": 1,
-  "templateKey": "wanderersLute",
+  "templateKey": "woodenHarp",
   "weight": 2
 }

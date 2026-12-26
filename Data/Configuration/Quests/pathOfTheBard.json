@@ -35,9 +35,9 @@
       "npc": "mioas",
       "pages": [
         "So you want to be a Bard? Then sit down. This is a story every Bard should know.",
-        "There was once a wandering Bard, the finest any of us ever heard. No home, no coin, only a lute. But one place always called them back: {=sKarlopos Island{=a.",
+        "There was once a wandering Bard, the finest any of us ever heard. No home, no coin, only a harp. But one place always called them back: {=sKarlopos Island{=a.",
         "There is an old bench there, in the shade of the palms, beside some barrels and a tub of water. It was their favourite spot. They would sit there for days, playing to the sea.",
-        "One evening the music stopped. Nobody saw them again, and nobody ever found the lute.",
+        "One evening the music stopped. Nobody saw them again, and nobody ever found the harp.",
         "If you want to be one of us, go and find that bench. Sit where they sat, and look at what they saw."
       ],
       "reminders": [
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "key": "digUpTheLute",
+      "key": "digUpTheHarp",
       "type": "Visit",
       "map": "karlopos3A",
       "tiles": [
@@ -62,7 +62,7 @@
           "text": "Dig it up",
           "outcome": "Continue",
           "pages": [
-            "You dig with your hands until you feel wood, and then strings. It is an old lute, worn smooth where a hand used to rest."
+            "You dig with your hands until you feel wood, and then strings. It is an old harp, worn smooth where a hand used to rest."
           ]
         },
         {
@@ -72,7 +72,7 @@
       ],
       "rewards": {
         "items": {
-          "wanderersLute": 1
+          "woodenHarp": 1
         }
       },
       "reminders": [
@@ -92,7 +92,7 @@
       "npc": "mioas",
       "items": [
         {
-          "item": "wanderersLute",
+          "item": "woodenHarp",
           "count": 1,
           "foundOn": {
             "map": "karlopos3A",
@@ -103,24 +103,24 @@
         }
       ],
       "pages": [
-        "Is that... Let me see it. Yes. I would know this lute anywhere.",
+        "Is that... Let me see it. Yes. I would know this harp anywhere.",
         "Mioas plays a few quiet notes. \"Still in tune, after all these years. The sea took good care of it.\"",
-        "No, don't leave it with me. A lute like this belongs on the road, with someone who will play it. Take it, and take this letter to {=sAoife{=a, at the entrance of the Temple of Paths."
+        "No, don't leave it with me. A harp like this belongs on the road, with someone who will play it. Take it, and take this letter to {=sAoife{=a, at the entrance of the Temple of Paths."
       ],
       "rewards": {
         "items": {
-          "wanderersLute": 1,
+          "woodenHarp": 1,
           "priestLetterOfRecommendation": 1
         }
       },
       "reminders": [
         {
           "npc": "mioas",
-          "text": "You found the lute, and you don't have it with you? If you lost it, look in the sand by the bench again."
+          "text": "You found the harp, and you don't have it with you? If you lost it, look in the sand by the bench again."
         },
         {
           "npc": "erin",
-          "text": "You found the lute? Mioas will want to see it."
+          "text": "You found the harp? Mioas will want to see it."
         }
       ]
     },

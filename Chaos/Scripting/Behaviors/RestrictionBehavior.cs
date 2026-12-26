@@ -1,4 +1,5 @@
 #region
+using Chaos.DarkAges.Definitions;
 using Chaos.Models.Panel;
 using Chaos.Models.World;
 using Chaos.Models.World.Abstractions;
@@ -58,6 +59,15 @@ public class RestrictionBehavior
     {
         if (creature.IsAsleep(out _) && spell.Template.Name != "ao pramh") return false;
         if (creature.IsFrozen() && spell.Template.Name != "ao suain") return false;
-        return creature.IsAlive;   
+        if (!creature.IsAlive) return false;
+
+        if (creature is Aisling aisling && (spell.Template.SpellCategory == SpellCategory.Song) && !aisling.HasInstrumentEquipped())
+        {
+            aisling.SendOrangeBarMessage("You need a musical instrument to play a song");
+
+            return false;
+        }
+
+        return true;
     }
 }

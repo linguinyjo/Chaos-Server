@@ -15,7 +15,7 @@
   "spellType": "NoTarget",
   "castLines": 3,
   "class": "Bard",
-  "description": "Increases movement speed of your group\nGold required: 5000\nItems required: \nLocation: Mileth Black Magic Master",
+  "description": "Utility song. Increases movement speed of your group\nGold required: 5000\nItems required: \nLocation: Mileth Black Magic Master",
   "level": 71,
   "name": "song of wind",
   "spellCategory": "Song",
@@ -31,7 +31,7 @@
       "bodyAnimation": "PlayNotes",
       "range": 8,
       "sound": 36,
-      "effectKey": "spiritOfWolfBuff",
+      "effectKey": "SongOfWind",
       "animation": {
         "targetAnimation": 124,
         "animationSpeed": 100

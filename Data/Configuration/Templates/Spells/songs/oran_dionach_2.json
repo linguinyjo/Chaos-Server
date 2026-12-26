@@ -15,7 +15,7 @@
   "spellType": "NoTarget",
   "castLines": 3,
   "class": "Bard",
-  "description": "Applies a damage reduction buff to your group\nGold required: 5000\nItems required: \nLocation: Mileth Black Magic Master",
+  "description": "Defensive song. Applies a damage reduction buff to your group\nGold required: 5000\nItems required: \nLocation: Mileth Black Magic Master",
   "level": 99,
   "name": "oran dionach 2",
   "spellCategory": "Song",

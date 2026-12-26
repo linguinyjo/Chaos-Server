@@ -15,7 +15,7 @@
   "spellType": "NoTarget",
   "castLines": 3,
   "class": "Bard",
-  "description": "Applies an attack speed buff to your group\nGold required: 5000\nItems required: \nLocation: Mileth Black Magic Master",
+  "description": "Offensive song. Applies an attack speed buff to your group\nGold required: 5000\nItems required: \nLocation: Mileth Black Magic Master",
   "level": 41,
   "levelsUp": true,
   "name": "oran luth 1",
