@@ -166,6 +166,75 @@ public sealed class BardSongTests
     }
 
     [Test]
+    [Arguments("rosewoodHarp", 41, 70)]
+    [Arguments("ironwoodHarp", 71, 100)]
+    public void Mioas_ShouldSellBetterInstruments_ToBards(string harpKey, int level, int magicAttack)
+    {
+        var player = World.CreatePlayer(World.CreateMap(), level, BaseClass.Bard);
+        var bard = player.Aisling;
+
+        //worn items only give their stats after this, as when logging in
+        bard.BeginObserving();
+        bard.UserStatSheet.SetMaxWeight(200);
+        bard.UserStatSheet.AddBonus(new Attributes { MaximumHp = 1000 });
+        bard.UserStatSheet.SetHp(1000);
+        player.Click(World.CreateNpc(bard.MapInstance, "mioas"));
+        player.Pick("Buy an instrument");
+
+        bard.ActiveDialog
+            .Get()!
+            .Items
+            .Should()
+            .Contain(details => details.Item.Template.TemplateKey.Equals(harpKey, StringComparison.OrdinalIgnoreCase));
+
+        //too low a level can't wear it
+        player.Give(harpKey);
+        var harp = bard.Inventory.Single();
+        var before = bard.UserStatSheet.EffectiveMagicAttack;
+        bard.UserStatSheet.SetLevel(level - 1);
+        harp.Script.OnUse(bard);
+        bard.HasInstrumentEquipped().Should().BeFalse();
+
+        bard.UserStatSheet.SetLevel(level);
+        harp.Script.OnUse(bard);
+        bard.HasInstrumentEquipped().Should().BeTrue();
+        bard.UserStatSheet.EffectiveMagicAttack.Should().Be(before + magicAttack);
+
+        //only Bards are offered instruments
+        var priest = World.CreatePlayer(World.CreateMap(), level, BaseClass.Priest);
+        priest.Click(World.CreateNpc(priest.Aisling.MapInstance, "mioas"));
+        priest.LastDialog.Should().NotContain("instrument>");
+    }
+
+    //a heal every 2 seconds for 12 seconds, the first one at once
+    [Test]
+    [Arguments("oran_beatha_1", 27, 1.35, 0.9)]
+    [Arguments("oran_beatha_2", 90, 1.8, 1.8)]
+    public void TheHealSongs_ShouldHealMoreWithTraining(string songKey, int baseHeal, double perWis, double perMagicAttack)
+    {
+        foreach ((var level, var bonus) in new[] { (0, 1m), (50, 1.25m), (100, 1.5m) })
+        {
+            var bard = CreateBard();
+            var sheet = bard.UserStatSheet;
+            sheet.AddBonus(new Attributes { MaximumHp = 100_000, Wis = 40, MagicAttack = 60 });
+            sheet.SetHp(1);
+            var song = World.Get<ISpellFactory>().Create(songKey);
+            song.Level = (byte)level;
+            bard.SpellBook.TryAddToNextSlot(song).Should().BeTrue();
+
+            //the level raises the part from wisdom and magic attack too
+            var heal = Convert.ToInt32((baseHeal + Convert.ToInt32((decimal)perWis * sheet.EffectiveWis) + Convert.ToInt32((decimal)perMagicAttack * sheet.EffectiveMagicAttack)) * bonus);
+
+            bard.TryUseSpell(song).Should().BeTrue();
+
+            for (var i = 0; i < 20; i++)
+                bard.Effects.Update(TimeSpan.FromSeconds(1));
+
+            sheet.CurrentHp.Should().Be(1 + 7 * heal);
+        }
+    }
+
+    [Test]
     public void ASecondBard_ShouldReplaceTheFirstBardsSong()
     {
         var map = World.CreateMap();

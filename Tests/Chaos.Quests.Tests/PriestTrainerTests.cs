@@ -33,7 +33,7 @@ public sealed class PriestTrainerTests
     private static TestPlayer CreatePlayer(BaseClass baseClass, int level)
     {
         var player = World.CreatePlayer(World.CreateMap(), level, baseClass);
-        player.Aisling.UserStatSheet.AddBonus(new Attributes { Str = 50, Int = 50, Wis = 50, Con = 50, Dex = 50 });
+        player.Aisling.UserStatSheet.AddBonus(new Attributes { Str = 100, Int = 100, Wis = 100, Con = 100, Dex = 100 });
         player.Aisling.TryGiveGold(1_000_000);
 
         return player;
@@ -85,7 +85,7 @@ public sealed class PriestTrainerTests
 
     [Test]
     [Arguments(BaseClass.Bard, "mioas", "oran_cruinn", 11)]
-    [Arguments(BaseClass.Bard, "mioas", "oran_luth_1", 41)]
+    [Arguments(BaseClass.Bard, "mioas", "oran_luth_1", 71)]
     [Arguments(BaseClass.Bishop, "narve", "mor_ioc", 41)]
     [Arguments(BaseClass.Bishop, "bertil", "ard_ioc", 71)]
     public void Learning_ShouldNeedTheLevel_AndCostGold(BaseClass path, string trainer, string spellKey, int level)

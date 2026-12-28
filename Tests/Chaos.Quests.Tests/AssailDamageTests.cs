@@ -91,7 +91,7 @@ public sealed class AssailDamageTests
     [Test]
     [Arguments("assail", 1.5)]
     [Arguments("wallop", 1.5)]
-    [Arguments("crasher", 1.2)]
+    [Arguments("crasher", 1.5)]
     public void SkillLevelsShouldRaiseDamage(string skillKey, double expected)
     {
         //without any level the skill isn't in the book, so it gets no bonus

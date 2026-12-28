@@ -15,11 +15,8 @@ namespace Chaos.Scripting.Components.AbilityComponents;
 
 public struct DamageAbilityComponent : IComponent
 {
-    //+20% damage at level 100
-    private const decimal ABILITY_BONUS_PER_LEVEL = 0.002m;
-
-    //+50% damage at level 100. Assails take much longer to level than other skills
-    private const decimal ASSAIL_BONUS_PER_LEVEL = 0.005m;
+    //+50% damage at level 100 for every skill and spell, the same as heals get
+    private const decimal ABILITY_BONUS_PER_LEVEL = 0.005m;
 
     //each point of the damage stat raises weapon damage by this much
     private const decimal WEAPON_BONUS_PER_STAT = 0.005m;
@@ -220,8 +217,8 @@ public struct DamageAbilityComponent : IComponent
     {
         if (aisling == null || abilityTemplateKey == null) return 0;
         var level = GetAbilityLevel(aisling, abilityTemplateKey, isSpell);
-        var bonusPerLevel = IsAssail(aisling, abilityTemplateKey, isSpell) ? ASSAIL_BONUS_PER_LEVEL : ABILITY_BONUS_PER_LEVEL;
-        return 1 + level * bonusPerLevel;
+
+        return 1 + level * ABILITY_BONUS_PER_LEVEL;
     }
 
     private static bool IsAssail(Aisling aisling, string abilityTemplateKey, bool? isSpell)

@@ -1,7 +1,18 @@
 {
-  "itemsForSale": [],
+  "itemsForSale": [
+    {
+      "itemTemplateKey": "rosewoodHarp",
+      "stock": 100
+    },
+    {
+      "itemTemplateKey": "ironwoodHarp",
+      "stock": 100
+    }
+  ],
   "itemsToBuy": [],
   "name": "Mioas",
+  "restockIntervalHrs": 1,
+  "restockPct": 100,
   "scriptKeys": [
     "showdialog",
     "defaultBehaviors"

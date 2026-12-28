@@ -13,7 +13,7 @@ using Chaos.Time.Abstractions;
 namespace Chaos.Scripting.EffectScripts.SongEffects;
 
 /// <summary>
-///  The healing power will be roughly half the equivalent level of ioc
+///  Heals each group member for about half of what a priest's ioc comlha would in the same time
 /// </summary>
 public sealed class OranBeatha1Effect : ContinuousAnimationEffectBase,
     NonOverwritableEffectComponent.INonOverwritableEffectComponentOptions,
@@ -52,10 +52,10 @@ public sealed class OranBeatha1Effect : ContinuousAnimationEffectBase,
     public bool SingleTarget { get; init; }
 
     public IApplyHealScript ApplyHealScript { get; init; } = FunctionalScripts.ApplyHealing.ApplyHealScript.Create();
-    public int? BaseHeal { get; init; } = 75;
+    public int? BaseHeal { get; init; } = 27;
     public Stat? HealStat { get; init; } = Stat.WIS;
-    public decimal? HealStatMultiplier { get; init; } = 2;
-    public decimal? MagicAttackMultiplier { get; init; } = 1;
+    public decimal? HealStatMultiplier { get; init; } = 1.35m;
+    public decimal? MagicAttackMultiplier { get; init; } = 0.9m;
     public decimal? PctHpHeal { get; init; }
     public string? AbilityTemplateKey { get; init; }
 

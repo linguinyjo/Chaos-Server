@@ -26,7 +26,7 @@ public sealed class MagicAttackTests
     [After(Class)]
     public static void DisposeWorld() => World.Dispose();
 
-    private static int Cast(string spellKey, int magicAttack)
+    private static int Cast(string spellKey, int magicAttack, byte spellLevel = 0)
     {
         var map = World.CreateMap();
         var aisling = World.CreatePlayer(map, 50).Aisling;
@@ -39,9 +39,23 @@ public sealed class MagicAttackTests
         monster.StatSheet.AddBonus(new Attributes { MaximumHp = 100_000, Ac = -monster.StatSheet.EffectiveAc });
         monster.StatSheet.SetHp(100_000);
 
-        aisling.TryUseSpell(World.Get<ISpellFactory>().Create(spellKey), monster.Id).Should().BeTrue();
+        var spell = World.Get<ISpellFactory>().Create(spellKey);
+        spell.Level = spellLevel;
+        aisling.SpellBook.TryAddToNextSlot(spell).Should().BeTrue();
+        aisling.TryUseSpell(spell, monster.Id).Should().BeTrue();
 
         return 100_000 - monster.StatSheet.CurrentHp;
+    }
+
+    [Test]
+    [Arguments("beag_sal")]
+    [Arguments("ard_sal")]
+    public void SpellLevelsShouldRaiseDamageByHalf(string spellKey)
+    {
+        double untrained = Cast(spellKey, 200);
+
+        (Cast(spellKey, 200, 50) / untrained).Should().BeApproximately(1.25, 0.02);
+        (Cast(spellKey, 200, 100) / untrained).Should().BeApproximately(1.5, 0.02);
     }
 
     [Test]

@@ -13,7 +13,7 @@ using Chaos.Time.Abstractions;
 namespace Chaos.Scripting.EffectScripts.SongEffects;
 
 /// <summary>
-///  The healing power will be roughly half the equivalent level of ioc
+///  Heals each group member for a little over half of what a Bishop's mor ioc comlha would in the same time
 /// </summary>
 public sealed class OranBeatha2Effect : ContinuousAnimationEffectBase,
     NonOverwritableEffectComponent.INonOverwritableEffectComponentOptions,
@@ -25,7 +25,7 @@ public sealed class OranBeatha2Effect : ContinuousAnimationEffectBase,
     public OranBeatha2Effect()
     {
         SourceScript = this;
-        AbilityTemplateKey = "oran beatha 2";
+        AbilityTemplateKey = "oran_beatha_2";
     }
 
     /// <inheritdoc />
@@ -52,10 +52,10 @@ public sealed class OranBeatha2Effect : ContinuousAnimationEffectBase,
     public bool SingleTarget { get; init; }
 
     public IApplyHealScript ApplyHealScript { get; init; } = FunctionalScripts.ApplyHealing.ApplyHealScript.Create();
-    public int? BaseHeal { get; init; } = 150;
+    public int? BaseHeal { get; init; } = 90;
     public Stat? HealStat { get; init; } = Stat.WIS;
-    public decimal? HealStatMultiplier { get; init; } = 4;
-    public decimal? MagicAttackMultiplier { get; init; } = 2;
+    public decimal? HealStatMultiplier { get; init; } = 1.8m;
+    public decimal? MagicAttackMultiplier { get; init; } = 1.8m;
     public decimal? PctHpHeal { get; init; }
     public string? AbilityTemplateKey { get; init; }
     public List<string> ConflictingEffectNames { get; init; } = ["oran_beatha_1", "oran_beatha_2"];
