@@ -1,0 +1,43 @@
+{
+  "itemsForSale": [],
+  "itemsToBuy": [],
+  "name": "Hadrian",
+  "scriptKeys": [
+    "showdialog",
+    "defaultBehaviors"
+  ],
+  "scriptVars": {
+    "showdialog": {
+      "dialogKey": "hadrian_initial"
+    }
+  },
+  "skillsToTeach": [],
+  "spellsToTeach": [
+    "pramh",
+    "mor_srad",
+    "mor_srad_lamh",
+    "srad_nadur",
+    "mor_sal",
+    "mor_sal_lamh",
+    "sal_nadur",
+    "mor_creag",
+    "mor_creag_lamh",
+    "creag_nadur",
+    "mor_athar",
+    "mor_athar_lamh",
+    "athar_nadur",
+    "fas_nadur",
+    "dall",
+    "seun",
+    "slaodach2",
+    "mor_cradh",
+    "athar_lamh",
+    "cradh",
+    "creag_lamh",
+    "sal_lamh",
+    "srad_lamh",
+    "dachaidh"
+  ],
+  "sprite": 37,
+  "templateKey": "hadrian"
+}

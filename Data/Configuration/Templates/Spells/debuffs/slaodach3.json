@@ -1,0 +1,37 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 250000,
+    "requiredStats": {
+      "str": 3,
+      "int": 70,
+      "wis": 40,
+      "con": 3,
+      "dex": 3
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "spellType": "Targeted",
+  "castLines": 2,
+  "class": "enchanter",
+  "description": "Slows the enemy's attack speed by 40%.\n\nGold required: 250000\nItems required: \nLocation: Undine Black Magic Master",
+  "level": 71,
+  "name": "slaodach 3",
+  "spellCategory": "Debuff",
+  "panelSprite": 162,
+  "scriptKeys": [
+    "applyEffect"
+  ],
+  "scriptVars": {
+    "applyEffect": {
+      "manaCost": 150,
+      "bodyAnimation": "handsup",
+      "range": 10,
+      "sound": 104,
+      "effectKey": "slaodach3",
+      "filter": "hostileOnly, aliveOnly"
+    }
+  },
+  "templateKey": "slaodach3"
+}

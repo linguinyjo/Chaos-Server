@@ -14,7 +14,7 @@
     },
     "spellType": "Targeted",
     "class": "Elementalist",
-    "description": "Deals moderate earth damage to target.\n\nGold required: 100000\nItems required: \nLocation: Mileth Black Magic Master",
+    "description": "Deals moderate earth damage to target.\n\nGold required: 100000\nItems required: \nLocation: Suomi Black Magic Master",
     "level": 41,
     "castLines": 3,
     "levelsUp": true,

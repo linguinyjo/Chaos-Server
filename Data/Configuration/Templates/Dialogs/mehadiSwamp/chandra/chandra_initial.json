@@ -1,0 +1,13 @@
+{
+  "options": [
+    {
+      "dialogKey": "close",
+      "optionText": "Close"
+    }
+  ],
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "chandra_initial",
+  "text": "You walk loudly, human. The whole swamp heard you coming.",
+  "type": "Menu"
+}

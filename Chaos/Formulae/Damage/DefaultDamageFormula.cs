@@ -69,7 +69,8 @@ public class DefaultDamageFormula : IDamageFormula
     {
         var baseMultiplier = ElementalModifierLookup[(int)attackElement][(int)defenseElement];
         var percentageMultiplier = multiplier / 100m;
-        if (multiplier > 0)
+        //fas nadur only changes elemental attacks
+        if ((multiplier > 0) && (attackElement != Element.None))
         {
             var isStrong = baseMultiplier > 1.0m;
             baseMultiplier = isStrong

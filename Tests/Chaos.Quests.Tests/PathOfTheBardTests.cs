@@ -60,7 +60,7 @@ public sealed class PathOfTheBardTests
         player.WalkOn(ISLAND, 31, 26);
         player.Dialogs.Should().BeEmpty();
 
-        AskErin(player, "Bard", "I will go and listen");
+        AskErin(player, "Bard", "I will learn to play");
         Ask(player, mioas, 4);
         StageOf(player).Should().Be("digUpTheHarp");
 
@@ -125,12 +125,12 @@ public sealed class PathOfTheBardTests
         player.Pick("Dig it up");
         EquipHarp(player).Should().BeFalse();
 
-        AskErin(player, "Bishop", "I will serve the Church");
+        AskErin(player, "Bishop", "I will prove my faith");
 
         player.Count(HARP).Should().Be(0);
         StageOf(player, "pathOfTheBishop").Should().Be("visitMilethChurch");
 
-        AskErin(player, "Bard", "I will go and listen");
+        AskErin(player, "Bard", "I will learn to play");
         StageOf(player).Should().Be("hearTheTale");
     }
 

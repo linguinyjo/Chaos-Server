@@ -12,14 +12,14 @@
     "dialog": "erin_advanced_class_proceed",
     "optionText": "I want to become a Bishop",
     "pages": [
-      "A Bishop serves the Church, and it is the Church that decides who may wear the robes. All I can do is send you to them. If you change your mind before you are done, come back to me."
+      "It takes more than healing to make a Bishop, and I am not the one who decides who is worthy. If you change your mind before you are done, come back to me."
     ],
     "choices": [
       {
-        "text": "I will serve the Church",
+        "text": "I will prove my faith",
         "outcome": "Continue",
         "pages": [
-          "Then speak to {=sCormac{=a in Mileth Church. He has guided many priests before you."
+          "Then go and find the one who does. Who they are, and where, is for you to discover."
         ]
       },
       {
@@ -41,7 +41,7 @@
       "reminders": [
         {
           "npc": "erin",
-          "text": "Cormac is waiting for you in Mileth Church."
+          "text": "You are still looking for someone to guide you. I can't help you with that."
         }
       ]
     },

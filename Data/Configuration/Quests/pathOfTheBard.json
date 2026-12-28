@@ -12,14 +12,14 @@
     "dialog": "erin_advanced_class_proceed",
     "optionText": "I want to become a Bard",
     "pages": [
-      "Bards learn from other Bards, not from me. There is one who plays in the tavern in Suomi. If you change your mind before you are done, come back to me."
+      "A Bard's music is not something I can teach you. If you change your mind before you are done, come back to me."
     ],
     "choices": [
       {
-        "text": "I will go and listen",
+        "text": "I will learn to play",
         "outcome": "Continue",
         "pages": [
-          "Then find {=sMioas{=a in Suomi Tavern. Just follow the music."
+          "Then go and find a teacher. Who they are, and where, is for you to discover."
         ]
       },
       {
@@ -43,7 +43,7 @@
       "reminders": [
         {
           "npc": "erin",
-          "text": "Mioas plays in Suomi Tavern. Go and listen."
+          "text": "You are still looking for a teacher. I can't help you with that."
         }
       ]
     },

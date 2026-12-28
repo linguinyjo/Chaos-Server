@@ -1,0 +1,129 @@
+{
+  "templateKey": "pathOfTheElementalist",
+  "title": "Path of the Elementalist",
+  "requires": {
+    "classes": [
+      "Wizard"
+    ],
+    "minLevel": 50
+  },
+  "start": {
+    "npc": "logan",
+    "dialog": "logan_advanced_class_proceed",
+    "optionText": "I want to become an Elementalist",
+    "pages": [
+      "Any wizard can throw fire. An Elementalist commands fire, water, earth and wind as one, and that is more than I can teach you. If you change your mind before you are done, come back to me."
+    ],
+    "choices": [
+      {
+        "text": "I will master all four",
+        "outcome": "Continue",
+        "pages": [
+          "Then go and find a teacher. Who they are, and where, is for you to discover."
+        ]
+      },
+      {
+        "text": "I need more time",
+        "outcome": "Stop"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "findChandra",
+      "type": "Talk",
+      "npc": "chandra",
+      "pages": [
+        "A wizard, all the way out here? Then you are looking for something. They always are.",
+        "My people remember a human who mastered all four elements, and wrote down how. The {=sScroll of the Four Elements{=a. Then they decided that one lifetime was not enough to enjoy it.",
+        "You know what becomes of wizards who refuse to die. The {=sliches{=a of {=sHouse Macabre{=a have fought over that scroll ever since. One of them has it. I could not tell you which.",
+        "Bring it to me, and I will show you how to read it. Be patient. The dead do not part with things easily."
+      ],
+      "reminders": [
+        {
+          "npc": "logan",
+          "text": "You are still looking for a teacher. I can't help you with that."
+        }
+      ]
+    },
+    {
+      "key": "bringTheScroll",
+      "type": "Bring",
+      "npc": "chandra",
+      "items": [
+        {
+          "item": "scrollOfTheFourElements",
+          "count": 1,
+          "dropChancePct": 1,
+          "droppedBy": [
+            "hmLich"
+          ]
+        }
+      ],
+      "pages": [
+        "You have it. I can smell it from here. Smoke, rain, dust and storm.",
+        "Chandra unrolls the scroll. The reeds bend, the water stirs, and the air grows warm. \"Yes. All four, in the same hand.\"",
+        "Now you have seen it too, and that is all it takes to begin. Carry this letter to {=sAoife{=a, at the entrance of the Temple of Paths. And when your time comes, human, do not argue with it."
+      ],
+      "rewards": {
+        "items": {
+          "wizardLetterOfRecommendation": 1
+        }
+      },
+      "reminders": [
+        {
+          "npc": "chandra",
+          "text": "No scroll yet? Keep hunting the liches of House Macabre. You will find them in the deepest cellars, and in the last yard before the house. One of them has it."
+        },
+        {
+          "npc": "logan",
+          "text": "You found them, then? Good. Do as they ask."
+        }
+      ]
+    },
+    {
+      "key": "bringLetter",
+      "type": "Bring",
+      "npc": "aoife",
+      "items": [
+        {
+          "item": "wizardLetterOfRecommendation",
+          "count": 1
+        }
+      ],
+      "pages": [
+        "A letter written on a swamp leaf? This can only be from Chandra. You have earned the path of the {=sElementalist{=a.",
+        "You will begin again from the first insight, and anything you are wearing will be sent to your bank. Are you ready?"
+      ],
+      "choices": [
+        {
+          "text": "I am ready",
+          "outcome": "Continue",
+          "pages": [
+            "Then rise, Elementalist."
+          ]
+        },
+        {
+          "text": "Not yet",
+          "outcome": "Stop"
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "aoife",
+          "text": "You wish to become an Elementalist? I will need a letter of recommendation from Chandra."
+        },
+        {
+          "npc": "chandra",
+          "replaceItem": "wizardLetterOfRecommendation",
+          "text": "Take my letter to Aoife, at the entrance of the Temple of Paths. If you've lost it, I'll write you another."
+        },
+        {
+          "npc": "logan",
+          "text": "You have done well. Aoife is waiting for your letter."
+        }
+      ]
+    }
+  ],
+  "script": "pathOfTheElementalist"
+}

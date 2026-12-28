@@ -2,10 +2,10 @@
     "learningRequirements": {
         "itemRequirements": [],
         "requiredStats": {
-            "str": 5,
-            "int": 5,
+            "str": 3,
+            "int": 20,
             "wis": 3,
-            "con": 12,
+            "con": 17,
             "dex": 3
         },
         "requiredGold": 5000,
@@ -30,7 +30,7 @@
             "element": "earth",
             "damageStat": "int",
             "sound": 76,
-            "manaCost": 0,
+            "manaCost": 75,
             "filter": "hostileOnly, aliveOnly, othersOnly",
             "minSoundIntervalMs": 900,
             "baseDamage": 25,

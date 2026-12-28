@@ -19,7 +19,7 @@
         "text": "I will prove myself",
         "outcome": "Continue",
         "pages": [
-          "Then find {=sColan{=a at the warrior training grounds in Tagor. If they think you are worthy, they will say so in writing."
+          "Then go and find a teacher. Who they are, and where, is for you to discover."
         ]
       },
       {
@@ -41,7 +41,7 @@
       "reminders": [
         {
           "npc": "neal",
-          "text": "Look for Colan at the warrior training grounds in Tagor."
+          "text": "You are still looking for a teacher. I can't help you with that."
         }
       ],
       "rewards": {

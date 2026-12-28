@@ -8,11 +8,11 @@
   ],
   "scriptVars": {
     "showdialog": {
-      "dialogKey": "piet_waystone_initial"
+      "dialogKey": "cthonicRemains_waystone_initial"
     }
   },
   "skillsToTeach": [],
   "spellsToTeach": [],
   "sprite": 721,
-  "templateKey": "piet_waystone"
+  "templateKey": "cthonicRemains_waystone"
 }

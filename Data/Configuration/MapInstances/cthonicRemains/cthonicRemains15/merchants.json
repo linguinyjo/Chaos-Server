@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "blackList": [],
+    "direction": "Right",
+    "extraScriptKeys": [],
+    "merchantTemplateKey": "cthonicRemains_waystone",
+    "spawnPoint": "(62, 7)"
+  }
+]

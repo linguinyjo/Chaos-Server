@@ -10,15 +10,13 @@
         },
         "requiredGold": 250000,
         "prerequisiteSkills": [],
-        "prerequisiteSpells": [
-           
-        ]
+        "prerequisiteSpells": []
     },
     "spellType": "NoTarget",
     "class": "Elementalist",
     "castLines": 8,
     "levelsUp": false,
-    "description": "Teleports group to selected location\n\nGold required: 250000\nItems required: \nLocation: Mileth Black Magic Master",
+    "description": "Takes you and your group on the same map to a waystone you have studied. Uses up a blue gemstone, sold by Cian in Mileth.\n\nGold required: 250000\nItems required: \nLocation: Undine Black Magic Master",
     "level": 71,
     "name": "teleport",
     "spellCategory": "misc",
@@ -27,7 +25,8 @@
     "scriptVars": {
         "teleport": {
             "dialogKey": "teleport_menu",
-            "PctManaCost": 100
+            "PctManaCost": 100,
+            "requiredItem": "blueGemstone"
         }
     },
     "templateKey": "teleport"

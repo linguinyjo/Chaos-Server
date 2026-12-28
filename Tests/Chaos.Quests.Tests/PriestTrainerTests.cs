@@ -185,7 +185,7 @@ public sealed class PriestTrainerTests
     [Arguments("ard_srad", 71)]
     [Arguments("ard_athar", 71)]
     [Arguments("ard_creag", 71)]
-    [Arguments("ard_creag_lamh", 97)]
+    [Arguments("ard_creag_lamh", 71)]
     public void ArdElementalSpells_ShouldComeLate(string spellKey, int level)
         => World.Get<ISpellFactory>().Create(spellKey).Template.Level.Should().Be(level);
 

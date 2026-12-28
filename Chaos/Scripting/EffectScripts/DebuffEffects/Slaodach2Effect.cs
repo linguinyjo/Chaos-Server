@@ -16,7 +16,7 @@ public sealed class Slaodach2Effect : EffectBase
     /// <inheritdoc />
     public override string Name => "slaodach 2";
 
-    private static int AttackSpeedDeBuff => -15;
+    private static int AttackSpeedDeBuff => -30;
 
     public override void OnTerminated()
     {

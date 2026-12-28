@@ -3,10 +3,10 @@
   "scriptKeys": ["waystone"],
   "scriptVars": {
     "waystone": {
-      "waystone": 2
+      "waystone": 4
     }
   },
-  "templateKey": "piet_waystone_initial",
+  "templateKey": "cthonicRemains_waystone_initial",
   "text": "",
   "type": "Menu"
 }

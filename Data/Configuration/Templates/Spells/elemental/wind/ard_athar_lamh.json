@@ -1,0 +1,51 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredStats": {
+      "str": 3,
+      "int": 100,
+      "wis": 3,
+      "con": 3,
+      "dex": 68
+    },
+    "requiredGold": 250000,
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "spellType": "NoTarget",
+  "class": "Elementalist",
+  "description": "Attacks all enemies with strong wind.\n\nGold required: 250000\nItems required: \nLocation: Undine Black Magic Master",
+  "level": 71,
+  "castLines": 3,
+  "levelsUp": true,
+  "name": "ard athar lamh",
+  "spellCategory": "Damage",
+  "panelSprite": 66,
+  "scriptKeys": [
+    "damage"
+  ],
+  "scriptVars": {
+    "damage": {
+      "shape": "allAround",
+      "bodyAnimation": "wizardCast",
+      "range": 6,
+      "element": "wind",
+      "damageStat": "int",
+      "sound": 78,
+      "manaCost": 600,
+      "filter": "hostileOnly, aliveOnly, othersOnly",
+      "minSoundIntervalMs": 900,
+      "baseDamage": 250,
+      "damageStatMultiplier": 8,
+      "animation": {
+        "targetAnimation": 17,
+        "animationSpeed": 150
+      },
+      "useMatk": true,
+      "matkMultiplier": 3,
+      "canResist": true,
+      "levelUpRate": "medium"
+    }
+  },
+  "templateKey": "ard_athar_lamh"
+}

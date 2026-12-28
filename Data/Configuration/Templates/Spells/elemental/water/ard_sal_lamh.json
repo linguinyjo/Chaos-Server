@@ -1,0 +1,51 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredStats": {
+      "str": 3,
+      "int": 100,
+      "wis": 68,
+      "con": 3,
+      "dex": 3
+    },
+    "requiredGold": 250000,
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "spellType": "NoTarget",
+  "class": "Elementalist",
+  "description": "Attacks all enemies with strong water.\n\nGold required: 250000\nItems required: \nLocation: Undine Black Magic Master",
+  "level": 71,
+  "castLines": 3,
+  "levelsUp": true,
+  "name": "ard sal lamh",
+  "spellCategory": "Damage",
+  "panelSprite": 63,
+  "scriptKeys": [
+    "damage"
+  ],
+  "scriptVars": {
+    "damage": {
+      "shape": "allAround",
+      "bodyAnimation": "wizardCast",
+      "range": 6,
+      "element": "water",
+      "damageStat": "int",
+      "sound": 24,
+      "manaCost": 600,
+      "filter": "hostileOnly, aliveOnly, othersOnly",
+      "minSoundIntervalMs": 900,
+      "baseDamage": 250,
+      "damageStatMultiplier": 8,
+      "animation": {
+        "targetAnimation": 11,
+        "animationSpeed": 150
+      },
+      "useMatk": true,
+      "matkMultiplier": 3,
+      "canResist": true,
+      "levelUpRate": "medium"
+    }
+  },
+  "templateKey": "ard_sal_lamh"
+}

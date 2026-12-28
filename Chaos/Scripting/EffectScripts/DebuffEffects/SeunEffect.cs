@@ -18,7 +18,7 @@ public class SeunEffect : EffectBase,
     AnimationAbilityComponent.IAnimationComponentOptions,
     SoundAbilityComponent.ISoundComponentOptions
 {
-    private const int MaxLevel = 66;
+    private const int MaxLevel = 70;
     private const int EnchanterEnmity = 10000;
     private Creature _source;
 

@@ -2,20 +2,20 @@
     "learningRequirements": {
         "itemRequirements": [],
         "requiredStats": {
-            "str": 20,
-            "int": 8,
+            "str": 3,
+            "int": 100,
             "wis": 3,
-            "con": 7,
+            "con": 68,
             "dex": 3
         },
-        "requiredGold": 500000,
+        "requiredGold": 250000,
         "prerequisiteSkills": [],
         "prerequisiteSpells": []
     },
     "spellType": "NoTarget",
     "class": "Elementalist",
-    "description": "Attacks all enemies with earth.\n\nGold required: 500000\nItems required: \nLocation: Mileth Black Magic Master",
-    "level": 97,
+    "description": "Attacks all enemies with strong earth.\n\nGold required: 250000\nItems required: \nLocation: Undine Black Magic Master",
+    "level": 71,
     "castLines": 3,
     "levelsUp": true,
     "name": "ard creag lamh",

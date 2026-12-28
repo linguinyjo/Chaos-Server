@@ -7,6 +7,7 @@ using Chaos.Models.World.Abstractions;
 using Chaos.Scripting.Components.AbilityComponents;
 using Chaos.Scripting.Components.Execution;
 using Chaos.Scripting.SpellScripts.Abstractions;
+using Chaos.Scripting.SpellScripts.WaystoneScripts;
 using Chaos.Services.Factories.Abstractions;
 
 namespace Chaos.Scripting.SpellScripts;
@@ -16,11 +17,14 @@ public class TeleportScript : ConfigurableSpellScriptBase,
     ShowDialogAbilityComponent.IShowDialogComponentOptions
 {
     /// <inheritdoc />
-    public TeleportScript(Spell subject, IDialogFactory dialogFactory)
+    public TeleportScript(Spell subject, IDialogFactory dialogFactory, IItemFactory itemFactory)
         : base(subject)
     {
         DialogFactory = dialogFactory;
+        ItemFactory = itemFactory;
     }
+
+    private readonly IItemFactory ItemFactory;
 
     public int? ExclusionRange { get; init; }
     public TargetFilter Filter { get; init; }
@@ -42,10 +46,31 @@ public class TeleportScript : ConfigurableSpellScriptBase,
 
     public IDialogFactory DialogFactory { get; init; }
     public string? DialogKey { get; init; }
+
+    /// <summary>
+    ///     An item the caster must carry. It's used up when they choose where to go
+    /// </summary>
+    public string? RequiredItem { get; init; }
     public IDialogSourceEntity? DialogSource { get; init; }
 
     public override void OnUse(SpellContext context)
-        => new ComponentExecutor(context).WithOptions(this)
+    {
+        if (context.SourceAisling is { } caster && (WaystoneData.GetStudied(caster).Count == 0))
+        {
+            caster.SendActiveMessage("You haven't studied any waystones yet.");
+
+            return;
+        }
+
+        if (RequiredItem is not null && context.SourceAisling?.Inventory.HasCountByTemplateKey(RequiredItem, 1) is false)
+        {
+            context.SourceAisling.SendActiveMessage($"You need a {ItemFactory.CreateFaux(RequiredItem).DisplayName}.");
+
+            return;
+        }
+
+        new ComponentExecutor(context).WithOptions(this)
             .ExecuteAndCheck<GenericAbilityComponent<Creature>>()
             ?.Execute<ShowDialogAbilityComponent>();
+    }
 }

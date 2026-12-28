@@ -1,18 +1,18 @@
 {
   "itemsForSale": [],
   "itemsToBuy": [],
-  "name": "Waystone",
+  "name": "Chandra",
   "scriptKeys": [
     "showdialog",
     "defaultBehaviors"
   ],
   "scriptVars": {
     "showdialog": {
-      "dialogKey": "mileth_waystone_initial"
+      "dialogKey": "chandra_initial"
     }
   },
   "skillsToTeach": [],
   "spellsToTeach": [],
-  "sprite": 721,
-  "templateKey": "mileth_waystone"
+  "sprite": 102,
+  "templateKey": "chandra"
 }

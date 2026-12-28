@@ -11,6 +11,10 @@
     {
       "itemTemplateKey": "Komadium",
       "stock": 999
+    },
+    {
+      "itemTemplateKey": "blueGemstone",
+      "stock": 999
     }
   ],
   "itemsToBuy": [],

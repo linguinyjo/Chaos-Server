@@ -1,8 +1,8 @@
 {
-  "nextDialogKey": "Top",
+  "nextDialogKey": "logan_advanced_class",
   "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "elementalist_description",
-  "text": "The path of the Elementalist...",
+  "text": "Elementalists command fire, water, earth and wind. They find the element an enemy fears and strike hard with it, one target or many. Choose this path if you want to be the one who does the damage.",
   "type": "Normal"
 }

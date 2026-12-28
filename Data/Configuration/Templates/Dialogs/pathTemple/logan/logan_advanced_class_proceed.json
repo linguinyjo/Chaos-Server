@@ -2,11 +2,7 @@
   "options": [
     {
       "dialogKey": "select_enchanter",
-      "optionText": "I want to become a Enchanter"
-    },
-    {
-      "dialogKey": "select_elementalist",
-      "optionText": "I want to become a Elementalist"
+      "optionText": "I want to become an Enchanter"
     }
   ],
   "scriptKeys": [],

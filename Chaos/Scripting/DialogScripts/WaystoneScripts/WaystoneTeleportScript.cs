@@ -8,10 +8,14 @@ using Chaos.Storage.Abstractions;
 
 namespace Chaos.Scripting.DialogScripts.WaystoneScripts;
 
-public class WaystoneTeleportScript : DialogScriptBase
+public class WaystoneTeleportScript : ConfigurableDialogScriptBase
 {
-    private readonly List<Waystone> _optionWaystones = [];
     private readonly ISimpleCache SimpleCache;
+
+    /// <summary>
+    ///     An item that is used up when the player chooses where to go
+    /// </summary>
+    protected string? RequiredItem { get; init; }
 
     /// <inheritdoc />
     public WaystoneTeleportScript(Dialog subject, ISimpleCache simpleCache)
@@ -23,106 +27,79 @@ public class WaystoneTeleportScript : DialogScriptBase
     /// <inheritdoc />
     public override void OnDisplaying(Aisling source)
     {
-        if (source.Trackers.Flags.TryGetFlag<Waystone>(out var visitedWaystones))
-        {
-            // Iterate over all possible Waystone values
-            foreach (Waystone value in Enum.GetValues(typeof(Waystone)))
-            {
-                if (value == Waystone.None) continue;
-                // Check if this specific waystone is visited
-                if (!visitedWaystones.HasFlag(value)) continue;
-                Subject.AddOption(value.ToString(), "");
-                _optionWaystones.Add(value);
-            }
-        }
-        else
-        {
-            Console.WriteLine("No waystones visited yet.");
-        }
+        foreach (var waystone in WaystoneData.GetStudied(source))
+            Subject.AddOption(WaystoneData.GetWaystoneInfo(waystone).Name, "");
     }
 
-    public override void OnDisplayed(Aisling source)
-    {
-    }
-
+    /// <inheritdoc />
     public override void OnNext(Aisling source, byte? optionIndex = null)
     {
-        if (!optionIndex.HasValue) return;
+        var studied = WaystoneData.GetStudied(source);
 
-        var adjustedOptionIndex = optionIndex.Value - 1;
-        if (adjustedOptionIndex >= _optionWaystones.Count)
-        {
-            Console.WriteLine($"Invalid option index: {optionIndex}, max: {_optionWaystones.Count - 1}");
+        if (optionIndex is not { } index || (index < 1) || (index > studied.Count))
             return;
-        }
 
-        var selectedWaystone = _optionWaystones[adjustedOptionIndex];
+        Subject.Close(source);
 
-        if (selectedWaystone != Waystone.None)
-        {
-            var waystoneInfo = WaystoneData.GetWaystoneInfo(selectedWaystone);
-            Console.WriteLine($"Teleporting to {selectedWaystone}");
+        if (RequiredItem is not null && !source.Inventory.RemoveQuantityByTemplateKey(RequiredItem, 1))
+            return;
 
-            var mapInstance = SimpleCache.Get<MapInstance>(waystoneInfo.MapName);
-            var destination = waystoneInfo.Location;
+        var destination = WaystoneData.GetWaystoneInfo(studied[index - 1]).Location;
+        var targetMap = SimpleCache.Get<MapInstance>(destination.Map);
+        IEnumerable<Aisling> party = source.Group is null ? [source] : source.Group;
 
-            if (source.Group == null)
-            {
-                _ = PerformTeleport(source, mapInstance, destination);
-                Subject.Close(source);
-                return;
-            }
+        var travellers = party.Where(aisling => aisling.MapInstance == source.MapInstance)
+                              .Where(aisling => CanEnter(aisling, targetMap))
+                              .ToList();
 
-            var requiredMapId = source.GetCurrentLocation().Map;
-
-            _ = PerformTeleportAsync(source.Group, mapInstance, destination, requiredMapId);
-
-            Subject.Close(source);
-        }
-        else
-        {
-            Console.WriteLine("No valid waystone selected.");
-        }
+        _ = TeleportAsync(travellers, targetMap, destination);
     }
 
-    private static async Task PerformTeleportAsync(IEnumerable<Aisling> aislings, MapInstance mapInstance,
-        Location destination, string? requiredMapId)
+    /// <summary>
+    ///     The same level limits as the doors of the area
+    /// </summary>
+    private static bool CanEnter(Aisling aisling, MapInstance targetMap)
     {
-        var aislingsToTeleport = aislings.Where(aisling => aisling.GetCurrentLocation().Map == requiredMapId).ToArray();
-        var currentLocations = aislingsToTeleport.Select(aisling => aisling.GetCurrentLocation()).ToList();
+        var isSameArea = (aisling.MapInstance.MinimumLevel == targetMap.MinimumLevel)
+                         && (aisling.MapInstance.MaximumLevel == targetMap.MaximumLevel);
 
-        foreach (var aisling in aislingsToTeleport)
+        if (!isSameArea && (aisling.StatSheet.Level < (targetMap.MinimumLevel ?? 0)))
         {
-            aisling.Client.SendSound(47, false);
-            var anim = new Animation
-            {
-                AnimationSpeed = 150,
-                TargetAnimation = 78
-            };
-            foreach (var location in currentLocations)
-            {
-                aisling.Client.SendAnimation(anim.GetPointAnimation(location));
-            }
+            aisling.SendOrangeBarMessage($"You must be at least level {targetMap.MinimumLevel} to enter this area.");
+
+            return false;
         }
 
-        await Task.Delay(2000);
-
-        foreach (var aisling in aislingsToTeleport)
+        if (!isSameArea && (aisling.StatSheet.Level > (targetMap.MaximumLevel ?? int.MaxValue)))
         {
-            aisling.TraverseMap(mapInstance, destination);
+            aisling.SendOrangeBarMessage($"You must be at most level {targetMap.MaximumLevel} to enter this area.");
+
+            return false;
         }
+
+        return true;
     }
 
-    private static async Task PerformTeleport(Aisling aisling, MapInstance mapInstance, Location destination)
+    private static async Task TeleportAsync(List<Aisling> travellers, MapInstance targetMap, Location destination)
     {
-        aisling.Client.SendSound(47, false);
-        var anim = new Animation
+        var animation = new Animation
         {
             AnimationSpeed = 150,
             TargetAnimation = 78
         };
-        aisling.Client.SendAnimation(anim.GetPointAnimation(aisling.GetCurrentLocation()));
+        var locations = travellers.Select(aisling => aisling.GetCurrentLocation()).ToList();
+
+        foreach (var aisling in travellers)
+        {
+            aisling.Client.SendSound(47, false);
+
+            foreach (var location in locations)
+                aisling.Client.SendAnimation(animation.GetPointAnimation(location));
+        }
+
         await Task.Delay(2000);
-        aisling.TraverseMap(mapInstance, destination);
+
+        foreach (var aisling in travellers)
+            aisling.TraverseMap(targetMap, destination);
     }
 }

@@ -35,7 +35,7 @@ public sealed class PathOfTheBishopTests
         player.Pick("I have made my decision");
         player.LastDialog.Should().Contain("<I want to become a Bard>").And.Contain("<I want to become a Bishop>");
         player.Pick("I want to become a Bishop");
-        player.Pick("I will serve the Church");
+        player.Pick("I will prove my faith");
     }
 
     private static void Ask(TestPlayer player, Merchant npc, int pages)

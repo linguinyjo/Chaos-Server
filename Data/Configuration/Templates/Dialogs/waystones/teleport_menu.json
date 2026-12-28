@@ -1,7 +1,11 @@
 {
   "options": [],
   "scriptKeys": ["waystoneTeleport"],
-  "scriptVars": {},
+  "scriptVars": {
+    "waystoneTeleport": {
+      "requiredItem": "blueGemstone"
+    }
+  },
   "templateKey": "teleport_menu",
   "text": "* You dig deep into your mind and retrieve the memory of the waystones previously seen *",
   "type": "Menu"
