@@ -1,0 +1,43 @@
+{
+  "assailIntervalMs": 1500,
+  "expReward": 5520,
+  "moveIntervalMs": 1500,
+  "aggroRange": 8,
+  "name": "Gargoyle",
+  "lootTableKeys": [],
+  "scriptKeys": [
+    "default",
+    "SetElement"
+  ],
+  "scriptVars": {
+    "SetElement": {
+      "offense": "Darkness",
+      "defense": "Darkness"
+    }
+  },
+  "skillIntervalMs": 1500,
+  "skillTemplateKeys": [
+    "Assail"
+  ],
+  "spellIntervalMs": 32000,
+  "spellTemplateKeys": [
+    "cradh"
+  ],
+  "sprite": 139,
+  "statSheet": {
+    "level": 60,
+    "ac": 12,
+    "maximumHp": 8300,
+    "maximumMp": 5000,
+    "physicalAttack": 122,
+    "magicAttack": 56,
+    "con": 35,
+    "dex": 27,
+    "int": 61,
+    "str": 64,
+    "wis": 61
+  },
+  "templateKey": "dcEastGargoyle3",
+  "type": "Normal",
+  "wanderIntervalMs": 1500
+}

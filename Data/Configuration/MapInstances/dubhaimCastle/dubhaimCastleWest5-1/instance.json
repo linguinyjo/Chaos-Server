@@ -4,5 +4,7 @@
   "music": 1,
   "name": "Dubhaim Castle West 5-1",
   "scriptKeys": [],
-  "templateKey": "324"
+  "templateKey": "324",
+  "minimumLevel": 21,
+  "maximumLevel": 50
 }

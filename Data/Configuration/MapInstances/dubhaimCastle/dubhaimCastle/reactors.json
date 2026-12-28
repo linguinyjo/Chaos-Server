@@ -58,5 +58,29 @@
     },
     "shouldBlockPathfinding": true,
     "source": "(12, 26)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "dubhaimCastleEast1-1:(9, 20)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(25, 31)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "dubhaimCastleNorth1-1:(9, 20)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(34, 10)"
   }
 ]

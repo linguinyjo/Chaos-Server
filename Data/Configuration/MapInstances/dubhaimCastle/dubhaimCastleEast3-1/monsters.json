@@ -1,0 +1,77 @@
+[
+  {
+    "blackList": [
+      "(9, 0)",
+      "(9, 1)",
+      "(1, 5)",
+      "(1, 6)",
+      "(1, 8)",
+      "(1, 9)",
+      "(20, 10)",
+      "(21, 10)",
+      "(1, 11)",
+      "(1, 12)",
+      "(1, 14)",
+      "(1, 15)",
+      "(9, 20)",
+      "(9, 21)"
+    ],
+    "extraScriptKeys": [],
+    "intervalSecs": 360,
+    "intervalVariancePct": 10,
+    "extraLootTableKeys": [],
+    "maxAmount": 4,
+    "maxPerSpawn": 4,
+    "monsterTemplateKey": "dcEastGhast3"
+  },
+  {
+    "blackList": [
+      "(9, 0)",
+      "(9, 1)",
+      "(1, 5)",
+      "(1, 6)",
+      "(1, 8)",
+      "(1, 9)",
+      "(20, 10)",
+      "(21, 10)",
+      "(1, 11)",
+      "(1, 12)",
+      "(1, 14)",
+      "(1, 15)",
+      "(9, 20)",
+      "(9, 21)"
+    ],
+    "extraScriptKeys": [],
+    "intervalSecs": 360,
+    "intervalVariancePct": 10,
+    "extraLootTableKeys": [],
+    "maxAmount": 4,
+    "maxPerSpawn": 4,
+    "monsterTemplateKey": "dcEastCruel3"
+  },
+  {
+    "blackList": [
+      "(9, 0)",
+      "(9, 1)",
+      "(1, 5)",
+      "(1, 6)",
+      "(1, 8)",
+      "(1, 9)",
+      "(20, 10)",
+      "(21, 10)",
+      "(1, 11)",
+      "(1, 12)",
+      "(1, 14)",
+      "(1, 15)",
+      "(9, 20)",
+      "(9, 21)"
+    ],
+    "extraScriptKeys": [],
+    "intervalSecs": 360,
+    "intervalVariancePct": 10,
+    "extraLootTableKeys": [],
+    "maxAmount": 2,
+    "maxPerSpawn": 2,
+    "monsterTemplateKey": "dcEastGargoyle3"
+  }
+]

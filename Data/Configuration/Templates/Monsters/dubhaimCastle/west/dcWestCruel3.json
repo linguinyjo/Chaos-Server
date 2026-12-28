@@ -1,0 +1,43 @@
+{
+  "assailIntervalMs": 1500,
+  "expReward": 730,
+  "moveIntervalMs": 1500,
+  "aggroRange": 8,
+  "name": "Cruel",
+  "lootTableKeys": [],
+  "scriptKeys": [
+    "default",
+    "SetElement"
+  ],
+  "scriptVars": {
+    "SetElement": {
+      "offense": "Darkness",
+      "defense": "Darkness"
+    }
+  },
+  "skillIntervalMs": 1500,
+  "skillTemplateKeys": [
+    "Assail"
+  ],
+  "spellIntervalMs": 32000,
+  "spellTemplateKeys": [
+    "beag_cradh"
+  ],
+  "sprite": 138,
+  "statSheet": {
+    "level": 31,
+    "ac": 60,
+    "maximumHp": 2250,
+    "maximumMp": 5000,
+    "physicalAttack": 31,
+    "magicAttack": 25,
+    "con": 16,
+    "dex": 16,
+    "int": 35,
+    "str": 35,
+    "wis": 35
+  },
+  "templateKey": "dcWestCruel3",
+  "type": "Normal",
+  "wanderIntervalMs": 1500
+}

@@ -1,0 +1,43 @@
+{
+  "assailIntervalMs": 1500,
+  "expReward": 690,
+  "moveIntervalMs": 1500,
+  "aggroRange": 8,
+  "name": "Fiend Pupa",
+  "lootTableKeys": [],
+  "scriptKeys": [
+    "default",
+    "SetElement"
+  ],
+  "scriptVars": {
+    "SetElement": {
+      "offense": "Darkness",
+      "defense": "Darkness"
+    }
+  },
+  "skillIntervalMs": 1500,
+  "skillTemplateKeys": [
+    "Assail"
+  ],
+  "spellIntervalMs": 32000,
+  "spellTemplateKeys": [
+    "beag_cradh"
+  ],
+  "sprite": 136,
+  "statSheet": {
+    "level": 32,
+    "ac": 58,
+    "maximumHp": 2150,
+    "maximumMp": 5000,
+    "physicalAttack": 29,
+    "magicAttack": 26,
+    "con": 16,
+    "dex": 16,
+    "int": 36,
+    "str": 36,
+    "wis": 36
+  },
+  "templateKey": "dcWestFiendPupa4",
+  "type": "Normal",
+  "wanderIntervalMs": 1500
+}

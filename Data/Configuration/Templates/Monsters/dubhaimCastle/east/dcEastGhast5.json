@@ -1,0 +1,43 @@
+{
+  "assailIntervalMs": 1500,
+  "expReward": 6260,
+  "moveIntervalMs": 1500,
+  "aggroRange": 8,
+  "name": "Ghast",
+  "lootTableKeys": [],
+  "scriptKeys": [
+    "default",
+    "SetElement"
+  ],
+  "scriptVars": {
+    "SetElement": {
+      "offense": "Darkness",
+      "defense": "Darkness"
+    }
+  },
+  "skillIntervalMs": 1500,
+  "skillTemplateKeys": [
+    "Assail"
+  ],
+  "spellIntervalMs": 32000,
+  "spellTemplateKeys": [
+    "cradh"
+  ],
+  "sprite": 137,
+  "statSheet": {
+    "level": 64,
+    "ac": 6,
+    "maximumHp": 8400,
+    "maximumMp": 5000,
+    "physicalAttack": 140,
+    "magicAttack": 52,
+    "con": 39,
+    "dex": 29,
+    "int": 64,
+    "str": 68,
+    "wis": 64
+  },
+  "templateKey": "dcEastGhast5",
+  "type": "Normal",
+  "wanderIntervalMs": 1500
+}
