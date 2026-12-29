@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "close",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "eachan_initial",
+  "text": "Say {=snis{=a whenever you lose track of the hours. I do, all the time.",
+  "type": "Normal"
+}

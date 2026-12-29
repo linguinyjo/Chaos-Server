@@ -1,0 +1,10 @@
+{
+  "flags": "None",
+  "instanceId": "tutorialGarden",
+  "music": 15,
+  "name": "Dream Garden",
+  "scriptKeys": [
+    "tutorialMap"
+  ],
+  "templateKey": "3030"
+}

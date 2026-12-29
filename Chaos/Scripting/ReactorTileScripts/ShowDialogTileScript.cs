@@ -18,6 +18,13 @@ public sealed class ShowDialogTileScript : ConfigurableReactorTileScriptBase
     ///     The template key of the dialog to show
     /// </summary>
     protected string DialogKey { get; init; } = null!;
+
+    /// <summary>
+    ///     Defaults to null, meaning the dialog is shown every time
+    ///     <br />
+    ///     If specified, each player sees the dialog only once. Tiles with the same tag share this
+    /// </summary>
+    protected string? OnceTag { get; init; }
     #endregion
 
     /// <inheritdoc />
@@ -29,6 +36,9 @@ public sealed class ShowDialogTileScript : ConfigurableReactorTileScriptBase
     public override void OnWalkedOn(Creature source)
     {
         if (source is not Aisling aisling)
+            return;
+
+        if (OnceTag is not null && !aisling.Trackers.Tags.TryAdd(OnceTag, bool.TrueString))
             return;
 
         DialogFactory.Create(DialogKey, aisling)

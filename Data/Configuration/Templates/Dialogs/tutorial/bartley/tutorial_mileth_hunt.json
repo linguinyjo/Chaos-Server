@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "bartley_initial",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_mileth_hunt",
+  "text": "To earn your keep, hunt the rats in {=sMileth Crypt{=a. Stay near the entrance at first. The deeper you go, the worse it gets.",
+  "type": "Normal"
+}

@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "riona_initial",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "riona_mundane_temple",
+  "text": "Go down the road outside, over the stream. The {=sTemple of Paths{=a is older than the stones of the riverbed, and it is where Aislings choose their craft. Come back and tell me about it, won't you?",
+  "type": "Normal"
+}

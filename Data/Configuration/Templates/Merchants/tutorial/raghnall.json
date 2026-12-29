@@ -1,0 +1,20 @@
+{
+  "itemsForSale": [],
+  "itemsToBuy": [],
+  "name": "Raghnall",
+  "restockIntervalHrs": 1,
+  "restockPCt": 100,
+  "scriptKeys": [
+    "showdialog",
+    "defaultBehaviors"
+  ],
+  "scriptVars": {
+    "showdialog": {
+      "dialogKey": "raghnall_initial"
+    }
+  },
+  "skillsToTeach": [],
+  "spellsToTeach": [],
+  "sprite": 28,
+  "templateKey": "raghnall"
+}

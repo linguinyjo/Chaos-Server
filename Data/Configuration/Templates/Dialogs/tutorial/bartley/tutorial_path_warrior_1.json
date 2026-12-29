@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "tutorial_path_warrior_2",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_path_warrior_1",
+  "text": "The {=sWarrior{=a stands at the front, so that nobody else has to. Heavy armor, a sword and shield or a huge two-handed weapon, and the health to outlast almost anything.",
+  "type": "Normal"
+}

@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "tutorial_paths",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_path_wizard_3",
+  "text": "Choose this if you like big numbers and quick thinking. One day a Wizard can become an {=sElementalist{=a and command the strongest magic of all four elements.",
+  "type": "Normal"
+}

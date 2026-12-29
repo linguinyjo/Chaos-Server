@@ -1,0 +1,20 @@
+{
+  "itemsForSale": [],
+  "itemsToBuy": [],
+  "name": "Eachan",
+  "restockIntervalHrs": 1,
+  "restockPCt": 100,
+  "scriptKeys": [
+    "showdialog",
+    "defaultBehaviors"
+  ],
+  "scriptVars": {
+    "showdialog": {
+      "dialogKey": "eachan_initial"
+    }
+  },
+  "skillsToTeach": [],
+  "spellsToTeach": [],
+  "sprite": 35,
+  "templateKey": "eachan"
+}

@@ -1,0 +1,33 @@
+{
+  "options": [
+    {
+      "dialogKey": "tutorial_path_warrior_1",
+      "optionText": "Warrior"
+    },
+    {
+      "dialogKey": "tutorial_path_priest_1",
+      "optionText": "Priest"
+    },
+    {
+      "dialogKey": "tutorial_path_wizard_1",
+      "optionText": "Wizard"
+    },
+    {
+      "dialogKey": "tutorial_path_monk_1",
+      "optionText": "Monk"
+    },
+    {
+      "dialogKey": "tutorial_path_rogue_1",
+      "optionText": "Rogue"
+    },
+    {
+      "dialogKey": "bartley_initial",
+      "optionText": "I've heard enough"
+    }
+  ],
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_paths",
+  "text": "There are five. You can't change your mind later, so take your time. Which one shall I tell you about?",
+  "type": "Menu"
+}

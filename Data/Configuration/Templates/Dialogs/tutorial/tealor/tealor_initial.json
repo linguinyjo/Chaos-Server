@@ -1,0 +1,17 @@
+{
+  "options": [
+    {
+      "dialogKey": "generic_buyShop_initial",
+      "optionText": "Buy"
+    },
+    {
+      "dialogKey": "generic_sellshop_initial",
+      "optionText": "Sell"
+    }
+  ],
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tealor_initial",
+  "text": "Every weapon here is honest work. Out of coins? Gerard the gardener pays well for a little help. Double-click his door to open it.",
+  "type": "Menu"
+}

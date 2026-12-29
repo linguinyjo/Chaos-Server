@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "tutorial_mileth_hunt",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_mileth_path",
+  "text": "Once you have finished that training, {=sAoife{=a at the Temple of Paths will let you choose what to become. Until then you are a peasant, like I am.",
+  "type": "Normal"
+}

@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "tutorial_path_monk_3",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_path_monk_2",
+  "text": "Monks take on the stances of beasts and spirits, each with its own strike. They wear lighter armor than Warriors and must stay close to fight. {=sConstitution{=a drives most of their blows.",
+  "type": "Normal"
+}

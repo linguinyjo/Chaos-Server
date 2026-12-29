@@ -1,0 +1,25 @@
+{
+  "options": [
+    {
+      "dialogKey": "tutorial_paths",
+      "optionText": "Which path should I choose?"
+    },
+    {
+      "dialogKey": "tutorial_people",
+      "optionText": "How do I meet other people?"
+    },
+    {
+      "dialogKey": "tutorial_mileth",
+      "optionText": "What do I do in Mileth?"
+    },
+    {
+      "dialogKey": "tutorial_manners",
+      "optionText": "How should I behave?"
+    }
+  ],
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "bartley_initial",
+  "text": "Sit down if you can find a dry log. What would you like to know?",
+  "type": "Menu"
+}

@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "tutorial_welcome_path",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_welcome_shirt",
+  "text": "There is a shirt in your bag. Press <a> to open the bag, then double-click the shirt to put it on.",
+  "type": "Normal"
+}

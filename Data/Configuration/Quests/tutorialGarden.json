@@ -1,0 +1,67 @@
+{
+  "templateKey": "tutorialGarden",
+  "title": "The gardener's trouble",
+  "start": {
+    "npc": "gerard",
+    "pages": [
+      "Oh, a visitor! Did Raghnall send you? I'm Gerard. I'd show you my garden, but there isn't much of it left.",
+      "It's the {=sFloppies{=a. They look like sweet little rabbits, and they eat like horses. They have been at my flowers since spring, and I'm no fighter.",
+      "You look strong. Would you chase some of them off? I'll pay you."
+    ],
+    "choices": [
+      {
+        "text": "I'll help you",
+        "outcome": "Continue",
+        "pages": [
+          "Thank you! The garden is {=snorth{=a of here, at the top of the meadow. Beat one {=sbrown{=a Floppy and one {=swhite{=a one. The others should take the hint."
+        ]
+      },
+      {
+        "text": "Not now",
+        "outcome": "Stop"
+      }
+    ],
+    "message": "Beat 1 brown and 1 white Floppy in the garden to the north"
+  },
+  "steps": [
+    {
+      "key": "beatFloppies",
+      "type": "Kill",
+      "monsters": [
+        {
+          "name": "Brown Floppy",
+          "anyOf": [
+            "brownFloppy"
+          ]
+        },
+        {
+          "name": "White Floppy",
+          "anyOf": [
+            "whiteFloppy"
+          ]
+        }
+      ],
+      "message": "That should teach them! Go back to Gerard",
+      "reminders": [
+        {
+          "npc": "gerard",
+          "text": "One brown Floppy and one white one. The garden is at the top of the meadow, to the north."
+        }
+      ]
+    },
+    {
+      "key": "getPaid",
+      "type": "Talk",
+      "npc": "gerard",
+      "pages": [
+        "I can hear the quiet from here! As promised, {=s600 coins{=a.",
+        "You've grown, too. Each insight gives you points to spend. Open your {=sstatus{=a window and click the arrow beside a stat to raise it. If you don't know yet which path you'll take, it's fine to save them.",
+        "Go and see old {=sBartley{=a next, he sits among the logs outside. He can teach you the rest. {=sTealor{=a the smith is across the meadow, if you want something sharper than a stick."
+      ],
+      "rewards": {
+        "gold": 600,
+        "experience": 40
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "tutorial_path_wizard_2",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_path_wizard_1",
+  "text": "The {=sWizard{=a kills from a distance with fire, water, wind and earth. Every monster is weak to one of them, and finding out which is half the fight.",
+  "type": "Normal"
+}

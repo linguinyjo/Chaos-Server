@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "tutorial_paths",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_path_priest_3",
+  "text": "Choose this if you like to be needed. One day a Priest can become a {=sBishop{=a, the greatest of healers, or a {=sBard{=a, whose songs strengthen a whole group.",
+  "type": "Normal"
+}

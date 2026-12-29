@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "close",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_welcome_path",
+  "text": "A knight stands beside the big tree up ahead. Double-click him to talk.\nIf you already know the way, follow the path to the far right of the meadow to wake up.",
+  "type": "Normal"
+}

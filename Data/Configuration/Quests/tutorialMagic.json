@@ -1,0 +1,52 @@
+{
+  "templateKey": "tutorialMagic",
+  "title": "Learning magic",
+  "start": {
+    "npc": "eachan",
+    "pages": [
+      "Mind the books. I'm Eachan. You have the look of someone who has never cast a spell.",
+      "Spells use up {=smana{=a, the blue bar. It comes back while you rest. Stronger spells have {=slines{=a you must chant first, and moving breaks the chant."
+    ]
+  },
+  "steps": [
+    {
+      "key": "learnNis",
+      "type": "Talk",
+      "npc": "eachan",
+      "pages": [
+        "Let's begin with an easy one. {=sNis{=a means \"now\" in the old tongue. It tells you the time in Temuair, and it costs nothing.",
+        "Press {=s<d>{=a to see your spells, and double-click {=snis{=a. Go on, cast it."
+      ],
+      "rewards": {
+        "spells": [
+          "nis"
+        ]
+      },
+      "message": "Press <d> and double-click nis"
+    },
+    {
+      "key": "castNis",
+      "type": "Custom",
+      "description": "Cast nis",
+      "message": "You cast your first spell! Talk to Eachan",
+      "reminders": [
+        {
+          "npc": "eachan",
+          "text": "Press {=s<d>{=a to see your spells, and double-click {=snis{=a."
+        }
+      ]
+    },
+    {
+      "key": "afterNis",
+      "type": "Talk",
+      "npc": "eachan",
+      "pages": [
+        "There! Did you feel it? That is how every wizard begins.",
+        "A spell for someone else works the same way: double-click the spell, then click whoever you want to cast it on. Healing a friend or burning a monster, it is all the same."
+      ],
+      "rewards": {
+        "experience": 10
+      }
+    }
+  ]
+}

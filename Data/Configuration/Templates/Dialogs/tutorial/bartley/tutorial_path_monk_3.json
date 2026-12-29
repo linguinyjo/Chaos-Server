@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "tutorial_paths",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_path_monk_3",
+  "text": "Choose this if you like to keep moving. One day a Monk can become a {=sDruid{=a, who fights with nature's magic, or a {=sDisciple{=a, who masters the body.",
+  "type": "Normal"
+}

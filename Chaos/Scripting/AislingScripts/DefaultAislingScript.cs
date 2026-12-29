@@ -3,6 +3,7 @@
 using Chaos.Collections;
 using Chaos.Collections.Abstractions;
 using Chaos.DarkAges.Definitions;
+using Chaos.Extensions;
 using Chaos.Formulae;
 using Chaos.Models.Panel;
 using Chaos.Models.World;
@@ -11,6 +12,7 @@ using Chaos.Scripting.AislingScripts.Abstractions;
 using Chaos.Scripting.Behaviors;
 using Chaos.Scripting.Components.AbilityComponents;
 using Chaos.Scripting.Components.Execution;
+using Chaos.Scripting.MapScripts;
 using Chaos.Services.Factories.Abstractions;
 using Chaos.Services.Servers.Options;
 using Chaos.Storage.Abstractions;
@@ -141,6 +143,13 @@ public class DefaultAislingScript : AislingScriptBase
     /// <inheritdoc />
     public override void OnDeath()
     {
+        if (Subject.MapInstance.Script.Is<TutorialMapScript>(out var tutorialMap))
+        {
+            tutorialMap.ReturnToStart(Subject);
+
+            return;
+        }
+
         var effect = EffectFactory.Create("skulled");
         Subject.Effects.Apply(Subject, effect);
     }

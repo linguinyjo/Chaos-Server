@@ -1,0 +1,77 @@
+{
+  "templateKey": "tutorialBasics",
+  "title": "Teach me the basics",
+  "start": {
+    "npc": "bartley",
+    "pages": [
+      "Ah, company! I'm Bartley. I have been dreaming here for so long that I know every blade of grass."
+    ]
+  },
+  "steps": [
+    {
+      "key": "takeFood",
+      "type": "Talk",
+      "npc": "bartley",
+      "pages": [
+        "You look hungry. Here, an {=sapple{=a and two loaves of bread. Double-click food in your bag to eat it, and it will heal you.",
+        "To drop something, drag it from your bag onto the ground. To pick it up again, double-click it."
+      ],
+      "rewards": {
+        "items": {
+          "apple": 1,
+          "baguette": 2
+        }
+      }
+    },
+    {
+      "key": "learnLook",
+      "type": "Talk",
+      "npc": "bartley",
+      "pages": [
+        "Now, skills. Press {=s<s>{=a to see yours. You already have Assail, that's the one the space bar uses. Double-click a skill to use it, or press the number of its slot.",
+        "I'll teach you a new one: {=sLook{=a. It tells you where you are and what is in front of you. Close this window and try it."
+      ],
+      "rewards": {
+        "skills": [
+          "look"
+        ]
+      },
+      "message": "Press <s> and double-click Look"
+    },
+    {
+      "key": "useLook",
+      "type": "Custom",
+      "description": "Use the Look skill",
+      "message": "Now say hello to Bartley: press Enter, type hello, press Enter",
+      "reminders": [
+        {
+          "npc": "bartley",
+          "text": "Press {=s<s>{=a to see your skills, and double-click {=sLook{=a, the one with the eye."
+        }
+      ]
+    },
+    {
+      "key": "sayHello",
+      "type": "Say",
+      "npc": "bartley",
+      "phrases": [
+        "\\b(hello|hi|hey|hail|greetings)\\b"
+      ],
+      "pages": [
+        "Hello to you too! Everyone close by can hear you when you talk like that.",
+        "To whisper to one person, wherever they are, press {=sShift{=a and the {=squote key{=a, type their name, and then your message.",
+        "You learn fast. {=sEachan{=a the wizard can teach you your first spell. He shares the big log house to the left with {=sGerard{=a the gardener. Gerard's door faces us, and Eachan's is around the corner.",
+        "Come back to me whenever you have questions. Ask me about the five paths before you leave. To wake up, follow the path to the far right."
+      ],
+      "reminders": [
+        {
+          "npc": "bartley",
+          "text": "Let me hear your voice! Press {=sEnter{=a, type {=shello{=a, and press Enter again."
+        }
+      ],
+      "rewards": {
+        "experience": 10
+      }
+    }
+  ]
+}

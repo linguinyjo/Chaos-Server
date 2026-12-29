@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "tutorial_path_monk_2",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_path_monk_1",
+  "text": "The {=sMonk{=a needs no sword. Punches and kicks follow each other so quickly that a monster has little time to answer.",
+  "type": "Normal"
+}

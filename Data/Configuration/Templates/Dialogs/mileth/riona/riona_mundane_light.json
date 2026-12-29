@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "riona_mundane_temple",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "riona_mundane_light",
+  "text": "But you have a light in your eyes. An {=sAisling{=a can choose what to become. I used to dream of leaving Mileth and seeing the isles for myself. *blushes* Listen to me babble.",
+  "type": "Normal"
+}

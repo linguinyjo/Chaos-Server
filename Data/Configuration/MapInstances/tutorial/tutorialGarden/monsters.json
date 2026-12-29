@@ -1,0 +1,22 @@
+[
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "extraLootTableKeys": [],
+    "intervalSecs": 20,
+    "intervalVariancePct": 30,
+    "maxAmount": 10,
+    "maxPerSpawn": 10,
+    "monsterTemplateKey": "whiteFloppy"
+  },
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "extraLootTableKeys": [],
+    "intervalSecs": 20,
+    "intervalVariancePct": 30,
+    "maxAmount": 10,
+    "maxPerSpawn": 10,
+    "monsterTemplateKey": "brownFloppy"
+  }
+]

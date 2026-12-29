@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "tutorial_mileth_path",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_mileth",
+  "text": "Start with {=sRiona{=a, who keeps the inn. She will send you to someone who trains new Aislings.",
+  "type": "Normal"
+}

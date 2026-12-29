@@ -1,0 +1,12 @@
+[
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "extraLootTableKeys": [],
+    "intervalSecs": 20,
+    "intervalVariancePct": 30,
+    "maxAmount": 15,
+    "maxPerSpawn": 15,
+    "monsterTemplateKey": "gopher"
+  }
+]

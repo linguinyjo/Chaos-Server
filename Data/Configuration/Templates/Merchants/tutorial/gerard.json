@@ -1,0 +1,20 @@
+{
+  "itemsForSale": [],
+  "itemsToBuy": [],
+  "name": "Gerard",
+  "restockIntervalHrs": 1,
+  "restockPCt": 100,
+  "scriptKeys": [
+    "showdialog",
+    "defaultBehaviors"
+  ],
+  "scriptVars": {
+    "showdialog": {
+      "dialogKey": "gerard_initial"
+    }
+  },
+  "skillsToTeach": [],
+  "spellsToTeach": [],
+  "sprite": 63,
+  "templateKey": "gerard"
+}

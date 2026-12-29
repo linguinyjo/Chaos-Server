@@ -1,0 +1,15 @@
+{
+  "class": "Peasant",
+  "description": "Tells you the time in Temuair.",
+  "castLines": 0,
+  "level": 1,
+  "levelsUp": false,
+  "name": "nis",
+  "panelSprite": 19,
+  "scriptKeys": [
+    "nis"
+  ],
+  "scriptVars": {},
+  "spellType": "NoTarget",
+  "templateKey": "nis"
+}

@@ -18,5 +18,21 @@
     {
         "name": "Misc Tester 1",
         "imageName": "metus.spf"
+    },
+    {
+        "name": "Raghnall",
+        "imageName": "knight.spf"
+    },
+    {
+        "name": "Gerard",
+        "imageName": "boy.spf"
+    },
+    {
+        "name": "Tealor",
+        "imageName": "buls.spf"
+    },
+    {
+        "name": "Riona",
+        "imageName": "inn.spf"
     }
 ]

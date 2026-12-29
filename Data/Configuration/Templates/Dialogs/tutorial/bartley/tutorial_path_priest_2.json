@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "tutorial_path_priest_3",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_path_priest_2",
+  "text": "Priests hit weakly, so hunting alone is slow, and in a group everyone counts on you. {=sWisdom{=a feeds their magic.",
+  "type": "Normal"
+}

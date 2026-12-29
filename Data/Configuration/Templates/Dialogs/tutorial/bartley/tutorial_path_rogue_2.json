@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "tutorial_path_rogue_3",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_path_rogue_2",
+  "text": "Rogues can hide from sight, throw blades, shoot a bow, and study a monster to learn its weakness. In a plain exchange of blows they lose, so don't fight fair. {=sDexterity{=a guides their hands.",
+  "type": "Normal"
+}

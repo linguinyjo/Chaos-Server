@@ -1,0 +1,16 @@
+[
+  {
+    "blackList": [],
+    "direction": "Right",
+    "extraScriptKeys": [],
+    "merchantTemplateKey": "raghnall",
+    "spawnPoint": "(21, 40)"
+  },
+  {
+    "blackList": [],
+    "direction": "Left",
+    "extraScriptKeys": [],
+    "merchantTemplateKey": "bartley",
+    "spawnPoint": "(29, 21)"
+  }
+]

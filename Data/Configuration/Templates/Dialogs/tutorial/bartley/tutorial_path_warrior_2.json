@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "tutorial_path_warrior_3",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_path_warrior_2",
+  "text": "Warriors taunt monsters away from their friends and rescue those in trouble. They have no healing of their own and little reach. {=sStrength{=a makes them hit harder.",
+  "type": "Normal"
+}

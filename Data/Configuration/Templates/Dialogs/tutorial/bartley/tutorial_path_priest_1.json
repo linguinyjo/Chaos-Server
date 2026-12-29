@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "tutorial_path_priest_2",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_path_priest_1",
+  "text": "The {=sPriest{=a keeps everyone else alive. Healing, protective blessings, and cures for poison, curses and blindness. Every group is glad to see one.",
+  "type": "Normal"
+}

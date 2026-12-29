@@ -1,0 +1,64 @@
+{
+  "templateKey": "tutorialCombat",
+  "title": "Learning to fight",
+  "start": {
+    "npc": "raghnall",
+    "pages": [
+      "A new face! I'm Raghnall. Before you wander off, let me teach you how to stay alive.",
+      "To fight, stand next to a creature, face it, and press the {=sspace bar{=a. Hold it down to keep swinging. Use the {=sarrow keys{=a to walk and turn."
+    ]
+  },
+  "steps": [
+    {
+      "key": "takeStick",
+      "type": "Talk",
+      "npc": "raghnall",
+      "pages": [
+        "You won't get far with bare fists. Take this {=sstick{=a. Press <a> to open your bag, and double-click the stick to hold it.",
+        "Now try it on the {=sgophers{=a. Beat {=sfive{=a of them and come back to me. They fight back, but if one knocks you out, you'll just wake up where you started."
+      ],
+      "rewards": {
+        "items": {
+          "stick": 1
+        }
+      },
+      "message": "Beat 5 gophers with the space bar"
+    },
+    {
+      "key": "beatGophers",
+      "type": "Kill",
+      "monsters": [
+        {
+          "name": "Gopher",
+          "anyOf": [
+            "gopher"
+          ],
+          "count": 5
+        }
+      ],
+      "message": "Well fought! Go back to Raghnall",
+      "reminders": [
+        {
+          "npc": "raghnall",
+          "text": "Five gophers. Stand beside one, face it, and press the space bar.",
+          "replaceItem": "stick"
+        }
+      ]
+    },
+    {
+      "key": "reportBack",
+      "type": "Talk",
+      "npc": "raghnall",
+      "pages": [
+        "Not bad at all! Every creature you beat gives you experience. With enough of it you gain an {=sinsight{=a, which is what we call a level, and you grow stronger.",
+        "Press {=sTab{=a to see the land around you from above. Creatures show up in red. It has saved my skin more than once.",
+        "Not every creature is a gopher. When one is too much for you, walk away. And go with friends: they are better than any armor.",
+        "Now put that arm to good use. {=sGerard{=a the gardener is having trouble with some pests. Follow the path to the big log house on the left, and double-click his door to open it."
+      ],
+      "rewards": {
+        "experience": 10
+      },
+      "message": "Find Gerard the gardener in the big log house"
+    }
+  ]
+}

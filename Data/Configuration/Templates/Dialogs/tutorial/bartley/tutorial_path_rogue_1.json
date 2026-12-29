@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "tutorial_path_rogue_2",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_path_rogue_1",
+  "text": "The {=sRogue{=a wins before the fight begins. Traps on the ground, a smoke bomb in the air, and a dagger from where nobody was looking.",
+  "type": "Normal"
+}

@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "tutorial_path_wizard_3",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_path_wizard_2",
+  "text": "Wizards can also curse monsters and put them to sleep. They need to: their robes stop almost nothing, and without mana they are helpless. {=sIntelligence{=a is their strength.",
+  "type": "Normal"
+}

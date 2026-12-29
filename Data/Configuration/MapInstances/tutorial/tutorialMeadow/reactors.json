@@ -1,0 +1,258 @@
+[
+  {
+    "scriptKeys": [
+      "showDialogTile"
+    ],
+    "scriptVars": {
+      "showDialogTile": {
+        "dialogKey": "tutorial_welcome",
+        "onceTag": "tutorial.welcome"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(26, 47)"
+  },
+  {
+    "scriptKeys": [
+      "showDialogTile"
+    ],
+    "scriptVars": {
+      "showDialogTile": {
+        "dialogKey": "tutorial_welcome",
+        "onceTag": "tutorial.welcome"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(25, 48)"
+  },
+  {
+    "scriptKeys": [
+      "showDialogTile"
+    ],
+    "scriptVars": {
+      "showDialogTile": {
+        "dialogKey": "tutorial_welcome",
+        "onceTag": "tutorial.welcome"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(27, 48)"
+  },
+  {
+    "scriptKeys": [
+      "showDialogTile"
+    ],
+    "scriptVars": {
+      "showDialogTile": {
+        "dialogKey": "tutorial_welcome",
+        "onceTag": "tutorial.welcome"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(26, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "tutorialGarden:(24, 48)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(17, 0)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "tutorialGarden:(24, 48)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(18, 0)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "tutorialGarden:(24, 48)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(19, 0)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "tutorialGarden:(24, 48)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(20, 0)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "tutorialGardenersHouse:(13, 7)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(15, 20)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "tutorialGardenersHouse:(13, 7)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(15, 21)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "tutorialWizardsHouse:(7, 13)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(10, 26)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "tutorialWizardsHouse:(7, 13)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(11, 26)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "tutorialSmithy:(6, 12)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(37, 14)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "tutorialSmithy:(6, 12)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(38, 14)"
+  },
+  {
+    "scriptKeys": [
+      "showDialogTile"
+    ],
+    "scriptVars": {
+      "showDialogTile": {
+        "dialogKey": "tutorial_leave"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 27)"
+  },
+  {
+    "scriptKeys": [
+      "showDialogTile"
+    ],
+    "scriptVars": {
+      "showDialogTile": {
+        "dialogKey": "tutorial_leave"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 28)"
+  },
+  {
+    "scriptKeys": [
+      "showDialogTile"
+    ],
+    "scriptVars": {
+      "showDialogTile": {
+        "dialogKey": "tutorial_leave"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 29)"
+  },
+  {
+    "scriptKeys": [
+      "showDialogTile"
+    ],
+    "scriptVars": {
+      "showDialogTile": {
+        "dialogKey": "tutorial_leave"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 30)"
+  },
+  {
+    "scriptKeys": [
+      "showDialogTile"
+    ],
+    "scriptVars": {
+      "showDialogTile": {
+        "dialogKey": "tutorial_leave"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 31)"
+  },
+  {
+    "scriptKeys": [
+      "showDialogTile"
+    ],
+    "scriptVars": {
+      "showDialogTile": {
+        "dialogKey": "tutorial_leave"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 32)"
+  },
+  {
+    "scriptKeys": [
+      "showDialogTile"
+    ],
+    "scriptVars": {
+      "showDialogTile": {
+        "dialogKey": "tutorial_leave"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(49, 33)"
+  }
+]

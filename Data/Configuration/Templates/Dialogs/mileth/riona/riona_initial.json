@@ -11,6 +11,10 @@
     {
       "dialogKey": "inn_set_home",
       "optionText": "Make this inn my home"
+    },
+    {
+      "dialogKey": "riona_mundane",
+      "optionText": "What is a mundane?"
     }
   ],
   "scriptKeys": [],

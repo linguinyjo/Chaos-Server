@@ -1,0 +1,10 @@
+{
+  "flags": "None",
+  "instanceId": "tutorialSmithy",
+  "music": 11,
+  "name": "Smithy",
+  "scriptKeys": [
+    "tutorialMap"
+  ],
+  "templateKey": "3032"
+}

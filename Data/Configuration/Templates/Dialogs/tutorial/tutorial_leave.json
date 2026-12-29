@@ -1,0 +1,24 @@
+{
+  "options": [
+    {
+      "dialogKey": "close",
+      "optionText": "Wake up"
+    },
+    {
+      "dialogKey": "close",
+      "optionText": "Stay a little longer"
+    }
+  ],
+  "scriptKeys": [
+    "tutorialWakeUp"
+  ],
+  "scriptVars": {
+    "tutorialWakeUp": {
+      "destination": "milethInnRoom:(2, 3)",
+      "gold": 1000
+    }
+  },
+  "templateKey": "tutorial_leave",
+  "text": "The path fades into light. Follow it and you will wake up in the town of {=sMileth{=a, with 1000 coins to start with. You can't come back to this dream.\nIn Mileth, talk to everyone. Many of them have work for you.",
+  "type": "Menu"
+}

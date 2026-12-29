@@ -1,0 +1,8 @@
+{
+  "nextDialogKey": "tutorial_paths",
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "tutorial_path_warrior_3",
+  "text": "Choose this if you like to lead the charge. One day a Warrior can become a {=sGladiator{=a, who lives to attack, or a {=sChampion{=a, who lives to protect.",
+  "type": "Normal"
+}

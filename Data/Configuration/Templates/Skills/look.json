@@ -1,0 +1,14 @@
+{
+  "class": "Peasant",
+  "description": "Tells you where you are and what is in front of you.",
+  "isAssail": false,
+  "level": 1,
+  "levelsUp": false,
+  "name": "Look",
+  "panelSprite": 8,
+  "scriptKeys": [
+    "look"
+  ],
+  "scriptVars": {},
+  "templateKey": "look"
+}

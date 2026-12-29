@@ -1,0 +1,26 @@
+[
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "tutorialMeadow:(10, 28)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(7, 14)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "tutorialMeadow:(10, 28)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(8, 14)"
+  }
+]
