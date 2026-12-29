@@ -13,7 +13,7 @@
         "prerequisiteSkills": [],
         "prerequisiteSpells": []
     },
-    "description": "A powerful punch that poisons the target for 15 seconds and stops its regeneration. The damage grows with Int and Dex.",
+    "description": "A powerful punch that poisons the target for 15 seconds and stops its regeneration. The damage grows with Int, Dex and attack or magic attack.",
     "level": 21,
     "levelsUp": true,
     "name": "Poison Punch",

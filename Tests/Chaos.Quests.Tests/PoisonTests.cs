@@ -102,6 +102,20 @@ public sealed class PoisonTests
     }
 
     [Test]
+    [Arguments(100, 0, 90)]
+    [Arguments(0, 100, 90)]
+    [Arguments(100, 60, 90)] //only the higher one counts
+    public void PlayerPoison_ShouldAddAQuarterOfTheHigherAttack(int attack, int magicAttack, int perSecond)
+    {
+        var player = CreatePlayer();
+        player.UserStatSheet.AddBonus(new Attributes { PhysicalAttack = attack, MagicAttack = magicAttack });
+        var monster = CreateMonster(player);
+
+        Cast(player, "druid_puinsein", monster);
+        LostUntilItEnds(monster).Should().BeInRange(perSecond * 17, perSecond * 19);
+    }
+
+    [Test]
     [Arguments("lay_poison_trap", 12)]
     [Arguments("lay_poison_snare", 15)]
     public void Traps_ShouldPoisonWithTheStatsOfTheRogue(string spell, int seconds)
@@ -136,6 +150,32 @@ public sealed class PoisonTests
         LostUntilItEnds(monster).Should().Be(65);
         regeneration.Regenerate(monster);
         monster.StatSheet.CurrentHp.Should().BeGreaterThan(35);
+    }
+
+    [Test]
+    [Arguments("beagPuinsein")]
+    [Arguments("poison")]
+    [Arguments("puinsein")]
+    [Arguments("morPuinsein")]
+    public void ScorpionStance_ShouldCurePoison_AndKeepItAway(string poison)
+    {
+        var player = CreatePlayer();
+        var monster = CreateMonster(player);
+        var effects = World.Get<IEffectFactory>();
+
+        player.Effects.Apply(monster, effects.Create(poison));
+        Cast(player, "scorpionStance", player);
+        player.Effects.Single().Name.Should().Be("Scorpion Stance");
+
+        player.Effects.Apply(monster, effects.Create(poison));
+        player.Effects.Should().ContainSingle();
+
+        for (var i = 0; i < 121; i++)
+            player.Effects.Update(TimeSpan.FromSeconds(1));
+
+        player.Effects.Should().BeEmpty();
+        player.Effects.Apply(monster, effects.Create(poison));
+        player.Effects.Should().ContainSingle();
     }
 
     [Test]

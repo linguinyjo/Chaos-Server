@@ -13,7 +13,7 @@ public class LearnScorpionFormScript : MonkFormScriptBase
         ISpellFactory spellFactory)
         : base(subject, dialogFactory, skillFactory, spellFactory) { }
 
-    protected override MonkFormType FormType => MonkFormType.Kelberoth;
+    protected override MonkFormType FormType => MonkFormType.Scorpion;
     protected override string StanceSpellKey => "scorpionStance";
     protected override string SkillKey => "poisonPunch";
     protected override byte RequiredStr => 18;

@@ -1,6 +1,6 @@
 {
   "spellType": "Targeted",
-  "description": "Poisons the target for 15 seconds and stops its regeneration. The damage grows with Int and Dex.",
+  "description": "Poisons the target for 15 seconds and stops its regeneration. The damage grows with Int, Dex and attack or magic attack.",
   "level": 10,
   "name": "Poison",
   "panelSprite": 35,

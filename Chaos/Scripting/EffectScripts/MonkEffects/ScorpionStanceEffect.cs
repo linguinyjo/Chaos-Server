@@ -21,6 +21,8 @@ public sealed class ScorpionStanceEffect : EffectBase,
     /// <inheritdoc />
     protected override TimeSpan Duration { get; set; } = TimeSpan.FromMinutes(2);
 
+    public const string NAME = "Scorpion Stance";
+
     private static int AcBuff => 15;
 
     /// <inheritdoc />
@@ -57,7 +59,7 @@ public sealed class ScorpionStanceEffect : EffectBase,
     public override byte Icon => 158;
 
     /// <inheritdoc />
-    public override string Name => "Scorpion Stance";
+    public override string Name => NAME;
 
     /// <inheritdoc />
     public override void OnTerminated()

@@ -13,7 +13,7 @@
         "prerequisiteSkills": [],
         "prerequisiteSpells": []
     },
-    "description": "Reduces AC and gives immunity to poison effects",
+    "description": "Improves AC by 15 and makes you immune to poison for 2 minutes. Cures any poison you have.",
     "level": 21,
     "levelsUp": true,
     "name": "Scorpion Stance",
@@ -38,7 +38,7 @@
         },
         "removeEffect": {
             "range": 8,
-            "effectKey": "puinsein",
+            "effectKey": "poison, beagPuinsein, puinsein, morPuinsein",
             "filter": "selfOnly, aliveOnly"
         }
     },

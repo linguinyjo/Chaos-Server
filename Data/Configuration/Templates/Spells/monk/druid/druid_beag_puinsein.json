@@ -1,7 +1,7 @@
 {
   "spellType": "Targeted",
   "castLines": 2,
-  "description": "Poisons the enemy for 12 seconds and stops its regeneration. The damage grows with Int and Dex.\n\nGold required: 25000\nItems required: \nLocation: Druid Circle",
+  "description": "Poisons the enemy for 12 seconds and stops its regeneration. The damage grows with Int, Dex and attack or magic attack.\n\nGold required: 25000\nItems required: \nLocation: Druid Circle",
   "name": "beag puinsein",
   "spellCategory": "Debuff",
   "panelSprite": 35,

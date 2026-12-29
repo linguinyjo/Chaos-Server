@@ -26,6 +26,16 @@ public class BergScript : DialogScriptBase
     {
         if (!source.HasClass(BaseClass.Monk)) return;
         var formStatus = source.Trackers.Enums.TryGetValue<MonkFormType>(out var status) ? status : MonkFormType.None;
+
+        //Scorpion Form used to be recorded as Kelberoth Form, so unlearning it left its abilities behind
+        if (source.SpellBook.ContainsByTemplateKey("scorpionStance")
+            && ((formStatus == MonkFormType.None)
+                || ((formStatus == MonkFormType.Kelberoth) && !source.SpellBook.ContainsByTemplateKey("kelberothStance"))))
+        {
+            formStatus = MonkFormType.Scorpion;
+            source.Trackers.Enums.Set(formStatus);
+        }
+
         if (formStatus != MonkFormType.None)
         {
             HandlePlayerAlreadyLearned(source, formStatus);
