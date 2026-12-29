@@ -122,6 +122,7 @@ public sealed class PathOfTheDruidTests
         player.Aisling.UserStatSheet.BaseClass.Should().Be(BaseClass.Druid);
         player.Aisling.UserStatSheet.Level.Should().Be(1);
         player.Aisling.Legend.ContainsKey("pathAdvancement").Should().BeTrue();
+        player.Animations.Should().ContainSingle(animation => animation == 50, "the class change shows it, not the quest as well");
 
         //the player has to follow the clues: nobody names the part of the forest
         player.Dialogs.Should().NotContain(dialog => dialog.Contains("Forest 9") || dialog.Contains("Forest 1"));

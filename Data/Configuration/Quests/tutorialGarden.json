@@ -1,7 +1,6 @@
 {
   "templateKey": "tutorialGarden",
   "title": "The gardener's trouble",
-  "hideCompletedAnimation": true,
   "start": {
     "npc": "gerard",
     "pages": [

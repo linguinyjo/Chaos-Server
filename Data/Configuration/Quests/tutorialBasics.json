@@ -1,7 +1,6 @@
 {
   "templateKey": "tutorialBasics",
   "title": "Teach me the basics",
-  "hideCompletedAnimation": true,
   "start": {
     "npc": "bartley",
     "pages": [

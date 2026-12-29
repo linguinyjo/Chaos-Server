@@ -33,19 +33,34 @@
       "pickOne": true,
       "items": [
         {
-          "item": "spidersEye"
+          "item": "spidersEye",
+          "rewards": {
+            "experience": 500
+          }
         },
         {
-          "item": "centipedeGland"
+          "item": "centipedeGland",
+          "rewards": {
+            "experience": 1500
+          }
         },
         {
-          "item": "spidersSilk"
+          "item": "spidersSilk",
+          "rewards": {
+            "experience": 6000
+          }
         },
         {
-          "item": "batWing"
+          "item": "batWing",
+          "rewards": {
+            "experience": 4000
+          }
         },
         {
-          "item": "scorpionSting"
+          "item": "scorpionSting",
+          "rewards": {
+            "experience": 9000
+          }
         }
       ],
       "pages": [
@@ -59,9 +74,6 @@
       ]
     }
   ],
-  "rewards": {
-    "experience": 4000
-  },
   "importProgress": {
     "enum": "DarkThingsQuestStatus",
     "stages": {

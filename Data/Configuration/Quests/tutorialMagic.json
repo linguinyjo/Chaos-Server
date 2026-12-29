@@ -1,7 +1,6 @@
 {
   "templateKey": "tutorialMagic",
   "title": "Learning magic",
-  "hideCompletedAnimation": true,
   "start": {
     "npc": "eachan",
     "pages": [

@@ -26,6 +26,12 @@ public sealed class Quest
     public QuestSchema Data { get; }
 
     /// <summary>
+    ///     Whether or not the quest leaves a mark in the player's legend. The marks of advanced classes don't count, because
+    ///     they belong to the class change
+    /// </summary>
+    public bool GivesLegendMark { get; }
+
+    /// <summary>
     ///     The custom code of this quest, if it has any
     /// </summary>
     public QuestHook? Hook { get; }
@@ -42,6 +48,11 @@ public sealed class Quest
         Data = data;
         Hook = hook;
         ImportEnum = FindEnum(data.ImportProgress?.Enum);
+
+        GivesLegendMark = data.Steps
+                              .SelectMany(step => step.Choices.Select(choice => choice.Rewards).Concat(step.Items.Select(item => item.Rewards)).Append(step.Rewards))
+                              .Append(data.Rewards)
+                              .Any(rewards => rewards?.LegendMark is not null);
 
         StepIndexes = data.Steps
                           .Index()

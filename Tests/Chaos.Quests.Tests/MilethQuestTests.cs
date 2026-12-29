@@ -102,6 +102,7 @@ public sealed class MilethQuestTests
         Talk(player, callough, quest);
 
         Quests.HasCompleted(player.Aisling, "spareAStick").Should().BeTrue();
+        player.Animations.Should().NotContain(50, "the quest gives no legend mark");
         player.Count("treeBranch").Should().Be(0);
         player.Count("stick").Should().Be(1);
         player.Count("woodenShield").Should().Be(1);
@@ -208,7 +209,7 @@ public sealed class MilethQuestTests
     }
 
     [Test]
-    public void TrainingQuest_ShouldLeadFromRionaToVorlofDarAndTorrance_AndLetAoifeOfferAPath()
+    public void TrainingQuest_ShouldLeadFromRionaToVorlofAndDar_AndLetAoifeOfferAPath()
     {
         var quest = GetQuest("trainingQuest");
         var map = World.CreateMap();
@@ -216,7 +217,6 @@ public sealed class MilethQuestTests
         var riona = World.CreateNpc(map, "riona");
         var vorlof = World.CreateNpc(map, "vorlof");
         var dar = World.CreateNpc(map, "dar");
-        var torrance = World.CreateNpc(map, "torrance");
         var aoife = World.CreateNpc(map, "aoife");
 
         player.Click(aoife);
@@ -249,15 +249,11 @@ public sealed class MilethQuestTests
 
         player.Give("mold");
         Talk(player, dar, quest);
-        Talk(player, vorlof, quest);
-        Talk(player, torrance, quest);
-        player.Next();
 
-        Talk(player, vorlof, quest);
-        player.LastDialog.Should().Be($"Vorlof: {Step(quest, "bringGland").Reminders.Single(r => r.Npc == "vorlof").Text}");
-
-        player.Give("vipersGland");
-        Talk(player, torrance, quest);
+        //Dar sends the player on to Vorlof if they come back to him first
+        Talk(player, dar, quest);
+        player.LastDialog.Should().Be($"Dar: {Step(quest, "finishTraining").Reminders.Single().Text}");
+        Quests.GetStage(player.Aisling, quest).Should().Be("finishTraining");
 
         var gold = player.Aisling.Gold;
         Talk(player, vorlof, quest);
@@ -276,6 +272,7 @@ public sealed class MilethQuestTests
 
     [Test]
     [Arguments(TrainingQuestStatus.SpokenToDar, "bringMold")]
+    [Arguments(TrainingQuestStatus.SpokenToTorrance, "finishTraining")]
     [Arguments(TrainingQuestStatus.CompletedTorrencesRequest, "finishTraining")]
     [Arguments(TrainingQuestStatus.Completed, Quest.COMPLETED)]
     public void TrainingQuest_ShouldCarryOverProgressFromTheScriptedVersion(TrainingQuestStatus status, string stage)
@@ -317,7 +314,7 @@ public sealed class MilethQuestTests
 
         player.LastDialog.Should().Contain(asked.Name);
         player.Count(asked.Item).Should().Be(0);
-        (player.Aisling.UserStatSheet.TotalExp - exp).Should().Be(4000);
+        (player.Aisling.UserStatSheet.TotalExp - exp).Should().Be((uint)step.Items.Single(item => item.Item == asked.Item).Rewards!.Experience);
 
         //he needs time to study it before he asks again
         Talk(player, dar, quest);
@@ -330,6 +327,34 @@ public sealed class MilethQuestTests
     }
 
     [Test]
+    [Arguments("spidersEye", 500, "crypt1Spider")]
+    [Arguments("centipedeGland", 1500, "crypt2Centipede")]
+    [Arguments("batWing", 4000, "crypt3Bat")]
+    [Arguments("spidersSilk", 6000, "crypt4Spider")]
+    [Arguments("scorpionSting", 9000, "crypt5Scorpion")]
+    public void DarkThings_ShouldPayMoreForHarderIngredients(string item, int experience, string droppedBy)
+    {
+        var quest = GetQuest("darkThings");
+        var player = NewPlayer(World.CreateMap(), 5, BaseClass.Peasant);
+        player.Aisling.Trackers.Enums.Set(DarkThingsQuestStatus.FetchBatWing);
+        Quests.IsAtStep(player.Aisling, "darkThings", "bringIngredient").Should().BeTrue();
+        player.Aisling.Trackers.Tags["quest.darkThings.pick"] = item;
+
+        var exp = player.Aisling.UserStatSheet.TotalExp;
+        player.Give(item);
+        Quests.CompleteStep(player.Aisling, quest, "bringIngredient").Should().BeTrue();
+        player.Count(item).Should().Be(0);
+        (player.Aisling.UserStatSheet.TotalExp - exp).Should().Be((uint)experience);
+
+        var cache = World.Get<Chaos.Storage.Abstractions.ISimpleCache>();
+
+        cache.Get<Chaos.Models.Templates.MonsterTemplate>(droppedBy)
+             .LootTables.SelectMany(table => table.LootDrops)
+             .Should()
+             .Contain(drop => drop.ItemTemplateKey == item);
+    }
+
+    [Test]
     public void DarkThings_ShouldCarryOverProgressFromTheScriptedVersion()
     {
         var map = World.CreateMap();
@@ -338,4 +363,15 @@ public sealed class MilethQuestTests
 
         Quests.IsAtStep(player.Aisling, "darkThings", "bringIngredient").Should().BeTrue();
     }
+
+    [Test]
+    [Arguments("generalsOfDarkness", true)]
+    [Arguments("fromTheHeart", true)]
+    [Arguments("terrorCrypt", true)]
+    [Arguments("spareAStick", false)]
+    [Arguments("darkThings", false)]
+    [Arguments("pathOfTheDruid", false)]
+    [Arguments("tutorialGarden", false)]
+    public void OnlyQuestsWithALegendMark_ShouldShowTheSwirl(string quest, bool givesMark)
+        => GetQuest(quest).GivesLegendMark.Should().Be(givesMark);
 }

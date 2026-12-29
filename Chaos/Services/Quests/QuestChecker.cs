@@ -301,6 +301,11 @@ public sealed class QuestChecker
             foreach (var item in step.Items)
             {
                 CheckTemplate<ItemTemplate>(where, "item", item.Item);
+                CheckRewards($"{where}'s item \"{item.Item}\"", item.Rewards);
+
+                if (item.Rewards is not null && !step.PickOne)
+                    Error($"{where}'s item \"{item.Item}\" has its own rewards, which needs pickOne");
+
                 CheckPositive($"{where}'s amount of \"{item.Item}\"", item.Count);
 
                 if (item.DropChancePct is < 1 or > 100)

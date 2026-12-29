@@ -47,6 +47,7 @@ public sealed class GeneralsOfDarknessTests
     public void Playthrough_ShouldMatchTheScriptedVersion()
     {
         var player = GeneralsPlaythrough.Run(World);
+        player.Animations.Should().ContainSingle(animation => animation == 50, "the quest gives a legend mark");
 
         player.Dialogs
               .Select(dialog => dialog.Replace("\n", "\\n"))

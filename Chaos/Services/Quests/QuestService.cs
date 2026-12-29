@@ -272,13 +272,19 @@ public sealed class QuestService(
             || !HasItems(player, quest, step))
             return false;
 
-        foreach (var item in GetRequiredItems(player, quest, step).ToList())
+        var broughtItems = GetRequiredItems(player, quest, step).ToList();
+
+        foreach (var item in broughtItems)
             player.Inventory.RemoveQuantityByTemplateKey(item.Item, item.Count);
 
         //what the message says may depend on the item that was picked, which is forgotten once the step is over
         var message = step.Message is null ? null : Fill(player, quest, step.Message);
         var nextStage = quest.GetNextStage(step.Key);
         SetStage(player, quest, nextStage);
+
+        foreach (var item in broughtItems)
+            GiveRewards(player, item.Rewards);
+
         GiveRewards(player, step.Rewards);
 
         if (message is not null)
@@ -303,10 +309,11 @@ public sealed class QuestService(
 
         GiveRewards(player, quest.Data.Rewards);
 
-        if (quest.Data.HideCompletedAnimation)
-            player.SendQuestCompletedSound();
-        else
+        //the big swirl is reserved for quests that leave a legend mark
+        if (quest.GivesLegendMark)
             player.SendMajorQuestCompletedAnimation();
+        else
+            player.SendQuestCompletedSound();
 
         quest.Hook?.OnCompleted(player);
 
@@ -905,7 +912,9 @@ public sealed class QuestService(
                .Any(monster => monster.Template.TemplateKey.EqualsI(summon.Monster)))
             return;
 
-        map.AddEntity(MonsterFactory.Create(summon.Monster, map, summon.At), summon.At);
+        var monster = MonsterFactory.Create(summon.Monster, map, summon.At);
+        map.AddEntity(monster, summon.At);
+        monster.Script.OnSpawn();
 
         if (summon.Message is not null)
             player.SendOrangeBarMessage(summon.Message);

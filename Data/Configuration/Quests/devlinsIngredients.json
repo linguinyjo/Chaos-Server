@@ -31,7 +31,7 @@
         }
       ],
       "rewards": {
-        "experience": 600,
+        "experience": 450,
         "gold": 300
       }
     },
@@ -54,7 +54,7 @@
         }
       ],
       "rewards": {
-        "experience": 900,
+        "experience": 650,
         "gold": 500
       }
     },
@@ -90,7 +90,7 @@
     }
   ],
   "rewards": {
-    "experience": 2000,
+    "experience": 1400,
     "gold": 3000,
     "legendMark": {
       "key": "devlinsIngredients",

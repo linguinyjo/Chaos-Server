@@ -76,58 +76,7 @@
         }
       ],
       "rewards": {
-        "experience": 350
-      }
-    },
-    {
-      "key": "reportToVorlof",
-      "type": "Talk",
-      "npc": "vorlof",
-      "pages": [
-        "So you managed to complete Dar's request? Well I am impressed. But you still have a lot to learn. Go and speak to Mileth's armorer Torrance. He has a task for you to complete."
-      ]
-    },
-    {
-      "key": "meetTorrance",
-      "type": "Talk",
-      "npc": "torrance",
-      "pages": [
-        "Ah, you must be the Aisling I've heard about. Vorlof sent word you'd be coming. I've got a job that needs doing, and it seems you're the unlucky soul who's been volunteered.",
-        "There's a forest east of here and I need you to go collect me a gland from one of the vipers there. Don't give me that look... I'm an armorer, not an adventurer. Now off you go, and try not to get yourself killed. I'd hate to explain that to Vorlof."
-      ],
-      "message": "Collect 1 viper gland and bring it back to Torrance",
-      "reminders": [
-        {
-          "npc": "vorlof",
-          "text": "What are you waiting for? Return to me when you have completed Torrance's task."
-        }
-      ]
-    },
-    {
-      "key": "bringGland",
-      "type": "Bring",
-      "npc": "torrance",
-      "items": [
-        {
-          "item": "vipersGland"
-        }
-      ],
-      "pages": [
-        "Well, I'll be... You actually managed to get them. You've done well, I suppose. Heres a bit of coin for your trouble. Now, don't let it go to your head... there's still much for you to learn. Go back and Speak with Vorlof."
-      ],
-      "reminders": [
-        {
-          "npc": "torrance",
-          "text": "Back already? And empty-handed, no less. What's the matter, couldn't handle a few little vipers? Stop wasting my time and get back out there. And this time, don't come back until you have something to show for your efforts."
-        },
-        {
-          "npc": "vorlof",
-          "text": "What are you waiting for? Return to me when you have completed Torrance's task."
-        }
-      ],
-      "rewards": {
-        "experience": 350,
-        "gold": 500
+        "experience": 250
       }
     },
     {
@@ -135,14 +84,20 @@
       "type": "Talk",
       "npc": "vorlof",
       "pages": [
-        "Well whatd'ya know? You survived Torrance's trial after all. Many a new Aisling has perished in that wretched wood.",
+        "So you managed to complete Dar's request? Well, I am impressed. Many a new Aisling has perished in that wretched crypt.",
         "Congratulations on completing your novice training. I deem you ready to choose a path. Go and speak to Aoife in the temple of choosing when you are ready.",
         "Come back to me anytime you need some advice. There is much challenge in the world and you will need all the help you can get."
+      ],
+      "reminders": [
+        {
+          "npc": "dar",
+          "text": "Why are you still here? I have my mold. Go and tell Vorlof that you have done as I asked."
+        }
       ]
     }
   ],
   "rewards": {
-    "experience": 1000,
+    "experience": 600,
     "gold": 7500,
     "legendMark": {
       "key": "TrainingQuest",
@@ -157,9 +112,9 @@
       "SpokenToRiona": "meetVorlof",
       "SpokenToVorlof": "meetDar",
       "SpokenToDar": "bringMold",
-      "CompletedDarsRequest": "reportToVorlof",
-      "FromDarToVorlof": "meetTorrance",
-      "SpokenToTorrance": "bringGland",
+      "CompletedDarsRequest": "finishTraining",
+      "FromDarToVorlof": "finishTraining",
+      "SpokenToTorrance": "finishTraining",
       "CompletedTorrencesRequest": "finishTraining",
       "Completed": "completed"
     }

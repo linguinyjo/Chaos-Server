@@ -27,13 +27,6 @@ public sealed record QuestSchema
     public QuestProgressImportSchema? ImportProgress { get; set; }
 
     /// <summary>
-    ///     Defaults to false, meaning the player is surrounded by a swirl when they complete the quest
-    ///     <br />
-    ///     If true, they only hear the sound of a completed quest
-    /// </summary>
-    public bool HideCompletedAnimation { get; set; }
-
-    /// <summary>
     ///     Things worth knowing that aren't steps, such as an item that helps or an npc who can make one, for people reading
     ///     the quest such as on the game data site. The game doesn't show them
     /// </summary>
@@ -499,6 +492,12 @@ public sealed record QuestItemSchema
     /// </summary>
     [JsonRequired]
     public string Item { get; set; } = null!;
+
+    /// <summary>
+    ///     What is given for bringing this item, on top of the rewards of the step. Only for steps that pick one of their
+    ///     items, so harder items can be worth more
+    /// </summary>
+    public QuestRewardsSchema? Rewards { get; set; }
 }
 
 /// <summary>
