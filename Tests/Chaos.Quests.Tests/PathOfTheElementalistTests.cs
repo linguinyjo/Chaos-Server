@@ -112,6 +112,7 @@ public sealed class PathOfTheElementalistTests
     [Arguments(BaseClass.Priest, "erin", "Bard", "mioas")]
     [Arguments(BaseClass.Wizard, "logan", "Elementalist", "chandra")]
     [Arguments(BaseClass.Monk, "donnan", "Druid", "coibhi")]
+    [Arguments(BaseClass.Monk, "donnan", "Disciple", "kyros")]
     public void TheTrainer_ShouldNotSayWhoToLookFor(BaseClass baseClass, string trainer, string path, string teacher)
     {
         var map = World.CreateMap();
@@ -130,7 +131,7 @@ public sealed class PathOfTheElementalistTests
         player.Pick($"Path of the {path}");
         player.LastDialog.Should().Contain("I can't help you with that");
 
-        string[] hints = [teacher, "Tagor", "Loures", "Mileth", "Suomi", "Mehadi", "church", "tavern", "castle", "swamp", "circle", "garden", "Woodland", "Shinewood"];
+        string[] hints = [teacher, "Tagor", "Loures", "Mileth", "Suomi", "Mehadi", "church", "tavern", "castle", "swamp", "circle", "garden", "Woodland", "Shinewood", "Sapphire", "stream", "Karlopos"];
 
         foreach (var hint in hints)
             player.Dialogs.Should().NotContain(dialog => dialog.Contains(hint, StringComparison.OrdinalIgnoreCase), hint);

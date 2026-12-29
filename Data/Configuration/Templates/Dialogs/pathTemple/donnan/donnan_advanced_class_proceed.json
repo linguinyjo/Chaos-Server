@@ -1,10 +1,5 @@
 {
-  "options": [
-    {
-      "dialogKey": "select_disciple",
-      "optionText": "I want to become a Disciple"
-    }
-  ],
+  "options": [],
   "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "donnan_advanced_class_proceed",

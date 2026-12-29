@@ -245,14 +245,40 @@
       "pages": [
         "It is over. The birds in the garden went quiet, and then they began to sing again. That is how I knew.",
         "Do not be proud of it, and do not be ashamed. You followed it to the end, and you did not leave it to suffer. That is what a Druid does.",
-        "The circle will have you, and you may walk the path of the {=sDruid{=a. You will begin again from the first insight, and anything you are wearing will be sent to your bank. Are you ready?"
+        "The circle will have you. Carry this letter to {=sAoife{=a, at the entrance of the Temple of Paths."
+      ],
+      "reminders": [
+        {
+          "npc": "donnan",
+          "text": "You have done well. Go back to your teacher."
+        }
+      ],
+      "rewards": {
+        "items": {
+          "monkLetterOfRecommendation": 1
+        }
+      }
+    },
+    {
+      "key": "bringLetter",
+      "type": "Bring",
+      "npc": "aoife",
+      "items": [
+        {
+          "item": "monkLetterOfRecommendation",
+          "count": 1
+        }
+      ],
+      "pages": [
+        "A letter that smells of moss and rain? This can only be from Coibhi. You have earned the path of the {=sDruid{=a.",
+        "You will begin again from the first insight, and anything you are wearing will be sent to your bank. Are you ready?"
       ],
       "choices": [
         {
           "text": "I am ready",
           "outcome": "Continue",
           "pages": [
-            "Then rise, Druid. Its spirit runs with you now."
+            "Then rise, Druid. May the balance hold."
           ]
         },
         {
@@ -262,8 +288,17 @@
       ],
       "reminders": [
         {
+          "npc": "aoife",
+          "text": "You wish to become a Druid? I will need a letter of recommendation from Coibhi."
+        },
+        {
+          "npc": "coibhi",
+          "replaceItem": "monkLetterOfRecommendation",
+          "text": "Take my letter to Aoife, at the entrance of the Temple of Paths. If you've lost it, I'll write you another."
+        },
+        {
           "npc": "donnan",
-          "text": "You have done well. Go back to your teacher."
+          "text": "You have done well. Aoife is waiting for your letter."
         }
       ]
     }

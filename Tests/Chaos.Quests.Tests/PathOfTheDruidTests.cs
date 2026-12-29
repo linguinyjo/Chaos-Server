@@ -13,12 +13,13 @@ namespace Chaos.Quests.Tests;
 
 /// <summary>
 ///     Becoming a Druid: Coibhi, hidden in the Druid Circle, sends a monk after a corrupted wolf. Its trail leads through
-///     Shinewood 9 and 10, and it attacks in 11. Coibhi makes the change. Donnan starts it, but doesn't say who to look for
+///     Shinewood 9 and 10, and it attacks in 11. Aoife makes the change for Coibhi's letter. Donnan starts it, but doesn't say who to look for
 /// </summary>
 [NotInParallel]
 public sealed class PathOfTheDruidTests
 {
     private const string QUEST = "pathOfTheDruid";
+    private const string LETTER = "monkLetterOfRecommendation";
     private const string WOLF = "corruptedWolf";
     private static QuestWorld World = null!;
 
@@ -49,6 +50,7 @@ public sealed class PathOfTheDruidTests
     public void TheWholeQuest_ShouldFollowTheTrail_AndMakeAMonkADruid()
     {
         var player = World.CreatePlayer(World.CreateMap(), 50, BaseClass.Monk);
+        player.Aisling.UserStatSheet.SetMaxWeight(200);
         var coibhi = GetMap("druidCircle").GetEntities<Merchant>().Single(npc => npc.Template.TemplateKey == "coibhi");
 
         player.Click(World.CreateNpc(player.Aisling.MapInstance, "donnan"));
@@ -103,13 +105,20 @@ public sealed class PathOfTheDruidTests
 
         player.Click(coibhi);
         player.Next(2);
-        player.Pick("Not yet");
+        player.Count(LETTER).Should().Be(1);
         player.Aisling.UserStatSheet.BaseClass.Should().Be(BaseClass.Monk);
 
+        //Coibhi writes another if it gets lost
+        player.Drop(LETTER, 1);
         player.Click(coibhi);
-        player.Next(2);
+        player.Count(LETTER).Should().Be(1);
+
+        player.Click(World.CreateNpc(player.Aisling.MapInstance, "aoife"));
+        player.Pick("Path of the Druid");
+        player.Next();
         player.Pick("I am ready");
         player.LastDialog.Should().Contain("rise, Druid");
+        player.Count(LETTER).Should().Be(0);
         player.Aisling.UserStatSheet.BaseClass.Should().Be(BaseClass.Druid);
         player.Aisling.UserStatSheet.Level.Should().Be(1);
         player.Aisling.Legend.ContainsKey("pathAdvancement").Should().BeTrue();

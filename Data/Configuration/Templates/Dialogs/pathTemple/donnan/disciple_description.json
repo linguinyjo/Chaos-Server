@@ -1,8 +1,8 @@
 {
-  "nextDialogKey": "Top",
+  "nextDialogKey": "donnan_advanced_class",
   "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "disciple_description",
-  "text": "The path of the Disciple...",
+  "text": "Disciples make a weapon of their own body. They leap at an enemy before it can move, and break it with a storm of kicks and punches. Choose this path if you want to be in the middle of the fight.",
   "type": "Normal"
 }
