@@ -203,6 +203,14 @@ public sealed class RecordedPlacesTests
         }
     }
 
+    [Test]
+    public void Pricha_ShouldNotBeABank()
+    {
+        var player = World.CreatePlayer(GetMap("pravatHeart"), 29);
+        player.Click(GetMap("pravatHeart").GetEntities<Merchant>().Single(npc => npc.Template.TemplateKey == "pricha"));
+        player.LastDialog.Should().Contain("Careful where you step").And.NotContain("Deposit");
+    }
+
     /// <summary>
     ///     Monsters use a door like players do, so without this they wander off to other maps
     /// </summary>
