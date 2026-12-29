@@ -111,6 +111,7 @@ public sealed class PathOfTheElementalistTests
     [Arguments(BaseClass.Priest, "erin", "Bishop", "cormac")]
     [Arguments(BaseClass.Priest, "erin", "Bard", "mioas")]
     [Arguments(BaseClass.Wizard, "logan", "Elementalist", "chandra")]
+    [Arguments(BaseClass.Monk, "donnan", "Druid", "coibhi")]
     public void TheTrainer_ShouldNotSayWhoToLookFor(BaseClass baseClass, string trainer, string path, string teacher)
     {
         var map = World.CreateMap();
@@ -129,14 +130,15 @@ public sealed class PathOfTheElementalistTests
         player.Pick($"Path of the {path}");
         player.LastDialog.Should().Contain("I can't help you with that");
 
-        string[] hints = [teacher, "Tagor", "Loures", "Mileth", "Suomi", "Mehadi", "church", "tavern", "castle", "swamp"];
+        string[] hints = [teacher, "Tagor", "Loures", "Mileth", "Suomi", "Mehadi", "church", "tavern", "castle", "swamp", "circle", "garden", "Woodland", "Shinewood"];
 
         foreach (var hint in hints)
             player.Dialogs.Should().NotContain(dialog => dialog.Contains(hint, StringComparison.OrdinalIgnoreCase), hint);
 
         //the teacher still knows what to do with them
         player.Click(World.CreateNpc(map, teacher));
-        player.LastDialog.Should().Contain($"<Path of the {path}>");
+        //Coibhi has no menu, and starts talking about the quest straight away
+        player.LastDialog.Should().Contain(teacher == "coibhi" ? "You walked a long way to find this circle" : $"<Path of the {path}>");
     }
 
     [Test]
