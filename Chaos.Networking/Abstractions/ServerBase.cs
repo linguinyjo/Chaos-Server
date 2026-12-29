@@ -116,6 +116,8 @@ public abstract class ServerBase<T> : BackgroundService, IServer<T> where T: ICo
         IndexHandlers();
     }
 
+    private volatile bool IsStopping;
+
     /// <inheritdoc />
     public override void Dispose()
     {
@@ -147,6 +149,8 @@ public abstract class ServerBase<T> : BackgroundService, IServer<T> where T: ICo
         Socket.BeginAccept(OnConnection, Socket);
 
         await stoppingToken.WaitTillCanceled();
+
+        IsStopping = true;
 
         try
         {
@@ -199,10 +203,17 @@ public abstract class ServerBase<T> : BackgroundService, IServer<T> where T: ICo
         } catch
         {
             //ignored
-        } finally
-        {
-            serverSocket.BeginAccept(OnConnection, serverSocket);
         }
+
+        //on linux, accepting fails right away once the socket is shut down, so trying again would never end
+        if (!IsStopping)
+            try
+            {
+                serverSocket.BeginAccept(OnConnection, serverSocket);
+            } catch (ObjectDisposedException)
+            {
+                //the server stopped in the meantime
+            }
 
         if (clientSocket is not null && clientSocket.Connected)
         {
