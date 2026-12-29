@@ -28,4 +28,22 @@ public sealed class MapMusicTests
 
         silent.Should().BeEmpty();
     }
+
+    /// <summary>
+    ///     As heard in the original game: the music changes on the way down from a study to its cellar, and stays the same in
+    ///     Cthonic Remains
+    /// </summary>
+    [Test]
+    [Arguments("roadToHouseMacabre", 4)]
+    [Arguments("houseMacabreYard1", 4)]
+    [Arguments("macabreStudy4-1", 4)]
+    [Arguments("macabreCellar4-3", 3)]
+    [Arguments("cthonicRemains1", 3)]
+    public void HouseMacabreAndCthonicRemains_ShouldHaveTheirOwnMusic(string map, int track)
+    {
+        var folder = Path.Combine(Environment.GetEnvironmentVariable("CHAOS_REPOSITORY")!, "Data/Configuration/MapInstances");
+        var file = Path.Combine(Directory.GetDirectories(folder, map, SearchOption.AllDirectories).Single(), "instance.json");
+        using var json = JsonDocument.Parse(File.ReadAllText(file));
+        json.RootElement.GetProperty("music").GetInt32().Should().Be(track);
+    }
 }
