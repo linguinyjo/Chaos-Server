@@ -204,11 +204,13 @@ public sealed class RecordedPlacesTests
     }
 
     [Test]
-    public void Pricha_ShouldNotBeABank()
+    [Arguments("pravatHeart", "pricha", "Careful where you step")]
+    [Arguments("pravatWestEntrance", "bahadir", "take it to Ozkan")]
+    public void PravatsPeople_ShouldNotBeBanks(string map, string npc, string says)
     {
-        var player = World.CreatePlayer(GetMap("pravatHeart"), 29);
-        player.Click(GetMap("pravatHeart").GetEntities<Merchant>().Single(npc => npc.Template.TemplateKey == "pricha"));
-        player.LastDialog.Should().Contain("Careful where you step").And.NotContain("Deposit");
+        var player = World.CreatePlayer(GetMap(map), 29);
+        player.Click(GetMap(map).GetEntities<Merchant>().Single(merchant => merchant.Template.TemplateKey == npc));
+        player.LastDialog.Should().Contain(says).And.NotContain("Deposit");
     }
 
     /// <summary>

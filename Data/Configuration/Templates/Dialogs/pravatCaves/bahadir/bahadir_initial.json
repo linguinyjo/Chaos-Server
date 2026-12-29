@@ -1,0 +1,13 @@
+{
+  "options": [
+    {
+      "dialogKey": "close",
+      "optionText": "Close"
+    }
+  ],
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "bahadir_initial",
+  "text": "Eyes open, hands where I can see them, tall walker. If you have business here, take it to Ozkan.",
+  "type": "Menu"
+}
