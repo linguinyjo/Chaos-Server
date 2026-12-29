@@ -5,7 +5,7 @@
     "aggroRange": 8,
     "name": "Centipede",
     "lootTableKeys": ["crypt2Centipedes"],
-    "scriptKeys": ["default"],
+    "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],

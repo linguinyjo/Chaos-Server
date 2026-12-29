@@ -10,9 +10,15 @@
         "sw8Dragon"
     ],
     "scriptKeys": [
-        "default"
+        "default",
+        "SetElement"
     ],
-    "scriptVars": {},
+    "scriptVars": {
+        "SetElement": {
+            "offense": "Fire",
+            "defense": "Fire"
+        }
+    },
     "skillIntervalMs": 1500,
     "skillTemplateKeys": [
         "Assail"
@@ -35,9 +41,7 @@
         "dex": 1,
         "int": 20,
         "str": 30,
-        "wis": 1,
-        "offenseElement": "fire",
-        "defenseElement": "fire"
+        "wis": 1
     },
     "templateKey": "sw8Dragon",
     "type": "Normal",

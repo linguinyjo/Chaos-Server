@@ -83,6 +83,39 @@ public sealed class MonkPathAbilityTests
     }
 
     [Test]
+    [Arguments("monkAssail")]
+    [Arguments("doublePunch")]
+    [Arguments("tripleKick")]
+    public void TheUnarmedBonus_ShouldNeedBothHandsFree(string skillKey)
+    {
+        var unarmed = Hit(null);
+        var withShield = Hit("woodenShield");
+
+        withShield.Should().BePositive();
+        unarmed.Should().BeGreaterThan(withShield);
+
+        return;
+
+        int Hit(string? shield)
+        {
+            var aisling = CreatePlayer(BaseClass.Disciple).Aisling;
+            aisling.Direction = Direction.Right;
+
+            if (shield is not null)
+                aisling.Equipment.TryEquip(EquipmentType.Shield, World.Get<IItemFactory>().Create(shield), out _).Should().BeTrue();
+
+            var monster = CreateMonster(aisling, "common_rat");
+            monster.Direction = Direction.Left;
+            monster.StatSheet.AddBonus(new Attributes { MaximumHp = 1_000_000 });
+            monster.StatSheet.SetHp(1_000_000);
+
+            aisling.TryUseSkill(World.Get<ISkillFactory>().Create(skillKey)).Should().BeTrue();
+
+            return 1_000_000 - monster.StatSheet.CurrentHp;
+        }
+    }
+
+    [Test]
     [Arguments(BaseClass.Druid, "coibhi", "Druid Circle")]
     [Arguments(BaseClass.Disciple, "kyros", "Sapphire Stream")]
     public void EveryAbility_ShouldBeLearnable_AtTheLevelOfTheSheet(BaseClass path, string trainer, string place)

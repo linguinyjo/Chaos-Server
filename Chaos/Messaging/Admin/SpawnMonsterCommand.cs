@@ -38,6 +38,7 @@ public class SpawnMonsterCommand(IMonsterFactory monsterFactory, ISimpleCache si
             monster.AggroRange = aggroRange;
 
         source.MapInstance.AddEntity(monster, source);
+        monster.Script.OnSpawn();
 
         return default;
     }

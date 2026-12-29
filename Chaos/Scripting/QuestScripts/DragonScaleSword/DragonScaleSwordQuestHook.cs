@@ -31,5 +31,6 @@ public sealed class DragonScaleSwordQuestHook(IMonsterFactory monsterFactory) : 
 
         var dragon = monsterFactory.Create(DRAGON, map, WakesAt);
         map.AddEntity(dragon, WakesAt);
+        dragon.Script.OnSpawn();
     }
 }

@@ -5,7 +5,7 @@
     "moveIntervalMs": 1500,
     "name": "Mantis",
     "lootTableKeys": ["gardenMantis"],
-    "scriptKeys": ["default"],
+    "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],

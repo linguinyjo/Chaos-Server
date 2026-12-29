@@ -4,7 +4,7 @@
     "moveIntervalMs": 1500,
     "name": "Viper",
     "lootTableKeys": ["sw2Vipers"],
-    "scriptKeys": ["default"],
+    "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],

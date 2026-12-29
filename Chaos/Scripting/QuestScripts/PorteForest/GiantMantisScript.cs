@@ -43,6 +43,7 @@ public class GiantMantisScript : MonsterScriptBase
             {
                 var monster = MonsterFactory.Create("guardianOfPorteForest", mapInstance, point);
                 mapInstance.AddEntity(monster, point);
+                monster.Script.OnSpawn();
             }
 
             _triggered66Percent = true;
@@ -57,6 +58,7 @@ public class GiantMantisScript : MonsterScriptBase
             {
                 var monster = MonsterFactory.Create("guardianOfPorteForest", mapInstance, point);
                 mapInstance.AddEntity(monster, point);
+                monster.Script.OnSpawn();
             }
 
             _triggered33Percent = true;
@@ -71,6 +73,7 @@ public class GiantMantisScript : MonsterScriptBase
             {
                 var monster = MonsterFactory.Create("guardianOfPorteForest", mapInstance, point);
                 mapInstance.AddEntity(monster, point);
+                monster.Script.OnSpawn();
             }
 
             _triggered15Percent = true;

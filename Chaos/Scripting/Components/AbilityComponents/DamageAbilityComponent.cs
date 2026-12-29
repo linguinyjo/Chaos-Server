@@ -166,10 +166,11 @@ public struct DamageAbilityComponent : IComponent
                 source.StatSheet.EffectiveMagicAttack * statMultiplier * (components.MatkMultiplier ?? 1));
         }
 
-        // Apply fist bonus for unarmed Aisling
+        // Apply fist bonus for unarmed Aisling. A shield takes a hand too
         if (source is Aisling aisling &&
             components.FistBonus.HasValue &&
-            aisling.Equipment[EquipmentSlot.Weapon] == null)
+            aisling.Equipment[EquipmentSlot.Weapon] == null &&
+            !aisling.HasShieldEquipped())
         {
             currentDamage += Convert.ToInt32(components.FistBonus.Value * statMultiplier);
         }

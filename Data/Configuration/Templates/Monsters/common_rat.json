@@ -4,7 +4,7 @@
     "moveIntervalMs": 1500,
     "name": "Common Rat",
     "lootTableKeys": ["crypt1Rats"],
-    "scriptKeys": ["default"],
+    "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],

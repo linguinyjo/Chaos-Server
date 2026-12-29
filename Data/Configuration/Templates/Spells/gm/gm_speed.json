@@ -1,12 +1,5 @@
 {
   "castLines": 0,
-  "learningRequirements": {
-    "itemRequirements": [],
-    "requiredGold": 0,
-    "requiredStats": {},
-    "prerequisiteSkills": [],
-    "prerequisiteSpells": []
-  },
   "spellType": "NoTarget",
   "description": "GM only. Turns you into a very fast wolf for an hour. Use /form to change back early.",
   "level": 1,

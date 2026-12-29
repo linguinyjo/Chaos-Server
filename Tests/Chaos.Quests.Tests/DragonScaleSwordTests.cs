@@ -70,6 +70,10 @@ public sealed class DragonScaleSwordTests
            .Should()
            .Be(1);
 
+        var dragon = map.GetEntities<Chaos.Models.World.Monster>().Single(monster => monster.Template.TemplateKey == "sw8Dragon");
+        dragon.StatSheet.OffenseElement.Should().Be(Chaos.DarkAges.Definitions.Element.Fire);
+        dragon.StatSheet.DefenseElement.Should().Be(Chaos.DarkAges.Definitions.Element.Fire);
+
         player.Kill("sw8Dragon");
 
         //the sword is the dragon's loot. theradus gives experience for telling him about it

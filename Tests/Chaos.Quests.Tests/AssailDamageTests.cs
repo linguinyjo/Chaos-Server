@@ -50,7 +50,7 @@ public sealed class AssailDamageTests
             ItemEnchanter.AddLevel(stilla);
 
         aisling.UserStatSheet.AddBonus(stilla.Modifiers);
-        aisling.UserStatSheet.AddBonus(new Attributes { Str = extraStrength, Dex = 10 });
+        aisling.UserStatSheet.AddBonus(new Attributes { Str = extraStrength, Dex = 11 });
         aisling.UserStatSheet.SetHp(100);
         aisling.Direction = Direction.Right;
 
