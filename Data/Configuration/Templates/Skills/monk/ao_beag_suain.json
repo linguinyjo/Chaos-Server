@@ -2,7 +2,7 @@
   "castLines": 0,
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 50000,
+    "requiredGold": 250000,
     "requiredStats": {
       "con": 6,
       "dex": 6,
@@ -14,9 +14,9 @@
     "prerequisiteSpells": []
   },
   "spellType": "NoTarget",
-  "class": "Monk",
-  "description": "Removes beag suain effect.\n\nGold required: 75000\nItems required: \nLocation: Mileth White Magic Master",
-  "level": 41,
+  "class": "Disciple",
+  "description": "Removes beag suain effect.\n\nGold required: 250000\nItems required: \nLocation: Sapphire Stream",
+  "level": 71,
   "name": "Ao Suain",
   "cooldownMs": 12000,
   "panelSprite": 51,

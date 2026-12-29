@@ -1,0 +1,51 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 100000,
+    "requiredStats": {
+      "str": 3,
+      "int": 45,
+      "wis": 3,
+      "con": 15,
+      "dex": 3
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "spellType": "NoTarget",
+  "class": "Druid",
+  "description": "Attacks all enemies with earth.\n\nGold required: 100000\nItems required: \nLocation: Druid Circle",
+  "level": 41,
+  "castLines": 3,
+  "levelsUp": true,
+  "name": "creag lamh",
+  "spellCategory": "Damage",
+  "panelSprite": 69,
+  "scriptKeys": [
+    "damage"
+  ],
+  "scriptVars": {
+    "damage": {
+      "shape": "allAround",
+      "bodyAnimation": "wizardCast",
+      "range": 6,
+      "element": "earth",
+      "damageStat": "int",
+      "sound": 76,
+      "manaCost": 225,
+      "filter": "hostileOnly, aliveOnly, othersOnly",
+      "minSoundIntervalMs": 900,
+      "baseDamage": 75,
+      "damageStatMultiplier": 3,
+      "animation": {
+        "targetAnimation": 30,
+        "animationSpeed": 150
+      },
+      "useMatk": true,
+      "matkMultiplier": 1.5,
+      "canResist": true,
+      "levelUpRate": "veryfast"
+    }
+  },
+  "templateKey": "druid_creag_lamh"
+}

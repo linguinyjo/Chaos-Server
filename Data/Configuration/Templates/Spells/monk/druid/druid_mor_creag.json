@@ -1,0 +1,51 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 250000,
+    "requiredStats": {
+      "str": 3,
+      "int": 70,
+      "wis": 3,
+      "con": 20,
+      "dex": 3
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "spellType": "Targeted",
+  "class": "Druid",
+  "description": "Deals moderate earth damage to target.\n\nGold required: 250000\nItems required: \nLocation: Druid Circle",
+  "level": 71,
+  "castLines": 3,
+  "levelsUp": true,
+  "name": "mor creag",
+  "spellCategory": "Damage",
+  "panelSprite": 58,
+  "scriptKeys": [
+    "damage"
+  ],
+  "scriptVars": {
+    "damage": {
+      "bodyAnimation": "wizardCast",
+      "animatePoints": true,
+      "range": 12,
+      "element": "earth",
+      "damageStat": "int",
+      "manaCost": 150,
+      "sound": 76,
+      "filter": "hostileOnly, aliveOnly, othersOnly",
+      "minSoundIntervalMs": 900,
+      "baseDamage": 400,
+      "damageStatMultiplier": 6,
+      "animation": {
+        "targetAnimation": 31,
+        "animationSpeed": 150
+      },
+      "useMatk": true,
+      "matkMultiplier": 2,
+      "canResist": true,
+      "levelUpRate": "medium"
+    }
+  },
+  "templateKey": "druid_mor_creag"
+}

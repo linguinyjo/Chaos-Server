@@ -1,17 +1,30 @@
 {
-    "itemsForSale": [],
-    "itemsToBuy": [],
-    "name": "Kyros",
-    "restockIntervalHrs": 1,
-    "restockPCt": 100,
-    "scriptKeys": ["showdialog", "defaultBehaviors"],
-    "scriptVars": {
-        "showdialog": {
-            "dialogKey": "kyros_initial"
-        }
-    },
-    "skillsToTeach": [],
-    "spellsToTeach": [],
-    "sprite": 19,
-    "templateKey": "kyros"
+  "itemsForSale": [],
+  "itemsToBuy": [],
+  "name": "Kyros",
+  "restockIntervalHrs": 1,
+  "restockPCt": 100,
+  "scriptKeys": [
+    "showdialog",
+    "defaultBehaviors"
+  ],
+  "scriptVars": {
+    "showdialog": {
+      "dialogKey": "kyros_initial"
+    }
+  },
+  "skillsToTeach": [
+    "tripleKick",
+    "massStrike1",
+    "catsHearing",
+    "doubleRake1",
+    "ao_beag_suain",
+    "pounce"
+  ],
+  "spellsToTeach": [
+    "avoidance_discipline",
+    "hundred_fists_discipline"
+  ],
+  "sprite": 19,
+  "templateKey": "kyros"
 }

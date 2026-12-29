@@ -32,7 +32,7 @@
       "manaCost": 75,
       "sound": 8,
       "range": 8,
-      "effectKey": "puinsein",
+      "effectKey": "poison, beagPuinsein, puinsein, morPuinsein",
       "filter": "aliveOnly"
     }
   },

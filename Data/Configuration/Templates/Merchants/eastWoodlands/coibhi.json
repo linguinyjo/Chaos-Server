@@ -14,7 +14,27 @@
     }
   },
   "skillsToTeach": [],
-  "spellsToTeach": [],
+  "spellsToTeach": [
+    "regeneration_1",
+    "beag_root",
+    "druid_creag",
+    "druid_ao_puinsein",
+    "druid_beag_puinsein",
+    "druid_cradh",
+    "regeneration_2",
+    "grasping_roots",
+    "spirit_of_wolf",
+    "druid_creag_lamh",
+    "druid_puinsein",
+    "regeneration_3",
+    "druid_pramh",
+    "druid_mor_creag",
+    "druid_teleport",
+    "druid_creag_neart",
+    "druid_mor_puinsein",
+    "druid_mor_cradh",
+    "druid_ard_creag"
+  ],
   "sprite": 234,
   "templateKey": "coibhi"
 }

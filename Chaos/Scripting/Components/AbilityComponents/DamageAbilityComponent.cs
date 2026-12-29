@@ -7,6 +7,7 @@ using Chaos.Models.World;
 using Chaos.Models.World.Abstractions;
 using Chaos.Scripting.Components.Abstractions;
 using Chaos.Scripting.Components.Execution;
+using Chaos.Scripting.EffectScripts.DisciplineEffects;
 using Chaos.Scripting.FunctionalScripts.Abstractions;
 
 #endregion
@@ -87,6 +88,7 @@ public struct DamageAbilityComponent : IComponent
         finalDamage = ApplyDamageModifier(source, finalDamage);
         finalDamage = ApplyDirectionalDamage(source, target, components, finalDamage);
         finalDamage = ApplyDamageReduction(target, finalDamage);
+        finalDamage = ApplyDisciplines(source, target, components, finalDamage, isAssail);
 
         return finalDamage;
     }
@@ -211,6 +213,25 @@ public struct DamageAbilityComponent : IComponent
         var dr = target.StatSheet.EffectiveDamageReduction;
         if (dr == 0) return finalDamage;
         return (int)(finalDamage * (1 - dr / 100m));
+    }
+
+    /// <summary>
+    /// Applies the disciplines of Disciples: stronger assails for the attacker, less physical damage for the target
+    /// </summary>
+    private static int ApplyDisciplines(
+        Creature source,
+        Creature target,
+        IDamageComponentOptions components,
+        int finalDamage,
+        bool isAssail)
+    {
+        if (isAssail && source.Effects.Contains(HundredFistsDisciplineEffect.NAME))
+            finalDamage += finalDamage * HundredFistsDisciplineEffect.ASSAIL_BONUS_PCT / 100;
+
+        if (components.IsSpell is not true && target.Effects.Contains(AvoidanceDisciplineEffect.NAME))
+            finalDamage -= finalDamage * AvoidanceDisciplineEffect.PHYSICAL_REDUCTION_PCT / 100;
+
+        return finalDamage;
     }
 
     private static decimal CalculateAbilityDamageMultiplier(Aisling? aisling, string? abilityTemplateKey, bool? isSpell)

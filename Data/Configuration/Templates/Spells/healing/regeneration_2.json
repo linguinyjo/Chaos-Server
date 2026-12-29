@@ -1,0 +1,43 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 100000,
+    "requiredStats": {
+      "str": 3,
+      "int": 15,
+      "wis": 45,
+      "con": 3,
+      "dex": 3
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "spellType": "Targeted",
+  "castLines": 2,
+  "class": "Druid",
+  "description": "Heals your target over 3 seconds.\n\nGold required: 100000\nItems required: \nLocation: Druid Circle",
+  "level": 41,
+  "name": "regeneration 2",
+  "spellCategory": "Heal",
+  "panelSprite": 146,
+  "levelsUp": true,
+  "scriptKeys": [
+    "applyEffect"
+  ],
+  "scriptVars": {
+    "applyEffect": {
+      "animation": {
+        "targetAnimation": 20,
+        "animationSpeed": 150
+      },
+      "manaCost": 150,
+      "bodyAnimation": "priestCast",
+      "range": 8,
+      "sound": 40,
+      "effectKey": "regeneration2",
+      "filter": "friendlyOnly, aliveOnly, AislingsOnly",
+      "levelUpRate": "veryfast"
+    }
+  },
+  "templateKey": "regeneration_2"
+}

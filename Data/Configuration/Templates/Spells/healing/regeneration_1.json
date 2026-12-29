@@ -15,7 +15,7 @@
   "spellType": "Targeted",
   "castLines": 2,
   "class": "Druid",
-  "description": "Applies a regeneration buff to your target\nGold required: 25000\nItems required: \nLocation: Mileth Black Magic Master",
+  "description": "Heals your target over 3 seconds.\n\nGold required: 25000\nItems required: \nLocation: Druid Circle",
   "level": 11,
   "name": "regeneration 1",
   "spellCategory": "Heal",
@@ -30,12 +30,13 @@
         "targetAnimation": 20,
         "animationSpeed": 150
       },
-      "manaCost": 150,
+      "manaCost": 50,
       "bodyAnimation": "priestCast",
       "range": 8,
       "sound": 40,
       "effectKey": "regeneration1",
-      "filter": "friendlyOnly, aliveOnly, AislingsOnly"
+      "filter": "friendlyOnly, aliveOnly, AislingsOnly",
+      "levelUpRate": "veryfast"
     }
   },
   "templateKey": "regeneration_1"

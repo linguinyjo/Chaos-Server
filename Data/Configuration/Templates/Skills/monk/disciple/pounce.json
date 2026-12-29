@@ -1,6 +1,6 @@
 {
   "isAssail": false,
-  "description": "Charge to your foe and deal minor damage",
+  "description": "Charge to your foe and deal minor damage\n\nGold required: 250000\nItems required: \nLocation: Sapphire Stream",
   "learningRequirements": {
     "itemRequirements": [],
     "requiredGold": 250000,
