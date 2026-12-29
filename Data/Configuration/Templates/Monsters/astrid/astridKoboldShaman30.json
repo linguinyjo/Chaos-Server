@@ -1,0 +1,51 @@
+{
+  "assailIntervalMs": 1500,
+  "expReward": 1040,
+  "aggroRange": 10,
+  "moveIntervalMs": 1500,
+  "minGoldDrop": 120,
+  "maxGoldDrop": 300,
+  "name": "Kobold Shaman",
+  "lootTableKeys": [
+    "astridKobolds"
+  ],
+  "scriptKeys": [
+    "default",
+    "SetRandomElement",
+    "shapeshift"
+  ],
+  "scriptVars": {
+    "shapeshift": {
+      "trueSprite": 50
+    }
+  },
+  "skillIntervalMs": 1500,
+  "skillTemplateKeys": [
+    "Assail"
+  ],
+  "spellIntervalMs": 8000,
+  "spellTemplateKeys": [
+    "beag_sal",
+    "beag_athar",
+    "beag_creag",
+    "beag_srad",
+    "beag_cradh"
+  ],
+  "sprite": 2,
+  "statSheet": {
+    "level": 30,
+    "ac": 56,
+    "maximumHp": 2400,
+    "maximumMp": 1000,
+    "physicalAttack": 34,
+    "magicAttack": 46,
+    "con": 4,
+    "dex": 1,
+    "int": 20,
+    "str": 20,
+    "wis": 1
+  },
+  "templateKey": "astridKoboldShaman30",
+  "type": "Normal",
+  "wanderIntervalMs": 2000
+}

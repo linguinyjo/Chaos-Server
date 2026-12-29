@@ -172,4 +172,146 @@ public sealed class RecordedPlacesTests
         Walk(player, "astridEntrance", 0, 16, "astridSouth", 38, 6);
         player.Events.Should().Contain("[sound 7]");
     }
+
+    [Test]
+    [Arguments(20, false)]
+    [Arguments(21, true)]
+    [Arguments(40, true)]
+    [Arguments(41, false)]
+    public void Astrid_ShouldOnlyLetInLevels21To40(int level, bool letsIn)
+    {
+        foreach (var to in new[] { "astridSouth", "astridSouthEast" })
+        {
+            var player = World.CreatePlayer(GetMap("suomiVillage"), level);
+
+            //anyone may stand in the entrance, which has no monsters
+            player.Aisling.TraverseMap(GetMap("astridEntrance"), new Point(5, 10));
+            player.WaitForMap("astridEntrance");
+
+            var door = GetMap("astridEntrance").GetEntities<ReactorTile>()
+                                               .First(tile => tile.ScriptVars.ContainsKey("warp")
+                                                              && (tile.ScriptVars["warp"].GetRequired<Chaos.Geometry.Location>("destination").Map == to));
+
+            player.WalkOn("astridEntrance", door.X, door.Y);
+
+            if (letsIn)
+                player.WaitForMap(to);
+            else
+                Thread.Sleep(300);
+
+            player.Aisling.MapInstance.InstanceId.Should().Be(letsIn ? to : "astridEntrance");
+        }
+    }
+
+    [Test]
+    public void AstridsMonsters_ShouldFitTheLevelLimits()
+    {
+        GetMap("astridEntrance").MonsterSpawns.Should().BeEmpty();
+
+        foreach (var name in Astrid.Where(name => name != "Entrance"))
+        {
+            var map = GetMap($"astrid{name}");
+            (map.MinimumLevel, map.MaximumLevel).Should().Be((21, 40), name);
+            map.MonsterSpawns.Should().NotBeEmpty(name);
+
+            foreach (var spawn in map.MonsterSpawns)
+            {
+                var monster = World.Get<Chaos.Services.Factories.Abstractions.IMonsterFactory>()
+                                   .Create(spawn.MonsterTemplate.TemplateKey, World.CreateMap(), new Point(5, 5));
+
+                monster.StatSheet.Level.Should().BeInRange(21, 40, monster.Name);
+                monster.Name.Should().MatchRegex("^(Wolf|Kobold|Goblin)");
+                monster.Skills.Should().NotBeEmpty(monster.Name);
+                monster.Spells.Should().NotBeEmpty(monster.Name);
+
+                //every item in the loot table exists
+                for (var i = 0; i < 500; i++)
+                    monster.LootTable?.GenerateLoot().ToList();
+            }
+
+            map.Update(TimeSpan.FromMinutes(9));
+            map.GetEntities<Monster>().Count().Should().Be(30, name);
+            map.GetEntities<Monster>().Should().OnlyContain(monster => !map.IsWall(monster), name);
+        }
+    }
+
+    [Test]
+    [Arguments("South", "Wolf,Kobold Pup,Kobold Shaman Pup")]
+    [Arguments("SouthEast", "Kobold,Kobold Shaman Pup,Kobold Shaman")]
+    [Arguments("NorthEast", "Wolf,Kobold Pup,Kobold,Kobold Shaman Pup,Kobold Shaman")]
+    [Arguments("Center", "Kobold,Kobold Shaman")]
+    [Arguments("SouthWest", "Wolf,Kobold,Kobold Shaman")]
+    [Arguments("North", "Goblin Warrior,Goblin Guard,Goblin Shaman")]
+    [Arguments("NorthWest", "Goblin Warrior,Goblin Guard,Goblin Shaman")]
+    public void AstridsMonsters_ShouldBeOnTheirOwnFloors(string map, string names)
+        => GetMap($"astrid{map}").MonsterSpawns.Select(spawn => spawn.MonsterTemplate.Name).Should().BeEquivalentTo(names.Split(','));
+
+    [Test]
+    [Arguments("astridKoboldShaman30", true)]
+    [Arguments("astridKoboldShamanPup23", false)]
+    public void AKoboldShaman_ShouldLookLikeAWolfUntilItFights(string key, bool attacked)
+    {
+        var map = World.CreateMap();
+        var player = World.CreatePlayer(map, 29);
+        player.Aisling.UserStatSheet.AddBonus(new Chaos.Models.Data.Attributes { MaximumHp = 1000 });
+        player.Aisling.UserStatSheet.SetHp(1000);
+        var shaman = World.Get<Chaos.Services.Factories.Abstractions.IMonsterFactory>().Create(key, map, new Point(5, 5));
+        map.AddEntity(shaman, new Point(5, 5));
+
+        shaman.Script.Update(TimeSpan.FromMilliseconds(10));
+        shaman.Sprite.Should().Be(2);
+
+        if (attacked)
+            shaman.Script.OnAttacked(player.Aisling, 1);
+        else
+        {
+            //monsters notice someone after they've been close for a while
+            shaman.ApproachTime[player.Aisling] = DateTime.UtcNow.AddSeconds(-2);
+            shaman.Script.Update(TimeSpan.FromMilliseconds(300));
+            shaman.Target.Should().Be(player.Aisling);
+        }
+
+        shaman.Sprite.Should().Be(50);
+    }
+
+    [Test]
+    [Arguments("pietTavern", "lia", "brandy,wine", "brandy,wine")]
+    [Arguments("pietRestaurant", "alleen", "baguette,grapes,chicken,beef,cherry", "")]
+    [Arguments("pietMagicShop", "appie", "uncutRuby,hybrasylFragment,uncutHybrasyl", "uncutRuby,hybrasylFragment,uncutHybrasyl")]
+    public void PietsShops_ShouldTradeTheirGoods(string map, string npc, string sells, string buys)
+    {
+        var merchant = GetMap(map).GetEntities<Merchant>().Single(m => m.Template.TemplateKey == npc);
+        var player = World.CreatePlayer(World.CreateMap(), 29);
+
+        merchant.ItemsForSale.Select(item => item.Template.TemplateKey).Should().BeEquivalentTo(sells.Split(','));
+        merchant.ItemsToBuy.Select(item => item.Template.TemplateKey).Should().BeEquivalentTo(buys.Split(',', StringSplitOptions.RemoveEmptyEntries));
+
+        //selling back must never make a profit
+        merchant.ItemsForSale.Should().OnlyContain(item => item.Template.SellValue < item.Template.BuyCost);
+
+        player.Click(merchant);
+        player.LastDialog.Should().Contain("<Buy>");
+        player.LastDialog.Contains("<Sell>").Should().Be(buys.Length > 0);
+        player.Pick("Buy");
+        player.LastDialog.Should().StartWith(merchant.Name);
+    }
+
+    [Test]
+    [Arguments("baguette", 10, 0)]
+    [Arguments("cherry", 50, 0)]
+    [Arguments("wine", 0, 125)]
+    public void PietsFoodAndDrink_ShouldRestoreALittle(string itemKey, int health, int mana)
+    {
+        var player = World.CreatePlayer(World.CreateMap(), 29);
+        var stats = player.Aisling.UserStatSheet;
+        stats.AddBonus(new Chaos.Models.Data.Attributes { MaximumHp = 1000, MaximumMp = 1000 });
+        stats.SetHp(100);
+        stats.SetMp(100);
+
+        player.Give(itemKey, 2);
+        player.Aisling.Inventory.First(item => item.Template.TemplateKey == itemKey).Script.OnUse(player.Aisling);
+
+        (stats.CurrentHp, stats.CurrentMp).Should().Be((100 + health, 100 + mana));
+        player.Count(itemKey).Should().Be(1);
+    }
 }

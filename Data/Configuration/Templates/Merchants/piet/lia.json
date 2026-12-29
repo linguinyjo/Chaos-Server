@@ -1,6 +1,18 @@
 {
-  "itemsForSale": [],
-  "itemsToBuy": [],
+  "itemsForSale": [
+    {
+      "itemTemplateKey": "brandy",
+      "stock": 999
+    },
+    {
+      "itemTemplateKey": "wine",
+      "stock": 999
+    }
+  ],
+  "itemsToBuy": [
+    "brandy",
+    "wine"
+  ],
   "name": "Lia",
   "restockIntervalHrs": 1,
   "restockPCt": 100,

@@ -5,5 +5,7 @@
   "name": "Astrid South-West",
   "scriptKeys": [],
   "templateKey": "3065",
-  "autoDayNightCycle": true
+  "autoDayNightCycle": true,
+  "minimumLevel": 21,
+  "maximumLevel": 40
 }

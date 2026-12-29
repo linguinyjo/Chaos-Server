@@ -5,5 +5,7 @@
   "name": "Astrid Center",
   "scriptKeys": [],
   "templateKey": "3064",
-  "autoDayNightCycle": true
+  "autoDayNightCycle": true,
+  "minimumLevel": 21,
+  "maximumLevel": 40
 }

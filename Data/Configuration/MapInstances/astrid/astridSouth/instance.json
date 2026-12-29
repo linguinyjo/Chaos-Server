@@ -5,5 +5,7 @@
   "name": "Astrid South",
   "scriptKeys": [],
   "templateKey": "3062",
-  "autoDayNightCycle": true
+  "autoDayNightCycle": true,
+  "minimumLevel": 21,
+  "maximumLevel": 40
 }

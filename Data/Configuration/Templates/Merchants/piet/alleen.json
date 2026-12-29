@@ -1,5 +1,26 @@
 {
-  "itemsForSale": [],
+  "itemsForSale": [
+    {
+      "itemTemplateKey": "baguette",
+      "stock": 999
+    },
+    {
+      "itemTemplateKey": "grapes",
+      "stock": 999
+    },
+    {
+      "itemTemplateKey": "chicken",
+      "stock": 999
+    },
+    {
+      "itemTemplateKey": "beef",
+      "stock": 999
+    },
+    {
+      "itemTemplateKey": "cherry",
+      "stock": 999
+    }
+  ],
   "itemsToBuy": [],
   "name": "Alleen",
   "restockIntervalHrs": 1,

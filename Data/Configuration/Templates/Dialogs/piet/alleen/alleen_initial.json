@@ -1,8 +1,13 @@
 {
-  "options": [],
+  "options": [
+    {
+      "dialogKey": "generic_buyShop_initial",
+      "optionText": "Buy"
+    }
+  ],
   "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "alleen_initial",
   "text": "Hello.  What can I do for you?",
-  "type": "Normal"
+  "type": "Menu"
 }

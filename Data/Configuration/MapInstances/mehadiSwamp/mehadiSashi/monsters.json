@@ -5,9 +5,19 @@
         "intervalSecs": 600,
         "intervalVariancePct": 10,
         "extraLootTableKeys": [],
-        "maxAmount": 2,
-        "maxPerSpawn": 2,
+        "maxAmount": 3,
+        "maxPerSpawn": 3,
         "monsterTemplateKey": "msAnalaViper"
+    },
+    {
+        "blackList": [],
+        "extraScriptKeys": [],
+        "intervalSecs": 600,
+        "intervalVariancePct": 10,
+        "extraLootTableKeys": [],
+        "maxAmount": 3,
+        "maxPerSpawn": 3,
+        "monsterTemplateKey": "msMaliniViper"
     },
     {
         "blackList": [],
@@ -18,25 +28,5 @@
         "maxAmount": 2,
         "maxPerSpawn": 2,
         "monsterTemplateKey": "msFrog"
-    },
-    {
-        "blackList": [],
-        "extraScriptKeys": [],
-        "intervalSecs": 600,
-        "intervalVariancePct": 10,
-        "extraLootTableKeys": [],
-        "maxAmount": 2,
-        "maxPerSpawn": 2,
-        "monsterTemplateKey": "msLeech"
-    },
-    {
-        "blackList": [],
-        "extraScriptKeys": [],
-        "intervalSecs": 600,
-        "intervalVariancePct": 10,
-        "extraLootTableKeys": [],
-        "maxAmount": 2,
-        "maxPerSpawn": 2,
-        "monsterTemplateKey": "msMaliniViper"
     }
 ]

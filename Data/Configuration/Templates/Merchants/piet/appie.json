@@ -1,6 +1,23 @@
 {
-  "itemsForSale": [],
-  "itemsToBuy": [],
+  "itemsForSale": [
+    {
+      "itemTemplateKey": "uncutRuby",
+      "stock": 999
+    },
+    {
+      "itemTemplateKey": "hybrasylFragment",
+      "stock": 999
+    },
+    {
+      "itemTemplateKey": "uncutHybrasyl",
+      "stock": 999
+    }
+  ],
+  "itemsToBuy": [
+    "uncutRuby",
+    "hybrasylFragment",
+    "uncutHybrasyl"
+  ],
   "name": "Appie",
   "restockIntervalHrs": 1,
   "restockPCt": 100,
