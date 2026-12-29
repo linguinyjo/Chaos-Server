@@ -20,6 +20,21 @@ public sealed class DragonScaleSwordTests
     public static void DisposeWorld() => World.Dispose();
 
     [Test]
+    public void Theradus_ShouldOnlyTellAboutTheSword_FromLevel11()
+    {
+        var map = World.CreateMap();
+        var theradus = World.CreateNpc(map, "theradus");
+
+        var tooLow = World.CreatePlayer(map, 10);
+        tooLow.Click(theradus);
+        tooLow.LastDialog.Should().NotContain("Dragon Scale sword");
+
+        var highEnough = World.CreatePlayer(map, 11);
+        highEnough.Click(theradus);
+        highEnough.LastDialog.Should().Contain("Dragon Scale sword");
+    }
+
+    [Test]
     public void Theradus_ShouldTakeTheTentacle_OnlyWhenYouHandItOver()
     {
         var map = World.CreateMap();

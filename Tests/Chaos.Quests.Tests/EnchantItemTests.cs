@@ -106,6 +106,19 @@ public sealed class EnchantItemTests
     }
 
     [Test]
+    [Arguments("shagreenBoots", ARMOR_SCROLL)]
+    [Arguments("silkBoots", "enchantArmorScroll3rd")]
+    public void BootsShouldNotBeEnchanted(string boots, string scrollKey)
+    {
+        var (player, cian) = Visit(boots, scrollKey);
+        Ask(player, cian);
+
+        player.LastDialog.Should().Contain("I can't enchant your");
+        player.Aisling.Gold.Should().Be(GOLD);
+        player.Count(scrollKey).Should().Be(10);
+    }
+
+    [Test]
     public void TheFirstFourLevelsShouldNeverFail()
     {
         for (var i = 0; i < 25; i++)
@@ -324,9 +337,9 @@ public sealed class EnchantItemTests
         var (player, cian) = Visit(null, null);
         player.Click(cian);
         player.Pick("About Enchanting");
-        player.LastDialog.Should().Contain("+1 up to +16");
+        player.LastDialog.Should().Contain("one level at a time").And.NotContain("+");
         player.Next();
-        player.LastDialog.Should().Contain("first inventory slot");
+        player.LastDialog.Should().Contain("first inventory slot").And.NotContain("boots");
         player.Next();
         player.LastDialog.Should().Contain("shatter").And.NotContain("%");
 

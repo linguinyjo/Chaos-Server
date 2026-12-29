@@ -1,6 +1,9 @@
 {
   "templateKey": "orenTowerMaze",
   "title": "Oren Tower Maze",
+  "requires": {
+    "minLevel": 11
+  },
   "start": {
     "npc": "filippo",
     "optionText": "Maze",

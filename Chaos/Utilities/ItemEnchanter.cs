@@ -85,7 +85,7 @@ public static class ItemEnchanter
         => item.Template.EquipmentType switch
         {
             EquipmentType.Weapon => EnchantKind.Weapon,
-            EquipmentType.Armor or EquipmentType.Gauntlet or EquipmentType.Greaves or EquipmentType.Boots or EquipmentType.Shield =>
+            EquipmentType.Armor or EquipmentType.Gauntlet or EquipmentType.Greaves or EquipmentType.Shield =>
                 EnchantKind.Armor,
             _ => null
         };

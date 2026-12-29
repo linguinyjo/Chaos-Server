@@ -116,6 +116,26 @@ public sealed partial class OrenTowerMazeTests
     }
 
     [Test]
+    public void Filippo_ShouldOnlyOfferTheMaze_FromLevel11()
+    {
+        World.Get<QuestRegistry>()
+             .TryGetQuest("orenTowerMaze", out var quest)
+             .Should()
+             .BeTrue();
+
+        var map = World.CreateMap();
+        var filippo = World.CreateNpc(map, "filippo");
+        var quests = World.Get<QuestService>();
+
+        quests.Start(World.CreatePlayer(map, 10).Aisling, quest!).Should().BeFalse();
+        quests.Start(World.CreatePlayer(map, 11).Aisling, quest!).Should().BeTrue();
+
+        var tooLow = World.CreatePlayer(map, 10);
+        tooLow.Click(filippo);
+        tooLow.LastDialog.Should().NotContain("Tower Maze");
+    }
+
+    [Test]
     [Arguments(Gender.Male, "Red Pirate Bandanna", "Red Pirate Scarf")]
     [Arguments(Gender.Female, "Red Pirate Scarf", "Red Pirate Bandanna")]
     public void FinishingTheMaze_ShouldGiveTheHatForYourGender(Gender gender, string hat, string otherHat)

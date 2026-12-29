@@ -1,6 +1,9 @@
 {
   "templateKey": "dragonScaleSword",
   "title": "Dragon Scale Sword",
+  "requires": {
+    "minLevel": 11
+  },
   "start": {
     "npc": "theradus",
     "pages": [
