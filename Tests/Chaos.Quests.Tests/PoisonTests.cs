@@ -163,8 +163,11 @@ public sealed class PoisonTests
         var monster = CreateMonster(player);
         var effects = World.Get<IEffectFactory>();
 
+        var ac = player.StatSheet.AcMod;
+
         player.Effects.Apply(monster, effects.Create(poison));
         Cast(player, "scorpionStance", player);
+        player.StatSheet.AcMod.Should().Be(ac - 20);
         player.Effects.Single().Name.Should().Be("Scorpion Stance");
 
         player.Effects.Apply(monster, effects.Create(poison));
@@ -174,6 +177,7 @@ public sealed class PoisonTests
             player.Effects.Update(TimeSpan.FromSeconds(1));
 
         player.Effects.Should().BeEmpty();
+        player.StatSheet.AcMod.Should().Be(ac);
         player.Effects.Apply(monster, effects.Create(poison));
         player.Effects.Should().ContainSingle();
     }

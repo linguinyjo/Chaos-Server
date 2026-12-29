@@ -23,7 +23,7 @@ public sealed class ScorpionStanceEffect : EffectBase,
 
     public const string NAME = "Scorpion Stance";
 
-    private static int AcBuff => 15;
+    private static int AcBuff => 20;
 
     /// <inheritdoc />
     public int? ExclusionRange { get; init; }

@@ -13,7 +13,7 @@
         "prerequisiteSkills": [],
         "prerequisiteSpells": []
     },
-    "description": "Improves AC by 15 and makes you immune to poison for 2 minutes. Cures any poison you have.",
+    "description": "-20 AC and immunity to poison for 2 minutes. Cures any poison you have.",
     "level": 21,
     "levelsUp": true,
     "name": "Scorpion Stance",
