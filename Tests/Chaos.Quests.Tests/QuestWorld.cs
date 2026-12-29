@@ -8,6 +8,7 @@ using Chaos.Extensions.DependencyInjection;
 using Chaos.Geometry;
 using Chaos.Messaging;
 using Chaos.Messaging.Options;
+using Chaos.Models.Data;
 using Chaos.Models.Abstractions;
 using Chaos.Models.Menu;
 using Chaos.Models.Templates;
@@ -176,6 +177,7 @@ public sealed class TestPlayer
     ///     Every message and sound that was received
     /// </summary>
     public List<string> Events { get; } = [];
+    public List<ushort> Animations { get; } = [];
 
     public string LastDialog => Dialogs[^1];
 
@@ -202,6 +204,9 @@ public sealed class TestPlayer
 
         client.Setup(c => c.SendServerMessage(It.IsAny<ServerMessageType>(), It.IsAny<string>()))
               .Callback<ServerMessageType, string>((_, message) => Events.Add(message));
+
+        client.Setup(c => c.SendAnimation(It.IsAny<Animation>()))
+              .Callback<Animation>(animation => Animations.Add(animation.TargetAnimation));
 
         client.Setup(c => c.SendSound(It.IsAny<byte>(), It.IsAny<bool>()))
               .Callback<byte, bool>(

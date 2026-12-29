@@ -302,7 +302,12 @@ public sealed class QuestService(
                 quest.Data.RepeatAfterMinutes.Value);
 
         GiveRewards(player, quest.Data.Rewards);
-        player.SendMajorQuestCompletedAnimation();
+
+        if (quest.Data.HideCompletedAnimation)
+            player.SendQuestCompletedSound();
+        else
+            player.SendMajorQuestCompletedAnimation();
+
         quest.Hook?.OnCompleted(player);
 
         Logger.WithTopics(Topics.Entities.Aisling, Topics.Entities.Quest)

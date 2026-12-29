@@ -1462,6 +1462,8 @@ public sealed class Aisling : Creature, IScripted<IAislingScript>, IDialogSource
         Refresh(true);
     }
 
+    public void SendQuestCompletedSound() => Client.SendSound(42, false);
+
     public void SendMajorQuestCompletedAnimation()
     {
         Animate(
@@ -1471,7 +1473,7 @@ public sealed class Aisling : Creature, IScripted<IAislingScript>, IDialogSource
                 TargetAnimation = 50
             }
         );
-        Client.SendSound(42, false);
+        SendQuestCompletedSound();
     }
 
     public void SendMinorQuestCompletedAnimation()
@@ -1483,7 +1485,7 @@ public sealed class Aisling : Creature, IScripted<IAislingScript>, IDialogSource
                 TargetAnimation = 22
             }
         );
-        Client.SendSound(42, false);
+        SendQuestCompletedSound();
     }
 
     public bool HasShieldEquipped()

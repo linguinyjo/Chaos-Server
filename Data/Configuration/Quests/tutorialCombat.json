@@ -1,6 +1,7 @@
 {
   "templateKey": "tutorialCombat",
   "title": "Learning to fight",
+  "hideCompletedAnimation": true,
   "start": {
     "npc": "raghnall",
     "pages": [

@@ -230,6 +230,20 @@ public sealed class TutorialTests
     }
 
     [Test]
+    public void TheLessons_ShouldNotShowTheSwirl()
+    {
+        const ushort SWIRL = 50;
+        var player = CreateBeginner();
+        TakeEveryLesson(player);
+        player.Animations.Should().NotContain(SWIRL);
+        player.Events.Count(message => message == "[sound 42]").Should().Be(4);
+
+        //quests elsewhere still show it
+        player.Aisling.SendMajorQuestCompletedAnimation();
+        player.Animations.Should().Contain(SWIRL);
+    }
+
+    [Test]
     public void TheWelcome_ShouldBeShownOnce()
     {
         var player = CreateBeginner();
