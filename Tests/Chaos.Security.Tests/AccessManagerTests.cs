@@ -70,6 +70,34 @@ public class AccessManagerTests : IDisposable
     }
 
     [Test]
+    public async Task ANameWithOtherCapitalLetters_ShouldBeTheSameAccount()
+    {
+        (await AccessManager.SaveNewCredentialsAsync(TestIpAddress, "Bobby", "hisPassword")).Success.Should().BeTrue();
+
+        Directory.GetDirectories(TestDirectory).Select(Path.GetFileName).Should().Equal("bobby");
+
+        var stolen = await AccessManager.SaveNewCredentialsAsync(TestIpAddress, "bobby", "myPassword");
+        stolen.Success.Should().BeFalse();
+        stolen.FailureMessage.Should().Be("Username is taken");
+
+        (await AccessManager.ValidateCredentialsAsync(TestIpAddress, "BOBBY", "hisPassword")).Success.Should().BeTrue();
+        (await AccessManager.ValidateCredentialsAsync(TestIpAddress, "bobby", "myPassword")).Success.Should().BeFalse();
+        (await AccessManager.ChangePasswordAsync(TestIpAddress, "bObby", "hisPassword", "another")).Success.Should().BeTrue();
+        (await AccessManager.ValidateCredentialsAsync(TestIpAddress, "Bobby", "another")).Success.Should().BeTrue();
+    }
+
+    [Test]
+    public async Task AnAccountSavedWithCapitalLetters_ShouldStillWork_AndStayTaken()
+    {
+        await AccessManager.SaveNewCredentialsAsync(TestIpAddress, "older", "hisPassword");
+        Directory.Move(Path.Combine(TestDirectory, "older"), Path.Combine(TestDirectory, "moving"));
+        Directory.Move(Path.Combine(TestDirectory, "moving"), Path.Combine(TestDirectory, "Older"));
+
+        (await AccessManager.ValidateCredentialsAsync(TestIpAddress, "oldeR", "hisPassword")).Success.Should().BeTrue();
+        (await AccessManager.SaveNewCredentialsAsync(TestIpAddress, "older", "myPassword")).Success.Should().BeFalse();
+    }
+
+    [Test]
     public async Task ChangePasswordAsync_Should_Fail_With_Wrong_Old_Password()
     {
         // Arrange

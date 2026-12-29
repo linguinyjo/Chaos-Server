@@ -104,7 +104,7 @@ public sealed class AccessManager : BackgroundService, IAccessManager
             return result;
 
         var newHash = ComputeHash(newPassword);
-        var passwordPath = Path.Combine(Options.Directory, name, "password.txt");
+        var passwordPath = Path.Combine(DirectoryEx.GetPathIgnoringCase(Options.Directory, name), "password.txt");
 
         await passwordPath.SafeExecuteAsync(dir => FileEx.SafeWriteAllTextAsync(dir, newHash));
 
@@ -156,7 +156,7 @@ public sealed class AccessManager : BackgroundService, IAccessManager
         if (!result.Success)
             return result;
 
-        var characterDir = Path.Combine(Options.Directory, name);
+        var characterDir = DirectoryEx.GetPathIgnoringCase(Options.Directory, name);
 
         if (Directory.Exists(characterDir))
             return new CredentialValidationResult
@@ -286,7 +286,7 @@ public sealed class AccessManager : BackgroundService, IAccessManager
                 FailureMessage = "Too many attempts, try again in a few minutes"
             };
 
-        var characterDir = Path.Combine(Options.Directory, name);
+        var characterDir = DirectoryEx.GetPathIgnoringCase(Options.Directory, name);
         var passwordPath = Path.Combine(characterDir, "password.txt");
 
         if (!Directory.Exists(characterDir))

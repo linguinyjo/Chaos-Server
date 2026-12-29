@@ -210,6 +210,14 @@ public sealed class LoginServer : ServerBase<IChaosLoginClient>, ILoginServer<IC
 
         async ValueTask InnerOnCreateCharInitial(IChaosLoginClient localClient, CreateCharInitialArgs localArgs)
         {
+            //saving a new character would overwrite this one, even if its login is gone
+            if (await AislingStore.ExistsAsync(localArgs.Name))
+            {
+                localClient.SendLoginMessage(LoginMessageType.ClearNameMessage, "Username is taken");
+
+                return;
+            }
+
             var result = await AccessManager.SaveNewCredentialsAsync(localClient.RemoteIp, localArgs.Name, localArgs.Password);
 
             if (result.Success)

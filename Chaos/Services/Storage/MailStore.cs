@@ -19,6 +19,12 @@ public class MailStore : PeriodicSaveStoreBase<MailBox, MailStoreOptions>
         : base(entityRepository, options, logger) { }
 
     /// <inheritdoc />
+    /// <remarks>
+    ///     Mailboxes are named after characters, so capital letters don't matter
+    /// </remarks>
+    protected override string GetDirectory(string key) => DirectoryEx.GetPathIgnoringCase(Options.Directory, key);
+
+    /// <inheritdoc />
     protected override MailBox LoadFromFile(string dir, string key)
     {
         Logger.WithTopics(Topics.Entities.MailBox, Topics.Actions.Load)
@@ -52,7 +58,7 @@ public class MailStore : PeriodicSaveStoreBase<MailBox, MailStoreOptions>
 
         try
         {
-            var directory = Path.Combine(Options.Directory, obj.Key);
+            var directory = GetDirectory(obj.Key);
 
             directory.SafeExecute(dir =>
             {
@@ -89,7 +95,7 @@ public class MailStore : PeriodicSaveStoreBase<MailBox, MailStoreOptions>
 
         try
         {
-            var directory = Path.Combine(Options.Directory, obj.Key);
+            var directory = GetDirectory(obj.Key);
 
             await directory.SafeExecuteAsync(async dir =>
             {

@@ -36,7 +36,7 @@ public abstract class PeriodicSaveStoreBase<T, TOptions> : BackgroundService, IS
     /// <inheritdoc />
     public virtual bool Exists(string key)
     {
-        var directory = Path.Combine(Options.Directory, key);
+        var directory = GetDirectory(key);
 
         return directory.SafeExecute(InnerExists);
 
@@ -52,7 +52,7 @@ public abstract class PeriodicSaveStoreBase<T, TOptions> : BackgroundService, IS
     /// <inheritdoc />
     public virtual T Load(string key)
     {
-        var directory = Path.Combine(Options.Directory, key);
+        var directory = GetDirectory(key);
 
         return directory.SafeExecute(InnerLoad);
 
@@ -63,7 +63,7 @@ public abstract class PeriodicSaveStoreBase<T, TOptions> : BackgroundService, IS
     /// <inheritdoc />
     public virtual bool Remove(string key)
     {
-        var directory = Path.Combine(Options.Directory, key);
+        var directory = GetDirectory(key);
 
         return directory.SafeExecute(InnerRemove);
 
@@ -125,6 +125,11 @@ public abstract class PeriodicSaveStoreBase<T, TOptions> : BackgroundService, IS
 
         metricsLoggerA.LogInformation("Final save completed");
     }
+
+    /// <summary>
+    ///     The directory an entry is saved in
+    /// </summary>
+    protected virtual string GetDirectory(string key) => Path.Combine(Options.Directory, key);
 
     protected abstract T LoadFromFile(string dir, string key);
 
