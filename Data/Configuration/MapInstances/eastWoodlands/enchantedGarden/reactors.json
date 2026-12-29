@@ -47,7 +47,7 @@
         "destination": "druidCircle:(22, 20)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(0, 1)"
   },
   {
@@ -59,7 +59,7 @@
         "destination": "druidCircle:(22, 20)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(0, 2)"
   },
   {
@@ -71,7 +71,7 @@
         "destination": "druidCircle:(22, 20)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(0, 3)"
   }
 ]

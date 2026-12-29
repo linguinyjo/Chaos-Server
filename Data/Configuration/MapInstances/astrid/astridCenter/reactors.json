@@ -8,7 +8,7 @@
         "destination": "astridSouthEast:(1, 21)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(39, 1)"
   },
   {
@@ -20,7 +20,7 @@
         "destination": "astridSouthEast:(1, 22)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(39, 2)"
   },
   {
@@ -32,7 +32,7 @@
         "destination": "astridSouthEast:(1, 23)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(39, 3)"
   },
   {
@@ -44,7 +44,7 @@
         "destination": "astridSouthEast:(1, 24)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(39, 4)"
   },
   {
@@ -56,7 +56,7 @@
         "destination": "astridSouthEast:(1, 25)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(39, 5)"
   },
   {
@@ -68,7 +68,7 @@
         "destination": "astridSouthEast:(1, 26)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(39, 6)"
   },
   {
@@ -80,7 +80,7 @@
         "destination": "astridSouthEast:(1, 27)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(39, 7)"
   },
   {
@@ -92,7 +92,7 @@
         "destination": "astridSouthEast:(1, 28)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(39, 8)"
   },
   {
@@ -104,7 +104,7 @@
         "destination": "astridSouth:(1, 17)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(39, 37)"
   },
   {
@@ -116,7 +116,7 @@
         "destination": "astridSouth:(1, 18)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(39, 38)"
   },
   {
@@ -128,7 +128,7 @@
         "destination": "astridNorth:(38, 21)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(0, 1)"
   },
   {
@@ -140,7 +140,7 @@
         "destination": "astridNorth:(38, 22)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(0, 2)"
   },
   {
@@ -152,7 +152,7 @@
         "destination": "astridNorthWest:(38, 12)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(0, 33)"
   },
   {
@@ -164,7 +164,7 @@
         "destination": "astridNorthWest:(38, 13)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(0, 34)"
   },
   {
@@ -176,7 +176,7 @@
         "destination": "astridNorthWest:(38, 14)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(0, 35)"
   },
   {
@@ -188,7 +188,7 @@
         "destination": "astridNorthWest:(38, 15)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(0, 36)"
   },
   {
@@ -200,7 +200,7 @@
         "destination": "astridNorthWest:(38, 16)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(0, 37)"
   },
   {
@@ -212,7 +212,7 @@
         "destination": "astridNorthWest:(38, 17)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(0, 38)"
   },
   {
@@ -224,7 +224,7 @@
         "destination": "astridNorthEast:(1, 38)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(1, 0)"
   },
   {
@@ -236,7 +236,7 @@
         "destination": "astridNorthEast:(2, 38)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(2, 0)"
   },
   {
@@ -248,7 +248,7 @@
         "destination": "astridNorthEast:(3, 38)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(3, 0)"
   },
   {
@@ -260,7 +260,7 @@
         "destination": "astridNorthEast:(33, 38)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(33, 0)"
   },
   {
@@ -272,7 +272,7 @@
         "destination": "astridNorthEast:(34, 38)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(34, 0)"
   },
   {
@@ -284,7 +284,7 @@
         "destination": "astridNorthEast:(35, 38)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(35, 0)"
   },
   {
@@ -296,7 +296,7 @@
         "destination": "astridNorthEast:(36, 38)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(36, 0)"
   },
   {
@@ -308,7 +308,7 @@
         "destination": "astridNorthEast:(37, 38)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(37, 0)"
   },
   {
@@ -320,7 +320,7 @@
         "destination": "astridNorthEast:(38, 38)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(38, 0)"
   },
   {
@@ -332,7 +332,7 @@
         "destination": "astridSouthWest:(1, 1)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(1, 39)"
   },
   {
@@ -344,7 +344,7 @@
         "destination": "astridSouthWest:(2, 1)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(2, 39)"
   },
   {
@@ -356,7 +356,7 @@
         "destination": "astridSouthWest:(3, 1)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(3, 39)"
   },
   {
@@ -368,7 +368,7 @@
         "destination": "astridSouthWest:(4, 1)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(4, 39)"
   },
   {
@@ -380,7 +380,7 @@
         "destination": "astridSouthWest:(5, 1)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(5, 39)"
   },
   {
@@ -392,7 +392,7 @@
         "destination": "astridSouthWest:(6, 1)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(6, 39)"
   },
   {
@@ -404,7 +404,7 @@
         "destination": "astridSouthWest:(37, 1)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(37, 39)"
   },
   {
@@ -416,7 +416,7 @@
         "destination": "astridSouthWest:(38, 1)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(38, 39)"
   }
 ]

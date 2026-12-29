@@ -26,7 +26,7 @@
         "destination": "orenIslandMagicShop:(18, 11)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(33, 126)"
   },
   {
@@ -36,7 +36,7 @@
         "destination": "orenIslandJewelryShop:(9, 18)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(88, 117)"
   },
   {
@@ -46,7 +46,7 @@
         "destination": "orenIslandBank:(18, 10)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(76, 91)"
   },
   {
@@ -56,7 +56,7 @@
         "destination": "octaviosArmory:(9, 17)"
       }
     },
-    "shouldBlockPathfinding": false,
+    "shouldBlockPathfinding": true,
     "source": "(82, 77)"
   },
     {
@@ -66,7 +66,7 @@
                 "destination": "orenIslandHouse2:(26, 6)"
             }
         },
-        "shouldBlockPathfinding": false,
+        "shouldBlockPathfinding": true,
         "source": "(56, 132)"
     },
     {
@@ -76,7 +76,7 @@
                 "destination": "orenSewersEntrance:(9, 6)"
             }
         },
-        "shouldBlockPathfinding": false,
+        "shouldBlockPathfinding": true,
         "source": "(56, 128)"
     },
     {
@@ -86,7 +86,7 @@
                 "destination": "orenIslandHouse0:(26, 6)"
             }
         },
-        "shouldBlockPathfinding": false,
+        "shouldBlockPathfinding": true,
         "source": "(56, 124)"
     },
     {
@@ -96,7 +96,7 @@
                 "destination": "orenIslandShop1:(13, 11)"
             }
         },
-        "shouldBlockPathfinding": false,
+        "shouldBlockPathfinding": true,
         "source": "(64, 120)"
     },
     {
@@ -106,7 +106,7 @@
                 "destination": "orenIslandShop0:(13, 11)"
             }
         },
-        "shouldBlockPathfinding": false,
+        "shouldBlockPathfinding": true,
         "source": "(71, 112)"
     },
     {
@@ -116,7 +116,7 @@
                 "destination": "chefDeleonsBistro:(16, 5)"
             }
         },
-        "shouldBlockPathfinding": false,
+        "shouldBlockPathfinding": true,
         "source": "(74, 105)"
     },
     {
@@ -126,7 +126,7 @@
                 "destination": "franchescosTavern:(16, 9)"
             }
         },
-        "shouldBlockPathfinding": false,
+        "shouldBlockPathfinding": true,
         "source": "(72, 97)"
     },
     {
@@ -136,7 +136,7 @@
                 "destination": "orenIslandArmorShoppe:(9, 15)"
             }
         },
-        "shouldBlockPathfinding": false,
+        "shouldBlockPathfinding": true,
         "source": "(76, 77)"
     },
     {
@@ -146,7 +146,7 @@
                 "destination": "orenIslandDownstairs1:(4, 16)"
             }
         },
-        "shouldBlockPathfinding": false,
+        "shouldBlockPathfinding": true,
         "source": "(44, 87)"
     },
     {
@@ -156,7 +156,7 @@
                 "destination": "orenIslandDownstairs0:(4, 17)"
             }
         },
-        "shouldBlockPathfinding": false,
+        "shouldBlockPathfinding": true,
         "source": "(31, 84)"
     },
     {
@@ -166,7 +166,7 @@
                 "destination": "orenTower11:(9, 18)"
             }
         },
-        "shouldBlockPathfinding": false,
+        "shouldBlockPathfinding": true,
         "source": "(35, 50)"
     },
     {
@@ -176,7 +176,7 @@
                 "destination": "orenTower11:(9, 18)"
             }
         },
-        "shouldBlockPathfinding": false,
+        "shouldBlockPathfinding": true,
         "source": "(34, 50)"
     },
     {
@@ -186,7 +186,7 @@
                 "destination": "orenTower11:(19, 9)"
             }
         },
-        "shouldBlockPathfinding": false,
+        "shouldBlockPathfinding": true,
         "source": "(36, 48)"
     },
     {
@@ -196,7 +196,7 @@
                 "destination": "orenTower11:(19, 9)"
             }
         },
-        "shouldBlockPathfinding": false,
+        "shouldBlockPathfinding": true,
         "source": "(36, 49)"
     }
 ]

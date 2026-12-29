@@ -203,6 +203,38 @@ public sealed class RecordedPlacesTests
         }
     }
 
+    /// <summary>
+    ///     Monsters use a door like players do, so without this they wander off to other maps
+    /// </summary>
+    [Test]
+    public void Doors_ShouldKeepMonstersOnTheirOwnMap()
+    {
+        var folder = Path.Combine(QuestWorld.RepositoryRoot, "Data", "Configuration", "MapInstances");
+        var doors = 0;
+
+        foreach (var path in Directory.GetFiles(folder, "monsters.json", SearchOption.AllDirectories))
+        {
+            var reactors = Path.Combine(Path.GetDirectoryName(path)!, "reactors.json");
+            using var monsters = System.Text.Json.JsonDocument.Parse(File.ReadAllText(path));
+
+            if ((monsters.RootElement.GetArrayLength() == 0) || !File.Exists(reactors))
+                continue;
+
+            using var json = System.Text.Json.JsonDocument.Parse(File.ReadAllText(reactors));
+
+            foreach (var door in json.RootElement.EnumerateArray())
+            {
+                if (!door.GetProperty("scriptKeys").EnumerateArray().Any(key => key.GetString()!.EqualsI("warp")))
+                    continue;
+
+                door.GetProperty("shouldBlockPathfinding").GetBoolean().Should().BeTrue($"{reactors} {door.GetProperty("source")}");
+                doors++;
+            }
+        }
+
+        doors.Should().BeGreaterThan(1000);
+    }
+
     [Test]
     public void AstridsMonsters_ShouldFitTheLevelLimits()
     {
