@@ -1,6 +1,7 @@
 {
     "flags": "None",
     "instanceId": "pravatWestEntrance",
+    "music": 15,
     "name": "Pravat West Entrance",
     "scriptKeys": [],
     "templateKey": "3059",

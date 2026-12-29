@@ -1,6 +1,7 @@
 {
     "flags": "None",
     "instanceId": "pietStorage",
+    "music": 15,
     "name": "Piet Storage",
     "scriptKeys": [],
     "templateKey": "148",

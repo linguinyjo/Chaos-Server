@@ -22,6 +22,11 @@ public interface IChaosWorldClient : IConnectedClient
     Aisling Aisling { get; set; }
 
     /// <summary>
+    ///     The track the client was last told to play. Null if it hasn't been told to play anything yet
+    /// </summary>
+    byte? CurrentMusic { get; }
+
+    /// <summary>
     ///     Possible heart beat values
     /// </summary>
     List<ushort> HeartBeatValues { get; set; }

@@ -1,6 +1,7 @@
 {
     "flags": "None",
     "instanceId": "rucesionInn",
+    "music": 16,
     "name": "Rucesion Inn",
     "scriptKeys": [],
     "templateKey": "498",

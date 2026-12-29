@@ -145,7 +145,7 @@
         ],
         "scriptVars": {
             "warp": {
-                "destination": "suomiTavern:(10, 13)"
+                "destination": "suomiRestaurant:(8, 13)"
             }
         },
         "shouldBlockPathfinding": false,

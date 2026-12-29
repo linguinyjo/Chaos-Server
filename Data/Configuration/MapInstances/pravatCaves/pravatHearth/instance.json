@@ -1,6 +1,7 @@
 {
     "flags": "None",
     "instanceId": "pravatHearth",
+    "music": 5,
     "name": "Pravat Hearth",
     "scriptKeys": [],
     "templateKey": "3056",

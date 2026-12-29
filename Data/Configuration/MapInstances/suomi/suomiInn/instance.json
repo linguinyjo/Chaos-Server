@@ -1,6 +1,7 @@
 {
     "flags": "None",
     "instanceId": "suomiInn",
+    "music": 19,
     "name": "Suomi Inn",
     "scriptKeys": [],
     "templateKey": "950",

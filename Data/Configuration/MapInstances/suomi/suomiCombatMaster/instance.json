@@ -1,6 +1,7 @@
 {
     "flags": "None",
     "instanceId": "suomiCombatMaster",
+    "music": 19,
     "name": "Suomi Combat Master",
     "scriptKeys": [],
     "templateKey": "414",

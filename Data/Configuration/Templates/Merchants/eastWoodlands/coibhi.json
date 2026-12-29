@@ -1,0 +1,20 @@
+{
+  "itemsForSale": [],
+  "itemsToBuy": [],
+  "name": "Coibhi",
+  "restockIntervalHrs": 1,
+  "restockPCt": 100,
+  "scriptKeys": [
+    "showdialog",
+    "defaultBehaviors"
+  ],
+  "scriptVars": {
+    "showdialog": {
+      "dialogKey": "coibhi_initial"
+    }
+  },
+  "skillsToTeach": [],
+  "spellsToTeach": [],
+  "sprite": 234,
+  "templateKey": "coibhi"
+}

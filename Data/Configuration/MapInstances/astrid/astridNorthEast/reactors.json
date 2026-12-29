@@ -1,0 +1,230 @@
+[
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridSouthEast:(1, 16)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(39, 36)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridSouthEast:(1, 17)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(39, 37)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridSouthEast:(1, 18)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(39, 38)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorth:(38, 8)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(0, 28)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorth:(38, 9)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(0, 29)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorth:(38, 10)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(0, 30)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorth:(38, 11)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(0, 31)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorth:(38, 12)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(0, 32)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorth:(38, 17)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(0, 37)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorth:(38, 18)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(0, 38)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridCenter:(1, 1)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(1, 39)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridCenter:(2, 1)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(2, 39)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridCenter:(3, 1)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(3, 39)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridCenter:(33, 1)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(33, 39)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridCenter:(34, 1)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(34, 39)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridCenter:(35, 1)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(35, 39)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridCenter:(36, 1)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(36, 39)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridCenter:(37, 1)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(37, 39)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridCenter:(38, 1)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(38, 39)"
+  }
+]

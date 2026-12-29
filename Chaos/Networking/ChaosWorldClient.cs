@@ -42,6 +42,9 @@ public sealed class ChaosWorldClient : WorldClientBase, IChaosWorldClient
     public Aisling Aisling { get; set; } = null!;
 
     /// <inheritdoc />
+    public byte? CurrentMusic { get; private set; }
+
+    /// <inheritdoc />
     public List<ushort> HeartBeatValues { get; set; } = [];
 
     /// <inheritdoc />
@@ -778,6 +781,9 @@ public sealed class ChaosWorldClient : WorldClientBase, IChaosWorldClient
     {
         if (Aisling is { Options.ListenToHitSounds: false } && !isMusic && (sound == 1))
             return;
+
+        if (isMusic)
+            CurrentMusic = sound;
 
         var args = new SoundArgs
         {

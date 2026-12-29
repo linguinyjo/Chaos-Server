@@ -1,6 +1,7 @@
 {
     "flags": "None",
     "instanceId": "milethStorage",
+    "music": 18,
     "name": "Mileth Storage",
     "scriptKeys": [],
     "templateKey": "135",

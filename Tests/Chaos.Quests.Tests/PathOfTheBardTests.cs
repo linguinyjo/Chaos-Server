@@ -135,9 +135,8 @@ public sealed class PathOfTheBardTests
     }
 
     [Test]
-    [Arguments(74, 21, 10, 14, 74, 22)]
     [Arguments(81, 15, 14, 4, 82, 15)]
-    public void SuomiTavern_ShouldHaveTwoDoors_AndMioasInside(int doorX, int doorY, int exitX, int exitY, int outX, int outY)
+    public void SuomiTavern_ShouldHaveADoor_AndMioasInside(int doorX, int doorY, int exitX, int exitY, int outX, int outY)
     {
         var player = World.CreatePlayer(World.CreateMap(), 50, BaseClass.Priest);
 

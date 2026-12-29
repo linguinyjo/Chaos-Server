@@ -1,0 +1,8 @@
+{
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "coibhi_initial",
+  "text": "Greetings there, Aisling. I belong to the ancient order known as the Druids. We are peaceful people, following the ways of harmony and the path of balance.",
+  "type": "Normal",
+  "nextDialogKey": "coibhi_2"
+}
