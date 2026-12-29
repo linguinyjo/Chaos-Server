@@ -1,7 +1,7 @@
 {
   "flags": "None",
   "instanceId": "warriorTrainer",
-  "music": 1,
+  "music": 16,
   "name": "Warrior Trainer",
   "scriptKeys": [],
   "templateKey": "5256"

@@ -15,8 +15,18 @@
         "intervalSecs": 600,
         "intervalVariancePct": 10,
         "extraLootTableKeys": [],
-        "maxAmount": 3,
-        "maxPerSpawn": 3,
+        "maxAmount": 2,
+        "maxPerSpawn": 2,
         "monsterTemplateKey": "msMaliniViper"
+    },
+    {
+        "blackList": [],
+        "extraScriptKeys": [],
+        "intervalSecs": 600,
+        "intervalVariancePct": 10,
+        "extraLootTableKeys": [],
+        "maxAmount": 1,
+        "maxPerSpawn": 1,
+        "monsterTemplateKey": "msTurtle"
     }
 ]

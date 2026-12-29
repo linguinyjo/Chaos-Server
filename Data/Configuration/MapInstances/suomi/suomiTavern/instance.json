@@ -1,0 +1,9 @@
+{
+  "flags": "None",
+  "instanceId": "suomiTavern",
+  "music": 19,
+  "name": "Suomi Tavern",
+  "scriptKeys": [],
+  "templateKey": "413",
+  "autoDayNightCycle": true
+}

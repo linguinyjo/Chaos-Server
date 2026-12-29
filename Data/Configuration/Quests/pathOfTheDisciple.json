@@ -1,0 +1,131 @@
+{
+  "templateKey": "pathOfTheDisciple",
+  "title": "Path of the Disciple",
+  "requires": {
+    "classes": [
+      "Monk"
+    ],
+    "minLevel": 50
+  },
+  "start": {
+    "npc": "donnan",
+    "dialog": "donnan_advanced_class_proceed",
+    "optionText": "I want to become a Disciple",
+    "pages": [
+      "A Disciple gives everything to their training, and I have taught you all that I can. If you change your mind before you are done, come back to me."
+    ],
+    "choices": [
+      {
+        "text": "I will give everything",
+        "outcome": "Continue",
+        "pages": [
+          "Then go and find a teacher. Who they are, and where, is for you to discover."
+        ]
+      },
+      {
+        "text": "I need more time",
+        "outcome": "Stop"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "findKyros",
+      "type": "Talk",
+      "npc": "kyros",
+      "pages": [
+        "You want to be a Disciple? Many ask. Most of them only want to hit harder.",
+        "Do you know how a pearl is made? It begins as a grain of sand, and it hurts. The creature can't be rid of it, so it covers it, one layer at a time, for years. That is what training is.",
+        "The {=sturtles{=a, {=skrakens{=a and {=sglupes{=a of {=sKarlopos Island{=a swallow pearls from the sea bed. Bring me {=sten{=a of them. You may take friends, but nobody can be patient for you."
+      ],
+      "reminders": [
+        {
+          "npc": "donnan",
+          "text": "You are still looking for a teacher. I can't help you with that."
+        }
+      ]
+    },
+    {
+      "key": "bringThePearls",
+      "type": "Bring",
+      "npc": "kyros",
+      "items": [
+        {
+          "item": "pearl",
+          "count": 10,
+          "dropChancePct": 15,
+          "droppedBy": [
+            "karl1Turtle",
+            "karl2Turtle",
+            "karl1Kraken",
+            "karl1Glupe"
+          ]
+        }
+      ],
+      "pages": [
+        "Ten pearls. Kyros rolls one between two fingers, and then hands them to the stream, one after the other.",
+        "I never needed them. I needed to know that you would go back into the sea a tenth time. That is what a Disciple does.",
+        "You are ready to be a Disciple. Carry this letter to {=sAoife{=a, at the entrance of the Temple of Paths."
+      ],
+      "reminders": [
+        {
+          "npc": "kyros",
+          "text": "Not ten yet. Go back to the turtles, krakens and glupes of Karlopos Island. Be patient."
+        },
+        {
+          "npc": "donnan",
+          "text": "You found them, then? Good. Do as they ask."
+        }
+      ],
+      "rewards": {
+        "items": {
+          "monkLetterOfRecommendation": 1
+        }
+      }
+    },
+    {
+      "key": "bringLetter",
+      "type": "Bring",
+      "npc": "aoife",
+      "items": [
+        {
+          "item": "monkLetterOfRecommendation",
+          "count": 1
+        }
+      ],
+      "pages": [
+        "A letter from Kyros, still damp from the stream? They do not write many of these. You have earned the path of the {=sDisciple{=a.",
+        "You will begin again from the first insight, and anything you are wearing will be sent to your bank. Are you ready?"
+      ],
+      "choices": [
+        {
+          "text": "I am ready",
+          "outcome": "Continue",
+          "pages": [
+            "Then rise, Disciple. This is your first layer."
+          ]
+        },
+        {
+          "text": "Not yet",
+          "outcome": "Stop"
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "aoife",
+          "text": "You wish to become a Disciple? I will need a letter of recommendation from Kyros."
+        },
+        {
+          "npc": "kyros",
+          "replaceItem": "monkLetterOfRecommendation",
+          "text": "Take my letter to Aoife, at the entrance of the Temple of Paths. If you've lost it, I'll write you another."
+        },
+        {
+          "npc": "donnan",
+          "text": "You have done well. Aoife is waiting for your letter."
+        }
+      ]
+    }
+  ],
+  "script": "pathOfTheDisciple"
+}

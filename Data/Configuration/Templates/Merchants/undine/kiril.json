@@ -1,0 +1,36 @@
+{
+  "itemsForSale": [],
+  "itemsToBuy": [],
+  "name": "Kiril",
+  "scriptKeys": [
+    "showdialog",
+    "defaultBehaviors"
+  ],
+  "scriptVars": {
+    "showdialog": {
+      "dialogKey": "kiril_initial"
+    }
+  },
+  "skillsToTeach": [],
+  "spellsToTeach": [
+    "ard_srad",
+    "ard_sal",
+    "ard_creag",
+    "ard_athar",
+    "ard_creag_lamh",
+    "teleport",
+    "mor_pramh",
+    "mor_seun",
+    "ard_athar_lamh",
+    "ard_cradh",
+    "ard_sal_lamh",
+    "ard_srad_lamh",
+    "mor_pian",
+    "slaodach3",
+    "ceo_pramh",
+    "mesmerize",
+    "mor_fas_nadur"
+  ],
+  "sprite": 37,
+  "templateKey": "kiril"
+}

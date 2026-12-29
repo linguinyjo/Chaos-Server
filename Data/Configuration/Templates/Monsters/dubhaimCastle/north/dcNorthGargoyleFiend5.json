@@ -1,0 +1,43 @@
+{
+  "assailIntervalMs": 1500,
+  "expReward": 101970,
+  "moveIntervalMs": 1500,
+  "aggroRange": 12,
+  "name": "Gargoyle Fiend",
+  "lootTableKeys": [],
+  "scriptKeys": [
+    "default",
+    "SetElement"
+  ],
+  "scriptVars": {
+    "SetElement": {
+      "offense": "Darkness",
+      "defense": "Darkness"
+    }
+  },
+  "skillIntervalMs": 1500,
+  "skillTemplateKeys": [
+    "Assail"
+  ],
+  "spellIntervalMs": 32000,
+  "spellTemplateKeys": [
+    "mor_cradh"
+  ],
+  "sprite": 140,
+  "statSheet": {
+    "level": 94,
+    "ac": -45,
+    "maximumHp": 54700,
+    "maximumMp": 5000,
+    "physicalAttack": 550,
+    "magicAttack": 197,
+    "con": 59,
+    "dex": 43,
+    "int": 86,
+    "str": 91,
+    "wis": 86
+  },
+  "templateKey": "dcNorthGargoyleFiend5",
+  "type": "Normal",
+  "wanderIntervalMs": 1500
+}

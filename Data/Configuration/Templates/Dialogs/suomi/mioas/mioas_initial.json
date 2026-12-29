@@ -1,0 +1,15 @@
+{
+  "options": [
+    {
+      "dialogKey": "close",
+      "optionText": "Close"
+    }
+  ],
+  "scriptKeys": [
+    "mioas"
+  ],
+  "scriptVars": {},
+  "templateKey": "mioas_initial",
+  "text": "Pull up a stool, traveller. Listening costs you nothing.",
+  "type": "Menu"
+}

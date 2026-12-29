@@ -1,0 +1,22 @@
+[
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 480,
+    "intervalVariancePct": 10,
+    "extraLootTableKeys": [],
+    "maxAmount": 21,
+    "maxPerSpawn": 21,
+    "monsterTemplateKey": "astridKobold29"
+  },
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 480,
+    "intervalVariancePct": 10,
+    "extraLootTableKeys": [],
+    "maxAmount": 9,
+    "maxPerSpawn": 9,
+    "monsterTemplateKey": "astridKoboldShaman30"
+  }
+]

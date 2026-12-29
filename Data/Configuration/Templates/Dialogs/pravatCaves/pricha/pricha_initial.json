@@ -1,0 +1,13 @@
+{
+  "options": [
+    {
+      "dialogKey": "close",
+      "optionText": "Close"
+    }
+  ],
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "pricha_initial",
+  "text": "Careful where you step, tall walker. Not every trap in these caves is one of mine, but the good ones are.",
+  "type": "Menu"
+}

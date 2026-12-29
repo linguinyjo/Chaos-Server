@@ -1,0 +1,307 @@
+{
+  "templateKey": "pathOfTheDruid",
+  "title": "Path of the Druid",
+  "requires": {
+    "classes": [
+      "Monk"
+    ],
+    "minLevel": 50
+  },
+  "start": {
+    "npc": "donnan",
+    "dialog": "donnan_advanced_class_proceed",
+    "optionText": "I want to become a Druid",
+    "pages": [
+      "A Druid's strength does not come from discipline alone, and it is not mine to teach. If you change your mind before you are done, come back to me."
+    ],
+    "choices": [
+      {
+        "text": "I will serve the balance",
+        "outcome": "Continue",
+        "pages": [
+          "Then go and find a teacher. Who they are, and where, is for you to discover."
+        ]
+      },
+      {
+        "text": "I need more time",
+        "outcome": "Stop"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "findTheDruids",
+      "type": "Talk",
+      "npc": "coibhi",
+      "pages": [
+        "You walked a long way to find this circle. Most of us began by doing the same.",
+        "There is a wolf in {=sShinewood Forest{=a. The Druids have watched over it since it was a cub. Then it fed on something the necromancers left behind, and now the rot is inside it.",
+        "It kills, and it does not eat. We tried to heal it, and we could not. All that is left is to end its pain.",
+        "It hides deep in the forest. Past the thick woods is an open glade with {=sone great tree{=a, standing alone. That is where we lost its trail. Start there, and follow the wolf wherever it leads."
+      ],
+      "reminders": [
+        {
+          "npc": "donnan",
+          "text": "You are still looking for a teacher. I can't help you with that."
+        }
+      ]
+    },
+    {
+      "key": "theLoneTree",
+      "type": "Visit",
+      "map": "shinewoodForest9",
+      "tiles": [
+        "(26, 36)",
+        "(27, 36)",
+        "(28, 36)",
+        "(29, 36)",
+        "(30, 36)",
+        "(26, 37)",
+        "(29, 37)",
+        "(30, 37)",
+        "(26, 38)",
+        "(29, 38)",
+        "(30, 38)",
+        "(26, 39)",
+        "(27, 39)",
+        "(28, 39)",
+        "(29, 39)",
+        "(30, 39)",
+        "(26, 40)",
+        "(27, 40)",
+        "(28, 40)",
+        "(29, 40)",
+        "(30, 40)",
+        "(26, 41)",
+        "(27, 41)",
+        "(28, 41)",
+        "(29, 41)",
+        "(30, 41)"
+      ],
+      "message": "The trail leads deeper into the forest",
+      "pages": [
+        "Something has clawed the bark off the lone tree. The marks are black at the edges, and the grass below them is dead.",
+        "Paw prints lead away to the north, deeper into the forest. Crushed {=sred mushrooms{=a and torn {=sivy{=a are caught in them, the kind that grow on an old, {=shollow stump{=a."
+      ],
+      "reminders": [
+        {
+          "npc": "coibhi",
+          "text": "We lost its trail in the open glade past the thick woods, by the {=sone great tree{=a that stands alone."
+        },
+        {
+          "npc": "donnan",
+          "text": "You found them, then? Good. Do as they ask."
+        }
+      ]
+    },
+    {
+      "key": "theHollowStump",
+      "type": "Visit",
+      "map": "shinewoodForest10",
+      "tiles": [
+        "(39, 11)",
+        "(40, 11)",
+        "(43, 11)",
+        "(44, 11)",
+        "(39, 12)",
+        "(40, 12)",
+        "(41, 12)",
+        "(42, 12)",
+        "(43, 12)",
+        "(44, 12)",
+        "(39, 13)",
+        "(40, 13)",
+        "(41, 13)",
+        "(42, 13)",
+        "(43, 13)",
+        "(44, 13)",
+        "(39, 14)",
+        "(40, 14)",
+        "(41, 14)",
+        "(42, 14)",
+        "(43, 14)",
+        "(44, 14)",
+        "(39, 15)",
+        "(40, 15)",
+        "(41, 15)",
+        "(42, 15)",
+        "(43, 15)",
+        "(44, 15)",
+        "(39, 16)",
+        "(40, 16)",
+        "(41, 16)",
+        "(42, 16)",
+        "(43, 16)",
+        "(44, 16)"
+      ],
+      "message": "The trail leads deeper into the forest",
+      "pages": [
+        "The ivy on this hollow stump has turned black. There are gnawed bones inside, and the ground is still warm. The wolf slept here.",
+        "Its tracks go north again, into the darkest part of the forest, and then turn {=seast{=a."
+      ],
+      "reminders": [
+        {
+          "npc": "coibhi",
+          "text": "Then you have its trail. Follow it."
+        },
+        {
+          "npc": "donnan",
+          "text": "You found them, then? Good. Do as they ask."
+        }
+      ]
+    },
+    {
+      "key": "endItsPain",
+      "type": "Kill",
+      "monsters": [
+        {
+          "anyOf": [
+            "corruptedWolf"
+          ],
+          "name": "Corrupted Wolf"
+        }
+      ],
+      "message": "The forest falls quiet. Return to the Druid Circle",
+      "summon": {
+        "monster": "corruptedWolf",
+        "map": "shinewoodForest11",
+        "at": "(89, 53)",
+        "tiles": [
+          "(86, 49)",
+          "(87, 49)",
+          "(88, 49)",
+          "(89, 49)",
+          "(90, 49)",
+          "(91, 49)",
+          "(92, 49)",
+          "(93, 49)",
+          "(86, 50)",
+          "(87, 50)",
+          "(88, 50)",
+          "(89, 50)",
+          "(92, 50)",
+          "(93, 50)",
+          "(86, 51)",
+          "(87, 51)",
+          "(88, 51)",
+          "(92, 51)",
+          "(93, 51)",
+          "(86, 52)",
+          "(87, 52)",
+          "(88, 52)",
+          "(91, 52)",
+          "(92, 52)",
+          "(93, 52)",
+          "(86, 53)",
+          "(87, 53)",
+          "(88, 53)",
+          "(89, 53)",
+          "(90, 53)",
+          "(91, 53)",
+          "(92, 53)",
+          "(93, 53)",
+          "(86, 54)",
+          "(87, 54)",
+          "(88, 54)",
+          "(89, 54)",
+          "(90, 54)",
+          "(91, 54)",
+          "(92, 54)",
+          "(93, 54)",
+          "(86, 55)",
+          "(87, 55)",
+          "(88, 55)",
+          "(89, 55)",
+          "(90, 55)",
+          "(91, 55)",
+          "(92, 55)",
+          "(93, 55)",
+          "(86, 56)",
+          "(87, 56)",
+          "(88, 56)",
+          "(89, 56)",
+          "(90, 56)",
+          "(91, 56)",
+          "(92, 56)",
+          "(93, 56)"
+        ],
+        "message": "The Corrupted Wolf leaps out from behind the hollow stump!"
+      },
+      "reminders": [
+        {
+          "npc": "coibhi",
+          "text": "Then you have its trail. Follow it."
+        },
+        {
+          "npc": "donnan",
+          "text": "You found them, then? Good. Do as they ask."
+        }
+      ]
+    },
+    {
+      "key": "returnToTheCircle",
+      "type": "Talk",
+      "npc": "coibhi",
+      "pages": [
+        "It is over. The birds in the garden went quiet, and then they began to sing again. That is how I knew.",
+        "Do not be proud of it, and do not be ashamed. You followed it to the end, and you did not leave it to suffer. That is what a Druid does.",
+        "The circle will have you. Carry this letter to {=sAoife{=a, at the entrance of the Temple of Paths."
+      ],
+      "reminders": [
+        {
+          "npc": "donnan",
+          "text": "You have done well. Go back to your teacher."
+        }
+      ],
+      "rewards": {
+        "items": {
+          "monkLetterOfRecommendation": 1
+        }
+      }
+    },
+    {
+      "key": "bringLetter",
+      "type": "Bring",
+      "npc": "aoife",
+      "items": [
+        {
+          "item": "monkLetterOfRecommendation",
+          "count": 1
+        }
+      ],
+      "pages": [
+        "A letter that smells of moss and rain? This can only be from Coibhi. You have earned the path of the {=sDruid{=a.",
+        "You will begin again from the first insight, and anything you are wearing will be sent to your bank. Are you ready?"
+      ],
+      "choices": [
+        {
+          "text": "I am ready",
+          "outcome": "Continue",
+          "pages": [
+            "Then rise, Druid. May the balance hold."
+          ]
+        },
+        {
+          "text": "Not yet",
+          "outcome": "Stop"
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "aoife",
+          "text": "You wish to become a Druid? I will need a letter of recommendation from Coibhi."
+        },
+        {
+          "npc": "coibhi",
+          "replaceItem": "monkLetterOfRecommendation",
+          "text": "Take my letter to Aoife, at the entrance of the Temple of Paths. If you've lost it, I'll write you another."
+        },
+        {
+          "npc": "donnan",
+          "text": "You have done well. Aoife is waiting for your letter."
+        }
+      ]
+    }
+  ],
+  "script": "pathOfTheDruid"
+}

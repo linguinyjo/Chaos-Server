@@ -2,20 +2,20 @@
     "learningRequirements": {
         "itemRequirements": [],
         "requiredStats": {
-            "str": 20,
-            "int": 8,
+            "str": 3,
+            "int": 58,
             "wis": 3,
-            "con": 7,
+            "con": 40,
             "dex": 3
         },
-        "requiredGold": 25000,
+        "requiredGold": 75000,
         "prerequisiteSkills": [],
         "prerequisiteSpells": []
     },
     "spellType": "NoTarget",
     "class": "Wizard",
-    "description": "Attacks all enemies with earth.\n\nGold required: 50000\nItems required: \nLocation: Mileth Black Magic Master",
-    "level": 21,
+    "description": "Attacks all enemies with earth.\n\nGold required: 75000\nItems required: \nLocation: Suomi Black Magic Master",
+    "level": 41,
     "castLines": 3,
     "levelsUp": true,
     "name": "creag lamh",

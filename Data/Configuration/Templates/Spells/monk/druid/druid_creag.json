@@ -1,0 +1,51 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 25000,
+    "requiredStats": {
+      "str": 3,
+      "int": 15,
+      "wis": 3,
+      "con": 6,
+      "dex": 3
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "spellType": "Targeted",
+  "class": "Druid",
+  "description": "Deals moderate earth damage to target.\n\nGold required: 25000\nItems required: \nLocation: Druid Circle",
+  "level": 11,
+  "castLines": 3,
+  "levelsUp": true,
+  "name": "creag",
+  "spellCategory": "Damage",
+  "panelSprite": 57,
+  "scriptKeys": [
+    "damage"
+  ],
+  "scriptVars": {
+    "damage": {
+      "bodyAnimation": "wizardCast",
+      "animatePoints": true,
+      "range": 12,
+      "element": "earth",
+      "damageStat": "int",
+      "manaCost": 75,
+      "sound": 76,
+      "filter": "hostileOnly, aliveOnly, othersOnly",
+      "minSoundIntervalMs": 900,
+      "baseDamage": 150,
+      "damageStatMultiplier": 3,
+      "animation": {
+        "targetAnimation": 30,
+        "animationSpeed": 150
+      },
+      "useMatk": true,
+      "matkMultiplier": 1.5,
+      "canResist": true,
+      "levelUpRate": "fast"
+    }
+  },
+  "templateKey": "druid_creag"
+}

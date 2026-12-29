@@ -1,6 +1,7 @@
 {
     "flags": "None",
     "instanceId": "rucesionStorage",
+    "music": 16,
     "name": "Rucesion Storage",
     "scriptKeys": [],
     "templateKey": "422",

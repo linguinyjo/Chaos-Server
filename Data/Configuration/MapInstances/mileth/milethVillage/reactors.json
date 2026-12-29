@@ -73,6 +73,16 @@
         "scriptKeys": ["warp"],
         "scriptVars": {
             "warp": {
+                "destination": "milethChurch:(8, 23)"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(40, 75)"
+    },
+    {
+        "scriptKeys": ["warp"],
+        "scriptVars": {
+            "warp": {
                 "destination": "milethInn:(5, 10)"
             }
         },

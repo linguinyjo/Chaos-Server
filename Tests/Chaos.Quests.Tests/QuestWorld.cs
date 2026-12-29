@@ -191,6 +191,7 @@ public sealed class TestPlayer
         Aisling.UserStatSheet.SetBaseClass(baseClass);
 
         var client = new Mock<IChaosWorldClient>();
+        byte? music = null;
 
         //moving to another map waits for this, as it would for a real connection
         client.Setup(c => c.ReceiveSync)
@@ -203,7 +204,17 @@ public sealed class TestPlayer
               .Callback<ServerMessageType, string>((_, message) => Events.Add(message));
 
         client.Setup(c => c.SendSound(It.IsAny<byte>(), It.IsAny<bool>()))
-              .Callback<byte, bool>((sound, _) => Events.Add($"[sound {sound}]"));
+              .Callback<byte, bool>(
+                  (sound, isMusic) =>
+                  {
+                      Events.Add($"[sound {sound}]");
+
+                      if (isMusic)
+                          music = sound;
+                  });
+
+        client.Setup(c => c.CurrentMusic)
+              .Returns(() => music);
 
         Aisling.Client = client.Object;
         map.SimpleAdd(Aisling);

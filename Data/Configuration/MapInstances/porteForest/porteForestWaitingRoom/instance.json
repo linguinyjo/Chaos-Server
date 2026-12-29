@@ -1,6 +1,7 @@
 {
     "flags": "None",
     "instanceId": "porteForestWaitingRoom",
+    "music": 13,
     "name": "Porte Forest Waiting Room",
     "scriptKeys": [],
     "templateKey": "4600",

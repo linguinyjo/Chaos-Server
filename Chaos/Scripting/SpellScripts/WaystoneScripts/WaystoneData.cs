@@ -1,38 +1,46 @@
-using Chaos.Collections;
 using Chaos.Models.World;
 
 namespace Chaos.Scripting.SpellScripts.WaystoneScripts;
 
+/// <param name="Name">
+///     What the teleport menu calls it
+/// </param>
+/// <param name="Location">
+///     Where travellers arrive, next to the stone
+/// </param>
+public sealed record WaystoneInfo(string Name, Location Location);
+
 public static class WaystoneData
 {
-    // Struct for the data
-    public struct WaystoneInfo(string mapName, Location location)
-    {
-        public string MapName = mapName;
-        public Location Location = location;
-    }
-
-    // Static dictionary to map Waystone enum to its data
+    /// <summary>
+    ///     Every waystone that can be travelled to
+    /// </summary>
     private static readonly Dictionary<Waystone, WaystoneInfo> WaystoneDetails = new()
     {
-        { Waystone.MilethWaystone, new WaystoneInfo("milethVillage", new Location("milethVilage", 97, 31)) },
-        { Waystone.PietWaystone,new WaystoneInfo("pietVillage", new Location("pietVilage", 3, 4)) },
+        { Waystone.CthonicRemains, new WaystoneInfo("Cthonic Remains 15", new Location("cthonicRemains15", 62, 8)) }
     };
 
-    // Methods to access the data
-    public static WaystoneInfo GetWaystoneInfo(Waystone waystone)
-    {
-        return WaystoneDetails[waystone];
-    }
+    public static WaystoneInfo GetWaystoneInfo(Waystone waystone) => WaystoneDetails[waystone];
+
+    /// <summary>
+    ///     The waystones the player has studied, and can travel to
+    /// </summary>
+    public static IReadOnlyList<Waystone> GetStudied(Aisling aisling)
+        => aisling.Trackers.Flags.TryGetFlag<Waystone>(out var studied)
+            ? WaystoneDetails.Keys
+                             .Where(waystone => studied.HasFlag(waystone))
+                             .ToList()
+            : [];
 }
 
 [Flags]
 public enum Waystone
 {
     None = 0,
-    MilethWaystone = 1 << 0, // 1
-    PietWaystone = 1 << 1,   // 2
-    // Add more waystones as needed, e.g.:
-    // AbelWaystone = 1 << 2, // 4
-    // etc.
+
+    //no longer in the game, but some characters studied them, and can't be loaded without the names
+    MilethWaystone = 1 << 0,
+    PietWaystone = 1 << 1,
+
+    CthonicRemains = 1 << 2
 }

@@ -1,0 +1,43 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 500000,
+    "requiredStats": {
+      "con": 30,
+      "dex": 3,
+      "int": 20,
+      "str": 3,
+      "wis": 60
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "spellType": "NoTarget",
+  "castLines": 3,
+  "class": "Bard",
+  "description": "Utility song. Applies a regeneration buff to your group\nGold required: 500000\nItems required: \nLocation: Suomi Tavern",
+  "level": 97,
+  "levelsUp": true,
+  "name": "oran slan",
+  "spellCategory": "Song",
+  "panelSprite": 152,
+  "scriptKeys": [
+    "applyEffect"
+  ],
+  "scriptVars": {
+    "applyEffect": {
+      "shape": "allAround",
+      "manaCost": 300,
+      "bodyAnimation": "PlayNotes",
+      "range": 8,
+      "sound": 37,
+      "animation": {
+        "targetAnimation": 187,
+        "animationSpeed": 100
+      },
+      "effectKey": "OranSlan",
+      "filter": "friendlyOnly, aliveOnly, AislingsOnly, GroupOnly"
+    }
+  },
+  "templateKey": "oran_slan"
+}

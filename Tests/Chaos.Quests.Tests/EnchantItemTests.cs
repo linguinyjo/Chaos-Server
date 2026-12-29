@@ -356,4 +356,26 @@ public sealed class EnchantItemTests
 
         weapon.Modifiers.PhysicalAttack.Should().Be(attack);
     }
+
+    [Test]
+    [Arguments("holyDiana", 1, 158)]
+    [Arguments("holyDiana", 9, 254)]
+    [Arguments("magusDiana", 16, 422)]
+    [Arguments("holyKronos", 9, 126)]
+    public void MagicWeaponEnchantsShouldAddMagicAttack(string itemKey, int level, int magicAttack)
+    {
+        var weapon = World.Get<Chaos.Services.Factories.Abstractions.IItemFactory>().Create(itemKey);
+
+        for (var i = 0; i < level; i++)
+            ItemEnchanter.AddLevel(weapon);
+
+        weapon.Modifiers.MagicAttack.Should().Be(magicAttack);
+        weapon.Modifiers.PhysicalAttack.Should().Be(0);
+
+        //a staff enchanted before this rule gets it too, because the levels are added again when it is loaded
+        var mapper = World.Get<ITypeMapper>();
+        var loaded = mapper.Map<Item>(mapper.Map<ItemSchema>(weapon));
+        loaded.Modifiers.MagicAttack.Should().Be(magicAttack);
+        loaded.Modifiers.PhysicalAttack.Should().Be(0);
+    }
 }

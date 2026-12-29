@@ -1,6 +1,7 @@
 {
     "flags": "None",
     "instanceId": "giantMantisUnderground",
+    "music": 13,
     "name": "Giant Mantis Underground",
     "scriptKeys": [],
     "templateKey": "3910",

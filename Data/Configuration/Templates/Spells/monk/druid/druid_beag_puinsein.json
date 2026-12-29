@@ -1,0 +1,41 @@
+{
+  "spellType": "Targeted",
+  "castLines": 2,
+  "description": "Poisons the enemy for 12 seconds.\n\nGold required: 25000\nItems required: \nLocation: Druid Circle",
+  "name": "beag puinsein",
+  "spellCategory": "Debuff",
+  "panelSprite": 35,
+  "scriptKeys": [
+    "applyEffect"
+  ],
+  "scriptVars": {
+    "applyEffect": {
+      "manaCost": 50,
+      "bodyAnimation": "handsup",
+      "range": 10,
+      "sound": 8,
+      "effectKey": "beagPuinsein",
+      "filter": "hostileOnly, aliveOnly",
+      "animation": {
+        "targetAnimation": 25,
+        "animationSpeed": 100
+      }
+    }
+  },
+  "templateKey": "druid_beag_puinsein",
+  "class": "Druid",
+  "level": 11,
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 25000,
+    "requiredStats": {
+      "str": 3,
+      "int": 12,
+      "wis": 3,
+      "con": 3,
+      "dex": 5
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  }
+}

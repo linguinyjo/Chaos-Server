@@ -1,0 +1,42 @@
+{
+  "isAssail": false,
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 250000,
+    "requiredStats": {
+      "str": 35,
+      "int": 3,
+      "wis": 3,
+      "con": 60,
+      "dex": 15
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "description": "Deals heavy damage to the enemy in front of you.\n\nGold required: 250000\nItems required: \nLocation: Sapphire Stream",
+  "level": 71,
+  "levelsUp": true,
+  "name": "Double Rake 1",
+  "class": "disciple",
+  "panelSprite": 97,
+  "cooldownMs": 14000,
+  "scriptKeys": [
+    "damage"
+  ],
+  "scriptVars": {
+    "damage": {
+      "range": 1,
+      "shape": "front",
+      "exclusionRange": 0,
+      "damageStat": "con",
+      "PAtkMultiplier": 50,
+      "filter": "hostileOnly, aliveOnly, othersOnly",
+      "levelUpRate": "medium",
+      "bodyAnimation": "punch",
+      "sound": 55,
+      "damageStatMultiplier": 7,
+      "baseDamage": 200
+    }
+  },
+  "templateKey": "doubleRake1"
+}

@@ -15,7 +15,7 @@
   "spellType": "Targeted",
   "castLines": 3,
   "class": "Wizard",
-  "description": "Puts the enemy to sleep for 12 seconds. The skill/spell that breaks it deals double damage.\n\nGold required: 150000\nItems required: \nLocation: Mileth Black Magic Master",
+  "description": "Puts the enemy to sleep for 12 seconds. The skill/spell that breaks it deals double damage.\n\nGold required: 75000\nItems required: \nLocation: Suomi Black Magic Master",
   "level": 41,
   "name": "pramh",
   "spellCategory": "Debuff",

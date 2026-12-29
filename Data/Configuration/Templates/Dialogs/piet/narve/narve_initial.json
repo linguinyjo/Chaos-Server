@@ -1,0 +1,17 @@
+{
+  "options": [
+    {
+      "dialogKey": "generic_learnspell_initial",
+      "optionText": "Learn Spell"
+    },
+    {
+      "dialogKey": "generic_forgetspell_initial",
+      "optionText": "Forget Spell"
+    }
+  ],
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "narve_initial",
+  "text": "Devlin taught you the first steps of white magic. I teach what comes after.",
+  "type": "Menu"
+}

@@ -7,6 +7,10 @@
     {
       "dialogKey": "generic_sellshop_initial",
       "optionText": "Sell"
+    },
+    {
+      "dialogKey": "inn_set_home",
+      "optionText": "Make this inn my home"
     }
   ],
   "scriptKeys": [],

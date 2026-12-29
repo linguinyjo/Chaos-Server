@@ -3,7 +3,7 @@
         "scriptKeys": ["warp"],
         "scriptVars": {
             "warp": {
-                "destination": "pietVillage:(39, 14)"
+                "destination": "pietVillage:(38, 14)"
             }
         },
         "shouldBlockPathfinding": false,

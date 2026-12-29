@@ -8,6 +8,8 @@ namespace Chaos.Scripting.ReactorTileScripts;
 
 public class ShowWorldMapScript : ConfigurableReactorTileScriptBase
 {
+    //the original game plays this track while the world map is open
+    private const byte WORLD_MAP_MUSIC = 15;
     private readonly ISimpleCache SimpleCache;
 
     #region ScriptVars
@@ -33,5 +35,8 @@ public class ShowWorldMapScript : ConfigurableReactorTileScriptBase
 
         aisling.MapInstance.RemoveEntity(source);
         aisling.Client.SendWorldMap(worldMap);
+
+        if (aisling.Client.CurrentMusic != WORLD_MAP_MUSIC)
+            aisling.Client.SendSound(WORLD_MAP_MUSIC, true);
     }
 }

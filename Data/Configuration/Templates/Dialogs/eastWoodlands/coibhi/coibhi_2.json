@@ -1,0 +1,9 @@
+{
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "coibhi_2",
+  "text": "Those who teach the dark arts of Necromancy had hoped to slowly raise in power, teaching small pieces of their dark art and hope to go unnoticed.",
+  "type": "Normal",
+  "prevDialogKey": "coibhi_initial",
+  "nextDialogKey": "coibhi_3"
+}

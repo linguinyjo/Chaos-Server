@@ -1,0 +1,34 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 250000,
+    "requiredStats": {
+      "str": 3,
+      "int": 3,
+      "wis": 20,
+      "con": 50,
+      "dex": 3
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "spellType": "NoTarget",
+  "castLines": 0,
+  "class": "Disciple",
+  "levelsUp": false,
+  "description": "You take 20% less physical damage. Use it again to stop. Only one discipline can be active.\n\nGold required: 250000\nItems required: \nLocation: Sapphire Stream",
+  "level": 77,
+  "name": "Avoidance Discipline",
+  "spellCategory": "Buff",
+  "panelSprite": 54,
+  "scriptKeys": [
+    "toggleEffect"
+  ],
+  "scriptVars": {
+    "toggleEffect": {
+      "effectKey": "avoidanceDiscipline",
+      "filter": "selfOnly, aliveOnly"
+    }
+  },
+  "templateKey": "avoidance_discipline"
+}

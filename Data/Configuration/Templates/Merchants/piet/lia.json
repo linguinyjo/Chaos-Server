@@ -1,0 +1,32 @@
+{
+  "itemsForSale": [
+    {
+      "itemTemplateKey": "brandy",
+      "stock": 999
+    },
+    {
+      "itemTemplateKey": "wine",
+      "stock": 999
+    }
+  ],
+  "itemsToBuy": [
+    "brandy",
+    "wine"
+  ],
+  "name": "Lia",
+  "restockIntervalHrs": 1,
+  "restockPCt": 100,
+  "scriptKeys": [
+    "showdialog",
+    "defaultBehaviors"
+  ],
+  "scriptVars": {
+    "showdialog": {
+      "dialogKey": "lia_initial"
+    }
+  },
+  "skillsToTeach": [],
+  "spellsToTeach": [],
+  "sprite": 22,
+  "templateKey": "lia"
+}

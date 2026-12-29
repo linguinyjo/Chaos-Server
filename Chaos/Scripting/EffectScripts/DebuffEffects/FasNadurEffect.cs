@@ -13,12 +13,12 @@ public class FasNadurEffect : EffectBase
     protected override TimeSpan Duration { get; set; } = TimeSpan.FromMinutes(8000);
 
     /// <inheritdoc />
-    public override byte Icon => 90;
+    public override byte Icon => 119;
 
     /// <inheritdoc />
     public override string Name => "fas nadur";
 
-    private static int Multiplier => 20;
+    private static int Multiplier => 30;
 
     public override void OnTerminated()
     {

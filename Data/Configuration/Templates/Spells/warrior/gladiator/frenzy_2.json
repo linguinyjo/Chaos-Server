@@ -1,7 +1,7 @@
 {
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 200000,
+    "requiredGold": 250000,
     "requiredStats": {
       "con": 4,
       "dex": 3,
@@ -13,7 +13,7 @@
     "prerequisiteSpells": []
   },
   "class": "gladiator",
-  "description": "Todo \n\nGold required: 200000\nItems required: \nLocation: Tagor Warrior Trainer",
+  "description": "Todo \n\nGold required: 250000\nItems required: \nLocation: Tagor Warrior Trainer",
   "level": 71,
   "castLines": 1,
   "name": "Frenzy 2",

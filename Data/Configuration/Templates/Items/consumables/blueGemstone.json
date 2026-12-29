@@ -1,0 +1,15 @@
+{
+  "buyCost": 150000,
+  "category": "misc",
+  "color": "Default",
+  "description": "It hums softly, as if a waystone were calling to it. The teleport spell uses it up.",
+  "isModifiable": false,
+  "maxStacks": 10,
+  "name": "Blue Gemstone",
+  "panelSprite": 659,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "sellValue": 75000,
+  "templateKey": "blueGemstone",
+  "weight": 1
+}

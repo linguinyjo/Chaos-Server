@@ -1,0 +1,46 @@
+{
+  "assailIntervalMs": 1500,
+  "expReward": 1710,
+  "aggroRange": 10,
+  "moveIntervalMs": 1500,
+  "minGoldDrop": 180,
+  "maxGoldDrop": 460,
+  "name": "Goblin Shaman",
+  "lootTableKeys": [
+    "astridGoblins"
+  ],
+  "scriptKeys": [
+    "default",
+    "SetRandomElement"
+  ],
+  "scriptVars": {},
+  "skillIntervalMs": 1500,
+  "skillTemplateKeys": [
+    "Assail"
+  ],
+  "spellIntervalMs": 8000,
+  "spellTemplateKeys": [
+    "beag_sal",
+    "beag_athar",
+    "beag_creag",
+    "beag_srad",
+    "beag_cradh"
+  ],
+  "sprite": 15,
+  "statSheet": {
+    "level": 38,
+    "ac": 45,
+    "maximumHp": 3400,
+    "maximumMp": 1000,
+    "physicalAttack": 48,
+    "magicAttack": 60,
+    "con": 4,
+    "dex": 1,
+    "int": 20,
+    "str": 20,
+    "wis": 1
+  },
+  "templateKey": "astridGoblinShaman38",
+  "type": "Normal",
+  "wanderIntervalMs": 2000
+}

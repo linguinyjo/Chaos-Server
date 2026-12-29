@@ -1,0 +1,71 @@
+[
+  {
+    "blackList": [
+      "(9, 0)",
+      "(9, 1)",
+      "(19, 1)",
+      "(20, 1)",
+      "(1, 5)",
+      "(1, 6)",
+      "(1, 8)",
+      "(1, 9)",
+      "(1, 11)",
+      "(1, 12)",
+      "(9, 20)",
+      "(9, 21)"
+    ],
+    "extraScriptKeys": [],
+    "intervalSecs": 360,
+    "intervalVariancePct": 10,
+    "extraLootTableKeys": [],
+    "maxAmount": 5,
+    "maxPerSpawn": 5,
+    "monsterTemplateKey": "dcNorthCruel4"
+  },
+  {
+    "blackList": [
+      "(9, 0)",
+      "(9, 1)",
+      "(19, 1)",
+      "(20, 1)",
+      "(1, 5)",
+      "(1, 6)",
+      "(1, 8)",
+      "(1, 9)",
+      "(1, 11)",
+      "(1, 12)",
+      "(9, 20)",
+      "(9, 21)"
+    ],
+    "extraScriptKeys": [],
+    "intervalSecs": 360,
+    "intervalVariancePct": 10,
+    "extraLootTableKeys": [],
+    "maxAmount": 5,
+    "maxPerSpawn": 5,
+    "monsterTemplateKey": "dcNorthGargoyle4"
+  },
+  {
+    "blackList": [
+      "(9, 0)",
+      "(9, 1)",
+      "(19, 1)",
+      "(20, 1)",
+      "(1, 5)",
+      "(1, 6)",
+      "(1, 8)",
+      "(1, 9)",
+      "(1, 11)",
+      "(1, 12)",
+      "(9, 20)",
+      "(9, 21)"
+    ],
+    "extraScriptKeys": [],
+    "intervalSecs": 360,
+    "intervalVariancePct": 10,
+    "extraLootTableKeys": [],
+    "maxAmount": 3,
+    "maxPerSpawn": 3,
+    "monsterTemplateKey": "dcNorthGargoyleFiend4"
+  }
+]

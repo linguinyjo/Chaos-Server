@@ -14,6 +14,9 @@ namespace Chaos.Scripting.Components.AbilityComponents;
 
 public struct HealAbilityComponent : IComponent
 {
+    //+50% healing at spell level 100, the same as damage gets
+    private const decimal SPELL_BONUS_PER_LEVEL = 0.005m;
+
     /// <inheritdoc />
     public void Execute(ActivationContext context, ComponentVars vars)
     {
@@ -64,28 +67,20 @@ public struct HealAbilityComponent : IComponent
             target.StatSheet.EffectiveMaximumHp * ((pctHpHeal ?? 0) / 100m)
         );
 
-        // Apply bonus heal from the skill level
-        if (abilityMultiplier is > 0)
-        {
-            finalHeal = Convert.ToInt32(finalHeal * abilityMultiplier.Value);
-        }
-
         if (magicAttackMultiplier.HasValue)
         {
             finalHeal += Convert.ToInt32(source.StatSheet.EffectiveMagicAttack * magicAttackMultiplier.Value);
         }
 
-        if (!healStat.HasValue) return finalHeal;
-
-        if (!healStatMultiplier.HasValue)
+        if (healStat.HasValue)
         {
-            finalHeal += source.StatSheet.GetEffectiveStat(healStat.Value);
-            return finalHeal;
+            finalHeal += Convert.ToInt32(source.StatSheet.GetEffectiveStat(healStat.Value) * (healStatMultiplier ?? 1));
         }
 
-        finalHeal += Convert.ToInt32(source.StatSheet.GetEffectiveStat(healStat.Value) * healStatMultiplier.Value);
-
-        return finalHeal;
+        // The spell level raises the whole heal, stats and magic attack included, as it does for damage
+        return abilityMultiplier is > 0
+            ? Convert.ToInt32(finalHeal * abilityMultiplier.Value)
+            : finalHeal;
     }
 
     private static decimal CalculateAbilityHealMultiplier(Aisling? aisling, string? abilityTemplateKey)
@@ -94,7 +89,7 @@ public struct HealAbilityComponent : IComponent
         var level = aisling.SpellBook.TryGetObjectByTemplateKey(abilityTemplateKey, out var spell)
             ? spell.Level
             : (byte)0;
-        return (decimal)(1.0f + level / 100f * 0.2f);
+        return 1 + level * SPELL_BONUS_PER_LEVEL;
     }
 
     public interface IHealComponentOptions

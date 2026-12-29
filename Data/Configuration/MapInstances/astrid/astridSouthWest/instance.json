@@ -1,0 +1,11 @@
+{
+  "flags": "None",
+  "instanceId": "astridSouthWest",
+  "music": 7,
+  "name": "Astrid South-West",
+  "scriptKeys": [],
+  "templateKey": "3065",
+  "autoDayNightCycle": true,
+  "minimumLevel": 21,
+  "maximumLevel": 40
+}

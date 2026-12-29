@@ -1,0 +1,26 @@
+[
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "dubhaimCastleNorth5-1:(12, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(9, 21)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "dubhaimCastleNorth6-2:(11, 20)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(9, 0)"
+  }
+]

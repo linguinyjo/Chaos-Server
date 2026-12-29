@@ -1,6 +1,7 @@
 {
     "flags": "None",
     "instanceId": "shroudedCrypt",
+    "music": 2,
     "name": "Shrouded Crypt",
     "scriptKeys": [],
     "templateKey": "3001",

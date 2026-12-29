@@ -944,14 +944,8 @@ public sealed class MapInstance : IScripted<IMapScript>, IDeltaUpdatable
 
                 aisling.Client.SendMapChangeComplete();
 
-                //only send sound if the music is different
-                if (!string.IsNullOrEmpty(aisling.Trackers.LastMapInstanceId))
-                {
-                    var lastMap = SimpleCache.Get<MapInstance>(aisling.Trackers.LastMapInstanceId);
-
-                    if (Music != lastMap.Music)
-                        aisling.Client.SendSound(Music, true);
-                } else
+                //sending the track that is already playing would start it over
+                if (Music != aisling.Client.CurrentMusic)
                     aisling.Client.SendSound(Music, true);
 
                 aisling.Client.SendMapLoadComplete();

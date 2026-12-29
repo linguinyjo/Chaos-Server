@@ -19,7 +19,7 @@
         "text": "I will not step aside",
         "outcome": "Continue",
         "pages": [
-          "Then find {=sThibault{=a in Loures Castle. Ask them what it costs when a Champion does."
+          "Then go and find a teacher. Who they are, and where, is for you to discover."
         ]
       },
       {
@@ -42,7 +42,7 @@
       "reminders": [
         {
           "npc": "neal",
-          "text": "Look for Thibault in Loures Castle."
+          "text": "You are still looking for a teacher. I can't help you with that."
         }
       ]
     },

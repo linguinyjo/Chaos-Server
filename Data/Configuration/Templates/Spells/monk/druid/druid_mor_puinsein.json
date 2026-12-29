@@ -1,0 +1,41 @@
+{
+  "spellType": "Targeted",
+  "castLines": 2,
+  "description": "Poisons the enemy for 24 seconds.\n\nGold required: 250000\nItems required: \nLocation: Druid Circle",
+  "name": "mor puinsein",
+  "spellCategory": "Debuff",
+  "panelSprite": 35,
+  "scriptKeys": [
+    "applyEffect"
+  ],
+  "scriptVars": {
+    "applyEffect": {
+      "manaCost": 200,
+      "bodyAnimation": "handsup",
+      "range": 10,
+      "sound": 8,
+      "effectKey": "morPuinsein",
+      "filter": "hostileOnly, aliveOnly",
+      "animation": {
+        "targetAnimation": 25,
+        "animationSpeed": 100
+      }
+    }
+  },
+  "templateKey": "druid_mor_puinsein",
+  "class": "Druid",
+  "level": 71,
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 250000,
+    "requiredStats": {
+      "str": 3,
+      "int": 50,
+      "wis": 3,
+      "con": 3,
+      "dex": 20
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  }
+}

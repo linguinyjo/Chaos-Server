@@ -1,7 +1,7 @@
 {
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 200000,
+    "requiredGold": 250000,
     "requiredStats": {
       "con": 5,
       "dex": 3,
@@ -16,7 +16,7 @@
   "class": "champion",
   "castLines": 0,
   "cooldownMs": 60000,
-  "description": "Attracts enemy attention.\n\nGold required: 200000\nItems required: \nLocation: Tagor Warrior Trainer",
+  "description": "Attracts enemy attention.\n\nGold required: 250000\nItems required: \nLocation: Tagor Warrior Trainer",
   "level": 71,
   "name": "Warcry",
   "panelSprite": 162,

@@ -1,0 +1,17 @@
+{
+  "accountBound": true,
+  "buyCost": 1,
+  "category": "quest",
+  "color": "Default",
+  "description": "A sealed letter for Aoife in the Temple of Paths, vouching for a priest.",
+  "isModifiable": false,
+  "maxStacks": 1,
+  "name": "Letter of Recommendation",
+  "noTrade": true,
+  "panelSprite": 8003,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "sellValue": 1,
+  "templateKey": "priestLetterOfRecommendation",
+  "weight": 1
+}

@@ -1,0 +1,9 @@
+{
+  "flags": "None",
+  "instanceId": "astridEntrance",
+  "music": 15,
+  "name": "Astrid Entrance",
+  "scriptKeys": [],
+  "templateKey": "3060",
+  "autoDayNightCycle": true
+}

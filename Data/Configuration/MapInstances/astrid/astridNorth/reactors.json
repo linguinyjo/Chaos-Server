@@ -1,0 +1,230 @@
+[
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorthEast:(1, 28)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(39, 8)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorthEast:(1, 29)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(39, 9)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorthEast:(1, 30)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(39, 10)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorthEast:(1, 31)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(39, 11)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorthEast:(1, 32)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(39, 12)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorthEast:(1, 37)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(39, 17)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorthEast:(1, 38)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(39, 18)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridCenter:(1, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(39, 21)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridCenter:(1, 2)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(39, 22)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorthWest:(17, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(18, 39)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorthWest:(18, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(19, 39)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorthWest:(19, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(20, 39)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorthWest:(20, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(21, 39)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorthWest:(21, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(22, 39)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorthWest:(33, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(32, 39)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorthWest:(34, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(33, 39)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorthWest:(35, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(34, 39)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorthWest:(36, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(35, 39)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridNorthWest:(37, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(36, 39)"
+  }
+]

@@ -1,13 +1,13 @@
 {
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 5000,
+    "requiredGold": 25000,
     "requiredStats": {
       "con": 3,
-      "dex": 5,
-      "int": 18,
-      "str": 4,
-      "wis": 13
+      "dex": 3,
+      "int": 10,
+      "str": 3,
+      "wis": 18
     },
     "prerequisiteSkills": [],
     "prerequisiteSpells": []
@@ -15,7 +15,7 @@
   "spellType": "NoTarget",
   "castLines": 3,
   "class": "Bard",
-  "description": "Applies a regeneration buff to your group\nGold required: 5000\nItems required: \nLocation: Mileth Black Magic Master",
+  "description": "Applies a heal over time to your group\nGold required: 25000\nItems required: \nLocation: Suomi Tavern",
   "level": 11,
   "name": "oran beatha 1",
   "spellCategory": "Song",

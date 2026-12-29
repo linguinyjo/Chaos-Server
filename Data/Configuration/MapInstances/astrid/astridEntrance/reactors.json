@@ -1,0 +1,158 @@
+[
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridSouth:(38, 4)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(0, 14)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridSouth:(38, 5)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(0, 15)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridSouth:(38, 6)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(0, 16)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridSouth:(38, 7)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(0, 17)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridSouth:(38, 8)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(0, 18)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridSouthEast:(38, 30)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(0, 0)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridSouthEast:(38, 31)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(0, 1)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridSouthEast:(38, 32)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(0, 2)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridSouthEast:(38, 33)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(0, 3)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "astridSouthEast:(38, 34)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(0, 4)"
+  },
+  {
+    "scriptKeys": [
+      "showWorldMap"
+    ],
+    "scriptVars": {
+      "showWorldMap": {
+        "worldMapKey": "field006"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(9, 10)"
+  },
+  {
+    "scriptKeys": [
+      "showWorldMap"
+    ],
+    "scriptVars": {
+      "showWorldMap": {
+        "worldMapKey": "field006"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(9, 11)"
+  },
+  {
+    "scriptKeys": [
+      "showWorldMap"
+    ],
+    "scriptVars": {
+      "showWorldMap": {
+        "worldMapKey": "field006"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(9, 12)"
+  }
+]

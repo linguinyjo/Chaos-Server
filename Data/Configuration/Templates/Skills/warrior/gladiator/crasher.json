@@ -2,7 +2,7 @@
     "isAssail": false,
     "learningRequirements": {
         "itemRequirements": [],
-        "requiredGold": 200000,
+        "requiredGold": 250000,
         "requiredStats": {
             "str": 30,
             "int": 4,
@@ -13,7 +13,7 @@
         "prerequisiteSkills": [],
         "prerequisiteSpells": []
     },
-    "description": "Sacrifice your health to deal severe damage\n\nGold required: 200000\nItems required: \nLocation: Tagor Warrior Trainer",
+    "description": "Sacrifice your health to deal severe damage\n\nGold required: 250000\nItems required: \nLocation: Tagor Warrior Trainer",
     "level": 71,
     "levelsUp": true,
     "name": "Crasher",

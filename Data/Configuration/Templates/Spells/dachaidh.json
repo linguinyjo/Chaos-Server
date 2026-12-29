@@ -1,0 +1,33 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredStats": {
+      "str": 3,
+      "int": 35,
+      "wis": 25,
+      "con": 3,
+      "dex": 3
+    },
+    "requiredGold": 75000,
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "spellType": "NoTarget",
+  "class": "Wizard",
+  "castLines": 4,
+  "levelsUp": false,
+  "description": "Takes you home, to the inn you have chosen. Ask the keeper of an inn to make it your home.\n\nGold required: 75000\nItems required: \nLocation: Suomi Black Magic Master",
+  "level": 41,
+  "name": "dachaidh",
+  "spellCategory": "misc",
+  "panelSprite": 182,
+  "scriptKeys": [
+    "dachaidh"
+  ],
+  "scriptVars": {
+    "dachaidh": {
+      "manaCost": 200
+    }
+  },
+  "templateKey": "dachaidh"
+}

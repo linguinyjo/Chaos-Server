@@ -1,0 +1,10 @@
+{
+  "options": [],
+  "scriptKeys": [
+    "setHome"
+  ],
+  "scriptVars": {},
+  "templateKey": "inn_set_home",
+  "text": "Of course! From now on, this inn is your home. Your room will always be ready.",
+  "type": "Normal"
+}

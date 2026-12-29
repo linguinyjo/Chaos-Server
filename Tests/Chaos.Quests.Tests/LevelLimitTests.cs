@@ -181,6 +181,29 @@ public sealed class LevelLimitTests
                  .Contain(itemKeys);
     }
 
+    [Test]
+    [Arguments("mehadiHema", 6, "msAnalaViper,msMaliniViper")]
+    [Arguments("mehadiEllama", 6, "msAnalaViper,msMaliniViper,msTurtle")]
+    [Arguments("mehadiSashi", 8, "msAnalaViper,msMaliniViper,msFrog")]
+    [Arguments("rishiMukulGathering", 6, "msMaliniViper,msFrog")]
+    [Arguments("chandiMukulGathering", 10, "msAnalaViper,msChandiMukul,msFrog,msGruesomefly,msLeech,msTurtle")]
+    [Arguments("mehadiHeartEast", 2, "msFrog,msMaliniViper")]
+    [Arguments("shiftingSwampNorth", 7, "msAnalaViper,msFrog,msLeech,msTurtle")]
+    [Arguments("shiftingSwampEast", 6, "msFrog,msLeech,msTurtle")]
+    [Arguments("shiftingSwampWest", 7, "msFrog,msLeech,msShrieker,msTurtle")]
+    [Arguments("shiftingSwampSouth", 7, "msFrog,msGruesomefly,msLeech,msTurtle")]
+    public void MehadiMonsters_ShouldBeOnTheirOwnMaps(string mapKey, int amount, string monsterKeys)
+    {
+        var map = GetMap(mapKey);
+
+        map.MonsterSpawns.Select(spawn => spawn.MonsterTemplate.TemplateKey).Should().BeEquivalentTo(monsterKeys.Split(','));
+        map.Update(TimeSpan.FromMinutes(12));
+
+        var monsters = map.GetEntities<Chaos.Models.World.Monster>().ToList();
+        monsters.Count.Should().Be(amount);
+        monsters.Should().OnlyContain(monster => !map.IsWall(monster));
+    }
+
     private static MapInstance GetMap(string key)
         => World.Get<ISimpleCache>()
                 .Get<MapInstance>(key);

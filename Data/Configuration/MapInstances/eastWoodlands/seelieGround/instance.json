@@ -1,6 +1,7 @@
 {
     "flags": "None",
     "instanceId": "seelieGround",
+    "music": 11,
     "name": "Seelie Ground",
     "scriptKeys": [],
     "templateKey": "3002",

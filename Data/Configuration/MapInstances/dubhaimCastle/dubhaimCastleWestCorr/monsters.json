@@ -1,32 +1,74 @@
 [
   {
-    "blackList": [],
+    "blackList": [
+      "(0, 2)",
+      "(1, 2)",
+      "(0, 8)",
+      "(1, 8)",
+      "(0, 14)",
+      "(1, 14)",
+      "(0, 20)",
+      "(1, 20)",
+      "(0, 26)",
+      "(1, 26)",
+      "(0, 32)",
+      "(1, 32)",
+      "(5, 39)"
+    ],
     "extraScriptKeys": [],
-    "intervalSecs": 600,
+    "intervalSecs": 360,
     "intervalVariancePct": 10,
     "extraLootTableKeys": [],
-    "maxAmount": 5,
-    "maxPerSpawn": 5,
-    "monsterTemplateKey": "dcCruel"
+    "maxAmount": 4,
+    "maxPerSpawn": 4,
+    "monsterTemplateKey": "dcWestFiendPupa1"
   },
   {
-    "blackList": [],
+    "blackList": [
+      "(0, 2)",
+      "(1, 2)",
+      "(0, 8)",
+      "(1, 8)",
+      "(0, 14)",
+      "(1, 14)",
+      "(0, 20)",
+      "(1, 20)",
+      "(0, 26)",
+      "(1, 26)",
+      "(0, 32)",
+      "(1, 32)",
+      "(5, 39)"
+    ],
     "extraScriptKeys": [],
-    "intervalSecs": 600,
+    "intervalSecs": 360,
     "intervalVariancePct": 10,
     "extraLootTableKeys": [],
-    "maxAmount": 5,
-    "maxPerSpawn": 5,
-    "monsterTemplateKey": "dcGhast"
+    "maxAmount": 3,
+    "maxPerSpawn": 3,
+    "monsterTemplateKey": "dcWestGhast1"
   },
   {
-    "blackList": [],
+    "blackList": [
+      "(0, 2)",
+      "(1, 2)",
+      "(0, 8)",
+      "(1, 8)",
+      "(0, 14)",
+      "(1, 14)",
+      "(0, 20)",
+      "(1, 20)",
+      "(0, 26)",
+      "(1, 26)",
+      "(0, 32)",
+      "(1, 32)",
+      "(5, 39)"
+    ],
     "extraScriptKeys": [],
-    "intervalSecs": 600,
+    "intervalSecs": 360,
     "intervalVariancePct": 10,
     "extraLootTableKeys": [],
-    "maxAmount": 5,
-    "maxPerSpawn": 5,
-    "monsterTemplateKey": "dcFiendPupa"
+    "maxAmount": 3,
+    "maxPerSpawn": 3,
+    "monsterTemplateKey": "dcWestCruel1"
   }
 ]

@@ -3,6 +3,7 @@
     "maximumLevel": 40,
     "flags": "None",
     "instanceId": "porteForestPeakWaitingRoom",
+    "music": 13,
     "name": "Peak Waiting Room",
     "scriptKeys": [],
     "templateKey": "4613",

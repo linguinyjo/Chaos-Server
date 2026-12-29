@@ -8,7 +8,7 @@ namespace Chaos.Scripting.ItemScripts.Enchantments.WeaponScripts;
 
 public abstract class EnchantWeaponScriptBase : ItemScriptBase, IEnchantmentScript
 {
-    private static readonly Dictionary<LevelCircle, int> BasePhysicalAttackBonus = new()
+    private static readonly Dictionary<LevelCircle, int> BaseAttackBonus = new()
     {
         { LevelCircle.One, 3 }, // Levels 1-10
         { LevelCircle.Two, 6 }, // Levels 11-40
@@ -43,8 +43,13 @@ public abstract class EnchantWeaponScriptBase : ItemScriptBase, IEnchantmentScri
     protected void ApplyEnchantment(Item subject)
     {
         UpdateEnchantLevel();
-        var pAtkBonus = CalculatePhysicalAttackBonus(subject);
-        subject.Modifiers.PhysicalAttack += pAtkBonus;
+        var bonus = CalculateAttackBonus(subject);
+
+        //staves and other magic weapons get magic attack instead
+        if (subject.Template.Modifiers?.MagicAttack > 0)
+            subject.Modifiers.MagicAttack += bonus;
+        else
+            subject.Modifiers.PhysicalAttack += bonus;
     }
 
     protected void UpdateEnchantLevel()
@@ -52,9 +57,9 @@ public abstract class EnchantWeaponScriptBase : ItemScriptBase, IEnchantmentScri
         Subject.Prefix = $"+{EnchantLevel}";
     }
 
-    protected int CalculatePhysicalAttackBonus(Item subject)
+    protected int CalculateAttackBonus(Item subject)
     {
-        var baseBonus = BasePhysicalAttackBonus.GetValueOrDefault(subject.LevelCircle, 4);
+        var baseBonus = BaseAttackBonus.GetValueOrDefault(subject.LevelCircle, 4);
         if (EnchantLevel > 9)
         {
             baseBonus *= 2;

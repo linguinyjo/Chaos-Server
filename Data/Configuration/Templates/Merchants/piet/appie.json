@@ -1,0 +1,37 @@
+{
+  "itemsForSale": [
+    {
+      "itemTemplateKey": "uncutRuby",
+      "stock": 999
+    },
+    {
+      "itemTemplateKey": "hybrasylFragment",
+      "stock": 999
+    },
+    {
+      "itemTemplateKey": "uncutHybrasyl",
+      "stock": 999
+    }
+  ],
+  "itemsToBuy": [
+    "uncutRuby",
+    "hybrasylFragment",
+    "uncutHybrasyl"
+  ],
+  "name": "Appie",
+  "restockIntervalHrs": 1,
+  "restockPCt": 100,
+  "scriptKeys": [
+    "showdialog",
+    "defaultBehaviors"
+  ],
+  "scriptVars": {
+    "showdialog": {
+      "dialogKey": "appie_initial"
+    }
+  },
+  "skillsToTeach": [],
+  "spellsToTeach": [],
+  "sprite": 35,
+  "templateKey": "appie"
+}

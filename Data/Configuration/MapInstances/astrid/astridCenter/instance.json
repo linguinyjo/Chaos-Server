@@ -1,0 +1,11 @@
+{
+  "flags": "None",
+  "instanceId": "astridCenter",
+  "music": 7,
+  "name": "Astrid Center",
+  "scriptKeys": [],
+  "templateKey": "3064",
+  "autoDayNightCycle": true,
+  "minimumLevel": 21,
+  "maximumLevel": 40
+}

@@ -1,6 +1,7 @@
 {
     "flags": "None",
     "instanceId": "orenIslandCity",
+    "music": 16,
     "name": "Oren Island City",
     "scriptKeys": [],
     "templateKey": "6228",

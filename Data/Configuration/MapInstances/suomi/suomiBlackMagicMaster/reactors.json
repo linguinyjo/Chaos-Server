@@ -1,0 +1,26 @@
+[
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "suomiVillage:(62, 41)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(14, 7)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "suomiVillage:(62, 41)"
+      }
+    },
+    "shouldBlockPathfinding": false,
+    "source": "(14, 8)"
+  }
+]

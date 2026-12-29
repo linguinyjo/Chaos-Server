@@ -1,8 +1,8 @@
 {
-  "nextDialogKey": "Top",
+  "nextDialogKey": "erin_advanced_class",
   "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "bard_description",
-  "text": "The path of the Bard...",
+  "text": "Bards fight with music. Their songs heal, shield and speed up a whole group, and can put an enemy to sleep or curse them. Choose this path if you want to make everyone around you better.",
   "type": "Normal"
 }

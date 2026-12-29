@@ -1,0 +1,31 @@
+{
+  "buyCost": 200000,
+  "category": "Harp",
+  "class": "bard",
+  "color": "Default",
+  "description": "Class: Bard\nLevel: 41\nMagic Attack 70, Wis 1, Mana 300",
+  "displaySprite": 140,
+  "equipmentType": "Weapon",
+  "gender": "Unisex",
+  "isModifiable": true,
+  "level": 41,
+  "levelCircle": 3,
+  "maxDurability": 5000,
+  "maxStacks": 1,
+  "modifiers": {
+    "magicAttack": 70,
+    "wis": 1,
+    "maximumMp": 300
+  },
+  "name": "Rosewood Harp",
+  "panelSprite": 2041,
+  "scriptKeys": [
+    "Equipment"
+  ],
+  "scriptVars": {
+    "equipment": {}
+  },
+  "sellValue": 100000,
+  "templateKey": "rosewoodHarp",
+  "weight": 3
+}

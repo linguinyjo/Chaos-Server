@@ -1,0 +1,41 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 100000,
+    "requiredStats": {
+      "str": 3,
+      "int": 25,
+      "wis": 20,
+      "con": 3,
+      "dex": 3
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "spellType": "Targeted",
+  "class": "Druid",
+  "description": "Applies a curse effect to your target reducing their AC.\n\nGold required: 100000\nItems required: \nLocation: Druid Circle",
+  "level": 41,
+  "castLines": 2,
+  "name": "cradh",
+  "spellCategory": "Debuff",
+  "panelSprite": 82,
+  "scriptKeys": [
+    "applyEffect"
+  ],
+  "scriptVars": {
+    "applyEffect": {
+      "manaCost": 100,
+      "bodyAnimation": "priestcast",
+      "effectKey": "cradh",
+      "filter": "aliveOnly, hostileOnly",
+      "canResist": true,
+      "animation": {
+        "targetAnimation": 44,
+        "animationSpeed": 150
+      },
+      "sound": 27
+    }
+  },
+  "templateKey": "druid_cradh"
+}

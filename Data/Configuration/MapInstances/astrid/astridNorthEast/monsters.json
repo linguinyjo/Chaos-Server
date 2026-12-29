@@ -1,0 +1,52 @@
+[
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 480,
+    "intervalVariancePct": 10,
+    "extraLootTableKeys": [],
+    "maxAmount": 6,
+    "maxPerSpawn": 6,
+    "monsterTemplateKey": "astridKoboldPup26"
+  },
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 480,
+    "intervalVariancePct": 10,
+    "extraLootTableKeys": [],
+    "maxAmount": 4,
+    "maxPerSpawn": 4,
+    "monsterTemplateKey": "astridKoboldShamanPup27"
+  },
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 480,
+    "intervalVariancePct": 10,
+    "extraLootTableKeys": [],
+    "maxAmount": 6,
+    "maxPerSpawn": 6,
+    "monsterTemplateKey": "astridWolf28"
+  },
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 480,
+    "intervalVariancePct": 10,
+    "extraLootTableKeys": [],
+    "maxAmount": 9,
+    "maxPerSpawn": 9,
+    "monsterTemplateKey": "astridKobold29"
+  },
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 480,
+    "intervalVariancePct": 10,
+    "extraLootTableKeys": [],
+    "maxAmount": 5,
+    "maxPerSpawn": 5,
+    "monsterTemplateKey": "astridKoboldShaman30"
+  }
+]

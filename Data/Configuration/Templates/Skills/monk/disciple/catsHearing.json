@@ -1,0 +1,33 @@
+{
+  "isAssail": false,
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 100000,
+    "requiredStats": {
+      "str": 3,
+      "int": 3,
+      "wis": 15,
+      "con": 3,
+      "dex": 12
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "description": "Lets you notice hidden enemies for 30 seconds.\n\nGold required: 100000\nItems required: \nLocation: Sapphire Stream",
+  "level": 41,
+  "levelsUp": false,
+  "name": "Cat's Hearing",
+  "class": "disciple",
+  "panelSprite": 10,
+  "cooldownMs": 60000,
+  "scriptKeys": [
+    "applyEffect"
+  ],
+  "scriptVars": {
+    "applyEffect": {
+      "effectKey": "seeHide",
+      "filter": "selfOnly, aliveOnly"
+    }
+  },
+  "templateKey": "catsHearing"
+}

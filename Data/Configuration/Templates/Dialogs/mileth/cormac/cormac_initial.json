@@ -1,0 +1,13 @@
+{
+  "options": [
+    {
+      "dialogKey": "close",
+      "optionText": "Close"
+    }
+  ],
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "cormac_initial",
+  "text": "Welcome to Mileth Church, child. May you find peace within these walls.",
+  "type": "Menu"
+}

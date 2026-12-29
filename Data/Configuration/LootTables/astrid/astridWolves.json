@@ -1,0 +1,41 @@
+{
+  "key": "astridWolves",
+  "lootDrops": [
+    {
+      "dropChance": 0.1,
+      "itemTemplateKey": "wolfSkin"
+    },
+    {
+      "dropChance": 0.1,
+      "itemTemplateKey": "wolfFur"
+    },
+    {
+      "dropChance": 0.005,
+      "itemTemplateKey": "wolfLock"
+    },
+    {
+      "dropChance": 0.01,
+      "itemTemplateKey": "enchantWeaponScroll2nd"
+    },
+    {
+      "dropChance": 0.01,
+      "itemTemplateKey": "enchantArmorScroll2nd"
+    },
+    {
+      "dropChance": 0.007,
+      "itemTemplateKey": "goldEarrings"
+    },
+    {
+      "dropChance": 0.007,
+      "itemTemplateKey": "coralEarrings"
+    },
+    {
+      "dropChance": 0.009,
+      "itemTemplateKey": "leatherShield"
+    },
+    {
+      "dropChance": 0.009,
+      "itemTemplateKey": "leatherBracer"
+    }
+  ]
+}

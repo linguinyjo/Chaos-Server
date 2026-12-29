@@ -1,6 +1,7 @@
 {
     "flags": "None",
     "instanceId": "milethSpecialSkillMaster",
+    "music": 18,
     "name": "Mileth Special Skill Master",
     "scriptKeys": [],
     "templateKey": "400",

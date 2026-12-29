@@ -1,6 +1,7 @@
 {
     "flags": "None",
     "instanceId": "pietArmorShop",
+    "music": 15,
     "name": "Piet Armor Shop",
     "scriptKeys": [],
     "templateKey": "163",

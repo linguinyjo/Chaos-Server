@@ -1,0 +1,35 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 250000,
+    "requiredStats": {
+      "str": 3,
+      "int": 4,
+      "wis": 3,
+      "con": 7,
+      "dex": 3
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "spellType": "NoTarget",
+  "class": "Druid",
+  "castLines": 8,
+  "levelsUp": false,
+  "description": "Takes you and your group on the same map to a waystone you have studied. Uses up a blue gemstone, sold by Cian in Mileth.\n\nGold required: 250000\nItems required: \nLocation: Druid Circle",
+  "level": 71,
+  "name": "teleport",
+  "spellCategory": "misc",
+  "panelSprite": 182,
+  "scriptKeys": [
+    "teleport"
+  ],
+  "scriptVars": {
+    "teleport": {
+      "dialogKey": "teleport_menu",
+      "PctManaCost": 100,
+      "requiredItem": "blueGemstone"
+    }
+  },
+  "templateKey": "druid_teleport"
+}

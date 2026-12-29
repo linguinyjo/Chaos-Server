@@ -1491,6 +1491,12 @@ public sealed class Aisling : Creature, IScripted<IAislingScript>, IDialogSource
         return Equipment[EquipmentSlot.Shield] != null;
     }
 
+    /// <summary>
+    ///     Songs can only be cast with an instrument, which is any weapon with the category Harp
+    /// </summary>
+    public bool HasInstrumentEquipped()
+        => Equipment[EquipmentSlot.Weapon]?.Template.Category.EqualsI(nameof(WeaponCategory.Harp)) ?? false;
+
     public bool HasTwoHandedWeaponEquipped()
     {
         return Equipment[EquipmentSlot.Weapon] is { Template.Category: var categoryStr }

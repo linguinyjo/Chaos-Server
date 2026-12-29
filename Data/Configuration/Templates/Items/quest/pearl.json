@@ -1,0 +1,17 @@
+{
+  "accountBound": true,
+  "buyCost": 1,
+  "category": "quest",
+  "color": "Default",
+  "description": "A pearl from the sea around Karlopos Island.",
+  "isModifiable": false,
+  "maxStacks": 10,
+  "name": "Pearl",
+  "noTrade": true,
+  "panelSprite": 1469,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "sellValue": 1,
+  "templateKey": "pearl",
+  "weight": 1
+}

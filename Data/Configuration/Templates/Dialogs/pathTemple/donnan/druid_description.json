@@ -1,8 +1,8 @@
 {
-  "nextDialogKey": "Top",
+  "nextDialogKey": "donnan_advanced_class",
   "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "druid_description",
-  "text": "The path of the Druid...",
+  "text": "Druids draw their strength from nature. They hold enemies fast with roots, help wounds close over time, and can lend an ally the shape and speed of a wolf. Choose this path if you want to keep the balance.",
   "type": "Normal"
 }

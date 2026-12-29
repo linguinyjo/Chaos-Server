@@ -1,0 +1,37 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 500000,
+    "requiredStats": {
+      "str": 3,
+      "int": 90,
+      "wis": 80,
+      "con": 3,
+      "dex": 3
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "spellType": "Targeted",
+  "castLines": 3,
+  "class": "enchanter",
+  "description": "Puts the enemy to sleep for 20 seconds. The skill/spell that breaks it deals double damage.\n\nGold required: 500000\nItems required: \nLocation: Undine Black Magic Master",
+  "level": 97,
+  "name": "mesmerize",
+  "spellCategory": "Debuff",
+  "panelSprite": 90,
+  "scriptKeys": [
+    "applyEffect"
+  ],
+  "scriptVars": {
+    "applyEffect": {
+      "manaCost": 450,
+      "bodyAnimation": "handsup",
+      "range": 10,
+      "sound": 8,
+      "effectKey": "mesmerize",
+      "filter": "hostileOnly, aliveOnly"
+    }
+  },
+  "templateKey": "mesmerize"
+}

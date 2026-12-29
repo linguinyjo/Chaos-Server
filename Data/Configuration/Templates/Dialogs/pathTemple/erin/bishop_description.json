@@ -1,8 +1,8 @@
 {
-  "nextDialogKey": "Top",
+  "nextDialogKey": "erin_advanced_class",
   "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "bishop_description",
-  "text": "The path of the Bishop...",
+  "text": "Bishops are the greatest healers of all. They can mend a whole group at once, and lift curses that no one else can touch. Choose this path if you want to be the one who keeps everyone standing.",
   "type": "Normal"
 }

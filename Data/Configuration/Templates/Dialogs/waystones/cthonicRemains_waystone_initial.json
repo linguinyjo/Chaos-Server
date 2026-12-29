@@ -1,0 +1,12 @@
+{
+  "options": [],
+  "scriptKeys": ["waystone"],
+  "scriptVars": {
+    "waystone": {
+      "waystone": 4
+    }
+  },
+  "templateKey": "cthonicRemains_waystone_initial",
+  "text": "",
+  "type": "Menu"
+}

@@ -1,0 +1,13 @@
+{
+  "options": [
+    {
+      "dialogKey": "close",
+      "optionText": "Close"
+    }
+  ],
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "aurel_initial",
+  "text": "Welcome to Tagor Church. Rest your feet, and mind the bucket. The roof leaks.",
+  "type": "Menu"
+}

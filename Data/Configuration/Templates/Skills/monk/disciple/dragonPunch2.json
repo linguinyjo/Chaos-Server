@@ -2,7 +2,7 @@
     "isAssail": false,
     "learningRequirements": {
         "itemRequirements": [],
-        "requiredGold": 25000,
+        "requiredGold": 250000,
         "requiredStats": {
             "con": 22,
             "dex": 8,
@@ -13,7 +13,7 @@
         "prerequisiteSkills": [],
         "prerequisiteSpells": []
     },
-    "description": "A powerful punch in the direction your facing\n\nGold required: 5000\nItems required: \nLocation: Mileth Combat Skill Master",
+    "description": "A powerful punch in the direction your facing\n\nGold required: 250000\nItems required: \nLocation: Mileth Combat Skill Master",
     "level": 71,
     "levelsUp": true,
     "name": "Dragon Punch 2",

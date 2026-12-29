@@ -1,0 +1,17 @@
+{
+  "accountBound": true,
+  "buyCost": 1,
+  "category": "quest",
+  "color": "Default",
+  "description": "It holds the secrets of elemental mastery. The ink is warm on one side, and wet on the other.",
+  "isModifiable": false,
+  "maxStacks": 1,
+  "name": "Scroll of the Four Elements",
+  "noTrade": true,
+  "panelSprite": 144,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "sellValue": 1,
+  "templateKey": "scrollOfTheFourElements",
+  "weight": 1
+}

@@ -1,0 +1,42 @@
+{
+  "isAssail": false,
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 100000,
+    "requiredStats": {
+      "str": 20,
+      "int": 3,
+      "wis": 3,
+      "con": 35,
+      "dex": 10
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "description": "Deals heavy damage to the enemy in front of you.\n\nGold required: 100000\nItems required: \nLocation: Sapphire Stream",
+  "level": 41,
+  "levelsUp": true,
+  "name": "Mass Strike 1",
+  "class": "disciple",
+  "panelSprite": 85,
+  "cooldownMs": 12000,
+  "scriptKeys": [
+    "damage"
+  ],
+  "scriptVars": {
+    "damage": {
+      "range": 1,
+      "shape": "front",
+      "exclusionRange": 0,
+      "damageStat": "con",
+      "PAtkMultiplier": 50,
+      "filter": "hostileOnly, aliveOnly, othersOnly",
+      "levelUpRate": "medium",
+      "bodyAnimation": "Kick",
+      "sound": 53,
+      "damageStatMultiplier": 5,
+      "baseDamage": 100
+    }
+  },
+  "templateKey": "massStrike1"
+}

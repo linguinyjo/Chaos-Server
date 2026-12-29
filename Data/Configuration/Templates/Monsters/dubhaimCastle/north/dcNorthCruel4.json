@@ -1,0 +1,43 @@
+{
+  "assailIntervalMs": 1500,
+  "expReward": 57900,
+  "moveIntervalMs": 1500,
+  "aggroRange": 12,
+  "name": "Cruel",
+  "lootTableKeys": [],
+  "scriptKeys": [
+    "default",
+    "SetElement"
+  ],
+  "scriptVars": {
+    "SetElement": {
+      "offense": "Darkness",
+      "defense": "Darkness"
+    }
+  },
+  "skillIntervalMs": 1500,
+  "skillTemplateKeys": [
+    "Assail"
+  ],
+  "spellIntervalMs": 32000,
+  "spellTemplateKeys": [
+    "mor_cradh"
+  ],
+  "sprite": 138,
+  "statSheet": {
+    "level": 86,
+    "ac": -37,
+    "maximumHp": 33000,
+    "maximumMp": 5000,
+    "physicalAttack": 481,
+    "magicAttack": 140,
+    "con": 54,
+    "dex": 39,
+    "int": 80,
+    "str": 85,
+    "wis": 80
+  },
+  "templateKey": "dcNorthCruel4",
+  "type": "Normal",
+  "wanderIntervalMs": 1500
+}

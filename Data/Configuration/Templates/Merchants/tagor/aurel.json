@@ -8,7 +8,7 @@
   ],
   "scriptVars": {
     "showdialog": {
-      "dialogKey": ""
+      "dialogKey": "aurel_initial"
     }
   },
   "skillsToTeach": [],
