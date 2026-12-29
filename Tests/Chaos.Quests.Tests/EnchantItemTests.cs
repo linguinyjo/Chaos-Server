@@ -341,7 +341,7 @@ public sealed class EnchantItemTests
         player.Next();
         player.LastDialog.Should().Contain("first inventory slot").And.NotContain("boots");
         player.Next();
-        player.LastDialog.Should().Contain("shatter").And.NotContain("%");
+        player.LastDialog.Should().Contain("shatter").And.NotContain("%").And.NotContain("everyone");
 
         //back to the start
         player.Next();

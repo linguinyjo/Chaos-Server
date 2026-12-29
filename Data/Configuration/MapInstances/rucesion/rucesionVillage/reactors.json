@@ -57,6 +57,26 @@
             }
         },
         "shouldBlockPathfinding": true,
+        "source": "(21, 44)"
+    },
+    {
+        "scriptKeys": ["showWorldMap"],
+        "scriptVars": {
+            "showWorldMap": {
+                "worldMapKey": "field004"
+            }
+        },
+        "shouldBlockPathfinding": true,
+        "source": "(22, 44)"
+    },
+    {
+        "scriptKeys": ["showWorldMap"],
+        "scriptVars": {
+            "showWorldMap": {
+                "worldMapKey": "field004"
+            }
+        },
+        "shouldBlockPathfinding": true,
         "source": "(28, 44)"
     },
     {

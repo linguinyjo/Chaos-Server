@@ -47,6 +47,35 @@ public sealed class RecordedPlacesTests
     }
 
     [Test]
+    //both piers of Rucesion
+    [Arguments(21)]
+    [Arguments(22)]
+    [Arguments(27)]
+    [Arguments(28)]
+    public void ThePiersOfRucesion_ShouldTakeYouToTheDockOfAbel(int x)
+    {
+        var rucesion = GetMap("rucesionVillage");
+        var player = World.CreatePlayer(rucesion, 29);
+        rucesion.IsWall(new Point(x, 44)).Should().BeFalse();
+
+        player.WalkOn("rucesionVillage", x, 44);
+        var worldMap = player.Aisling.ActiveObject.TryGet<WorldMap>();
+        worldMap.Should().NotBeNull("the pier opens the world map");
+
+        worldMap!.Nodes.Values.Single(node => node.Text == "Abel").OnClick(player.Aisling);
+        player.WaitForMap("abelPort");
+
+        var abel = GetMap("abelPort");
+        player.Aisling.MapInstance.Should().BeSameAs(abel);
+        var arrival = Point.From(player.Aisling);
+        arrival.Should().Be(new Point(15, 65));
+        abel.IsWall(arrival).Should().BeFalse();
+
+        //arriving must not open the world map again
+        abel.GetDistinctReactorsAtPoint(arrival).Should().BeEmpty();
+    }
+
+    [Test]
     public void TheRecordedWalkThroughPiet_ShouldWork()
     {
         var player = World.CreatePlayer(GetMap("pietVillage"), 29);
