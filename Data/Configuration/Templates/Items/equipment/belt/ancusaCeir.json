@@ -1,0 +1,29 @@
+{
+  "buyCost": 0,
+  "category": "Belt",
+  "color": "Default",
+  "displaySprite": 331,
+  "equipmentType": "Belt",
+  "gender": "Unisex",
+  "isModifiable": false,
+  "maxDurability": 500,
+  "maxStacks": 1,
+  "modifiers": {},
+  "level": 1,
+  "sellValue": 100,
+  "weight": 1,
+  "description": "Class: All\nLevel: 1\nFire defense\nWears out quickly",
+  "name": "ancusa ceir",
+  "panelSprite": 331,
+  "scriptKeys": [
+    "Equipment",
+    "setelement"
+  ],
+  "scriptVars": {
+    "equipment": {},
+    "setelement": {
+      "defenseElement": "fire"
+    }
+  },
+  "templateKey": "ancusaCeir"
+}

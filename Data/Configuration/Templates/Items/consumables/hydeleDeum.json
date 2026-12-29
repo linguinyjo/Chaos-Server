@@ -1,0 +1,23 @@
+{
+  "buyCost": 0,
+  "category": "potion",
+  "color": "Default",
+  "isModifiable": true,
+  "maxStacks": 10,
+  "sellValue": 100,
+  "weight": 1,
+  "description": "Restores all of your Hp\nCan be used once a minute",
+  "name": "hydele deum",
+  "panelSprite": 54,
+  "scriptKeys": [
+    "setVitalityConsumable"
+  ],
+  "scriptVars": {
+    "setVitalityConsumable": {
+      "setHealthPercent": 100,
+      "cooldownKey": "hydeleDeum",
+      "cooldownSeconds": 60
+    }
+  },
+  "templateKey": "hydeleDeum"
+}

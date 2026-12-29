@@ -1,0 +1,10 @@
+{
+  "options": [],
+  "scriptKeys": [
+    "herbalism"
+  ],
+  "scriptVars": {},
+  "templateKey": "herbalism_plant",
+  "text": "{Text}",
+  "type": "Menu"
+}

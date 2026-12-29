@@ -100,5 +100,15 @@
         },
         "shouldBlockPathfinding": true,
         "source": "(44, 49)"
+    },
+    {
+        "scriptKeys": ["herbPlant"],
+        "scriptVars": {
+            "herbPlant": {
+                "plantKey": "fifleaf"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(8, 53)"
     }
 ]

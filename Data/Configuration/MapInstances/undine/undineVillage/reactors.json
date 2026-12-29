@@ -112,5 +112,25 @@
     },
     "shouldBlockPathfinding": false,
     "source": "(15, 12)"
-  }
+  },
+    {
+        "scriptKeys": ["herbPlant"],
+        "scriptVars": {
+            "herbPlant": {
+                "plantKey": "ancusa"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(45, 81)"
+    },
+    {
+        "scriptKeys": ["herbPlant"],
+        "scriptVars": {
+            "herbPlant": {
+                "plantKey": "ancusa"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(84, 7)"
+    }
 ]

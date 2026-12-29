@@ -1,0 +1,36 @@
+{
+  "class": "Priest",
+  "description": "Lets you make remedies from plants. Wear a Cloth Glove and step up to a plant.\n\nGold required: 25000\nItems required: Wine, Raw Wax\nLocation: Suomi White Magic Master",
+  "isAssail": false,
+  "learningRequirements": {
+    "itemRequirements": [
+      {
+        "amountRequired": 1,
+        "itemTemplateKey": "wine"
+      },
+      {
+        "amountRequired": 1,
+        "itemTemplateKey": "rawWax"
+      }
+    ],
+    "requiredGold": 25000,
+    "requiredStats": {
+      "str": 3,
+      "int": 8,
+      "wis": 14,
+      "con": 3,
+      "dex": 3
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "level": 8,
+  "levelsUp": true,
+  "name": "Herbal Lore",
+  "panelSprite": 27,
+  "scriptKeys": [
+    "herbalLore"
+  ],
+  "scriptVars": {},
+  "templateKey": "herbal_lore_priest"
+}

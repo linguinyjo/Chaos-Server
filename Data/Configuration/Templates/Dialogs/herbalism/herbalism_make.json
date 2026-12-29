@@ -1,0 +1,11 @@
+{
+  "nextDialogKey": "close",
+  "options": [],
+  "scriptKeys": [
+    "herbalism"
+  ],
+  "scriptVars": {},
+  "templateKey": "herbalism_make",
+  "text": "{Text}",
+  "type": "Normal"
+}

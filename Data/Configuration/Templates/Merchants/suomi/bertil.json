@@ -1,5 +1,10 @@
 {
-    "itemsForSale": [],
+    "itemsForSale": [
+        {
+            "itemTemplateKey": "clothGlove",
+            "stock": 100
+        }
+    ],
     "itemsToBuy": [],
     "name": "Bertil",
     "restockIntervalHours": 6,
@@ -10,7 +15,7 @@
             "dialogKey": "bertil_initial"
         }
     },
-    "skillsToTeach": [],
+    "skillsToTeach": ["herbal_lore_monk", "herbal_lore_priest", "herbal_lore_wizard"],
     "spellsToTeach": ["ard_ioc", "mor_ioc_comlha", "luth_ioc_2", "ao_ard_cradh"],
     "sprite": 42,
     "templateKey": "bertil"

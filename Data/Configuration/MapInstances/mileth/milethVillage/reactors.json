@@ -228,5 +228,25 @@
         },
         "shouldBlockPathfinding": true,
         "source": "(99, 31)"
+    },
+    {
+        "scriptKeys": ["herbPlant"],
+        "scriptVars": {
+            "herbPlant": {
+                "plantKey": "fifleaf"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(52, 70)"
+    },
+    {
+        "scriptKeys": ["herbPlant"],
+        "scriptVars": {
+            "herbPlant": {
+                "plantKey": "fifleaf"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(56, 70)"
     }
 ]

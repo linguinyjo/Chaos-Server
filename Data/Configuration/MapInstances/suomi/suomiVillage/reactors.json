@@ -174,5 +174,25 @@
     },
     "shouldBlockPathfinding": false,
     "source": "(61, 41)"
-  }
+  },
+    {
+        "scriptKeys": ["herbPlant"],
+        "scriptVars": {
+            "herbPlant": {
+                "plantKey": "hemloch"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(44, 65)"
+    },
+    {
+        "scriptKeys": ["herbPlant"],
+        "scriptVars": {
+            "herbPlant": {
+                "plantKey": "hemloch"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(90, 32)"
+    }
 ]

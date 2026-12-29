@@ -1,0 +1,22 @@
+{
+  "buyCost": 0,
+  "category": "potion",
+  "color": "Default",
+  "isModifiable": true,
+  "maxStacks": 25,
+  "sellValue": 100,
+  "weight": 1,
+  "description": "Restores 400 Hp",
+  "name": "fifleaf deum",
+  "panelSprite": 56,
+  "scriptKeys": [
+    "vitalityConsumable"
+  ],
+  "scriptVars": {
+    "vitalityConsumable": {
+      "baseHeal": 400,
+      "filter": "selfOnly, aliveOnly"
+    }
+  },
+  "templateKey": "fifleafDeum"
+}

@@ -73,5 +73,95 @@
     },
     "shouldBlockPathfinding": true,
     "source": "(0, 3)"
-  }
+  },
+    {
+        "scriptKeys": ["herbPlant"],
+        "scriptVars": {
+            "herbPlant": {
+                "plantKey": "hydele"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(81, 28)"
+    },
+    {
+        "scriptKeys": ["herbPlant"],
+        "scriptVars": {
+            "herbPlant": {
+                "plantKey": "hydele"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(36, 38)"
+    },
+    {
+        "scriptKeys": ["herbPlant"],
+        "scriptVars": {
+            "herbPlant": {
+                "plantKey": "hydele"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(50, 52)"
+    },
+    {
+        "scriptKeys": ["herbPlant"],
+        "scriptVars": {
+            "herbPlant": {
+                "plantKey": "betony"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(78, 14)"
+    },
+    {
+        "scriptKeys": ["herbPlant"],
+        "scriptVars": {
+            "herbPlant": {
+                "plantKey": "betony"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(53, 8)"
+    },
+    {
+        "scriptKeys": ["herbPlant"],
+        "scriptVars": {
+            "herbPlant": {
+                "plantKey": "betony"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(31, 75)"
+    },
+    {
+        "scriptKeys": ["herbPlant"],
+        "scriptVars": {
+            "herbPlant": {
+                "plantKey": "personaca"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(64, 9)"
+    },
+    {
+        "scriptKeys": ["herbPlant"],
+        "scriptVars": {
+            "herbPlant": {
+                "plantKey": "personaca"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(27, 51)"
+    },
+    {
+        "scriptKeys": ["herbPlant"],
+        "scriptVars": {
+            "herbPlant": {
+                "plantKey": "personaca"
+            }
+        },
+        "shouldBlockPathfinding": false,
+        "source": "(96, 45)"
+    }
 ]
