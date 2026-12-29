@@ -6,7 +6,9 @@
   ],
   "scriptVars": {
     "firstClassChange": {
-      "class": 2
+      "class": 2,
+      "maleArmor": "scoutLeather",
+      "femaleArmor": "cotte"
     }
   },
   "templateKey": "keefe_class_change",

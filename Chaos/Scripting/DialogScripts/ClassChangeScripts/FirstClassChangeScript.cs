@@ -19,19 +19,32 @@ public class FirstClassChangeScript : ConfigurableDialogScriptBase
     private const byte SOUND = 42;
     private readonly ISimpleCache SimpleCache;
     private readonly ISkillFactory SkillFactory;
+    private readonly IItemFactory ItemFactory;
 
     /// <inheritdoc />
-    public FirstClassChangeScript(Dialog subject, ISimpleCache simpleCache, ISkillFactory skillFactory)
+    public FirstClassChangeScript(
+        Dialog subject,
+        ISimpleCache simpleCache,
+        ISkillFactory skillFactory,
+        IItemFactory itemFactory)
         : base(subject)
     {
         SimpleCache = simpleCache;
         SkillFactory = skillFactory;
+        ItemFactory = itemFactory;
     }
 
 
     #region ScriptVars
 
     protected byte Class { get; init; }
+
+    /// <summary>
+    ///     The first armor of the class, a gift to whoever joins it
+    /// </summary>
+    protected string MaleArmor { get; init; } = null!;
+
+    protected string FemaleArmor { get; init; } = null!;
 
     #endregion
 
@@ -49,6 +62,10 @@ public class FirstClassChangeScript : ConfigurableDialogScriptBase
     public override void OnDisplayed(Aisling source)
     {
         var baseClass = (BaseClass)Class;
+
+        if (source.HasOnlyPeasant())
+            source.GiveItemOrSendToBank(ItemFactory.Create(source.Gender == Gender.Female ? FemaleArmor : MaleArmor));
+
         source.UserStatSheet.SetBaseClass(baseClass);
         switch (baseClass)
         {

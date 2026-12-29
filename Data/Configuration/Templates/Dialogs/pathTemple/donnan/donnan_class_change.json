@@ -6,7 +6,9 @@
   ],
   "scriptVars": {
     "firstClassChange": {
-      "class": 5
+      "class": 5,
+      "maleArmor": "dobok",
+      "femaleArmor": "earthBodice"
     }
   },
   "templateKey": "donnan_class_change",

@@ -34,5 +34,257 @@
     {
         "name": "Riona",
         "imageName": "inn.spf"
+    },
+    {
+        "name": "Aingeal",
+        "imageName": "inn.spf"
+    },
+    {
+        "name": "Alexios",
+        "imageName": "buls.spf"
+    },
+    {
+        "name": "Alleen",
+        "imageName": "hof.spf"
+    },
+    {
+        "name": "Antonio",
+        "imageName": "bank.spf"
+    },
+    {
+        "name": "Aoife",
+        "imageName": "shaman.spf"
+    },
+    {
+        "name": "Appie",
+        "imageName": "mage.spf"
+    },
+    {
+        "name": "Arnljot",
+        "imageName": "bank.spf"
+    },
+    {
+        "name": "Avel",
+        "imageName": "buls.spf"
+    },
+    {
+        "name": "Balsamo",
+        "imageName": "bank.spf"
+    },
+    {
+        "name": "Berg",
+        "imageName": "man1.spf"
+    },
+    {
+        "name": "Bertil",
+        "imageName": "white.spf"
+    },
+    {
+        "name": "Blaise",
+        "imageName": "mage.spf"
+    },
+    {
+        "name": "Blanchefleur",
+        "imageName": "shaman.spf"
+    },
+    {
+        "name": "Bodil",
+        "imageName": "man1.spf"
+    },
+    {
+        "name": "Brady",
+        "imageName": "bank.spf"
+    },
+    {
+        "name": "Brody",
+        "imageName": "bank.spf"
+    },
+    {
+        "name": "Callough",
+        "imageName": "buls.spf"
+    },
+    {
+        "name": "Carlos",
+        "imageName": "buls.spf"
+    },
+    {
+        "name": "Cassidy",
+        "imageName": "bank.spf"
+    },
+    {
+        "name": "Cecil",
+        "imageName": "bank.spf"
+    },
+    {
+        "name": "Cian",
+        "imageName": "mage.spf"
+    },
+    {
+        "name": "Colan",
+        "imageName": "man1.spf"
+    },
+    {
+        "name": "Daithi",
+        "imageName": "spskill.spf"
+    },
+    {
+        "name": "Dar",
+        "imageName": "black.spf"
+    },
+    {
+        "name": "Deleon",
+        "imageName": "bank.spf"
+    },
+    {
+        "name": "Devlin",
+        "imageName": "white.spf"
+    },
+    {
+        "name": "Dorina",
+        "imageName": "inn.spf"
+    },
+    {
+        "name": "Eachan",
+        "imageName": "mage.spf"
+    },
+    {
+        "name": "Eeva",
+        "imageName": "inn.spf"
+    },
+    {
+        "name": "Erin",
+        "imageName": "ia.spf"
+    },
+    {
+        "name": "Filippo",
+        "imageName": "nori.spf"
+    },
+    {
+        "name": "Franchesco",
+        "imageName": "bank.spf"
+    },
+    {
+        "name": "Gunnar",
+        "imageName": "buls.spf"
+    },
+    {
+        "name": "Hadrian",
+        "imageName": "black.spf"
+    },
+    {
+        "name": "Huberto",
+        "imageName": "bank.spf"
+    },
+    {
+        "name": "Jasmine",
+        "imageName": "girl.spf"
+    },
+    {
+        "name": "Jean",
+        "imageName": "mage.spf"
+    },
+    {
+        "name": "Jilt",
+        "imageName": "bank.spf"
+    },
+    {
+        "name": "Keallach",
+        "imageName": "man1.spf"
+    },
+    {
+        "name": "Keefe",
+        "imageName": "seaus.spf"
+    },
+    {
+        "name": "Kiril",
+        "imageName": "black.spf"
+    },
+    {
+        "name": "Leo",
+        "imageName": "buls.spf"
+    },
+    {
+        "name": "Lia",
+        "imageName": "inn.spf"
+    },
+    {
+        "name": "Lowell",
+        "imageName": "buls.spf"
+    },
+    {
+        "name": "Marcelo",
+        "imageName": "buls.spf"
+    },
+    {
+        "name": "Maria",
+        "imageName": "inn.spf"
+    },
+    {
+        "name": "Marlin",
+        "imageName": "mage.spf"
+    },
+    {
+        "name": "Marlon",
+        "imageName": "buls.spf"
+    },
+    {
+        "name": "Matei",
+        "imageName": "mage.spf"
+    },
+    {
+        "name": "Narducio",
+        "imageName": "boy.spf"
+    },
+    {
+        "name": "Narve",
+        "imageName": "white.spf"
+    },
+    {
+        "name": "Neal",
+        "imageName": "setoa.spf"
+    },
+    {
+        "name": "Octavio",
+        "imageName": "seba.spf"
+    },
+    {
+        "name": "Oona",
+        "imageName": "hof.spf"
+    },
+    {
+        "name": "Paulin",
+        "imageName": "ed.spf"
+    },
+    {
+        "name": "Reto",
+        "imageName": "mage.spf"
+    },
+    {
+        "name": "Saskia",
+        "imageName": "inn.spf"
+    },
+    {
+        "name": "Steiner",
+        "imageName": "buls.spf"
+    },
+    {
+        "name": "Thibault",
+        "imageName": "knight.spf"
+    },
+    {
+        "name": "Torbjorn",
+        "imageName": "buls.spf"
+    },
+    {
+        "name": "Torrance",
+        "imageName": "buls.spf"
+    },
+    {
+        "name": "Valdemar",
+        "imageName": "buls.spf"
+    },
+    {
+        "name": "Vidar",
+        "imageName": "buls.spf"
     }
 ]

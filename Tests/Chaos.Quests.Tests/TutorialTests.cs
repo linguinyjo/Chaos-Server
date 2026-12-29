@@ -266,10 +266,99 @@ public sealed class TutorialTests
         player.Count("dirk").Should().Be(0);
         player.Aisling.Gold.Should().Be(1000);
 
+        //the rings are only for finishing the lessons
+        player.Count("dreamSpinelRing").Should().Be(0);
+
         player.WalkOn(MEADOW, 49, 30);
         player.Pick("Wake up");
         player.Count("dirk").Should().Be(0);
         player.Aisling.Gold.Should().Be(1000);
+    }
+
+    [Test]
+    public void WakingUp_AfterEveryLesson_ShouldGiveTwoRings_Once()
+    {
+        var player = CreateBeginner();
+        TakeEveryLesson(player);
+        player.Count("dreamSpinelRing").Should().Be(0);
+
+        for (var i = 0; i < 2; i++)
+        {
+            player.WalkOn(MEADOW, 49, 30);
+            player.LastDialog.Should().Contain("Dream Spinel Rings");
+            player.Pick("Wake up");
+            player.WaitForMap("milethInnRoom");
+            player.Aisling.Inventory.Count(item => item.Template.TemplateKey == "dreamSpinelRing").Should().Be(2);
+        }
+    }
+
+    [Test]
+    [Arguments(true)]
+    [Arguments(false)]
+    public void RingsFromTheTutorial_ShouldPerish_OnlyWhenThePlayerReallyDies(bool saved)
+    {
+        var player = CreateBeginner();
+        var aisling = player.Aisling;
+        var map = aisling.MapInstance;
+        var items = World.Get<IItemFactory>();
+
+        //two worn, one in the bag, and an ordinary ring next to it
+        for (var i = 0; i < 2; i++)
+        {
+            aisling.Inventory.TryAddToNextSlot(items.Create("dreamSpinelRing"));
+            aisling.Inventory.First(item => item.Template.TemplateKey == "dreamSpinelRing").Script.OnUse(aisling);
+        }
+
+        aisling.Equipment.Count(item => item.Template.TemplateKey == "dreamSpinelRing").Should().Be(2);
+        aisling.Inventory.TryAddToNextSlot(items.Create("dreamSpinelRing"));
+        aisling.Inventory.TryAddToNextSlot(items.Create("smallSpinelRing"));
+
+        ApplyAttackDamageScript.Create().ApplyDamage(aisling, aisling, ApplyAttackDamageScript.Create(), 100000);
+        aisling.IsSkulled().Should().BeTrue();
+        aisling.Equipment.Should().HaveCount(2, "being skulled isn't death yet");
+
+        if (saved)
+        {
+            aisling.Effects.Dispel("skulled");
+            aisling.Equipment.Count(item => item.Template.TemplateKey == "dreamSpinelRing").Should().Be(2);
+            player.Count("dreamSpinelRing").Should().Be(1);
+
+            return;
+        }
+
+        aisling.Effects.Terminate("skulled");
+        aisling.Equipment.Should().BeEmpty();
+        player.Count("dreamSpinelRing").Should().Be(0);
+
+        var dropped = map.GetEntities<GroundItem>().Select(ground => ground.Item.Template.TemplateKey).ToList();
+        dropped.Should().Contain("smallSpinelRing").And.NotContain("dreamSpinelRing");
+    }
+
+    [Test]
+    public void RingsFromTheTutorial_ShouldNotBeSellable_ButDroppedOnesShould()
+    {
+        var merchants = World.Get<ISimpleCache<MerchantTemplate>>();
+        merchants.ForceLoad();
+        var shops = merchants.Where(merchant => merchant.ItemsToBuy.ContainsI("smallSpinelRing")).Select(merchant => merchant.TemplateKey).ToList();
+        shops.Should().HaveCount(9);
+
+        var items = World.Get<IItemFactory>();
+        var map = World.CreateMap();
+
+        foreach (var shop in shops.Select(key => World.CreateNpc(map, key)))
+        {
+            shop.IsBuying(items.Create("smallSpinelRing")).Should().BeTrue(shop.Name);
+            shop.IsBuying(items.Create("dreamSpinelRing")).Should().BeFalse(shop.Name);
+        }
+
+        merchants.Where(merchant => merchant.ItemsToBuy.ContainsI("dreamSpinelRing")).Should().BeEmpty();
+
+        //the bank must not turn one into the other
+        var bank = World.CreatePlayer(map).Aisling.Bank;
+        bank.Deposit(items.Create("smallSpinelRing"));
+        bank.Deposit(items.Create("dreamSpinelRing"));
+        bank.CountOf("Small Spinel Ring").Should().Be(1);
+        bank.CountOf("Dream Spinel Ring").Should().Be(1);
     }
 
     /// <summary>

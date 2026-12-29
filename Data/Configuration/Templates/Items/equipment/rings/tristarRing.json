@@ -14,8 +14,8 @@
         "magicResistance": 10
     },
     "class": "peasant",
-    "level": 1,
-    "levelCircle": 1,
+    "level": 11,
+    "levelCircle": 2,
     "sellValue": 10000,
     "weight": 1,
     "description": "Class: All\nLevel: 11\nHp 300, Mp 150\nMR 10%",

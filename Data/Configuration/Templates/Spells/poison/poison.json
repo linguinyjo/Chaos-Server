@@ -1,6 +1,6 @@
 {
   "spellType": "Targeted",
-  "description": "Applies a poison effect to your target which deals percent based damage",
+  "description": "Poisons the target for 15 seconds and stops its regeneration. The damage grows with Int and Dex.",
   "level": 10,
   "name": "Poison",
   "panelSprite": 35,

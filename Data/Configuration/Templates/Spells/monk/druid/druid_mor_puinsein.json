@@ -1,7 +1,7 @@
 {
   "spellType": "Targeted",
   "castLines": 2,
-  "description": "Poisons the enemy for 24 seconds.\n\nGold required: 250000\nItems required: \nLocation: Druid Circle",
+  "description": "Poisons the enemy for 24 seconds and stops its regeneration. The damage grows with Int and Dex.\n\nGold required: 250000\nItems required: \nLocation: Druid Circle",
   "name": "mor puinsein",
   "spellCategory": "Debuff",
   "panelSprite": 35,

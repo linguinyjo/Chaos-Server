@@ -6,7 +6,9 @@
   ],
   "scriptVars": {
     "firstClassChange": {
-      "class": 1
+      "class": 1,
+      "maleArmor": "leatherTunic",
+      "femaleArmor": "leatherBliaut"
     }
   },
   "templateKey": "neal_class_change",

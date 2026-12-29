@@ -6,7 +6,9 @@
   ],
   "scriptVars": {
     "firstClassChange": {
-      "class": 3
+      "class": 3,
+      "maleArmor": "Gardcorp",
+      "femaleArmor": "magiSkirt"
     }
   },
   "templateKey": "logan_class_change",

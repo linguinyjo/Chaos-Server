@@ -15,10 +15,13 @@
   "scriptVars": {
     "tutorialWakeUp": {
       "destination": "milethInnRoom:(2, 3)",
-      "gold": 1000
+      "gold": 1000,
+      "lessons": ["tutorialCombat", "tutorialGarden", "tutorialBasics", "tutorialMagic"],
+      "reward": "dreamSpinelRing",
+      "rewardCount": 2
     }
   },
   "templateKey": "tutorial_leave",
-  "text": "The path fades into light. Follow it and you will wake up in the town of {=sMileth{=a, with 1000 coins to start with. You can't come back to this dream.\nIn Mileth, talk to everyone. Many of them have work for you.",
+  "text": "The path fades into light. Follow it and you will wake up in the town of {=sMileth{=a, with 1000 coins to start with. If you have finished the lessons of Raghnall, Gerard, Bartley and Eachan, two {=sDream Spinel Rings{=a will be waiting for you as well. You can't come back to this dream.\nIn Mileth, talk to everyone. Many of them have work for you.",
   "type": "Menu"
 }

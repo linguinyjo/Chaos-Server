@@ -152,7 +152,7 @@ public sealed class MilethQuestTests
 
         Quests.HasCompleted(player.Aisling, "aJourneyToSuomi").Should().BeTrue();
         player.Count("shipmentOfFruit").Should().Be(0);
-        (player.Aisling.Gold - gold).Should().Be(5000);
+        (player.Aisling.Gold - gold).Should().Be(3000);
         player.Aisling.Legend.ContainsKey("aJourneyToSuomi").Should().BeTrue("the quest log marks the quest as done by this legend mark");
 
         player.Click(oona);

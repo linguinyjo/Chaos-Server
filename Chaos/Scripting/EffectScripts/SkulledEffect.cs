@@ -1,11 +1,13 @@
 using Chaos.Collections;
 using Chaos.DarkAges.Definitions;
 using Chaos.DarkAges.Definitions;
+using Chaos.Extensions;
 using Chaos.Models.Data;
 using Chaos.Models.Panel;
 using Chaos.Models.World;
 using Chaos.Models.World.Abstractions;
 using Chaos.Scripting.EffectScripts.Abstractions;
+using Chaos.Scripting.ItemScripts;
 using Chaos.Storage.Abstractions;
 using Chaos.Time;
 using Chaos.Time.Abstractions;
@@ -48,6 +50,7 @@ public class SkulledEffect(ISimpleCache simpleCache) : ContinuousAnimationEffect
     {
         if (AislingSubject == null) return;
         AislingSubject.IsDead = true;
+        DestroyPerishableItems(AislingSubject);
         AislingSubject.TryDropAllEquipment();
         var currentPosition = AislingSubject.GetCurrentLocation();
         var droppedInventory = AislingSubject.TryDrop(currentPosition, AislingSubject.Inventory, out var itemsToDrop);
@@ -80,6 +83,24 @@ public class SkulledEffect(ISimpleCache simpleCache) : ContinuousAnimationEffect
             if (effect.Name == "SkulledEffect") continue;
             AislingSubject.Effects.Terminate(effect.Name);
         }
+    }
+
+    /// <summary>
+    ///     Destroys the worn and carried items that don't survive the death of their owner
+    /// </summary>
+    private static void DestroyPerishableItems(Aisling aisling)
+    {
+        foreach (var item in aisling.Equipment.Where(Perishes).ToList())
+            if (aisling.Equipment.Remove(item.Slot))
+                aisling.SendActiveMessage($"Your {item.DisplayName} has perished");
+
+        foreach (var item in aisling.Inventory.Where(Perishes).ToList())
+            if (aisling.Inventory.Remove(item.Slot))
+                aisling.SendActiveMessage($"Your {item.DisplayName} has perished");
+
+        return;
+
+        static bool Perishes(Item item) => item.Script.Is<PerishOnDeathScript>();
     }
 
     public override void OnDispelled()

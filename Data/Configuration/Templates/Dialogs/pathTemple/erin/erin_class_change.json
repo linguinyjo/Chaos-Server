@@ -6,7 +6,9 @@
   ],
   "scriptVars": {
     "firstClassChange": {
-      "class": 4
+      "class": 4,
+      "maleArmor": "cowl",
+      "femaleArmor": "gorgetGown"
     }
   },
   "templateKey": "erin_class_change",
