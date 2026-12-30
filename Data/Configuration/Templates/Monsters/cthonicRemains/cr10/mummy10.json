@@ -4,7 +4,7 @@
   "moveIntervalMs": 1100,
   "aggroRange": 12,
   "name": "Mummy",
-  "lootTableKeys": [],
+  "lootTableKeys": ["wolfClaw"],
   "scriptKeys": [
     "default",
     "SetRandomElement"

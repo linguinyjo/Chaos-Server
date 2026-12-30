@@ -14,9 +14,9 @@
   "modifiers": {
     "physicalAttack": 112
   },
-  "sellValue": 250000,
+  "sellValue": 45000,
   "weight": 4,
-  "description": "Class: Brawler\nLevel: 41\nP.Atk 116",
+  "description": "Class: Monk\nLevel: 41\nP.Atk 112",
   "name": "Wolf Claw",
   "panelSprite": 1098,
   "scriptKeys": [

@@ -290,6 +290,24 @@ public sealed class MonkPathAbilityTests
     }
 
     [Test]
+    [Arguments("karl3Octopus")]
+    [Arguments("karl4Octopus")]
+    [Arguments("mummy6")]
+    [Arguments("mummy7")]
+    [Arguments("mummy8")]
+    [Arguments("mummy9")]
+    [Arguments("mummy10")]
+    public void OctopusesAndMummies_ShouldRarelyDropAWolfClaw(string key)
+    {
+        var monster = CreateMonster(CreatePlayer(BaseClass.Monk).Aisling, key);
+
+        //1 in 200
+        var claws = Enumerable.Range(0, 40_000)
+                              .Sum(_ => monster.LootTable.GenerateLoot().Count(item => item.Template.TemplateKey == "wolfClaw"));
+        claws.Should().BeInRange(120, 290);
+    }
+
+    [Test]
     public void ATarget_ShouldOnlyHaveOneRoot()
     {
         var druid = CreatePlayer(BaseClass.Druid).Aisling;

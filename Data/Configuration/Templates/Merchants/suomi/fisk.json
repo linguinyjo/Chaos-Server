@@ -18,18 +18,18 @@
         "slice",
         "rearStrike1",
         "shadowFigure",
-        "arrowShot2",
-        "trap_mastery"
+        "archery",
+        "arrowShot1"
     ],
     "spellsToTeach": [
         "hide",
         "lay_coiled_bolt_trap",
         "lay_bolt_trap",
         "lay_sleep_trap",
+        "star_arrow_1",
         "frost_arrow_1",
         "blinding_bolt",
         "lay_spring_trap",
-        "lay_greater_blind_snare",
         "lay_greater_sleep_snare",
         "lay_greater_poison_snare"
     ],

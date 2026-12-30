@@ -27,9 +27,13 @@
         {
             "itemTemplateKey": "curvedDagger",
             "stock": 100
+        },
+        {
+            "itemTemplateKey": "woodenBow",
+            "stock": 100
         }
     ],
-    "itemsToBuy": ["stick", "dirk", "eppe", "louresSabre", "claidheamh", "broadSword","battleSword","masquerade","templar","snowDagger","centerDagger","curvedDagger"],
+    "itemsToBuy": ["stick", "dirk", "eppe", "louresSabre", "claidheamh", "broadSword","battleSword","masquerade","templar","snowDagger","centerDagger","curvedDagger","woodenBow"],
     "name": "Marlon",
     "restockIntervalHrs": 1,
     "restockPCt": 100,

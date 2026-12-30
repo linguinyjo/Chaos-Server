@@ -2,13 +2,13 @@
   "isAssail": true,
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 250000,
+    "requiredGold": 500000,
     "requiredStats": {
-      "str": 35,
+      "str": 40,
       "int": 3,
       "wis": 3,
       "con": 3,
-      "dex": 70
+      "dex": 90
     },
     "prerequisiteSkills": [
       {
@@ -19,8 +19,8 @@
     "prerequisiteSpells": []
   },
   "class": "Archer",
-  "description": "A ranged assail. Requires a bow. (5 tile range) Replaces Arrow Shot 2.\n\nGold required: 250000\nItems required: \nLocation: Rucesion Special Skill Master",
-  "level": 71,
+  "description": "A ranged assail. Requires a bow. (5 tile range) Replaces Arrow Shot 2.\n\nGold required: 500000\nItems required: \nLocation: Rucesion Special Skill Master",
+  "level": 97,
   "name": "Arrow Shot 3",
   "panelSprite": 80,
   "templateKey": "arrowShot3",
@@ -35,10 +35,10 @@
       "damageStat": "dex",
       "range": 5,
       "shape": "front",
-      "damageStatMultiplier": 1,
-      "baseDamage": 60,
+      "damageStatMultiplier": 1.25,
+      "baseDamage": 100,
       "filter": "hostileOnly, aliveOnly, othersOnly",
-      "PAtkMultiplier": 20,
+      "PAtkMultiplier": 40,
       "levelUpRate": "slow",
       "exclusionRange": 0,
       "singleTarget": true,

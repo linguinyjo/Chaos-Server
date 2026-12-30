@@ -13,7 +13,7 @@
     "prerequisiteSpells": []
   },
   "class": "Archer",
-  "description": "The target attacks and moves half as fast for 3 seconds.\n\nGold required: 100000\nItems required: \nLocation: Suomi Special Skill Master",
+  "description": "The target attacks and moves half as fast for 3 seconds. Requires a bow.\n\nGold required: 100000\nItems required: \nLocation: Suomi Special Skill Master",
   "level": 41,
   "name": "Frost Arrow 1",
   "panelSprite": 151,
@@ -21,6 +21,7 @@
   "castLines": 1,
   "spellType": "Targeted",
   "scriptKeys": [
+    "requiresBow",
     "applyEffect"
   ],
   "scriptVars": {

@@ -2,20 +2,20 @@
   "isAssail": false,
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 25000,
+    "requiredGold": 100000,
     "requiredStats": {
-      "str": 12,
+      "str": 20,
       "int": 3,
       "wis": 3,
       "con": 3,
-      "dex": 14
+      "dex": 40
     },
     "prerequisiteSkills": [],
     "prerequisiteSpells": []
   },
   "class": "Archer",
-  "description": "Passive: allows you to use bows.\n\nGold required: 25000\nItems required: \nLocation: Mileth Special Skill Master",
-  "level": 11,
+  "description": "Passive: allows you to use bows.\n\nGold required: 100000\nItems required: \nLocation: Suomi Special Skill Master",
+  "level": 41,
   "name": "Archery",
   "panelSprite": 79,
   "templateKey": "archery",

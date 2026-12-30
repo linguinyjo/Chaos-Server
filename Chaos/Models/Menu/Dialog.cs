@@ -145,6 +145,11 @@ public sealed record Dialog : IScripted<IDialogScript>
 
     public void InjectTextParameters(params ReadOnlySpan<object> parameters) => Text = Text.Inject(parameters);
 
+    /// <summary>
+    ///     Shows another text than the one of the template. Only works before the dialog is displayed
+    /// </summary>
+    public void ReplaceText(string text) => Text = text;
+
     public void Next(Aisling source, byte? optionIndex = null)
     {
         if (optionIndex is 0)

@@ -6,13 +6,14 @@ using Chaos.Scripting.DialogScripts.Abstractions;
 using Chaos.Services.Factories.Abstractions;
 using Chaos.Services.Quests;
 using Chaos.Storage.Abstractions;
+using Chaos.Utilities;
 #endregion
 
 namespace Chaos.Scripting.DialogScripts.TutorialScripts;
 
 /// <summary>
-///     Ends the tutorial when the player picks the first option: gives them some gold to start with, once, and lets them wake
-///     up in the inn of Mileth. Whoever finished every lesson gets a reward too
+///     Ends the tutorial when the player picks the first option: lets them wake up in the inn of Mileth. Whoever
+///     finished every lesson gets some gold and a reward, once. Whoever left early still learns what the lessons teach
 /// </summary>
 public class TutorialWakeUpScript : ConfigurableDialogScriptBase
 {
@@ -20,6 +21,8 @@ public class TutorialWakeUpScript : ConfigurableDialogScriptBase
     private readonly IItemFactory ItemFactory;
     private readonly QuestService Quests;
     private readonly ISimpleCache SimpleCache;
+    private readonly ISkillFactory SkillFactory;
+    private readonly ISpellFactory SpellFactory;
 
     #region ScriptVars
     protected Location Destination { get; init; } = null!;
@@ -32,6 +35,18 @@ public class TutorialWakeUpScript : ConfigurableDialogScriptBase
 
     protected string Reward { get; init; } = null!;
     protected int RewardCount { get; init; }
+
+    /// <summary>
+    ///     Shown instead of the text of the dialog, as long as a lesson is missing
+    /// </summary>
+    protected string UnfinishedText { get; init; } = null!;
+
+    /// <summary>
+    ///     What the lessons teach, for whoever leaves without it
+    /// </summary>
+    protected ICollection<string> Skills { get; init; } = [];
+
+    protected ICollection<string> Spells { get; init; } = [];
     #endregion
 
     /// <inheritdoc />
@@ -39,12 +54,25 @@ public class TutorialWakeUpScript : ConfigurableDialogScriptBase
         Dialog subject,
         ISimpleCache simpleCache,
         IItemFactory itemFactory,
+        ISkillFactory skillFactory,
+        ISpellFactory spellFactory,
         QuestService quests)
         : base(subject)
     {
         SimpleCache = simpleCache;
         ItemFactory = itemFactory;
+        SkillFactory = skillFactory;
+        SpellFactory = spellFactory;
         Quests = quests;
+    }
+
+    private bool HasFinished(Aisling source) => Lessons.All(lesson => Quests.HasCompleted(source, lesson));
+
+    /// <inheritdoc />
+    public override void OnDisplaying(Aisling source)
+    {
+        if (!HasFinished(source))
+            Subject.ReplaceText(UnfinishedText);
     }
 
     /// <inheritdoc />
@@ -53,13 +81,18 @@ public class TutorialWakeUpScript : ConfigurableDialogScriptBase
         if (optionIndex != 1)
             return;
 
-        if (source.Trackers.Tags.TryAdd(LEFT_TAG, bool.TrueString))
+        foreach (var key in Skills.Where(key => !source.SkillBook.ContainsByTemplateKey(key)))
+            ComplexActionHelper.LearnSkill(source, SkillFactory.Create(key));
+
+        foreach (var key in Spells.Where(key => !source.SpellBook.ContainsByTemplateKey(key)))
+            ComplexActionHelper.LearnSpell(source, SpellFactory.Create(key), null);
+
+        if (source.Trackers.Tags.TryAdd(LEFT_TAG, bool.TrueString) && HasFinished(source))
         {
             source.TryGiveGold(Gold);
 
-            if (Lessons.All(lesson => Quests.HasCompleted(source, lesson)))
-                for (var i = 0; i < RewardCount; i++)
-                    source.GiveItemOrSendToBank(ItemFactory.Create(Reward));
+            for (var i = 0; i < RewardCount; i++)
+                source.GiveItemOrSendToBank(ItemFactory.Create(Reward));
         }
 
         source.TraverseMap(SimpleCache.Get<MapInstance>(Destination.Map), Destination);

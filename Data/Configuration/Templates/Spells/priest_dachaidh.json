@@ -16,7 +16,7 @@
   "class": "Priest",
   "castLines": 4,
   "levelsUp": false,
-  "description": "Takes you home, to the inn you have chosen. Ask the keeper of an inn to make it your home.\n\nGold required: 75000\nItems required: \nLocation: Piet White Magic Master",
+  "description": "Takes you home, to the inn of Mileth. Ask the keeper of another inn to make that your home.\n\nGold required: 75000\nItems required: \nLocation: Piet White Magic Master",
   "level": 41,
   "name": "dachaidh",
   "spellCategory": "misc",

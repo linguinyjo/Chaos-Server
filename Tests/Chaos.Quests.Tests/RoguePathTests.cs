@@ -95,10 +95,10 @@ public sealed class RoguePathTests
     [Arguments("stabTwice", BaseClass.Assassin, 71, true, "baltasar")]
     [Arguments("assassinStrike", BaseClass.Assassin, 71, true, "baltasar")]
     [Arguments("kidneyShot", BaseClass.Assassin, 97, true, "baltasar")]
-    [Arguments("archery", BaseClass.Archer, 11, true, "daithi")]
-    [Arguments("arrowShot1", BaseClass.Archer, 11, true, "daithi")]
-    [Arguments("trap_mastery", BaseClass.Archer, 41, true, "fisk")]
-    [Arguments("star_arrow_1", BaseClass.Archer, 11, false, "daithi")]
+    [Arguments("archery", BaseClass.Archer, 41, true, "fisk")]
+    [Arguments("arrowShot1", BaseClass.Archer, 41, true, "fisk")]
+    [Arguments("trap_mastery", BaseClass.Archer, 11, true, "daithi")]
+    [Arguments("star_arrow_1", BaseClass.Archer, 41, false, "fisk")]
     [Arguments("frost_arrow_1", BaseClass.Archer, 41, false, "fisk")]
     [Arguments("blinding_bolt", BaseClass.Archer, 41, false, "fisk")]
     [Arguments("life_arrow", BaseClass.Archer, 71, false, "baltasar")]
@@ -106,7 +106,7 @@ public sealed class RoguePathTests
     [Arguments("lay_bolt_trap", BaseClass.Archer, 41, false, "fisk")]
     [Arguments("lay_spring_trap", BaseClass.Archer, 41, false, "fisk")]
     [Arguments("lay_maiden_trap", BaseClass.Archer, 71, false, "baltasar")]
-    [Arguments("lay_greater_blind_snare", BaseClass.Archer, 41, false, "fisk")]
+    [Arguments("lay_greater_blind_snare", BaseClass.Archer, 11, false, "daithi")]
     [Arguments("lay_greater_sleep_snare", BaseClass.Archer, 41, false, "fisk")]
     [Arguments("lay_greater_poison_snare", BaseClass.Archer, 41, false, "fisk")]
     [Arguments("lay_great_blind_snare", BaseClass.Archer, 71, false, "baltasar")]
@@ -261,20 +261,52 @@ public sealed class RoguePathTests
         var book = player.Aisling.SkillBook;
 
         //the better ones need the one before
-        TryLearn(player, "fisk", "arrowShot2", true).Should().BeFalse();
-        TryLearn(player, "daithi", "arrowShot1", true).Should().BeTrue();
+        TryLearn(player, "baltasar", "arrowShot2", true).Should().BeFalse();
+        TryLearn(player, "fisk", "arrowShot1", true).Should().BeTrue();
         var slot = book.Single(skill => skill.Template.TemplateKey == "arrowShot1").Slot;
         Know(player.Aisling, "archery");
 
-        TryLearn(player, "fisk", "arrowShot2", true).Should().BeTrue();
+        TryLearn(player, "baltasar", "arrowShot2", true).Should().BeTrue();
         TryLearn(player, "baltasar", "arrowShot3", true).Should().BeTrue();
         book.Where(skill => skill.Template.TemplateKey.StartsWith("arrowShot")).Should().ContainSingle()
             .Which.Slot.Should().Be(slot);
 
         //the old ones are not offered again
-        player.Click(World.CreateNpc(player.Aisling.MapInstance, "daithi"));
+        player.Click(World.CreateNpc(player.Aisling.MapInstance, "fisk"));
         player.Pick("Learn Skill");
         player.Aisling.ActiveDialog.Get()!.Skills.Should().NotContain(skill => skill.Template.TemplateKey.StartsWith("arrowShot"));
+    }
+
+    [Test]
+    [Arguments("I want to become an Assassin", BaseClass.Assassin)]
+    [Arguments("I want to become an Archer", BaseClass.Archer)]
+    public void Keefe_ShouldMakeMasterRogues_AssassinsAndArchers(string choice, BaseClass expected)
+    {
+        var player = CreatePlayer(BaseClass.Rogue);
+        player.Click(World.CreateNpc(player.Aisling.MapInstance, "keefe"));
+        player.Pick("I want to dedicate myself to the path");
+        player.Pick("I have made my decision");
+        player.Pick(choice);
+
+        player.Aisling.UserStatSheet.BaseClass.Should().Be(expected);
+        player.Aisling.UserStatSheet.Level.Should().Be(1);
+    }
+
+    [Test]
+    public void TheWoodenBow_ShouldBeSoldInLoures_ForLevel41()
+    {
+        var archer = CreatePlayer(BaseClass.Archer, 40).Aisling;
+        var marlon = World.CreateNpc(archer.MapInstance, "marlon");
+        var bow = marlon.ItemsForSale.Should().ContainSingle(item => item.Template.TemplateKey == "woodenBow").Subject;
+        bow.Template.Level.Should().Be(41);
+
+        archer.Inventory.TryAddToNextSlot(World.Get<IItemFactory>().Create("woodenBow")).Should().BeTrue();
+        Know(archer, "archery");
+        archer.Inventory.Single().Script.OnUse(archer);
+        archer.Equipment[EquipmentSlot.Weapon].Should().BeNull();
+        archer.UserStatSheet.SetLevel(41);
+        archer.Inventory.Single().Script.OnUse(archer);
+        archer.Equipment[EquipmentSlot.Weapon].Should().NotBeNull();
     }
 
     [Test]
@@ -373,6 +405,59 @@ public sealed class RoguePathTests
         target.StatSheet.CurrentHp.Should().BeLessThan(HP);
         beside.StatSheet.CurrentHp.Should().BeLessThan(HP);
         tooFar.StatSheet.CurrentHp.Should().Be(HP);
+    }
+
+    [Test]
+    [Arguments("star_arrow_1")]
+    [Arguments("frost_arrow_1")]
+    [Arguments("blinding_bolt")]
+    [Arguments("life_arrow")]
+    [Arguments("volley")]
+    public void ArrowSpells_ShouldNeedABow_AndCostNothingWithoutOne(string key)
+    {
+        var archer = CreatePlayer(BaseClass.Archer).Aisling;
+        var other = World.CreatePlayer(archer.MapInstance).Aisling;
+        Creature target = key == "life_arrow" ? other : CreateMonster(archer, Direction.Left, 4);
+        var spell = World.Get<ISpellFactory>().Create(key);
+        archer.SpellBook.TryAddToNextSlot(spell).Should().BeTrue();
+        archer.StatSheet.SetMp(1000);
+
+        archer.TryUseSpell(spell, target.Id).Should().BeFalse();
+        archer.StatSheet.CurrentMp.Should().Be(1000);
+        spell.CanUse().Should().BeTrue();
+
+        archer.Equipment.TryEquip(EquipmentType.Weapon, World.Get<IItemFactory>().Create("dirk"), out _).Should().BeTrue();
+        archer.TryUseSpell(spell, target.Id).Should().BeFalse();
+        archer.Equipment.TryEquip(EquipmentType.Weapon, World.Get<IItemFactory>().Create("woodenBow"), out _).Should().BeTrue();
+        archer.TryUseSpell(spell, target.Id).Should().BeTrue();
+        archer.StatSheet.CurrentMp.Should().BeLessThan(1000);
+    }
+
+    [Test]
+    public void StarArrow_ShouldBeOfTheLightElement()
+    {
+        var archer = CreatePlayer(BaseClass.Archer).Aisling;
+        var target = CreateMonster(archer, Direction.Left, 4);
+
+        //light is even against fire and strong against dark, whatever the element of the archer is
+        foreach (var element in new[] { Element.None, Element.Fire, Element.Water })
+        {
+            archer.StatSheet.SetOffenseElement(element);
+            var fire = Damage(Element.Fire);
+            fire.Should().BePositive();
+            Damage(Element.Darkness).Should().BeCloseTo((int)(fire * 1.48), 2);
+        }
+
+        return;
+
+        int Damage(Element defense)
+        {
+            target.StatSheet.SetDefenseElement(defense);
+            target.StatSheet.SetHp(HP);
+            Cast(archer, "star_arrow_1", target);
+
+            return HP - target.StatSheet.CurrentHp;
+        }
     }
 
     [Test]

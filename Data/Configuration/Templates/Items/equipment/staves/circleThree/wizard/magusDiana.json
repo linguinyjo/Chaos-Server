@@ -1,7 +1,7 @@
 {
     "buyCost": 200000,
     "category": "Staff",
-    "color": "Default",
+    "color": "Forest",
     "displaySprite": 26,
     "equipmentType": "Weapon",
     "gender": "Unisex",
@@ -10,23 +10,24 @@
     "maxStacks": 1,
     "level": 41,
     "levelCircle": 3,
+    "class": "peasant",
     "modifiers": {
         "magicAttack": 146,
-        "wis": 2,
+        "int": 2,
         "maximumMp": 350,
-        "regen": 3
+        "dmg": 5
     },
-    "sellValue": 100000,
+    "sellValue": 60000,
     "weight": 3,
-    "description": "Class: Priest, Druid\nLevel: 41\nMagic Attack 146, Wis 2, Mana 350, Regen 3\nHealing spells -1 lines",
-    "name": "Holy Diana",
+    "description": "Class: Peasant Level: 41\nMagic Attack 146, Int 2, Mana 350, Dmg 5\nElemental spells -1 lines",
+    "name": "Magus Diana",
     "panelSprite": 185,
     "scriptKeys": ["Equipment", "EquipStaff"],
     "scriptVars": {
         "equipment": {},
         "equipStaff": {
-            "spellCategory": "Heal"
+            "spellCategory": "Damage"
         }
     },
-    "templateKey": "holyDiana"
+    "templateKey": "magusDiana"
 }

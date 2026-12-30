@@ -1,5 +1,5 @@
 {
-    "buyCost": 12000,
+    "buyCost": 150000,
     "category": "Bow",
     "color": "Default",
     "displaySprite": 134,
@@ -8,15 +8,15 @@
     "isModifiable": true,
     "maxDurability": 6000,
     "maxStacks": 1,
-    "level": 11,
-    "levelCircle": 2,
+    "level": 41,
+    "levelCircle": 3,
     "modifiers": {
-        "physicalAttack": 24
+        "physicalAttack": 76
     },
-    "sellValue": 7500,
+    "sellValue": 75000,
     "class": "rogue",
     "weight": 3,
-    "description": "Class: rogue\nLevel: 11\nP.Atk 24",
+    "description": "Class: rogue\nLevel: 41\nP.Atk 76",
     "name": "Wooden Bow",
     "panelSprite": 1775,
     "scriptKeys": ["Equipment"],

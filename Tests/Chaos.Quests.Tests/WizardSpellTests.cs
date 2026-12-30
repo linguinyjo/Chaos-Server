@@ -251,6 +251,22 @@ public sealed class WizardSpellTests
     }
 
     [Test]
+    [Arguments("dachaidh", BaseClass.Wizard)]
+    [Arguments("priest_dachaidh", BaseClass.Priest)]
+    public void Dachaidh_ShouldGoToMileth_WithoutAChosenHome(string key, BaseClass path)
+    {
+        var player = World.CreatePlayer(World.CreateMap(), 41, path);
+        player.Aisling.UserStatSheet.AddBonus(new Attributes { MaximumMp = 1000 });
+        player.Aisling.UserStatSheet.SetMp(500);
+
+        World.Get<ISpellFactory>().Create(key).Use(new SpellContext(player.Aisling, player.Aisling));
+        player.WaitForMap("milethInn");
+        player.Aisling.MapInstance.InstanceId.Should().BeEquivalentTo("milethInn");
+        player.Aisling.MapInstance.IsWall(player.Aisling).Should().BeFalse();
+        player.Aisling.UserStatSheet.CurrentMp.Should().Be(300);
+    }
+
+    [Test]
     [Arguments("riona", "milethInn")]
     [Arguments("saskia", "pietInn")]
     [Arguments("maria", "rucesionInn")]
@@ -276,11 +292,6 @@ public sealed class WizardSpellTests
         caster.Aisling.UserStatSheet.AddBonus(new Attributes { MaximumMp = 1000 });
         caster.Aisling.UserStatSheet.SetMp(500);
         var spell = World.Get<ISpellFactory>().Create("dachaidh");
-
-        //without a home nothing happens
-        spell.Use(new SpellContext(caster.Aisling, caster.Aisling));
-        caster.Aisling.UserStatSheet.CurrentMp.Should().Be(500);
-        caster.Aisling.MapInstance.Should().Be(elsewhere);
 
         caster.Aisling.Trackers.Tags["home"] = player.Aisling.Trackers.Tags["home"];
         spell.Use(new SpellContext(caster.Aisling, caster.Aisling));

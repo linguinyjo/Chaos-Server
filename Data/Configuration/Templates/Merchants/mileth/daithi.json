@@ -22,8 +22,7 @@
         "stabAndTwist",
         "rogueAmbush",
         "backstab",
-        "archery",
-        "arrowShot1"
+        "trap_mastery"
     ],
     "spellsToTeach": [
         "rogueTaunt",
@@ -35,7 +34,7 @@
         "lay_blind_snare",
         "lay_poison_trap",
         "lay_poison_snare",
-        "star_arrow_1"
+        "lay_greater_blind_snare"
     ],
     "sprite": 94,
     "templateKey": "daithi"

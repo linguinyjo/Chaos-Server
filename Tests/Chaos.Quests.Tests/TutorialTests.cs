@@ -252,10 +252,13 @@ public sealed class TutorialTests
     }
 
     [Test]
-    public void WakingUp_ShouldLeadToMileth_WithSomeGold()
+    public void WakingUp_WithoutTheLessons_ShouldLeadToMileth_WithNothing()
     {
         var player = CreateBeginner();
         player.WalkOn(MEADOW, 49, 30);
+
+        //there is something to miss out on, but not what
+        player.LastDialog.Should().Contain(": You have not finished the tutorial. If you leave early, you will miss out on any rewards. Are you sure you wish to wake up?");
         player.Pick("Stay a little longer");
         player.Count("dirk").Should().Be(0);
 
@@ -264,32 +267,44 @@ public sealed class TutorialTests
         player.WaitForMap("milethInnRoom");
         player.Aisling.MapInstance.InstanceId.Should().BeEquivalentTo("milethInnRoom");
         player.Count("dirk").Should().Be(0);
-        player.Aisling.Gold.Should().Be(1000);
+        player.Aisling.Gold.Should().Be(0);
 
-        //the rings are only for finishing the lessons
+        //what the lessons teach is learned anyway
+        KnowsLookAndNisOnce(player);
+
+        //the gold and the rings are only for finishing the lessons
         player.Count("dreamSpinelRing").Should().Be(0);
 
         player.WalkOn(MEADOW, 49, 30);
         player.Pick("Wake up");
         player.Count("dirk").Should().Be(0);
-        player.Aisling.Gold.Should().Be(1000);
+        player.Aisling.Gold.Should().Be(0);
     }
 
     [Test]
-    public void WakingUp_AfterEveryLesson_ShouldGiveTwoRings_Once()
+    public void WakingUp_AfterEveryLesson_ShouldGiveGoldAndTwoRings_Once()
     {
         var player = CreateBeginner();
         TakeEveryLesson(player);
         player.Count("dreamSpinelRing").Should().Be(0);
+        var gold = player.Aisling.Gold;
 
         for (var i = 0; i < 2; i++)
         {
             player.WalkOn(MEADOW, 49, 30);
-            player.LastDialog.Should().Contain("Dream Spinel Rings");
+            player.Aisling.ActiveDialog.Get()!.Text.Equals("The path fades into light. Follow it and you will wake up in the town of {=sMileth{=a.").Should().BeTrue();
             player.Pick("Wake up");
             player.WaitForMap("milethInnRoom");
             player.Aisling.Inventory.Count(item => item.Template.TemplateKey == "dreamSpinelRing").Should().Be(2);
+            player.Aisling.Gold.Should().Be(gold + 1000);
+            KnowsLookAndNisOnce(player);
         }
+    }
+
+    private static void KnowsLookAndNisOnce(TestPlayer player)
+    {
+        player.Aisling.SkillBook.Count(skill => skill.Template.TemplateKey == "look").Should().Be(1);
+        player.Aisling.SpellBook.Count(spell => spell.Template.TemplateKey == "nis").Should().Be(1);
     }
 
     [Test]

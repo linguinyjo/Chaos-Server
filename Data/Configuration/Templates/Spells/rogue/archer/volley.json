@@ -13,7 +13,7 @@
     "prerequisiteSpells": []
   },
   "class": "Archer",
-  "description": "A rain of arrows on the target and the enemies right next to it. Each of them is hit 0 to 15 times.\n\nGold required: 250000\nItems required: \nLocation: Rucesion Special Skill Master",
+  "description": "A rain of arrows on the target and the enemies right next to it. Each of them is hit 0 to 15 times. Requires a bow.\n\nGold required: 250000\nItems required: \nLocation: Rucesion Special Skill Master",
   "level": 71,
   "name": "Volley",
   "panelSprite": 38,
@@ -21,6 +21,7 @@
   "castLines": 1,
   "spellType": "Targeted",
   "scriptKeys": [
+    "requiresBow",
     "volley"
   ],
   "scriptVars": {

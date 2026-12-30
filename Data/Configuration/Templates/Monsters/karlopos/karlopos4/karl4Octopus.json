@@ -4,7 +4,7 @@
     "moveIntervalMs": 1200,
     "aggroRange": 12,
     "name": "Octopus",
-    "lootTableKeys": ["karl4Octopuses"],
+    "lootTableKeys": ["karl4Octopuses", "wolfClaw"],
     "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,

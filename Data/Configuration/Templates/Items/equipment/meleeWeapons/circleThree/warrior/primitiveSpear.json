@@ -15,7 +15,7 @@
       "physicalAttack": 130,
         "maximumMp": -1500
     },
-    "sellValue": 200000,
+    "sellValue": 50000,
     "weight": 11,
   "description": "Class: Warrior\nLevel: 41\nP.Atk 130",
     "name": "Primitive Spear",

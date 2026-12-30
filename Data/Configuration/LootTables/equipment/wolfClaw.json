@@ -1,0 +1,12 @@
+{
+  "key": "wolfClaw",
+  "mode": "ChancePerItem",
+  "lootDrops": [
+    {
+      "itemTemplateKey": "wolfClaw",
+      "dropChance": 0.005,
+      "minAmount": 1,
+      "maxAmount": 1
+    }
+  ]
+}

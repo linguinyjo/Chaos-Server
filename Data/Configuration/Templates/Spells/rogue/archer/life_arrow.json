@@ -13,7 +13,7 @@
     "prerequisiteSpells": []
   },
   "class": "Archer",
-  "description": "Revives a dying player.\n\nGold required: 250000\nItems required: \nLocation: Rucesion Special Skill Master",
+  "description": "Revives a dying player. Requires a bow.\n\nGold required: 250000\nItems required: \nLocation: Rucesion Special Skill Master",
   "level": 71,
   "name": "Life Arrow",
   "panelSprite": 86,
@@ -21,6 +21,7 @@
   "castLines": 1,
   "spellType": "Targeted",
   "scriptKeys": [
+    "requiresBow",
     "removeEffect"
   ],
   "scriptVars": {

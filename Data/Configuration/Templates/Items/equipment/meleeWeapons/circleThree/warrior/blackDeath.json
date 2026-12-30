@@ -1,5 +1,5 @@
 {
-    "buyCost": 450000,
+    "buyCost": 400000,
     "category": "Sword",
     "color": "Default",
     "displaySprite": 13,
@@ -15,7 +15,7 @@
         "physicalAttack": 96,
         "maximumMp": -1500
     },
-    "sellValue": 75000,
+    "sellValue": 225000,
     "weight": 18,
     "description": "Class: Warrior\nLevel: 41\nP.Atk 96",
     "name": "Black Death",
