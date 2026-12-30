@@ -1,8 +1,8 @@
 {
-  "nextDialogKey": "close",
+  "nextDialogKey": "vorlof_help_for_first_circle_c",
   "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "vorlof_help_for_first_circle_b",
-  "text": "Once you get a bit stronger, consider paying Shinewood Forest a visit.",
+  "text": "Once you reach level 4, visit Oona in the restaurant. She is waiting for a shipment of fruit and pays well for the help.",
   "type": "Normal"
 }

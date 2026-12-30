@@ -1,8 +1,8 @@
 {
-  "nextDialogKey": "close",
+  "nextDialogKey": "vorlof_help_for_first_circle_a",
   "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "vorlof_help_for_peasant",
-  "text": "What are you waiting for? Go and speak to Aoife, she will guide you in picking your class.",
+  "text": "First, go and speak to Aoife in the temple of choosing. She will guide you in picking your class. Once that is done, there is plenty for you to do here in Mileth.",
   "type": "Normal"
 }

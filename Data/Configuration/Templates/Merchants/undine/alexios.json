@@ -5,6 +5,10 @@
             "stock": 100
         },
         {
+            "itemTemplateKey": "windBelt",
+            "stock": 100
+        },
+        {
             "itemTemplateKey": "seaNecklace",
             "stock": 100
         }

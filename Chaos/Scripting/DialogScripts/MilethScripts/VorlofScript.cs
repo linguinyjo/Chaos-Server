@@ -19,5 +19,6 @@ public class VorlofScript(Dialog subject, QuestService questService) : DialogScr
 
         var isPeasant = source.UserStatSheet.BaseClass is BaseClass.Peasant;
         Subject.AddOption("What should I do now?", isPeasant ? "vorlof_help_for_peasant" : "vorlof_help_for_first_circle_a");
+        Subject.AddOption("Tell me about the elements again", "vorlof_elements_a");
     }
 }

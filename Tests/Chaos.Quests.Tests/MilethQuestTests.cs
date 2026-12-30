@@ -268,7 +268,37 @@ public sealed class MilethQuestTests
 
         player.Click(vorlof);
         player.LastDialog.Should().Contain("<What should I do now?>");
+
+        //he repeats what he said about the elements whenever he is asked
+        player.Pick("Tell me about the elements again");
+        player.LastDialog.Should().Contain("Listen well");
+
+        foreach (var page in Step(quest, "finishTraining").Pages.Skip(3).Take(3))
+        {
+            player.Next();
+            player.LastDialog.Should().Be($"Vorlof: {page}");
+        }
+
+        //a Peasant is sent to Aoife first, everyone else hears the rest right away
+        player.Click(vorlof);
+        player.Pick("What should I do now?");
+        player.LastDialog.Should().Contain("Aoife");
+
+        foreach (var name in new[] { "Cian", "Oona", "Devlin", "Shinewood" })
+        {
+            player.Next();
+            player.LastDialog.Should().Contain(name);
+        }
+
+        player.Aisling.UserStatSheet.SetBaseClass(BaseClass.Monk);
+        player.Click(vorlof);
+        player.Pick("What should I do now?");
+        player.LastDialog.Should().Contain("Cian");
     }
+
+    [Test]
+    public void WindBelt_ShouldBeSoldInUndine()
+        => World.CreateNpc(World.CreateMap(), "alexios").ItemsForSale.Should().Contain(item => item.Template.TemplateKey == "windBelt");
 
     [Test]
     [Arguments(TrainingQuestStatus.SpokenToDar, "bringMold")]
