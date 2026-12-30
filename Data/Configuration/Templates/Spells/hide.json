@@ -14,8 +14,8 @@
   },
   "spellType": "NoTarget",
   "class": "Rogue",
-  "description": "Temporarily makes the caster Invisible.\n\nGold required: 50000\nLocation: Mileth Special Skill Master", 
-  "level": 21,
+  "description": "Temporarily makes the caster Invisible.\n\nGold required: 50000\nLocation: Suomi Special Skill Master", 
+  "level": 41,
   "name": "Hide",
   "panelSprite": 10,
   "scriptKeys": [

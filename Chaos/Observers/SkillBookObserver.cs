@@ -1,5 +1,6 @@
 using Chaos.Models.Panel;
 using Chaos.Models.World;
+using Chaos.Utilities;
 
 namespace Chaos.Observers;
 
@@ -19,9 +20,17 @@ public sealed class SkillBookObserver(Aisling aisling) : Abstractions.IObserver<
         return other is SkillBookObserver equipmentObserver && Aisling.Equals(equipmentObserver.Aisling);
     }
 
-    public void OnAdded(Skill obj) => Aisling.Client.SendAddSkillToPane(obj);
+    public void OnAdded(Skill obj)
+    {
+        Aisling.Client.SendAddSkillToPane(obj);
+        TrapMastery.OnSkillChanged(Aisling, obj);
+    }
 
-    public void OnRemoved(byte slot, Skill obj) => Aisling.Client.SendRemoveSkillFromPane(slot);
+    public void OnRemoved(byte slot, Skill obj)
+    {
+        Aisling.Client.SendRemoveSkillFromPane(slot);
+        TrapMastery.OnSkillChanged(Aisling, obj);
+    }
 
     public void OnUpdated(byte originalSlot, Skill obj) => Aisling.Client.SendAddSkillToPane(obj);
 

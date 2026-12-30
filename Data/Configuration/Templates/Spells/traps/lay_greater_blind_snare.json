@@ -1,0 +1,32 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 100000,
+    "requiredStats": {
+      "str": 10,
+      "int": 13,
+      "wis": 8,
+      "con": 5,
+      "dex": 18
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "class": "Archer",
+  "description": "Drops a trap that blinds the enemy that steps on it for 20 seconds.\n\nGold required: 100000\nItems required: \nLocation: Suomi Special Skill Master",
+  "level": 41,
+  "name": "greater blind snare",
+  "panelSprite": 3,
+  "templateKey": "lay_greater_blind_snare",
+  "castLines": 1,
+  "spellType": "NoTarget",
+  "scriptKeys": [
+    "layReactorTile"
+  ],
+  "scriptVars": {
+    "layReactorTile": {
+      "reactorTileTemplateKey": "greater_blind_snare",
+      "manaCost": 75
+    }
+  }
+}

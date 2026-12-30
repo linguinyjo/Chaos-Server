@@ -1,6 +1,8 @@
 #region
 using Chaos.DarkAges.Definitions;
 using Chaos.Definitions;
+using Chaos.Extensions;
+using Chaos.Extensions.Geometry;
 using Chaos.Models.Data;
 using Chaos.Models.Panel;
 using Chaos.Models.World;
@@ -29,6 +31,28 @@ public class DamageScript : ConfigurableSkillScriptBase,
         ApplyDamageScript = ApplyAttackDamageScript.Create();
         AbilityTemplateKey = subject.Template.TemplateKey;
         IsSpell = false;
+    }
+
+    /// <inheritdoc />
+    public override bool CanUse(ActivationContext context)
+    {
+        if (!base.CanUse(context))
+            return false;
+
+        if (RequiresBehind is not true)
+            return true;
+
+        var inFront = context.Source.DirectionalOffset(context.Source.Direction);
+
+        //two creatures that look the same way, one behind the other
+        if (context.Source.MapInstance
+                   .GetEntitiesAtPoints<Creature>(inFront)
+                   .Any(target => target.Direction == context.Source.Direction))
+            return true;
+
+        context.SourceAisling?.SendOrangeBarMessage("You must be behind your target.");
+
+        return false;
     }
 
     /// <inheritdoc />
@@ -119,6 +143,12 @@ public class DamageScript : ConfigurableSkillScriptBase,
     public string? WeaponCategory { get; init; }
     /// <inheritdoc />
     public bool? RequireShield { get; init; }
+
+    /// <summary>
+    ///     Whether the skill can only be used from behind the target
+    /// </summary>
+    public bool? RequiresBehind { get; init; }
+
     /// <inheritdoc />
     public AbilityLevellingRate? LevelUpRate { get; init; }
     public string? AbilityTemplateKey { get; init; }

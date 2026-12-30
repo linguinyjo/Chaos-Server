@@ -15,7 +15,7 @@
   },
   "spellType": "Targeted",
   "class": "Priest",
-  "description": "Increase targets strength\n\nGold required: 5000\nItems required: \nLocation: Mileth White Magic Master",
+  "description": "Increase targets strength\n\nGold required: 10000\nItems required: \nLocation: Mileth White Magic Master",
   "level": 11,
   "name": "creag neart",
   "panelSprite": 13,

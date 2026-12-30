@@ -68,7 +68,8 @@ public class LearnSkillScript : DialogScriptBase
     {
         if (!TryFetchArgs<string>(out var skillName)
             || !TryGetSkill(skillName, source, out var skill)
-            || source.SkillBook.Contains(skillName))
+            || source.SkillBook.Contains(skillName)
+            || KnowsBetterVersion(source, skill))
         {
             Subject.ReplyToUnknownInput(source);
 
@@ -80,7 +81,16 @@ public class LearnSkillScript : DialogScriptBase
 
         var skillToLearn = SkillFactory.Create(skill.Template.TemplateKey);
 
-        var learnSkillResult = ComplexActionHelper.LearnSkill(source, skillToLearn);
+        //a better version of a skill goes where the old one was
+        var replacedSlot = skill.Template.Replaces is { } replaced && source.SkillBook.TryGetObjectByTemplateKey(replaced, out var oldSkill)
+            ? oldSkill.Slot
+            : (byte?)null;
+
+        var learnSkillResult = replacedSlot.HasValue
+                               && source.SkillBook.Remove(replacedSlot.Value)
+                               && source.SkillBook.TryAdd(replacedSlot.Value, skillToLearn)
+            ? ComplexActionHelper.LearnSkillResult.Success
+            : ComplexActionHelper.LearnSkill(source, skillToLearn);
 
         switch (learnSkillResult)
         {
@@ -131,7 +141,7 @@ public class LearnSkillScript : DialogScriptBase
                 continue;
 
             //if the player already knows this skill, skip it
-            if (source.SkillBook.Contains(skill))
+            if (source.SkillBook.Contains(skill) || KnowsBetterVersion(source, skill))
                 continue;
 
             Subject.Skills.Add(skill);
@@ -155,6 +165,19 @@ public class LearnSkillScript : DialogScriptBase
                                            .ToString();
 
         Subject.InjectTextParameters(skill.Template.Description ?? string.Empty, learningRequirementsStr ?? string.Empty);
+    }
+
+    /// <summary>
+    ///     Whether the player knows a skill that took the place of this one, directly or in several steps
+    /// </summary>
+    private bool KnowsBetterVersion(Aisling source, Skill skill)
+    {
+        foreach (var known in source.SkillBook)
+            for (var older = known.Template.Replaces; older is not null; older = SkillFactory.CreateFaux(older).Template.Replaces)
+                if (older.EqualsI(skill.Template.TemplateKey))
+                    return true;
+
+        return false;
     }
 
     private bool TryGetSkill(string skillName, Aisling source, [MaybeNullWhen(false)] out Skill skill)

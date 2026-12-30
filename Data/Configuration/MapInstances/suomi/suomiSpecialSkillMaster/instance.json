@@ -1,0 +1,9 @@
+{
+  "flags": "None",
+  "instanceId": "suomiSpecialSkillMaster",
+  "music": 19,
+  "name": "Suomi Special Skill Master",
+  "scriptKeys": [],
+  "templateKey": "415",
+  "autoDayNightCycle": true
+}

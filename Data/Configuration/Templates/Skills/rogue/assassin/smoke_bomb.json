@@ -1,0 +1,43 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredStats": {
+      "str": 20,
+      "int": 3,
+      "wis": 3,
+      "con": 3,
+      "dex": 40
+    },
+    "requiredGold": 100000,
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "class": "Assassin",
+  "cooldownMs": 7000,
+  "description": "Blinds all enemies within 3 tiles of you for 7 seconds.\n\nGold required: 100000\nItems required: \nLocation: Suomi Special Skill Master",
+  "level": 41,
+  "levelsUp": true,
+  "name": "Smoke Bomb",
+  "panelSprite": 24,
+  "scriptKeys": [
+    "applyEffect"
+  ],
+  "scriptVars": {
+    "applyEffect": {
+      "shape": "allAround",
+      "bodyAnimation": "assail",
+      "range": 3,
+      "sound": 28,
+      "minSoundIntervalMs": 900,
+      "effectKey": "dall",
+      "filter": "hostileOnly, aliveOnly, othersOnly",
+      "animation": {
+        "targetAnimation": 57,
+        "animationSpeed": 150
+      },
+      "levelUpRate": "veryfast",
+      "effectDurationOverride": "00:00:07"
+    }
+  },
+  "templateKey": "smoke_bomb"
+}

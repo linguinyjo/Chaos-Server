@@ -91,7 +91,8 @@ public sealed class SkillMapperProfile(ISimpleCache simpleCache, IScriptProvider
             AdvClass = obj.AdvClass,
             RequiresMaster = obj.RequiresMaster,
             LevelsUp = obj.LevelsUp,
-            MaxLevel = obj.MaxLevel ?? 100
+            MaxLevel = obj.MaxLevel ?? 100,
+            Replaces = obj.Replaces
         };
 
     public SkillTemplateSchema Map(SkillTemplate obj) => throw new NotImplementedException();

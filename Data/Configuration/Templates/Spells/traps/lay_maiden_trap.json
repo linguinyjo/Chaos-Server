@@ -1,0 +1,32 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 250000,
+    "requiredStats": {
+      "str": 35,
+      "int": 12,
+      "wis": 5,
+      "con": 18,
+      "dex": 45
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "class": "Archer",
+  "description": "Drops a trap that damages the enemy that steps on it.\n\nGold required: 250000\nItems required: \nLocation: Rucesion Special Skill Master",
+  "level": 71,
+  "name": "maiden trap",
+  "panelSprite": 52,
+  "templateKey": "lay_maiden_trap",
+  "castLines": 3,
+  "spellType": "NoTarget",
+  "scriptKeys": [
+    "layReactorTile"
+  ],
+  "scriptVars": {
+    "layReactorTile": {
+      "reactorTileTemplateKey": "maiden_trap",
+      "manaCost": 300
+    }
+  }
+}

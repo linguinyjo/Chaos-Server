@@ -13,7 +13,7 @@
       "dialogKey": "coibhi_initial"
     }
   },
-  "skillsToTeach": [],
+  "skillsToTeach": ["staff_mastery_druid"],
   "spellsToTeach": [
     "regeneration_1",
     "beag_root",
@@ -23,6 +23,7 @@
     "druid_cradh",
     "regeneration_2",
     "grasping_roots",
+    "root_3",
     "spirit_of_wolf",
     "druid_creag_lamh",
     "druid_puinsein",

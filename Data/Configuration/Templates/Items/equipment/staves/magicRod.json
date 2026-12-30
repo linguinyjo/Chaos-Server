@@ -8,7 +8,7 @@
     "isModifiable": true,
     "maxDurability": 1000,
     "maxStacks": 1,
-    "level": 1,
+    "level": 11,
     "levelCircle": 2,
     "class": "peasant",
     "modifiers": {
@@ -17,7 +17,7 @@
     },
     "sellValue": 1000,
     "weight": 2,
-    "description": "Class: Peasant\nLevel: 1\nMagic Attack 18, Mana 100",
+    "description": "Class: Peasant\nLevel: 11\nMagic Attack 18, Mana 100",
     "name": "Magic Rod",
     "panelSprite": 2281,
     "scriptKeys": ["Equipment"],

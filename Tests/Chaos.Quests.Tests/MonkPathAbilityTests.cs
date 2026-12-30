@@ -22,15 +22,15 @@ public sealed class MonkPathAbilityTests
     private static readonly Dictionary<string, int> DruidSpells = new()
     {
         ["regeneration_1"] = 11, ["beag_root"] = 11, ["druid_creag"] = 11, ["druid_ao_puinsein"] = 11, ["druid_beag_puinsein"] = 11,
-        ["druid_cradh"] = 41, ["regeneration_2"] = 41, ["grasping_roots"] = 41, ["spirit_of_wolf"] = 41, ["druid_creag_lamh"] = 41,
+        ["druid_cradh"] = 41, ["regeneration_2"] = 41, ["grasping_roots"] = 41, ["spirit_of_wolf"] = 71, ["druid_creag_lamh"] = 41,
         ["druid_puinsein"] = 41, ["druid_pramh"] = 71, ["druid_mor_creag"] = 71, ["druid_teleport"] = 71, ["druid_creag_neart"] = 71,
-        ["druid_mor_puinsein"] = 71, ["druid_mor_cradh"] = 97, ["regeneration_3"] = 71, ["druid_ard_creag"] = 97
+        ["druid_mor_puinsein"] = 71, ["druid_mor_cradh"] = 97, ["regeneration_3"] = 71, ["druid_ard_creag"] = 97, ["root_3"] = 71, ["staff_mastery_druid"] = 11
     };
 
     private static readonly Dictionary<string, int> DiscipleAbilities = new()
     {
         ["tripleKick"] = 11, ["massStrike1"] = 41, ["catsHearing"] = 41, ["doubleRake1"] = 71, ["ao_beag_suain"] = 71, ["pounce"] = 71,
-        ["avoidance_discipline"] = 77, ["hundred_fists_discipline"] = 88
+        ["avoidance_discipline"] = 41, ["hundred_fists_discipline"] = 71
     };
 
     private static QuestWorld World = null!;
@@ -228,21 +228,75 @@ public sealed class MonkPathAbilityTests
     }
 
     [Test]
-    public void BeagRoot_ShouldHoldTheFeetForTenSeconds()
+    [Arguments("beag_root", "beagDall", 10)]
+    [Arguments("grasping_roots", "dall", 14)]
+    [Arguments("root_3", "dall", 20)]
+    public void Roots_ShouldDoTheSameAsABlind_AndHurt(string root, string blind, int seconds)
+    {
+        var druid = CreatePlayer(BaseClass.Druid).Aisling;
+        var blinded = CreateMonster(druid);
+        blinded.Effects.Apply(druid, World.Get<IEffectFactory>().Create(blind));
+        var rooted = CreateMonster(druid);
+        Cast(druid, root, rooted);
+
+        rooted.IsBlind.Should().Be(blinded.IsBlind).And.BeTrue();
+        rooted.Script.CanMove().Should().Be(blinded.Script.CanMove()).And.BeFalse();
+        rooted.Script.CanTurn().Should().Be(blinded.Script.CanTurn()).And.BeTrue();
+
+        rooted.Effects.Update(TimeSpan.FromSeconds(seconds - 0.5));
+        rooted.Script.CanMove().Should().BeFalse();
+        rooted.Effects.Update(TimeSpan.FromSeconds(1));
+        rooted.Script.CanMove().Should().BeTrue();
+        rooted.IsBlind.Should().BeFalse();
+    }
+
+    [Test]
+    [Arguments("beag_root", 3)]
+    [Arguments("grasping_roots", 4)]
+    [Arguments("root_3", 6)]
+    public void Roots_ShouldHurtMore_WithIntAndMagicAttack(string root, int hits)
+    {
+        var normal = Damage(new Attributes());
+        normal.Damage.Should().BePositive();
+        normal.Hits.Should().Be(hits);
+        Damage(new Attributes { Int = 50 }).Damage.Should().BeGreaterThan(normal.Damage);
+        Damage(new Attributes { MagicAttack = 200 }).Damage.Should().BeGreaterThan(normal.Damage);
+
+        return;
+
+        (int Damage, int Hits) Damage(Attributes bonus)
+        {
+            var druid = CreatePlayer(BaseClass.Druid).Aisling;
+            druid.UserStatSheet.AddBonus(bonus);
+            var monster = CreateMonster(druid);
+            monster.StatSheet.AddBonus(new Attributes { MaximumHp = 1_000_000 });
+            monster.StatSheet.SetHp(1_000_000);
+            Cast(druid, root, monster);
+            (var count, var last) = (0, monster.StatSheet.CurrentHp);
+            var start = last;
+
+            for (var i = 0; i < 300; i++)
+            {
+                monster.Effects.Update(TimeSpan.FromMilliseconds(100));
+
+                if (monster.StatSheet.CurrentHp < last)
+                    count++;
+
+                last = monster.StatSheet.CurrentHp;
+            }
+
+            return (start - last, count);
+        }
+    }
+
+    [Test]
+    public void ATarget_ShouldOnlyHaveOneRoot()
     {
         var druid = CreatePlayer(BaseClass.Druid).Aisling;
         var monster = CreateMonster(druid);
-        monster.Script.CanMove().Should().BeTrue();
-
         Cast(druid, "beag_root", monster);
-        monster.Script.CanMove().Should().BeFalse();
-        monster.Script.CanTurn().Should().BeTrue();
-
-        Cast(druid, "grasping_roots", monster);
+        Cast(druid, "root_3", monster);
         monster.Effects.Should().ContainSingle();
-
-        monster.Effects.Update(TimeSpan.FromSeconds(10));
-        monster.Script.CanMove().Should().BeTrue();
     }
 
     [Test]
@@ -269,7 +323,7 @@ public sealed class MonkPathAbilityTests
         var disciple = CreatePlayer(BaseClass.Disciple).Aisling;
 
         Cast(disciple, "avoidance_discipline", disciple);
-        disciple.Effects.Single().Name.Should().Be("Avoidance Discipline");
+        disciple.Effects.Single().Name.Should().Be("Shadow Discipline");
         disciple.Effects.Update(TimeSpan.FromHours(10));
         disciple.Effects.Should().ContainSingle();
 
@@ -313,31 +367,34 @@ public sealed class MonkPathAbilityTests
     }
 
     [Test]
-    public void Avoidance_ShouldLowerPhysicalDamage_ButNotSpells()
+    public void ShadowDiscipline_ShouldDodgeSomePhysicalAttacks_ButNoSpells()
     {
         var disciple = CreatePlayer(BaseClass.Disciple).Aisling;
         var monster = CreateMonster(disciple);
         monster.Direction = Direction.Left;
+        var skill = World.Get<ISkillFactory>().Create("massStrike1");
 
-        int Hit(bool spell)
+        bool IsHit(bool spell)
         {
+            monster.StatSheet.AddMp(100_000);
             disciple.UserStatSheet.SetHp(100_000);
 
             if (spell)
                 Cast(monster, "beag_creag", disciple);
             else
-                World.Get<ISkillFactory>().Create("massStrike1").Use(new ActivationContext(monster, monster));
+                skill.Use(new ActivationContext(monster, monster));
 
-            return 100_000 - disciple.UserStatSheet.CurrentHp;
+            return disciple.UserStatSheet.CurrentHp < 100_000;
         }
 
-        (var physical, var magic) = (Hit(false), Hit(true));
-        physical.Should().BePositive();
-        magic.Should().BePositive();
+        int Hits(bool spell) => Enumerable.Range(0, 2000).Count(_ => IsHit(spell));
 
+        Hits(false).Should().Be(2000);
         Cast(disciple, "avoidance_discipline", disciple);
-        Hit(false).Should().BeCloseTo((int)(physical * 0.8), 2);
-        Hit(true).Should().Be(magic);
+
+        //15% of 2000 are 300 dodges; 5 standard deviations are 80
+        Hits(false).Should().BeInRange(1620, 1780);
+        Hits(true).Should().Be(2000);
     }
 
     [Test]

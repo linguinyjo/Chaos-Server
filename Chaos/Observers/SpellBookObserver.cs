@@ -1,5 +1,6 @@
 using Chaos.Models.Panel;
 using Chaos.Models.World;
+using Chaos.Utilities;
 
 namespace Chaos.Observers;
 
@@ -19,7 +20,11 @@ public sealed class SpellBookObserver(Aisling aisling) : Abstractions.IObserver<
         return other is SpellBookObserver equipmentObserver && Aisling.Equals(equipmentObserver.Aisling);
     }
 
-    public void OnAdded(Spell obj) => Aisling.Client.SendAddSpellToPane(obj);
+    public void OnAdded(Spell obj)
+    {
+        TrapMastery.SetLines(Aisling, obj);
+        Aisling.Client.SendAddSpellToPane(obj);
+    }
 
     public void OnRemoved(byte slot, Spell obj) => Aisling.Client.SendRemoveSpellFromPane(slot);
 

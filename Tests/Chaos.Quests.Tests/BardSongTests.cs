@@ -145,7 +145,7 @@ public sealed class BardSongTests
                              .Select(path => World.Get<ISpellFactory>().Create(Path.GetFileNameWithoutExtension(path)))
                              .ToList();
 
-        songs.Should().HaveCount(14);
+        songs.Should().HaveCount(15);
         var bard = CreateBard();
 
         foreach (var song in songs)

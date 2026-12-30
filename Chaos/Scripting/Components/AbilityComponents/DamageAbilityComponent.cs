@@ -1,5 +1,6 @@
 #region
 
+using Chaos.Common.Utilities;
 using Chaos.DarkAges.Definitions;
 using Chaos.Extensions.Geometry;
 using Chaos.Models.Data;
@@ -47,6 +48,8 @@ public struct DamageAbilityComponent : IComponent
 
             if (baseDamage <= 0) continue;
 
+            if (Dodges(target, options)) continue;
+
             var isAsleep = target.IsAsleep(out var sleepEffect);
             if (isAsleep) baseDamage *= 2;
 
@@ -88,7 +91,7 @@ public struct DamageAbilityComponent : IComponent
         finalDamage = ApplyDamageModifier(source, finalDamage);
         finalDamage = ApplyDirectionalDamage(source, target, components, finalDamage);
         finalDamage = ApplyDamageReduction(target, finalDamage);
-        finalDamage = ApplyDisciplines(source, target, components, finalDamage, isAssail);
+        finalDamage = ApplyDisciplines(source, finalDamage, isAssail);
 
         return finalDamage;
     }
@@ -189,15 +192,16 @@ public struct DamageAbilityComponent : IComponent
         return Convert.ToInt32(currentDamage * dmgMultiplier);
     }
 
-    // From behind == 1.5x and from the side == 1.25x
+    // From behind == 1.5x, or 2x for an Assassin who knows Backstab, and from the side == 1.25x
     private static int ApplyDirectionalDamage(Creature source, Creature target, IDamageComponentOptions components,
         int finalDamage)
     {
         if (components.IsSpell is true) return finalDamage;
         if (source.Direction == target.Direction)
         {
-            // TODO Assassin maybe 1.75x or 2.0x?
-            return Convert.ToInt32(finalDamage * 1.5);
+            var knowsBackstab = (source as Aisling)?.SkillBook.ContainsByTemplateKey("backstab") is true;
+
+            return Convert.ToInt32(finalDamage * (knowsBackstab ? 2 : 1.5));
         }
 
         var (side1, side2) = target.Direction.GetSideDirections();
@@ -217,20 +221,30 @@ public struct DamageAbilityComponent : IComponent
     }
 
     /// <summary>
-    /// Applies the disciplines of Disciples: stronger assails for the attacker, less physical damage for the target
+    /// Whether the target avoids a skill or assail because of the Shadow Discipline
+    /// </summary>
+    private static bool Dodges(Creature target, IDamageComponentOptions options)
+    {
+        if (options.IsSpell is true
+            || !target.Effects.Contains(AvoidanceDisciplineEffect.NAME)
+            || !DecimalRandomizer.RollChance(AvoidanceDisciplineEffect.DODGE_CHANCE_PCT / 100m))
+            return false;
+
+        (target as Aisling)?.SendOrangeBarMessage("You dodge the attack.");
+
+        return true;
+    }
+
+    /// <summary>
+    /// Applies the disciplines of Disciples that change damage: stronger assails for the attacker
     /// </summary>
     private static int ApplyDisciplines(
         Creature source,
-        Creature target,
-        IDamageComponentOptions components,
         int finalDamage,
         bool isAssail)
     {
         if (isAssail && source.Effects.Contains(HundredFistsDisciplineEffect.NAME))
             finalDamage += finalDamage * HundredFistsDisciplineEffect.ASSAIL_BONUS_PCT / 100;
-
-        if (components.IsSpell is not true && target.Effects.Contains(AvoidanceDisciplineEffect.NAME))
-            finalDamage -= finalDamage * AvoidanceDisciplineEffect.PHYSICAL_REDUCTION_PCT / 100;
 
         return finalDamage;
     }

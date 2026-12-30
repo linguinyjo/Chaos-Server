@@ -1,4 +1,8 @@
 #region
+using Chaos.Formulae;
+using System.Text.RegularExpressions;
+using Chaos.Models.World.Abstractions;
+using Chaos.Geometry;
 using System.Text;
 using System.Text.Json;
 using Chaos.Collections.Common;
@@ -54,8 +58,8 @@ public sealed class PriestTrainerTests
     }
 
     [Test]
-    [Arguments(BaseClass.Bishop, "devlin", "luth_ioc_1")]
-    [Arguments(BaseClass.Bishop, "narve", "ao_mor_cradh mor_ioc solas")]
+    [Arguments(BaseClass.Bishop, "devlin", "luth_ioc_1 beag_deo_searg")]
+    [Arguments(BaseClass.Bishop, "narve", "ao_mor_cradh mor_ioc solas deo_searg athbheatha")]
     public void Trainers_ShouldOfferPriestSpells_AndTheSpellsOfThePlayersPath(BaseClass path, string trainer, string pathSpells)
     {
         var priestSpells = Offers(CreatePlayer(BaseClass.Priest, 41), trainer);
@@ -68,7 +72,7 @@ public sealed class PriestTrainerTests
     }
 
     [Test]
-    [Arguments("devlin", 21)]
+    [Arguments("devlin", 11)]
     [Arguments("narve", 41)]
     public void Trainers_ShouldTeachTheirLevels(string trainer, int highest)
     {
@@ -115,6 +119,132 @@ public sealed class PriestTrainerTests
         player.Pick("Yes");
 
         return before - player.Aisling.Gold;
+    }
+
+    private static Aisling CreateCaster(BaseClass path)
+    {
+        var caster = CreatePlayer(path, 99).Aisling;
+        caster.UserStatSheet.AddBonus(new Attributes { MaximumHp = 1000, MaximumMp = 5000, Wis = 60 });
+        caster.UserStatSheet.SetHp(1000);
+
+        return caster;
+    }
+
+    private static void Cast(Aisling caster, string spellKey, Creature target)
+    {
+        caster.UserStatSheet.SetMp(5000);
+        World.Get<ISpellFactory>().Create(spellKey).Use(new SpellContext(caster, target));
+    }
+
+    private static Monster CreateMonster(Aisling near)
+    {
+        var monster = World.Get<IMonsterFactory>().Create("common_rat", near.MapInstance, new Point(near.X + 2, near.Y));
+        monster.StatSheet.AddBonus(new Attributes { MaximumHp = 100_000 });
+        monster.StatSheet.SetHp(100_000);
+        near.MapInstance.SimpleAdd(monster);
+
+        return monster;
+    }
+
+    [Test]
+    public void Priests_ShouldLearnTheWayHome()
+        => Learn(CreatePlayer(BaseClass.Priest, 41), "narve", "priest_dachaidh").Should().BePositive();
+
+    [Test]
+    public void LightSpells_ShouldHurt_AndDeoSeargMore()
+    {
+        var bishop = CreateCaster(BaseClass.Bishop);
+
+        int Damage(string spellKey)
+        {
+            var monster = CreateMonster(bishop);
+
+            //monsters sometimes resist
+            for (var i = 0; (i < 50) && (monster.StatSheet.CurrentHp == 100_000); i++)
+                Cast(bishop, spellKey, monster);
+
+            return 100_000 - monster.StatSheet.CurrentHp;
+        }
+
+        var weak = Damage("beag_deo_searg");
+        weak.Should().BePositive();
+        Damage("deo_searg").Should().BeGreaterThan(weak);
+    }
+
+    [Test]
+    [Arguments(Element.Holy, Element.Fire, 1000, 1000)]
+    [Arguments(Element.Holy, Element.Water, 1000, 1000)]
+    [Arguments(Element.Holy, Element.Wind, 1000, 1000)]
+    [Arguments(Element.Holy, Element.Earth, 1000, 1000)]
+    [Arguments(Element.Holy, Element.Darkness, 1480, 1880)]
+    [Arguments(Element.Fire, Element.Earth, 1000, 1000)]
+    [Arguments(Element.Fire, Element.Wind, 1330, 1730)]
+    [Arguments(Element.Fire, Element.Water, 830, 430)]
+    public void MorFasNadur_ShouldLeaveEvenElementsAlone(Element attack, Element defense, int normal, int cursed)
+    {
+        var bishop = CreateCaster(BaseClass.Bishop);
+        var monster = CreateMonster(bishop);
+        monster.StatSheet.AddBonus(new Attributes { Ac = -monster.StatSheet.EffectiveAc });
+        monster.StatSheet.SetDefenseElement(defense);
+
+        Damage().Should().Be(normal);
+        monster.Effects.Apply(bishop, World.Get<IEffectFactory>().Create("morFasNadur"));
+        Damage().Should().Be(cursed);
+
+        return;
+
+        int Damage() => DamageFormulae.Default.Calculate(bishop, monster, null!, 1000, attack);
+    }
+
+    [Test]
+    public void Athbheatha_ShouldReviveADyingPlayer()
+    {
+        var bishop = CreateCaster(BaseClass.Bishop);
+        var dying = World.CreatePlayer(bishop.MapInstance).Aisling;
+        dying.UserStatSheet.AddBonus(new Attributes { MaximumHp = 1000 });
+        dying.Effects.Apply(dying, World.Get<IEffectFactory>().Create("skulled"));
+        dying.Effects.Contains("Skulled").Should().BeTrue();
+
+        Cast(bishop, "athbheatha", dying);
+        dying.Effects.Contains("Skulled").Should().BeFalse();
+        dying.IsAlive.Should().BeTrue();
+    }
+
+    [Test]
+    public void SongOfCurse_ShouldDoTheSameAsCradh()
+    {
+        var bard = CreateCaster(BaseClass.Bard);
+        var monster = CreateMonster(bard);
+        monster.StatSheet.AddBonus(new Attributes { Ac = -60 });
+        var ac = monster.StatSheet.EffectiveAc;
+
+        for (var i = 0; (i < 50) && !monster.Effects.Any(); i++)
+            Cast(bard, "song_of_curse", monster);
+
+        monster.Effects.Should().ContainSingle().Which.Name.Should().Be("Cradh");
+        monster.StatSheet.EffectiveAc.Should().Be((sbyte)(ac + 30));
+    }
+
+    [Test]
+    public void DescribedPrices_ShouldBeThePricesTrainersAsk()
+    {
+        var folder = Path.Combine(QuestWorld.RepositoryRoot, "Data", "Configuration", "Templates");
+
+        foreach (var file in new[] { "Skills", "Spells" }.SelectMany(kind => Directory.GetFiles(Path.Combine(folder, kind), "*.json", SearchOption.AllDirectories)))
+        {
+            using var json = JsonDocument.Parse(File.ReadAllText(file), new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
+
+            if (!json.RootElement.TryGetProperty("description", out var description)
+                || !json.RootElement.TryGetProperty("learningRequirements", out var requirements)
+                || (requirements.ValueKind != JsonValueKind.Object)
+                || !requirements.TryGetProperty("requiredGold", out var gold))
+                continue;
+
+            var price = Regex.Match(description.GetString() ?? string.Empty, @"Gold required: *([\d,]+)");
+
+            if (price.Success)
+                int.Parse(price.Groups[1].Value.Replace(",", "")).Should().Be(gold.GetInt32(), file);
+        }
     }
 
     [Test]

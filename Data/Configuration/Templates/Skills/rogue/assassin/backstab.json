@@ -1,0 +1,25 @@
+{
+  "isAssail": false,
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 25000,
+    "requiredStats": {
+      "str": 12,
+      "int": 3,
+      "wis": 3,
+      "con": 3,
+      "dex": 14
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "class": "Assassin",
+  "description": "Passive: your attacks from behind deal double damage instead of 50% more.\n\nGold required: 25000\nItems required: \nLocation: Mileth Special Skill Master",
+  "level": 11,
+  "levelsUp": false,
+  "name": "Backstab",
+  "panelSprite": 31,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "backstab"
+}

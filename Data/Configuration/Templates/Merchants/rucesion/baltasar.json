@@ -1,0 +1,33 @@
+{
+    "itemsForSale": [],
+    "itemsToBuy": [],
+    "name": "Baltasar",
+    "restockIntervalHrs": 1,
+    "restockPCt": 100,
+    "scriptKeys": [
+        "showdialog",
+        "defaultBehaviors"
+    ],
+    "scriptVars": {
+        "showdialog": {
+            "dialogKey": "keallach_initial"
+        }
+    },
+    "skillsToTeach": [
+        "midnightSlash",
+        "stabTwice",
+        "assassinStrike",
+        "kidneyShot",
+        "arrowShot3"
+    ],
+    "spellsToTeach": [
+        "life_arrow",
+        "volley",
+        "lay_maiden_trap",
+        "lay_great_blind_snare",
+        "lay_great_sleep_snare",
+        "lay_great_poison_snare"
+    ],
+    "sprite": 94,
+    "templateKey": "baltasar"
+}

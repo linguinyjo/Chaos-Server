@@ -14,8 +14,8 @@
   },
   "spellType": "Targeted",
   "castLines": 3,
-  "description": "Roots the target in place\n\nGold required: 100000\nItems required: \nLocation: Druid Circle",
-  "name": "grasping roots",
+  "description": "Holds the target in place, blinds it and hurts it over 14 seconds.\n\nGold required: 100000\nItems required: \nLocation: Druid Circle",
+  "name": "root 2",
   "level": 41,
   "class": "druid",
   "spellCategory": "Debuff",
@@ -28,13 +28,15 @@
       "manaCost": 300,
       "bodyAnimation": "handsup",
       "range": 10,
-      "effectKey": "graspingRoots",
+      "effectKey": "root2",
       "filter": "hostileOnly, aliveOnly",
       "animation": {
-        "targetAnimation": 57,
+        "targetAnimation": 106,
         "animationSpeed": 100
-      }
+      },
+      "levelUpRate": "medium"
     }
   },
-  "templateKey": "grasping_roots"
+  "templateKey": "grasping_roots",
+  "levelsUp": true
 }

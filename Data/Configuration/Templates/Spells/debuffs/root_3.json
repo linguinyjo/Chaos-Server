@@ -1,0 +1,42 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 250000,
+    "requiredStats": {
+      "str": 3,
+      "int": 50,
+      "wis": 55,
+      "con": 3,
+      "dex": 12
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "spellType": "Targeted",
+  "castLines": 3,
+  "description": "Holds the target in place, blinds it and hurts it over 20 seconds.\n\nGold required: 250000\nItems required: \nLocation: Druid Circle",
+  "name": "root 3",
+  "level": 71,
+  "class": "druid",
+  "spellCategory": "Debuff",
+  "panelSprite": 163,
+  "scriptKeys": [
+    "applyEffect"
+  ],
+  "scriptVars": {
+    "applyEffect": {
+      "manaCost": 450,
+      "bodyAnimation": "handsup",
+      "range": 10,
+      "effectKey": "root3",
+      "filter": "hostileOnly, aliveOnly",
+      "animation": {
+        "targetAnimation": 106,
+        "animationSpeed": 100
+      },
+      "levelUpRate": "medium"
+    }
+  },
+  "templateKey": "root_3",
+  "levelsUp": true
+}

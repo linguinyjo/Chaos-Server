@@ -2,7 +2,7 @@
   "learningRequirements": {
     "itemRequirements": [
     ],
-    "requiredGold": 150000,
+    "requiredGold": 100000,
     "requiredStats": {
       "con": 15,
       "dex": 25,
@@ -16,8 +16,8 @@
   "castLines": 3,
   "prompt": "",
   "spellType": "NoTarget",
-  "class": "Rogue",
-  "description":  "Drops a trap that damages the enemy that steps on it.\n\nGold required: 150000\nLocation: Mileth Special Skill Master", 
+  "class": "Archer",
+  "description":  "Drops a trap that damages the enemy that steps on it.\n\nGold required: 100000\nLocation: Suomi Special Skill Master", 
   "level": 41,
   "name": "bolt trap",
   "panelSprite": 16,

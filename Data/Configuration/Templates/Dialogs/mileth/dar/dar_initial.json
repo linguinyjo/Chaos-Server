@@ -9,6 +9,14 @@
       "optionText": "Sell"
     },
     {
+      "dialogKey": "generic_learnskill_initial",
+      "optionText": "Learn Skill"
+    },
+    {
+      "dialogKey": "generic_forgetskill_initial",
+      "optionText": "Forget Skill"
+    },
+    {
       "dialogKey": "generic_learnspell_initial",
       "optionText": "Learn Spell"
     },

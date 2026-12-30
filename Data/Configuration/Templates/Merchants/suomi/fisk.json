@@ -1,0 +1,38 @@
+{
+    "itemsForSale": [],
+    "itemsToBuy": [],
+    "name": "Fisk",
+    "restockIntervalHrs": 1,
+    "restockPCt": 100,
+    "scriptKeys": [
+        "showdialog",
+        "defaultBehaviors"
+    ],
+    "scriptVars": {
+        "showdialog": {
+            "dialogKey": "keallach_initial"
+        }
+    },
+    "skillsToTeach": [
+        "smoke_bomb",
+        "slice",
+        "rearStrike1",
+        "shadowFigure",
+        "arrowShot2",
+        "trap_mastery"
+    ],
+    "spellsToTeach": [
+        "hide",
+        "lay_coiled_bolt_trap",
+        "lay_bolt_trap",
+        "lay_sleep_trap",
+        "frost_arrow_1",
+        "blinding_bolt",
+        "lay_spring_trap",
+        "lay_greater_blind_snare",
+        "lay_greater_sleep_snare",
+        "lay_greater_poison_snare"
+    ],
+    "sprite": 94,
+    "templateKey": "fisk"
+}

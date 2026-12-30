@@ -1,0 +1,49 @@
+{
+  "isAssail": true,
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 100000,
+    "requiredStats": {
+      "str": 20,
+      "int": 3,
+      "wis": 3,
+      "con": 3,
+      "dex": 40
+    },
+    "prerequisiteSkills": [
+      {
+        "templateKey": "arrowShot1",
+        "level": 0
+      }
+    ],
+    "prerequisiteSpells": []
+  },
+  "class": "Archer",
+  "description": "A ranged assail. Requires a bow. (5 tile range) Replaces Arrow Shot 1.\n\nGold required: 100000\nItems required: \nLocation: Suomi Special Skill Master",
+  "level": 41,
+  "name": "Arrow Shot 2",
+  "panelSprite": 80,
+  "templateKey": "arrowShot2",
+  "levelsUp": true,
+  "scriptKeys": [
+    "assail"
+  ],
+  "scriptVars": {
+    "assail": {
+      "bodyAnimation": "bowShot",
+      "sound": 1,
+      "damageStat": "dex",
+      "range": 5,
+      "shape": "front",
+      "damageStatMultiplier": 0.75,
+      "baseDamage": 30,
+      "filter": "hostileOnly, aliveOnly, othersOnly",
+      "PAtkMultiplier": 0,
+      "levelUpRate": "medium",
+      "exclusionRange": 0,
+      "singleTarget": true,
+      "WeaponCategory": "Bow"
+    }
+  },
+  "replaces": "arrowShot1"
+}

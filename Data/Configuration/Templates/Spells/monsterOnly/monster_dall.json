@@ -1,0 +1,26 @@
+{
+  "spellType": "Targeted",
+  "castLines": 3,
+  "description": "Applies a blind to the target",
+  "name": "dall",
+  "spellCategory": "Debuff",
+  "panelSprite": 3,
+  "scriptKeys": [
+    "applyEffect"
+  ],
+  "scriptVars": {
+    "applyEffect": {
+      "manaCost": 250,
+      "bodyAnimation": "handsup",
+      "range": 10,
+      "sound": 8,
+      "effectKey": "dall",
+      "filter": "hostileOnly, aliveOnly",
+      "animation": {
+        "targetAnimation": 57,
+        "animationSpeed": 100
+      }
+    }
+  },
+  "templateKey": "monster_dall"
+}

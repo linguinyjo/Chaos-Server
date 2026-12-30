@@ -1,0 +1,44 @@
+{
+  "isAssail": false,
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 100000,
+    "requiredStats": {
+      "str": 15,
+      "int": 3,
+      "wis": 3,
+      "con": 3,
+      "dex": 45
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "class": "Assassin",
+  "description": "Deals minor damage and puts you behind the target. (3 tile range)\n\nGold required: 100000\nItems required: \nLocation: Suomi Special Skill Master",
+  "level": 41,
+  "levelsUp": true,
+  "name": "Shadow Figure",
+  "panelSprite": 8,
+  "cooldownMs": 6000,
+  "scriptKeys": [
+    "ambush",
+    "damage"
+  ],
+  "scriptVars": {
+    "damage": {
+      "bodyAnimation": 134,
+      "sound": 45,
+      "damageStat": "dex",
+      "range": 3,
+      "singleTarget": true,
+      "shape": "front",
+      "exclusionRange": 0,
+      "damageStatMultiplier": 1.5,
+      "baseDamage": 30,
+      "filter": "hostileOnly, aliveOnly, othersOnly",
+      "PAtkMultiplier": 0,
+      "levelUpRate": "fast"
+    }
+  },
+  "templateKey": "shadowFigure"
+}

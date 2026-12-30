@@ -15,7 +15,7 @@
   },
   "spellType": "NoTarget",
   "class": "Monk",
-  "description": "Improves regeneration.\n\nGold required: 50000\nItems required: \nLocation: Sapphire Stream, blue dugon",
+  "description": "Improves regeneration.\n\nGold required: 25000\nItems required: \nLocation: Sapphire Stream, blue dugon",
   "level": 22,
   "name": "inner fire",
   "panelSprite": 126,

@@ -1,0 +1,32 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 100000,
+    "requiredStats": {
+      "str": 8,
+      "int": 9,
+      "wis": 14,
+      "con": 6,
+      "dex": 25
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "class": "Archer",
+  "description": "Drops a trap that puts the enemy that steps on it to sleep for 14 seconds.\n\nGold required: 100000\nItems required: \nLocation: Suomi Special Skill Master",
+  "level": 41,
+  "name": "greater sleep snare",
+  "panelSprite": 50,
+  "templateKey": "lay_greater_sleep_snare",
+  "castLines": 1,
+  "spellType": "NoTarget",
+  "scriptKeys": [
+    "layReactorTile"
+  ],
+  "scriptVars": {
+    "layReactorTile": {
+      "reactorTileTemplateKey": "greater_sleep_snare",
+      "manaCost": 75
+    }
+  }
+}

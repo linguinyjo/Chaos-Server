@@ -1,0 +1,41 @@
+{
+  "isAssail": true,
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 100000,
+    "requiredStats": {
+      "str": 20,
+      "int": 3,
+      "wis": 3,
+      "con": 3,
+      "dex": 40
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "class": "Assassin",
+  "description": "An assassin's second assail.\n\nGold required: 100000\nItems required: \nLocation: Suomi Special Skill Master",
+  "level": 41,
+  "levelsUp": true,
+  "name": "Slice",
+  "panelSprite": 72,
+  "scriptKeys": [
+    "assail"
+  ],
+  "scriptVars": {
+    "assail": {
+      "bodyAnimation": "assail",
+      "sound": 1,
+      "damageStat": "dex",
+      "range": 1,
+      "shape": "front",
+      "exclusionRange": 0,
+      "damageStatMultiplier": 0.5,
+      "baseDamage": 15,
+      "filter": "hostileOnly, aliveOnly, othersOnly",
+      "PAtkMultiplier": -50,
+      "levelUpRate": "medium"
+    }
+  },
+  "templateKey": "slice"
+}

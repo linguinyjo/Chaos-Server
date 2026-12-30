@@ -15,8 +15,8 @@
   },
   "spellType": "Targeted",
   "class": "Priest",
-  "description": "Removes blind effect.\n\nGold required: 10000\nItems required: \nLocation: Mileth White Magic Master",
-  "level": 21,
+  "description": "Removes blind effect.\n\nGold required: 25000\nItems required: \nLocation: Mileth White Magic Master",
+  "level": 11,
   "name": "ao dall",
   "panelSprite": 25,
   "scriptKeys": [

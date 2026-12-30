@@ -1,0 +1,32 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 100000,
+    "requiredStats": {
+      "str": 9,
+      "int": 9,
+      "wis": 7,
+      "con": 12,
+      "dex": 22
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "class": "Archer",
+  "description": "Drops a trap that poisons the enemy that steps on it for 18 seconds.\n\nGold required: 100000\nItems required: \nLocation: Suomi Special Skill Master",
+  "level": 41,
+  "name": "greater poison snare",
+  "panelSprite": 35,
+  "templateKey": "lay_greater_poison_snare",
+  "castLines": 1,
+  "spellType": "NoTarget",
+  "scriptKeys": [
+    "layReactorTile"
+  ],
+  "scriptVars": {
+    "layReactorTile": {
+      "reactorTileTemplateKey": "greater_poison_snare",
+      "manaCost": 75
+    }
+  }
+}

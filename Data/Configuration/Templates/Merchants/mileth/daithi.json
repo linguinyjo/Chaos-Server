@@ -4,19 +4,38 @@
     "name": "Daithi",
     "restockIntervalHrs": 1,
     "restockPCt": 100,
-    "scriptKeys": ["showdialog", "defaultBehaviors"],
+    "scriptKeys": [
+        "showdialog",
+        "defaultBehaviors"
+    ],
     "scriptVars": {
         "showdialog": {
             "dialogKey": "keallach_initial"
         }
     },
-    "skillsToTeach": ["martialAwareness", "studyCreature", "ambush", "throw", "throw_surigum", "stabAndTwist"],
+    "skillsToTeach": [
+        "martialAwareness",
+        "studyCreature",
+        "ambush",
+        "throw",
+        "throw_surigum",
+        "stabAndTwist",
+        "rogueAmbush",
+        "backstab",
+        "archery",
+        "arrowShot1"
+    ],
     "spellsToTeach": [
-        "rogueTaunt", "warriorTaunt", "monkTaunt", "hide",
-        "lay_needle_trap", "lay_stiletto_trap", "lay_coiled_bolt_trap", "lay_bolt_trap",
-        "lay_blind_trap", "lay_blind_snare",
-        "lay_poison_trap", "lay_poison_snare",  
-        "lay_sleep_trap"
+        "rogueTaunt",
+        "warriorTaunt",
+        "monkTaunt",
+        "lay_needle_trap",
+        "lay_stiletto_trap",
+        "lay_blind_trap",
+        "lay_blind_snare",
+        "lay_poison_trap",
+        "lay_poison_snare",
+        "star_arrow_1"
     ],
     "sprite": 94,
     "templateKey": "daithi"

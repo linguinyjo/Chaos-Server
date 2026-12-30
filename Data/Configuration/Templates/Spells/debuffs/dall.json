@@ -13,8 +13,9 @@
     "prerequisiteSpells": []
   },
   "spellType": "Targeted",
-  "castLines": 3,
-  "description": "Applies a blind to the target\n\nGold required: 100000\nItems required: \nLocation: Suomi Black Magic Master",
+  "castLines": 0,
+  "cooldownMs": 30000,
+  "description": "Instantly blinds the target for 14 seconds.\n\nGold required: 100000\nItems required: \nLocation: Suomi Black Magic Master",
   "name": "dall",
   "level": 41,
   "class": "enchanter",

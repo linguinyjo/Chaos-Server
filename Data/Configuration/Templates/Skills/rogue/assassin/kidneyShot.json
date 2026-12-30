@@ -1,0 +1,43 @@
+{
+  "isAssail": false,
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 500000,
+    "requiredStats": {
+      "str": 40,
+      "int": 3,
+      "wis": 3,
+      "con": 3,
+      "dex": 90
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "class": "Assassin",
+  "description": "Deals decent damage to the enemy in front of you. Requires a dagger or secret.\n\nGold required: 500000\nItems required: \nLocation: Rucesion Special Skill Master",
+  "level": 97,
+  "name": "Kidney Shot",
+  "panelSprite": 5,
+  "templateKey": "kidneyShot",
+  "levelsUp": true,
+  "scriptKeys": [
+    "damage"
+  ],
+  "scriptVars": {
+    "damage": {
+      "bodyAnimation": 134,
+      "sound": 45,
+      "damageStat": "dex",
+      "range": 1,
+      "shape": "front",
+      "damageStatMultiplier": 9,
+      "baseDamage": 250,
+      "filter": "hostileOnly, aliveOnly, othersOnly",
+      "PAtkMultiplier": 70,
+      "levelUpRate": "medium",
+      "exclusionRange": 0,
+      "WeaponCategory": "Dagger, Secret"
+    }
+  },
+  "cooldownMs": 15000
+}

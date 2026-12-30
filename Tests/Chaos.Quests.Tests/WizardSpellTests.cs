@@ -58,6 +58,32 @@ public sealed class WizardSpellTests
                 .Create(spell)
                 .Use(new SpellContext(caster, target));
 
+    [Test]
+    public void Dall_ShouldBlindInstantly_Every30Seconds()
+    {
+        var caster = CreateCaster();
+        var monster = CreateMonster(caster);
+        var dall = World.Get<ISpellFactory>().Create("dall");
+        dall.Template.Level.Should().Be(41);
+        dall.CastLines.Should().Be(0);
+
+        dall.Use(new SpellContext(caster, monster));
+        monster.IsBlind.Should().BeTrue();
+        monster.Effects.Update(TimeSpan.FromSeconds(13.5));
+        monster.IsBlind.Should().BeTrue();
+        monster.Effects.Update(TimeSpan.FromSeconds(1));
+        monster.IsBlind.Should().BeFalse();
+
+        dall.Update(TimeSpan.FromSeconds(29));
+        dall.CanUse().Should().BeFalse();
+        dall.Update(TimeSpan.FromSeconds(1.1));
+        dall.CanUse().Should().BeTrue();
+
+        //mummies have their own, without the wait
+        World.Get<ISpellFactory>().Create("monster_dall").Template.Cooldown.Should().BeNull();
+        CreateMonster(caster, key: "mummy6").Spells.Should().Contain(spell => spell.Template.TemplateKey == "monster_dall");
+    }
+
     /// <summary>
     ///     2 points a level, and advanced classes can carry 10 over. Gear can add a few more
     /// </summary>

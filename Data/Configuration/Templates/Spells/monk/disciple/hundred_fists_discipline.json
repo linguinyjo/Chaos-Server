@@ -17,7 +17,7 @@
   "class": "Disciple",
   "levelsUp": false,
   "description": "Your assails deal 20% more damage. Use it again to stop. Only one discipline can be active.\n\nGold required: 250000\nItems required: \nLocation: Sapphire Stream",
-  "level": 88,
+  "level": 71,
   "name": "Hundred Fists Discipline",
   "spellCategory": "Buff",
   "panelSprite": 96,

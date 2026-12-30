@@ -1,0 +1,25 @@
+{
+  "isAssail": false,
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 10000,
+    "requiredStats": {
+      "str": 3,
+      "int": 3,
+      "wis": 12,
+      "con": 3,
+      "dex": 3
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "class": "Priest",
+  "description": "Passive: allows you to use staves.\n\nGold required: 10000\nItems required: \nLocation: Mileth White Magic Master",
+  "level": 11,
+  "name": "Staff Mastery",
+  "panelSprite": 32,
+  "templateKey": "staff_mastery_priest",
+  "levelsUp": false,
+  "scriptKeys": [],
+  "scriptVars": {}
+}

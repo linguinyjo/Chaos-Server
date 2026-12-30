@@ -10,9 +10,9 @@ namespace Chaos.Scripting.Behaviors;
 public class RestrictionBehavior
 {
     private readonly List<string> _playerNoMoveConditions = ["skulled", "beagpramh", "pramh", "morpramh", "ardpramh", 
-        "suain", "graspingroots", "beagroot"];
+        "suain", "root1", "root2", "root3"];
     private readonly List<string> _monsterNoMoveConditions = ["skulled", "beagpramh", "pramh", "morpramh", "ardpramh", "suain",
-        "beagdall", "dall", "mordall", "arddall", "graspingroots", "beagroot"];
+        "beagdall", "dall", "mordall", "arddall", "root1", "root2", "root3"];
     private readonly List<string> _monsterNoTurnConditions = ["skulled", "beagpramh", "pramh", "morpramh", "ardpramh", 
         "suain"];
 
@@ -43,8 +43,7 @@ public class RestrictionBehavior
     {
         if (creature is Aisling)
         {
-            //a small root only holds the feet
-            return !_playerNoMoveConditions.Any(condition => (condition != "beagroot") && creature.Effects.Contains(condition));
+            return !_playerNoMoveConditions.Any(condition => creature.Effects.Contains(condition));
         }
         return !_monsterNoTurnConditions.Any(condition => creature.Effects.Contains(condition));
     }

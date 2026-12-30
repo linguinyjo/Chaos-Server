@@ -14,8 +14,9 @@
     }
   },
   "skillsToTeach": [],
-  "spellsToTeach": [
+  "spellsToTeach": [ "deo_searg", "athbheatha",
     "ao_suain",
+    "priest_dachaidh",
     "ao_pramh",
     "mor_ioc",
     "solas",

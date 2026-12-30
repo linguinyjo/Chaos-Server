@@ -1,12 +1,12 @@
 {
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 250000,
+    "requiredGold": 100000,
     "requiredStats": {
       "str": 3,
       "int": 3,
       "wis": 20,
-      "con": 50,
+      "con": 25,
       "dex": 3
     },
     "prerequisiteSkills": [],
@@ -16,9 +16,9 @@
   "castLines": 0,
   "class": "Disciple",
   "levelsUp": false,
-  "description": "You take 20% less physical damage. Use it again to stop. Only one discipline can be active.\n\nGold required: 250000\nItems required: \nLocation: Sapphire Stream",
-  "level": 77,
-  "name": "Avoidance Discipline",
+  "description": "You dodge 15% of physical attacks. Use it again to stop. Only one discipline can be active.\n\nGold required: 100000\nItems required: \nLocation: Sapphire Stream",
+  "level": 41,
+  "name": "Shadow Discipline",
   "spellCategory": "Buff",
   "panelSprite": 54,
   "scriptKeys": [

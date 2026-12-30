@@ -2,7 +2,7 @@
   "castLines": 4,
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 100000,
+    "requiredGold": 250000,
     "requiredStats": {
       "con": 3,
       "dex": 3,
@@ -15,8 +15,8 @@
   },
   "spellType": "Targeted",
   "class": "Druid",
-  "description": "Turns the target into a wolf for 10 minutes. A wolf moves about 25% faster.\n\nGold required: 100000\nItems required: \nLocation: Druid Circle",
-  "level": 41,
+  "description": "Turns the target into a wolf for 10 minutes. A wolf moves about 25% faster.\n\nGold required: 250000\nItems required: \nLocation: Druid Circle",
+  "level": 71,
   "name": "spirit of wolf",
   "panelSprite": 92,
   "scriptKeys": [

@@ -1,0 +1,47 @@
+{
+  "isAssail": false,
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 100000,
+    "requiredStats": {
+      "str": 35,
+      "int": 3,
+      "wis": 3,
+      "con": 3,
+      "dex": 25
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "class": "Assassin",
+  "description": "Deals heavy damage to enemies in front of you. (5 tile range)\n\nGold required: 100000\nItems required: \nLocation: Suomi Special Skill Master",
+  "level": 41,
+  "levelsUp": true,
+  "name": "Rear Strike 1",
+  "panelSprite": 77,
+  "cooldownMs": 15000,
+  "scriptKeys": [
+    "damage"
+  ],
+  "scriptVars": {
+    "damage": {
+      "bodyAnimation": 1,
+      "sound": 7,
+      "damageStat": "str",
+      "range": 5,
+      "shape": "front",
+      "exclusionRange": 0,
+      "damageStatMultiplier": 5,
+      "baseDamage": 100,
+      "filter": "hostileOnly, aliveOnly, othersOnly",
+      "PAtkMultiplier": 50,
+      "levelUpRate": "fast",
+      "singleTarget": false,
+      "animation": {
+        "targetAnimation": 166,
+        "animationSpeed": 100
+      }
+    }
+  },
+  "templateKey": "rearStrike1"
+}

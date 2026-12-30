@@ -35,7 +35,9 @@ public struct GetTargetsAbilityComponent<TEntity> : IConditionalComponent where 
             else
                 targetEntities =
                 [
-                    targetEntities.OrderBy(e => e.Creation)
+                    //whatever is in front is hit before what stands behind it
+                    targetEntities.OrderBy(e => options.Shape == AoeShape.Front ? e.ManhattanDistanceFrom(aoeOptions.Source) : 0)
+                                  .ThenBy(e => e.Creation)
                                   .First()
                 ];
         }

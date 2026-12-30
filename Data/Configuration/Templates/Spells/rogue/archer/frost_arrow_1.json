@@ -1,0 +1,39 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 100000,
+    "requiredStats": {
+      "str": 20,
+      "int": 5,
+      "wis": 3,
+      "con": 3,
+      "dex": 40
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "class": "Archer",
+  "description": "The target attacks and moves half as fast for 3 seconds.\n\nGold required: 100000\nItems required: \nLocation: Suomi Special Skill Master",
+  "level": 41,
+  "name": "Frost Arrow 1",
+  "panelSprite": 151,
+  "templateKey": "frost_arrow_1",
+  "castLines": 1,
+  "spellType": "Targeted",
+  "scriptKeys": [
+    "applyEffect"
+  ],
+  "scriptVars": {
+    "applyEffect": {
+      "manaCost": 100,
+      "bodyAnimation": "bowShot",
+      "sound": 8,
+      "effectKey": "frostArrow",
+      "filter": "hostileOnly, aliveOnly",
+      "animation": {
+        "targetAnimation": 166,
+        "animationSpeed": 100
+      }
+    }
+  }
+}

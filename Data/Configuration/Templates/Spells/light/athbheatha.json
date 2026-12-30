@@ -1,0 +1,43 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 100000,
+    "requiredStats": {
+      "str": 3,
+      "int": 20,
+      "wis": 45,
+      "con": 3,
+      "dex": 3
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "spellType": "Targeted",
+  "castLines": 2,
+  "class": "Bishop",
+  "description": "Revives a dying player.\n\nGold required: 100000\nItems required: \nLocation: Piet White Magic Master",
+  "level": 41,
+  "levelsUp": true,
+  "name": "athbheatha",
+  "spellCategory": "Heal",
+  "panelSprite": 181,
+  "cooldownMs": 60000,
+  "scriptKeys": [
+    "removeEffect"
+  ],
+  "scriptVars": {
+    "removeEffect": {
+      "bodyAnimation": "priestCast",
+      "manaCost": 200,
+      "range": 8,
+      "sound": 31,
+      "effectKey": "skulled",
+      "filter": "AislingsOnly",
+      "animation": {
+        "targetAnimation": 5,
+        "animationSpeed": 150
+      }
+    }
+  },
+  "templateKey": "athbheatha"
+}

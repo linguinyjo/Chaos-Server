@@ -35,4 +35,11 @@ public sealed record SkillTemplateSchema : PanelEntityTemplateSchema
     ///     If set, this is the maximum level the spell can be leveled up to
     /// </summary>
     public byte? MaxLevel { get; set; }
+
+    /// <summary>
+    ///     Defaults to null
+    ///     <br />
+    ///     If set, learning this skill takes the place of the skill with this template key
+    /// </summary>
+    public string? Replaces { get; set; }
 }

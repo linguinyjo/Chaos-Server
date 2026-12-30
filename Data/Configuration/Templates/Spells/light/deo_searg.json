@@ -1,0 +1,49 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 100000,
+    "requiredStats": {
+      "str": 3,
+      "int": 20,
+      "wis": 45,
+      "con": 3,
+      "dex": 3
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "spellType": "Targeted",
+  "castLines": 3,
+  "class": "Bishop",
+  "description": "Attacks the enemy with light.\n\nGold required: 100000\nItems required: \nLocation: Piet White Magic Master",
+  "level": 41,
+  "levelsUp": true,
+  "name": "deo searg",
+  "spellCategory": "Damage",
+  "panelSprite": 45,
+  "scriptKeys": [
+    "damage"
+  ],
+  "scriptVars": {
+    "damage": {
+      "bodyAnimation": "priestCast",
+      "range": 12,
+      "element": "holy",
+      "damageStat": "wis",
+      "manaCost": 130,
+      "sound": 8,
+      "filter": "hostileOnly, aliveOnly, othersOnly",
+      "baseDamage": 250,
+      "damageStatMultiplier": 4,
+      "useMatk": true,
+      "matkMultiplier": 1.5,
+      "canResist": true,
+      "levelUpRate": "medium",
+      "animation": {
+        "targetAnimation": 93,
+        "animationSpeed": 100
+      }
+    }
+  },
+  "templateKey": "deo_searg"
+}

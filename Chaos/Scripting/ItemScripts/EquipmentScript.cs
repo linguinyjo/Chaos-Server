@@ -85,6 +85,13 @@ public class EquipmentScript(Item subject) : ConfigurableItemScriptBase(subject)
             return;
         }
 
+        if (!KnowsHowToUse(source, out var missingSkill))
+        {
+            source.SendOrangeBarMessage($"You must learn {missingSkill} to use that");
+
+            return;
+        }
+
         if (Enum.TryParse<WeaponCategory>(template.Category, true, out var category) 
             && category == WeaponCategory.TwoHanded 
             && source.HasShieldEquipped())
@@ -100,6 +107,21 @@ public class EquipmentScript(Item subject) : ConfigurableItemScriptBase(subject)
         }
 
         source.Equip(template.EquipmentType.Value, Subject);
+    }
+
+    /// <summary>
+    ///     Bows need Archery and staves need Staff Mastery
+    /// </summary>
+    private bool KnowsHowToUse(Aisling source, out string missingSkill)
+    {
+        (missingSkill, string[] keys) = Subject.Template.Category?.ToLowerInvariant() switch
+        {
+            "bow"   => ("Archery", ["archery"]),
+            "staff" => ("Staff Mastery", ["staff_mastery_priest", "staff_mastery_wizard", "staff_mastery_druid"]),
+            _       => (string.Empty, Array.Empty<string>())
+        };
+
+        return keys.Length == 0 || keys.Any(source.SkillBook.ContainsByTemplateKey);
     }
 
     #region ScriptVars

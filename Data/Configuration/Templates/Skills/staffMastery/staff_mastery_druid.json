@@ -1,0 +1,25 @@
+{
+  "isAssail": false,
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 25000,
+    "requiredStats": {
+      "str": 3,
+      "int": 3,
+      "wis": 12,
+      "con": 3,
+      "dex": 3
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "class": "Druid",
+  "description": "Passive: allows you to use staves.\n\nGold required: 25000\nItems required: \nLocation: Druid Circle",
+  "level": 11,
+  "name": "Staff Mastery",
+  "panelSprite": 32,
+  "templateKey": "staff_mastery_druid",
+  "levelsUp": false,
+  "scriptKeys": [],
+  "scriptVars": {}
+}

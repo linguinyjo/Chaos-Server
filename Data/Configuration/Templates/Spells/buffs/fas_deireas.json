@@ -15,7 +15,7 @@
   },
   "spellType": "Targeted",
   "class": "Priest",
-  "description": "A small increase to physical attack.\n\nGold required: 5000\nItems required: \nLocation: Mileth White Magic Master",
+  "description": "A small increase to physical attack.\n\nGold required: 10000\nItems required: \nLocation: Mileth White Magic Master",
   "level": 11,
   "name": "fas deireas",
   "panelSprite": 52,

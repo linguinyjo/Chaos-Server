@@ -149,9 +149,9 @@ public sealed class Monster : Creature, IScripted<IMonsterScript>, IDialogSource
         var movementDelta = delta;
 
         if (modifier < 0)
-            movementDelta *= Math.Abs(modifier - 1);
+            movementDelta /= 1 - modifier;
         else
-            movementDelta /= 1 + modifier;
+            movementDelta *= 1 + modifier;
 
         WanderTimer.Update(movementDelta);
         MoveTimer.Update(movementDelta);

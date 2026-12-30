@@ -1,0 +1,40 @@
+{
+  "isAssail": false,
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 250000,
+    "requiredStats": {
+      "str": 42,
+      "int": 4,
+      "wis": 8,
+      "con": 58,
+      "dex": 12
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "class": "Champion",
+  "description": "Stuns all enemies within 3 tiles of you for 3 seconds.\n\nGold required: 250000\nItems required: \nLocation: Tagor Warrior Trainer",
+  "level": 71,
+  "name": "Ground Stomp",
+  "panelSprite": 86,
+  "templateKey": "groundStomp",
+  "levelsUp": true,
+  "scriptKeys": [
+    "applyEffect"
+  ],
+  "scriptVars": {
+    "applyEffect": {
+      "bodyAnimation": 1,
+      "sound": 1,
+      "exclusionRange": 0,
+      "range": 3,
+      "shape": "allAround",
+      "effectKey": "beagSuain",
+      "filter": "hostileOnly, aliveOnly, othersOnly",
+      "effectDurationOverride": "00:00:03",
+      "levelUpRate": "veryfast"
+    }
+  },
+  "cooldownMs": 60000
+}

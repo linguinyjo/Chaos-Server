@@ -1,0 +1,32 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 250000,
+    "requiredStats": {
+      "str": 13,
+      "int": 20,
+      "wis": 9,
+      "con": 6,
+      "dex": 25
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "class": "Archer",
+  "description": "Drops a trap that blinds the enemy that steps on it for 26 seconds.\n\nGold required: 250000\nItems required: \nLocation: Rucesion Special Skill Master",
+  "level": 71,
+  "name": "great blind snare",
+  "panelSprite": 3,
+  "templateKey": "lay_great_blind_snare",
+  "castLines": 1,
+  "spellType": "NoTarget",
+  "scriptKeys": [
+    "layReactorTile"
+  ],
+  "scriptVars": {
+    "layReactorTile": {
+      "reactorTileTemplateKey": "great_blind_snare",
+      "manaCost": 100
+    }
+  }
+}

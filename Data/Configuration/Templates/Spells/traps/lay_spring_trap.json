@@ -1,0 +1,32 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 100000,
+    "requiredStats": {
+      "str": 30,
+      "int": 10,
+      "wis": 5,
+      "con": 22,
+      "dex": 12
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "class": "Archer",
+  "description": "Drops a trap that damages the enemy that steps on it.\n\nGold required: 100000\nItems required: \nLocation: Suomi Special Skill Master",
+  "level": 41,
+  "name": "spring trap",
+  "panelSprite": 52,
+  "templateKey": "lay_spring_trap",
+  "castLines": 3,
+  "spellType": "NoTarget",
+  "scriptKeys": [
+    "layReactorTile"
+  ],
+  "scriptVars": {
+    "layReactorTile": {
+      "reactorTileTemplateKey": "spring_trap",
+      "manaCost": 250
+    }
+  }
+}
