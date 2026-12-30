@@ -79,16 +79,16 @@ public static class SkillLevellingConfig
 {
     private static readonly Dictionary<AbilityLevellingRate, (int baseUses, int incrementPerLevel)>  SkillRate = new()
     {
-        // Very Fast: Total Uses: 5,850 → Total Time: 24.38 hours (1.02 days)
-        { AbilityLevellingRate.VeryFast, (30, 1) },
-        // Fast: Total Uses: 10,100 → Total Time: 42.08 hours (1.75 days)
-        { AbilityLevellingRate.Fast, (50, 1) },
-        // Medium: Total Uses: 17,450 → Total Time: 72.71 hours (3.03 days)
-        { AbilityLevellingRate.Medium, (75, 2) },
-        // Slow: Total Uses: 23,950 → Total Time: 99.79 hours (4.16 days)
-        { AbilityLevellingRate.Slow, (125, 2) },
-        // Very Slow: Total Uses: 28,450 → Total Time: 118.54 hours (4.94 days)
-        { AbilityLevellingRate.VerySlow, (150, 2) }
+        // Very Fast: 15,900 uses from level 0 to 100
+        { AbilityLevellingRate.VeryFast, (60, 2) },
+        // Fast: 19,900 uses from level 0 to 100
+        { AbilityLevellingRate.Fast, (100, 2) },
+        // Medium: 34,800 uses from level 0 to 100
+        { AbilityLevellingRate.Medium, (150, 4) },
+        // Slow: 44,800 uses from level 0 to 100
+        { AbilityLevellingRate.Slow, (250, 4) },
+        // Very Slow: 49,800 uses from level 0 to 100
+        { AbilityLevellingRate.VerySlow, (300, 4) }
     };
     
     private static readonly Dictionary<AbilityLevellingRate, (int baseUses, int incrementPerLevel)> AssailRate = new()
@@ -107,16 +107,16 @@ public static class SkillLevellingConfig
     
     private static readonly Dictionary<AbilityLevellingRate, (int baseUses, int incrementPerLevel)>  SpellRate = new()
     {
-        // Very Fast: 20 mins → 30 mins (800 → 1200 attacks)
-        { AbilityLevellingRate.VeryFast, (100, 2) },
-        // Fast: 30 mins → 45 mins (1200 → 1800 attacks)  
-        { AbilityLevellingRate.Fast, (150, 3) },
-        // Medium: 38 mins → 57 mins (1520 → 2280 attacks)
-        { AbilityLevellingRate.Medium, (225, 3) },
-        // Slow: 45 mins → 68 mins (1800 → 2720 attacks)
-        { AbilityLevellingRate.Slow, (325, 4) },
-        // Very Slow: 53 mins → 80 mins (2120 → 3200 attacks)
-        { AbilityLevellingRate.VerySlow, (450, 5) }
+        // Very Fast: 39,800 uses from level 0 to 100
+        { AbilityLevellingRate.VeryFast, (200, 4) },
+        // Fast: 59,700 uses from level 0 to 100
+        { AbilityLevellingRate.Fast, (300, 6) },
+        // Medium: 74,700 uses from level 0 to 100
+        { AbilityLevellingRate.Medium, (450, 6) },
+        // Slow: 104,600 uses from level 0 to 100
+        { AbilityLevellingRate.Slow, (650, 8) },
+        // Very Slow: 139,500 uses from level 0 to 100
+        { AbilityLevellingRate.VerySlow, (900, 10) }
     };
 
     public static int GetSkillRequiredUses(

@@ -2,7 +2,7 @@
     "isAssail": false,
     "learningRequirements": {
         "itemRequirements": [],
-        "requiredGold": 10000,
+        "requiredGold": 7500,
         "requiredStats": {
             "con": 3,
             "dex": 6,
@@ -13,7 +13,7 @@
         "prerequisiteSkills": [],
         "prerequisiteSpells": []
     },
-    "description": "Identifies the attributes of the creature infront of you.\n\nGold required: 10000\nItems required: \nLocation: Mileth Special Skill Master",
+    "description": "Identifies the attributes of the creature infront of you.\n\nGold required: 7500\nItems required: \nLocation: Mileth Special Skill Master",
     "level": 11,
     "levelsUp": true,
     "name": "martial awareness",

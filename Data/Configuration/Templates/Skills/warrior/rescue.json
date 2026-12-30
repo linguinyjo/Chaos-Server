@@ -2,7 +2,7 @@
     "isAssail": false,
     "learningRequirements": {
         "itemRequirements": [],
-        "requiredGold": 10000,
+        "requiredGold": 7500,
         "requiredStats": {
             "con": 10,
             "dex": 3,
@@ -13,7 +13,7 @@
         "prerequisiteSkills": [],
         "prerequisiteSpells": []
     },
-    "description": "Causes the target creature attack you. If performed on a skulling player it will prevent death.\n\nGold required: 10000\nItems required: \nLocation: Mileth Combat Skill Master",
+    "description": "Causes the target creature attack you. If performed on a skulling player it will prevent death.\n\nGold required: 7500\nItems required: \nLocation: Mileth Combat Skill Master",
     "level": 11,
     "levelsUp": true,
     "name": "Rescue",

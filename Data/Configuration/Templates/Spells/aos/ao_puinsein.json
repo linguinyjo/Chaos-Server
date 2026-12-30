@@ -2,7 +2,7 @@
   "castLines": 1,
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 10000,
+    "requiredGold": 7500,
     "requiredStats": {
       "con": 4,
       "dex": 3,
@@ -15,7 +15,7 @@
   },
   "spellType": "Targeted",
   "class": "Priest",
-  "description": "Removes poison effect.\n\nGold required: 10000\nItems required: \nLocation: Mileth White Magic Master",
+  "description": "Removes poison effect.\n\nGold required: 7500\nItems required: \nLocation: Mileth White Magic Master",
   "level": 11,
   "name": "ao puinsein",
   "panelSprite": 24,

@@ -2,7 +2,7 @@
   "isAssail": false,
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 10000,
+    "requiredGold": 7500,
     "requiredStats": {
       "str": 3,
       "int": 12,
@@ -14,7 +14,7 @@
     "prerequisiteSpells": []
   },
   "class": "Wizard",
-  "description": "Passive: allows you to use staves.\n\nGold required: 10000\nItems required: \nLocation: Mileth Black Magic Master",
+  "description": "Passive: allows you to use staves.\n\nGold required: 7500\nItems required: \nLocation: Mileth Black Magic Master",
   "level": 11,
   "name": "Staff Mastery",
   "panelSprite": 32,

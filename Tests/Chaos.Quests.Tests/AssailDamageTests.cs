@@ -107,8 +107,9 @@ public sealed class AssailDamageTests
         SkillLevellingConfig.GetSkillRequiredUses(1, AbilityLevellingRate.Fast, true).Should().Be(2_412);
         SkillLevellingConfig.GetSkillRequiredUses(1, AbilityLevellingRate.Medium, true).Should().Be(3_056);
 
-        //other skills didn't change
-        SkillLevellingConfig.GetSkillRequiredUses(1, AbilityLevellingRate.Fast, false).Should().Be(51);
+        //skills that aren't assails, and spells
+        SkillLevellingConfig.GetSkillRequiredUses(1, AbilityLevellingRate.Fast, false).Should().Be(102);
+        SkillLevellingConfig.GetSpellRequiredUses(1, AbilityLevellingRate.VeryFast).Should().Be(204);
     }
 
     [Test]

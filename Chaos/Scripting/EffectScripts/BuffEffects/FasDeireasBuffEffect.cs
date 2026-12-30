@@ -19,7 +19,7 @@ public sealed class FasDeireasBuffEffect : EffectBase,
     /// <inheritdoc />
     protected override TimeSpan Duration { get; set; } = TimeSpan.FromMinutes(10);
 
-    private int PhysicalAttackBuff => 5;
+    private int PhysicalAttackBuff => 10;
 
     /// <inheritdoc />
     public int? ExclusionRange { get; init; }

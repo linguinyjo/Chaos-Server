@@ -2,7 +2,7 @@
     "isAssail": true,
     "learningRequirements": {
         "itemRequirements": [],
-        "requiredGold": 10000,
+        "requiredGold": 7500,
         "requiredStats": {
             "con": 12,
             "dex": 8,
@@ -13,7 +13,7 @@
         "prerequisiteSkills": [],
         "prerequisiteSpells": []
     },
-    "description": "A monk's second assail.\n\nGold required: 10000\nItems required: \nLocation: Mileth Combat Skill Master",
+    "description": "A monk's second assail.\n\nGold required: 7500\nItems required: \nLocation: Mileth Combat Skill Master",
     "level": 11,
     "levelsUp": true,
     "name": "Double Punch",
