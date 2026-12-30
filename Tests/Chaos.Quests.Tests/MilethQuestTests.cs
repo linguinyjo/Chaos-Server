@@ -153,6 +153,8 @@ public sealed class MilethQuestTests
         Quests.HasCompleted(player.Aisling, "aJourneyToSuomi").Should().BeTrue();
         player.Count("shipmentOfFruit").Should().Be(0);
         (player.Aisling.Gold - gold).Should().Be(3000);
+        player.Animations.Should().NotContain(50);
+        player.Events.Should().Contain("[sound 42]");
         player.Aisling.Legend.ContainsKey("aJourneyToSuomi").Should().BeTrue("the quest log marks the quest as done by this legend mark");
 
         player.Click(oona);
@@ -344,7 +346,7 @@ public sealed class MilethQuestTests
 
         player.LastDialog.Should().Contain(asked.Name);
         player.Count(asked.Item).Should().Be(0);
-        (player.Aisling.UserStatSheet.TotalExp - exp).Should().Be((uint)step.Items.Single(item => item.Item == asked.Item).Rewards!.Experience);
+        (player.Aisling.UserStatSheet.TotalExp - exp).Should().Be(500);
 
         //he needs time to study it before he asks again
         Talk(player, dar, quest);
@@ -357,15 +359,29 @@ public sealed class MilethQuestTests
     }
 
     [Test]
-    [Arguments("spidersEye", 500, "crypt1Spider")]
-    [Arguments("centipedeGland", 1500, "crypt2Centipede")]
-    [Arguments("batWing", 4000, "crypt3Bat")]
-    [Arguments("spidersSilk", 6000, "crypt4Spider")]
-    [Arguments("scorpionSting", 9000, "crypt5Scorpion")]
-    public void DarkThings_ShouldPayMoreForHarderIngredients(string item, int experience, string droppedBy)
+    [Arguments("spidersEye", 1, 500, "crypt1Spider")]
+    [Arguments("spidersEye", 11, 5000, "crypt1Spider")]
+    [Arguments("spidersEye", 21, 21000, "crypt1Spider")]
+    [Arguments("centipedeGland", 1, 500, "crypt2Centipede")]
+    [Arguments("centipedeGland", 11, 5000, "crypt2Centipede")]
+    [Arguments("centipedeGland", 21, 21000, "crypt2Centipede")]
+    [Arguments("batWing", 1, 500, "crypt3Bat")]
+    [Arguments("batWing", 11, 5000, "crypt3Bat")]
+    [Arguments("batWing", 21, 21000, "crypt3Bat")]
+    [Arguments("spidersSilk", 1, 500, "crypt4Spider")]
+    [Arguments("spidersSilk", 11, 5000, "crypt4Spider")]
+    [Arguments("spidersSilk", 21, 21000, "crypt4Spider")]
+    [Arguments("scorpionSting", 1, 500, "crypt5Scorpion")]
+    [Arguments("scorpionSting", 11, 5000, "crypt5Scorpion")]
+    [Arguments("scorpionSting", 21, 21000, "crypt5Scorpion")]
+    [Arguments("spidersEye", 6, 500, "crypt1Spider")]
+    [Arguments("spidersEye", 7, 1400, "crypt1Spider")]
+    [Arguments("spidersEye", 16, 13000, "crypt1Spider")]
+    [Arguments("spidersEye", 60, 21000, "crypt1Spider")]
+    public void DarkThings_ShouldPayByLevel_AndTheSameForEveryIngredient(string item, int level, int experience, string droppedBy)
     {
         var quest = GetQuest("darkThings");
-        var player = NewPlayer(World.CreateMap(), 5, BaseClass.Peasant);
+        var player = NewPlayer(World.CreateMap(), level, BaseClass.Peasant);
         player.Aisling.Trackers.Enums.Set(DarkThingsQuestStatus.FetchBatWing);
         Quests.IsAtStep(player.Aisling, "darkThings", "bringIngredient").Should().BeTrue();
         player.Aisling.Trackers.Tags["quest.darkThings.pick"] = item;
@@ -392,6 +408,59 @@ public sealed class MilethQuestTests
         player.Aisling.Trackers.Enums.Set(DarkThingsQuestStatus.FetchBatWing);
 
         Quests.IsAtStep(player.Aisling, "darkThings", "bringIngredient").Should().BeTrue();
+    }
+
+    [Test]
+    public void Dar_ShouldBuyEverythingCianTakes_For100()
+    {
+        var dar = World.CreateNpc(World.CreateMap(), "dar");
+
+        foreach (var key in new[] { "rottenApple", "rottenGrapes", "rottenTomato", "rottenCherry", "mouldyBaguette" })
+        {
+            var item = World.Get<Chaos.Services.Factories.Abstractions.IItemFactory>().Create(key);
+            dar.IsBuying(item).Should().BeTrue(key);
+            item.Template.SellValue.Should().Be(100, key);
+        }
+    }
+
+    [Test]
+    public void Cian_ShouldTakeTwentyRottenItems_AndNoMore()
+    {
+        const string ENOUGH = "I have all the items I need for my research now";
+        var map = World.CreateMap();
+        var player = NewPlayer(map, 5, BaseClass.Peasant);
+        var cian = World.CreateNpc(map, "cian");
+
+        HandIn();
+        player.LastDialog.Should().Contain("you don't have any rotten items");
+
+        player.Give("rottenApple", 7);
+        player.Give("mouldyBaguette", 5);
+        HandIn();
+        player.Aisling.Gold.Should().Be(6000);
+        player.LastDialog.Should().Contain("6000 gold").And.Contain("bring me more").And.NotContain(ENOUGH);
+
+        //8 are left to give, and the other 4 stay in the bag
+        player.Give("rottenApple", 6);
+        player.Give("mouldyBaguette", 6);
+        HandIn();
+        player.Aisling.Gold.Should().Be(10_000);
+        player.LastDialog.Should().Contain("4000 gold").And.Contain(ENOUGH).And.NotContain("bring me more");
+        (player.Count("rottenApple") + player.Count("mouldyBaguette")).Should().Be(4);
+
+        HandIn();
+        player.LastDialog.Should().Contain(ENOUGH).And.NotContain("gold");
+        player.Aisling.Gold.Should().Be(10_000);
+        (player.Count("rottenApple") + player.Count("mouldyBaguette")).Should().Be(4);
+
+        return;
+
+        void HandIn()
+        {
+            player.Click(cian);
+            player.Pick("A little bit of that");
+            player.Pick("I've got some for you");
+        }
     }
 
     [Test]

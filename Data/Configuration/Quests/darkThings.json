@@ -33,36 +33,25 @@
       "pickOne": true,
       "items": [
         {
-          "item": "spidersEye",
-          "rewards": {
-            "experience": 500
-          }
+          "item": "spidersEye"
         },
         {
-          "item": "centipedeGland",
-          "rewards": {
-            "experience": 1500
-          }
+          "item": "centipedeGland"
         },
         {
-          "item": "spidersSilk",
-          "rewards": {
-            "experience": 6000
-          }
+          "item": "spidersSilk"
         },
         {
-          "item": "batWing",
-          "rewards": {
-            "experience": 4000
-          }
+          "item": "batWing"
         },
         {
-          "item": "scorpionSting",
-          "rewards": {
-            "experience": 9000
-          }
+          "item": "scorpionSting"
         }
       ],
+      "rewards": {
+        "experience": 500,
+        "experienceByLevel": { "6": 500, "11": 5000, "21": 21000 }
+      },
       "pages": [
         "Excellent! This {Item} is perfect for my studies. Come back to me soon and I will have another task for you."
       ],

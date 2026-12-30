@@ -310,7 +310,7 @@ public sealed class QuestService(
         GiveRewards(player, quest.Data.Rewards);
 
         //the big swirl is reserved for quests that leave a legend mark
-        if (quest.GivesLegendMark)
+        if (quest.GivesLegendMark && !quest.Data.NoCompletionAnimation)
             player.SendMajorQuestCompletedAnimation();
         else
             player.SendQuestCompletedSound();
@@ -366,6 +366,24 @@ public sealed class QuestService(
             return text;
 
         return text.Replace("{Item}", Cache.Get<ItemTemplate>(picked).Name, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    ///     How much experience a reward gives at a level, see <see cref="QuestRewardsSchema.ExperienceByLevel" />
+    /// </summary>
+    public static long GetExperience(QuestRewardsSchema rewards, int level)
+    {
+        (var fromLevel, var from) = (1, rewards.Experience);
+
+        foreach ((var toLevel, var to) in rewards.ExperienceByLevel)
+        {
+            if (level < toLevel)
+                return Math.Max(rewards.Experience, from + (to - from) * (level - fromLevel) / (toLevel - fromLevel));
+
+            (fromLevel, from) = (toLevel, to);
+        }
+
+        return Math.Max(rewards.Experience, from);
     }
 
     private void GiveRewards(Aisling player, QuestRewardsSchema? rewards)
@@ -430,8 +448,10 @@ public sealed class QuestService(
                 player.Legend.AddUnique(legendMark);
         }
 
-        if (rewards.Experience > 0)
-            player.GiveExperience(rewards.Experience);
+        var experience = GetExperience(rewards, player.UserStatSheet.Level);
+
+        if (experience > 0)
+            player.GiveExperience(experience);
 
         if (rewards.Teleport is { } teleport)
             player.TraverseMap(Cache.Get<MapInstance>(teleport.Map), new Point(teleport.X, teleport.Y));

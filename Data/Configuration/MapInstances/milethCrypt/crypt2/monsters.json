@@ -2,31 +2,31 @@
     {
         "blackList": [],
         "extraScriptKeys": [],
-        "intervalSecs": 300,
+        "intervalSecs": 180,
         "intervalVariancePct": 5,
         "extraLootTableKeys": [],
-        "maxAmount": 15,
-        "maxPerSpawn": 15,
+        "maxAmount": 20,
+        "maxPerSpawn": 20,
         "monsterTemplateKey": "crypt2Rat"
       },
     {
         "blackList": [],
         "extraScriptKeys": [],
-        "intervalSecs": 300,
+        "intervalSecs": 180,
         "intervalVariancePct": 5,
         "extraLootTableKeys": [],
-        "maxAmount": 15,
-        "maxPerSpawn": 15,
+        "maxAmount": 19,
+        "maxPerSpawn": 19,
         "monsterTemplateKey": "crypt2Spider"
     },
     {
         "blackList": [],
         "extraScriptKeys": [],
-        "intervalSecs": 300,
+        "intervalSecs": 180,
         "intervalVariancePct": 5,
         "extraLootTableKeys": [],
-        "maxAmount": 10,
-        "maxPerSpawn": 10,
+        "maxAmount": 12,
+        "maxPerSpawn": 12,
         "monsterTemplateKey": "crypt2Centipede"
     }
 ]

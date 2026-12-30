@@ -3,7 +3,7 @@
     "scriptKeys": ["showWorldMap"],
     "scriptVars": {
       "showWorldMap": {
-        "worldMapKey": "field007"
+        "worldMapKey": "field008"
       }
     },
     "shouldBlockPathfinding": true,
@@ -13,7 +13,7 @@
     "scriptKeys": ["showWorldMap"],
     "scriptVars": {
       "showWorldMap": {
-        "worldMapKey": "field007"
+        "worldMapKey": "field008"
       }
     },
     "shouldBlockPathfinding": true,

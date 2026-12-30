@@ -16,6 +16,11 @@ namespace Chaos.Schemas.Templates;
 public sealed record QuestSchema
 {
     /// <summary>
+    ///     Completing the quest only plays the sound, without the big swirl, even though it leaves a legend mark
+    /// </summary>
+    public bool NoCompletionAnimation { get; set; }
+
+    /// <summary>
     ///     What happens when the player runs out of time or picks an option that fails the quest. Required if any step has a
     ///     time limit, or any choice has the outcome Fail or Restart
     /// </summary>
@@ -572,6 +577,13 @@ public sealed record QuestRewardsSchema
     ///     The amount of experience
     /// </summary>
     public long Experience { get; set; }
+
+    /// <summary>
+    ///     The amount of experience at a level, for rewards that grow with the player. Between two levels it rises evenly, starting
+    ///     from <see cref="Experience" /> at level 1. After the last one it stays the same. It is never less than
+    ///     <see cref="Experience" />
+    /// </summary>
+    public SortedDictionary<int, long> ExperienceByLevel { get; set; } = [];
 
     /// <summary>
     ///     The amount of gold. If the player can't hold it, it goes to their bank

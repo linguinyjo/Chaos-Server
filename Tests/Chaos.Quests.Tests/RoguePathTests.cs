@@ -87,7 +87,7 @@ public sealed class RoguePathTests
     [Arguments("lay_coiled_bolt_trap", BaseClass.Rogue, 41, false, "fisk")]
     [Arguments("backstab", BaseClass.Assassin, 11, true, "daithi")]
     [Arguments("stabAndTwist", BaseClass.Assassin, 11, true, "daithi")]
-    [Arguments("smoke_bomb", BaseClass.Assassin, 41, true, "fisk")]
+    [Arguments("smoke_bomb", BaseClass.Assassin, 41, false, "fisk")]
     [Arguments("slice", BaseClass.Assassin, 41, true, "fisk")]
     [Arguments("rearStrike1", BaseClass.Assassin, 41, true, "fisk")]
     [Arguments("shadowFigure", BaseClass.Assassin, 41, true, "fisk")]
@@ -220,7 +220,14 @@ public sealed class RoguePathTests
         var near = CreateMonster(assassin, Direction.Left, 3);
         var far = CreateMonster(assassin, Direction.Left, 4);
 
-        Know(assassin, "smoke_bomb").Use(new ActivationContext(assassin, assassin));
+        var smokeBomb = World.Get<ISpellFactory>().Create("smoke_bomb");
+        assassin.SpellBook.TryAddToNextSlot(smokeBomb).Should().BeTrue();
+        smokeBomb.CastLines.Should().Be(0);
+        smokeBomb.Use(new SpellContext(assassin, assassin));
+
+        //it counts towards the next level of the spell
+        assassin.Trackers.Counters.TryGetValue("smoke_bomb", out var uses).Should().BeTrue();
+        uses.Should().Be(1);
         near.Effects.Should().ContainSingle();
         far.Effects.Should().BeEmpty();
 

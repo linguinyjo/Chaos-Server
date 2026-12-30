@@ -15,7 +15,7 @@
     },
     "description": "Hides the player",
     "level": 21,
-    "levelsUp": true,
+    "levelsUp": false,
     "name": "White Bat Stance",
     "spellType": "NoTarget",
     "class": "monk",
@@ -32,8 +32,7 @@
                 "animationSpeed": 150
             },
             "manaCost": 500,
-            "filter": "selfOnly, aliveOnly",
-            "levelUpRate": "veryfast"
+            "filter": "selfOnly, aliveOnly"
         }
     },
     "templateKey": "whiteBatStance"

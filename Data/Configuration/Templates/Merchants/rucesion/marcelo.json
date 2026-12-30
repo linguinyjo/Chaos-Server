@@ -3,14 +3,6 @@
         {
             "itemTemplateKey": "magicRod",
             "stock": 100
-        },
-        {
-            "itemTemplateKey": "magusGlioca",
-            "stock": 100
-        },
-        {
-            "itemTemplateKey": "magusLuathus",
-            "stock": 100
         }
     ],
     "itemsToBuy": ["stick", "dirk", "eppe", "louresSabre", "magicRod", "claidheamh", "broadSword","battleSword",

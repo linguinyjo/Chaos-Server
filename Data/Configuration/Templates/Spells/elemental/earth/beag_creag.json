@@ -31,7 +31,7 @@
             "range": 12,
             "element": "earth",
             "damageStat": "int",
-            "manaCost": 30,
+            "manaCost": 20,
             "sound": 76,
             "filter": "hostileOnly, aliveOnly, othersOnly",
             "minSoundIntervalMs": 900,

@@ -5,8 +5,8 @@
     "intervalSecs": 420,
     "intervalVariancePct": 5,
     "extraLootTableKeys": [],
-    "maxAmount": 50,
-    "maxPerSpawn": 50,
+    "maxAmount": 25,
+    "maxPerSpawn": 25,
     "monsterTemplateKey": "sw5Bee"
   },
   {
@@ -15,8 +15,8 @@
     "intervalSecs": 420,
     "intervalVariancePct": 5,
     "extraLootTableKeys": [],
-    "maxAmount": 35,
-    "maxPerSpawn": 40,
+    "maxAmount": 17,
+    "maxPerSpawn": 17,
     "monsterTemplateKey": "sw5Mantis"
   },
   {
@@ -25,8 +25,8 @@
     "intervalSecs": 420,
     "intervalVariancePct": 5,
     "extraLootTableKeys": [],
-    "maxAmount": 50,
-    "maxPerSpawn": 40,
+    "maxAmount": 25,
+    "maxPerSpawn": 25,
     "monsterTemplateKey": "sw5Viper"
   }
 ]

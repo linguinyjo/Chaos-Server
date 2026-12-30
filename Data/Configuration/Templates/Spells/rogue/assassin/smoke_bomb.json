@@ -13,12 +13,14 @@
     "prerequisiteSpells": []
   },
   "class": "Assassin",
+  "spellType": "NoTarget",
+  "castLines": 0,
   "cooldownMs": 7000,
   "description": "Blinds all enemies within 3 tiles of you for 7 seconds.\n\nGold required: 100000\nItems required: \nLocation: Suomi Special Skill Master",
   "level": 41,
   "levelsUp": true,
   "name": "Smoke Bomb",
-  "panelSprite": 24,
+  "panelSprite": 153,
   "scriptKeys": [
     "applyEffect"
   ],

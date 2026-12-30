@@ -76,6 +76,26 @@ public sealed class RecordedPlacesTests
     }
 
     [Test]
+    [Arguments("rucesionVillage", 21, 44, "Oren Island", "orenIslandCity")]
+    [Arguments("rucesionVillage", 22, 44, "Oren Island", "orenIslandCity")]
+    [Arguments("rucesionVillage", 27, 44, "Oren Island", "orenIslandCity")]
+    [Arguments("rucesionVillage", 28, 44, "Oren Island", "orenIslandCity")]
+    [Arguments("orenIslandCity", 57, 173, "Rucesion", "rucesionVillage")]
+    [Arguments("orenIslandCity", 58, 173, "Rucesion", "rucesionVillage")]
+    public void RucesionAndOren_ShouldBeConnected(string from, int x, int y, string choice, string to)
+    {
+        var player = World.CreatePlayer(GetMap(from), 29);
+        player.WalkOn(from, x, y);
+        player.Aisling.ActiveObject.TryGet<WorldMap>()!.Nodes.Values.Single(node => node.Text == choice).OnClick(player.Aisling);
+        player.WaitForMap(to);
+
+        var map = GetMap(to);
+        player.Aisling.MapInstance.Should().BeSameAs(map);
+        map.IsWall(Point.From(player.Aisling)).Should().BeFalse();
+        map.GetDistinctReactorsAtPoint(Point.From(player.Aisling)).Should().BeEmpty("arriving must not open the world map again");
+    }
+
+    [Test]
     public void TheRecordedWalkThroughPiet_ShouldWork()
     {
         var player = World.CreatePlayer(GetMap("pietVillage"), 29);

@@ -15,7 +15,7 @@
   "castLines": 1,
   "spellType": "NoTarget",
   "class": "Champion",
-  "description": "Applies a small armor buff.\n\nGold required: 250000\nItems required: \nLocation: Tagor Warrior Trainer",
+  "description": "Taunts monsters in a small area around the player\n\nGold required: 250000\nItems required: \nLocation: Tagor Warrior Trainer",
   "level": 71,
   "name": "Aura of Hate 2",
   "panelSprite": 132,

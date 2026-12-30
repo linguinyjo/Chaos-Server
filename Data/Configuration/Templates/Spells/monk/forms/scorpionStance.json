@@ -15,7 +15,7 @@
     },
     "description": "-20 AC and immunity to poison for 2 minutes. Cures any poison you have.",
     "level": 21,
-    "levelsUp": true,
+    "levelsUp": false,
     "name": "Scorpion Stance",
     "class": "monk",
     "spellType": "NoTarget",
@@ -33,8 +33,7 @@
                 "animationSpeed": 150
             },
             "manaCost": 250,
-            "filter": "selfOnly, aliveOnly",
-            "levelUpRate": "veryfast"
+            "filter": "selfOnly, aliveOnly"
         },
         "removeEffect": {
             "range": 8,

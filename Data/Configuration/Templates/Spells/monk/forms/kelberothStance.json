@@ -15,7 +15,7 @@
     },
     "description": "A strength and damage buff",
     "level": 21,
-    "levelsUp": true,
+    "levelsUp": false,
     "name": "Kelberoth Stance",
     "class": "monk",
     "spellType": "NoTarget",
@@ -33,8 +33,7 @@
                 "animationSpeed": 150
             },
             "manaCost": 250,
-            "filter": "selfOnly, aliveOnly",
-            "levelUpRate": "veryfast"
+            "filter": "selfOnly, aliveOnly"
         }
     },
     "templateKey": "kelberothStance"

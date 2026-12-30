@@ -4,6 +4,7 @@ using Chaos.Collections.Common;
 using Chaos.DarkAges.Definitions;
 using Chaos.Geometry.Abstractions.Definitions;
 using Chaos.Models.Data;
+using Chaos.Models.Panel;
 using Chaos.Models.World;
 using Chaos.Models.World.Abstractions;
 using Chaos.Services.Factories.Abstractions;
@@ -305,6 +306,85 @@ public sealed class MonkPathAbilityTests
         var claws = Enumerable.Range(0, 40_000)
                               .Sum(_ => monster.LootTable.GenerateLoot().Count(item => item.Template.TemplateKey == "wolfClaw"));
         claws.Should().BeInRange(120, 290);
+    }
+
+    private static Spell Know(Aisling aisling, string key, byte level = 0)
+    {
+        var spell = World.Get<ISpellFactory>().Create(key);
+        spell.Level = level;
+        aisling.SpellBook.TryAddToNextSlot(spell).Should().BeTrue();
+
+        return spell;
+    }
+
+    [Test]
+    [Arguments("beag_root", BaseClass.Druid)]
+    [Arguments("grasping_roots", BaseClass.Druid)]
+    [Arguments("root_3", BaseClass.Druid)]
+    [Arguments("regeneration_1", BaseClass.Druid)]
+    [Arguments("regeneration_2", BaseClass.Druid)]
+    [Arguments("regeneration_3", BaseClass.Druid)]
+    [Arguments("cursed_tune_1", BaseClass.Bard)]
+    [Arguments("cursed_tune_2", BaseClass.Bard)]
+    public void EffectSpells_ShouldGainLevels_AndBeHalfAsStrongAgainAtLevel100(string key, BaseClass path)
+    {
+        var caster = CreatePlayer(path).Aisling;
+        var spell = Know(caster, key);
+
+        for (var i = 0; (i < 1000) && (spell.Level == 0); i++)
+        {
+            Creature target = key.StartsWith("regeneration") ? caster : CreateMonster(caster);
+            caster.UserStatSheet.SetMp(100_000);
+            spell.Use(new SpellContext(caster, target));
+            target.Effects.ToList().ForEach(effect => target.Effects.Dispel(effect.Name));
+
+            if (target is Monster monster)
+                monster.MapInstance.RemoveEntity(monster);
+        }
+
+        spell.Level.Should().Be(1);
+
+        double untrained = Strength(0);
+        untrained.Should().BePositive();
+        (Strength(100) / untrained).Should().BeApproximately(1.5, 0.02);
+
+        return;
+
+        int Strength(byte level)
+        {
+            var player = CreatePlayer(path).Aisling;
+            var leveled = Know(player, key, level);
+            Creature target = key.StartsWith("regeneration") ? player : CreateMonster(player);
+            target.StatSheet.AddBonus(new Attributes { MaximumHp = 1_000_000 });
+            target.StatSheet.SetHp(500_000);
+            leveled.Use(new SpellContext(player, target));
+
+            for (var i = 0; i < 300; i++)
+                target.Effects.Update(TimeSpan.FromMilliseconds(100));
+
+            return Math.Abs(target.StatSheet.CurrentHp - 500_000);
+        }
+    }
+
+    [Test]
+    [Arguments("dracoStance")]
+    [Arguments("kelberothStance")]
+    [Arguments("scorpionStance")]
+    [Arguments("whiteBatStance")]
+    public void Stances_ShouldNotHaveLevels(string key)
+        => World.Get<ISpellFactory>().Create(key).Template.LevelsUp.Should().BeFalse();
+
+    //the AC is what makes a Gladiator take more damage
+    [Test]
+    [Arguments("frenzy_1", 20, 10)]
+    [Arguments("frenzy_2", 30, 20)]
+    public void Frenzy_ShouldTradeAcForDamage(string key, int ac, int damage)
+    {
+        var sheet = CreatePlayer(BaseClass.Gladiator).Aisling;
+        var (acBefore, damageBefore) = (sheet.StatSheet.EffectiveAc, sheet.StatSheet.EffectiveDmg);
+        Cast(sheet, key, sheet);
+        (sheet.StatSheet.EffectiveAc - acBefore).Should().Be(ac);
+        (sheet.StatSheet.EffectiveDmg - damageBefore).Should().Be(damage);
     }
 
     [Test]

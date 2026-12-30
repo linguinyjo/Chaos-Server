@@ -15,7 +15,7 @@
     },
     "description": "Applies rapid regeneration to self",
     "level": 21,
-    "levelsUp": true,
+    "levelsUp": false,
     "name": "Draco Stance",
     "class": "monk",
     "panelSprite": 53,
@@ -32,8 +32,7 @@
                 "targetAnimation": 6,
                 "animationSpeed": 150
             },
-            "manaCost": 450,
-            "levelUpRate": "veryfast"
+            "manaCost": 450
         }
     },
     "spellType": "NoTarget",

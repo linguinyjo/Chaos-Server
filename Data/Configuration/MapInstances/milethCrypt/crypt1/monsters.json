@@ -2,21 +2,21 @@
     {
         "blackList": [],
         "extraScriptKeys": [],
-        "intervalSecs": 420,
+        "intervalSecs": 180,
         "intervalVariancePct": 5,
         "extraLootTableKeys": [],
-        "maxAmount": 30,
-        "maxPerSpawn": 30,
+        "maxAmount": 37,
+        "maxPerSpawn": 37,
         "monsterTemplateKey": "crypt1Rat"
       },
     {
         "blackList": [],
         "extraScriptKeys": [],
-        "intervalSecs": 420,
+        "intervalSecs": 180,
         "intervalVariancePct": 5,
         "extraLootTableKeys": [],
-        "maxAmount": 15,
-        "maxPerSpawn": 15,
+        "maxAmount": 18,
+        "maxPerSpawn": 18,
         "monsterTemplateKey": "crypt1Spider"
     }
 ]

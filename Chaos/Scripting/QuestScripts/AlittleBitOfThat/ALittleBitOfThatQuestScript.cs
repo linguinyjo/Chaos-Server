@@ -9,6 +9,16 @@ namespace Chaos.Scripting.QuestScripts.AlittleBitOfThat;
 
 public class ALittleBitOfThatQuestScript : DialogScriptBase
 {
+    private const string COUNTER_KEY = "aLittleBitOfThat.given";
+    private const int GOLD_PER_ITEM = 500;
+
+    /// <summary>
+    ///     How many rotten items Cian takes from a player in all. Players aren't told
+    /// </summary>
+    private const int MAX_ITEMS = 20;
+
+    private const string ENOUGH_TEXT = "You've done me a great service, but I have all the items I need for my research now.";
+
     private static readonly string[] RottenItems =
     [
         "rottenApple",
@@ -32,43 +42,49 @@ public class ALittleBitOfThatQuestScript : DialogScriptBase
     /// <inheritdoc />
     public override void OnDisplaying(Aisling source)
     {
-        // Check what items the player has and count them
-        var itemsFound = new List<(string itemKey, int count)>();
-        var totalGoldValue = 0;
+        source.Trackers.Counters.TryGetValue(COUNTER_KEY, out var alreadyGiven);
+        var wanted = MAX_ITEMS - alreadyGiven;
 
-        foreach (var itemKey in RottenItems)
+        if (wanted <= 0)
         {
-            var count = source.Inventory.CountOfByTemplateKey(itemKey);
-            if (count <= 0) continue;
-            itemsFound.Add((itemKey, count));
-            totalGoldValue += count * 500; // Each item worth 500 gold
-        }
+            CreateDialog(ENOUGH_TEXT, "Close").Display(source);
 
-        // If no items found, show "nothing" dialog
-        if (itemsFound.Count == 0)
-        {
-            var newDialog = CreateDialog(
-                text:
-                "Hmmmm, looks like you don't have any rotten items I'm interested in. Come back if you happen to find anything. The more rotten the better!",
-                nextKey: "Close"
-            );
-            newDialog.Display(source);
             return;
         }
 
-        foreach (var (itemKey, count) in itemsFound)
+        var taken = 0;
+
+        //whatever goes over the limit stays with the player
+        foreach (var itemKey in RottenItems)
         {
+            var count = Math.Min(source.Inventory.CountOfByTemplateKey(itemKey), wanted - taken);
+
+            if (count <= 0)
+                continue;
+
             source.Inventory.RemoveQuantityByTemplateKey(itemKey, count);
+            taken += count;
         }
 
-        source.TryGiveGold(totalGoldValue);
+        if (taken == 0)
+        {
+            CreateDialog(
+                    "Hmmmm, looks like you don't have any rotten items I'm interested in. Come back if you happen to find anything. The more rotten the better!",
+                    "Close")
+                .Display(source);
 
-        var successDialog = CreateDialog(
-            text:
-            $"Thanks! I've given you {totalGoldValue} gold for your rotten items. Please bring me more if you can.",
-            nextKey: "Close"
-        );
-        successDialog.Display(source);
+            return;
+        }
+
+        source.Trackers.Counters.AddOrIncrement(COUNTER_KEY, taken);
+        var gold = taken * GOLD_PER_ITEM;
+        source.TryGiveGold(gold);
+
+        var text = taken == wanted
+            ? $"Thanks! I've given you {gold} gold for your rotten items. {ENOUGH_TEXT}"
+            : $"Thanks! I've given you {gold} gold for your rotten items. Please bring me more if you can.";
+
+        CreateDialog(text, "Close").Display(source);
     }
 
     private Dialog CreateDialog(string text, string nextKey)

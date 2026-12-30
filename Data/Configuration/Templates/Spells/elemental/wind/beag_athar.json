@@ -27,7 +27,7 @@
             "bodyAnimation": "wizardCast",
             "animatePoints": true,
             "range": 12,
-            "manaCost": 30,
+            "manaCost": 20,
             "element": "wind",
             "damageStat": "int",
             "sound": 78,

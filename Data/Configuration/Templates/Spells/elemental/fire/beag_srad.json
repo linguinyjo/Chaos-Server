@@ -30,7 +30,7 @@
             "element": "fire",
             "damageStat": "int",
             "sound": 79,
-            "manaCost": 30,
+            "manaCost": 20,
             "filter": "hostileOnly, aliveOnly, othersOnly",
             "minSoundIntervalMs": 900,
             "baseDamage": 50,

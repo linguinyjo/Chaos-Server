@@ -217,6 +217,10 @@ public sealed class QuestChecker
             if ((rewards.Experience < 0) || (rewards.Gold < 0))
                 Error($"{where} has negative experience or gold");
 
+            foreach ((var level, var experience) in rewards.ExperienceByLevel)
+                if ((level < 2) || (experience < 0))
+                    Error($"{where} has a wrong experienceByLevel: level {level}, {experience} experience. Levels start at 2");
+
             foreach ((var item, var count) in rewards.Items)
             {
                 CheckTemplate<ItemTemplate>(where, "item", item);

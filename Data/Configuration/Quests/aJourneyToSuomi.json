@@ -1,6 +1,7 @@
 {
   "templateKey": "aJourneyToSuomi",
   "title": "A Journey to Suomi",
+  "noCompletionAnimation": true,
   "requires": {
     "minLevel": 4
   },

@@ -15,7 +15,7 @@
   "castLines": 1,
   "spellType": "NoTarget",
   "class": "Champion",
-  "description": "Applies a small armor buff.\n\nGold required: 100000\nItems required: \nLocation: Abel Combat Skill Master",
+  "description": "Taunts monsters in a small area around the player\n\nGold required: 100000\nItems required: \nLocation: Abel Combat Skill Master",
   "level": 41,
   "name": "Aura of Hate 1",
   "panelSprite": 132,

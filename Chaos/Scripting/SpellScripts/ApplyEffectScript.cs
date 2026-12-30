@@ -24,6 +24,7 @@ public class ApplyEffectScript : ConfigurableSpellScriptBase,
     {
         EffectFactory = effectFactory;
         AbilityTemplateKey = subject.Template.TemplateKey;
+        IsSpell = true;
     }
      
 
