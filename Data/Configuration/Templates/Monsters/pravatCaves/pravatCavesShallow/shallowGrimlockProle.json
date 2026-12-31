@@ -2,7 +2,7 @@
     "assailIntervalMs": 1500,
     "expReward": 2385,
     "moveIntervalMs": 1500,
-    "aggroRange": 10,
+    "aggroRange": 12,
     "maxGoldDrop": 250,
     "minGoldDrop": 100,
     "name": "Grimlock Prole",

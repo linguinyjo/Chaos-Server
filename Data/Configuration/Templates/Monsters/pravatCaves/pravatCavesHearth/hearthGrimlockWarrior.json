@@ -2,7 +2,7 @@
     "assailIntervalMs": 1300,
     "expReward": 4152,
     "moveIntervalMs": 1200,
-    "aggroRange": 10,
+    "aggroRange": 12,
     "maxGoldDrop": 450,
     "minGoldDrop": 200,
     "name": "Grimlock Warrior",

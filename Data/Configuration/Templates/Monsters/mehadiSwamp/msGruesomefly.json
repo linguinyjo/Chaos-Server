@@ -2,7 +2,7 @@
     "assailIntervalMs": 1500,
     "expReward": 4040,
     "moveIntervalMs": 1500,
-    "aggroRange": 10,
+    "aggroRange": 12,
     "name": "Gruesomefly",
     "lootTableKeys": ["msGruesomeflies"],
     "scriptKeys": [

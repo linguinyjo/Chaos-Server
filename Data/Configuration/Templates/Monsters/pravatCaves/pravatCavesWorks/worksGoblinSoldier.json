@@ -2,7 +2,7 @@
     "assailIntervalMs": 1500,
     "expReward": 3225,
     "moveIntervalMs": 1300,
-    "aggroRange": 10,
+    "aggroRange": 12,
     "maxGoldDrop": 300,
     "minGoldDrop": 200,
     "name": "Goblin Soldier",

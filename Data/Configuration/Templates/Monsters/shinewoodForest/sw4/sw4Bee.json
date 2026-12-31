@@ -2,7 +2,7 @@
     "assailIntervalMs": 1500,
     "expReward": 654,
     "moveIntervalMs": 1500,
-    "aggroRange": 10,
+    "aggroRange": 12,
     "name": "Bee",
     "lootTableKeys": ["sw4Bees"],
     "scriptKeys": ["default", "SetRandomElement"],

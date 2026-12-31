@@ -2,7 +2,7 @@
     "assailIntervalMs": 1500,
     "expReward": 10110,
     "moveIntervalMs": 1500,
-    "aggroRange": 10,
+    "aggroRange": 12,
     "name": "Zombi Peasant",
     "lootTableKeys": ["hmZombis"],
     "scriptKeys": [

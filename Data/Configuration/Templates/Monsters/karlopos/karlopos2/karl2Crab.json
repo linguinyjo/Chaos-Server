@@ -2,7 +2,7 @@
     "assailIntervalMs": 1500,
     "expReward": 10050,
     "moveIntervalMs": 1200,
-    "aggroRange": 10,
+    "aggroRange": 12,
     "name": "Crab",
     "lootTableKeys": ["karl2Crabs"],
     "scriptKeys": ["default", "SetRandomElement"],

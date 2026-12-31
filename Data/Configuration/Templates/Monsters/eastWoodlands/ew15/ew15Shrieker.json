@@ -1,7 +1,7 @@
 {
   "assailIntervalMs": 1500,
   "expReward": 13190,
-  "aggroRange": 10,
+  "aggroRange": 12,
   "moveIntervalMs": 1500,
   "minGoldDrop": 520,
   "maxGoldDrop": 960,

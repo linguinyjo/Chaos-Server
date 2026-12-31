@@ -2,7 +2,7 @@
   "assailIntervalMs": 1500,
   "expReward": 44910,
   "moveIntervalMs": 1500,
-  "aggroRange": 10,
+  "aggroRange": 12,
   "name": "Qualgeist",
   "lootTableKeys": ["qualgeists"],
   "scriptKeys": [

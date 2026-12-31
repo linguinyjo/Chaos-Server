@@ -2,7 +2,7 @@
     "assailIntervalMs": 1500,
     "expReward": 15140,
     "moveIntervalMs": 1200,
-    "aggroRange": 10,
+    "aggroRange": 12,
     "name": "Octopus",
     "lootTableKeys": ["karl3Octopuses", "wolfClawOctopus"],
     "scriptKeys": ["default", "SetRandomElement"],

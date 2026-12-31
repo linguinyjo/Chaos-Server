@@ -2,7 +2,7 @@
     "assailIntervalMs": 1500,
     "expReward": 2864,
     "moveIntervalMs": 1500,
-    "aggroRange": 10,
+    "aggroRange": 12,
     "maxGoldDrop": 300,
     "minGoldDrop": 150,
     "name": "Grimlock Worker",

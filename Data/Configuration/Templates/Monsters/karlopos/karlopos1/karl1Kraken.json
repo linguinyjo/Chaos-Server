@@ -2,7 +2,7 @@
     "assailIntervalMs": 1500,
     "expReward": 8020,
     "moveIntervalMs": 1200,
-    "aggroRange": 10,
+    "aggroRange": 12,
     "name": "Kraken",
     "lootTableKeys": ["karl1Krakens"],
     "scriptKeys": ["default", "SetRandomElement"],

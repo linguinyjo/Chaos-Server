@@ -4,7 +4,7 @@
     "minGoldDrop": 450,
     "maxGoldDrop": 850,
     "moveIntervalMs": 1500,
-    "aggroRange": 10,
+    "aggroRange": 12,
     "name": "Nagetier",
     "lootTableKeys": [],
     "scriptKeys": [
