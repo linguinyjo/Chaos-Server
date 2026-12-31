@@ -1,0 +1,9 @@
+{
+  "key": "dcGargoyleFiends",
+  "lootDrops": [
+    {
+      "dropChance": 0.1,
+      "itemTemplateKey": "gargoyleFiendsSkull"
+    }
+  ]
+}

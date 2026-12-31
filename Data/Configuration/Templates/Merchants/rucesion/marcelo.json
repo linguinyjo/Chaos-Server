@@ -5,8 +5,22 @@
             "stock": 100
         }
     ],
-    "itemsToBuy": ["stick", "dirk", "eppe", "louresSabre", "magicRod", "claidheamh", "broadSword","battleSword",
-        "masquerade","templar"],
+    "itemsToBuy": [
+        "shirt",
+        "dobok", "culotte", "earthGarb", "moonBodice", "elle", "mantle", "corsette", "paluten", "leatherBliaut", "leatherTunic", "cuirass", "jupe", "cotehardie", "lorica", "kasmaniumArmor", "kasmaniumHauberk", "Lorum", "stoller",
+        "earthBelt", "fireBelt", "seaBelt", "windBelt", "hybrasylBelt", "leatherBelt", "mythrilBelt",
+        "boots", "greyBoots", "shagreenBoots",
+        "leatherBracer",
+        "berylEarrings", "silverEarrings", "coralEarrings", "goldEarrings", "rubyEarrings",
+        "leatherEmeraldGauntlet", "leatherGauntlet", "leatherHeartstoneGauntlet", "leatherRubyGauntlet", "leatherSapphireGauntlet",
+        "leatherGreaves", "reinforcedLeatherGreaves",
+        "dirk", "eppe", "louresSabre", "stick", "wolfClaw", "curvedDagger", "blackDeath", "bramble", "longSword", "primitiveSpear", "stilla", "woodenClub", "hatchet", "blossomDagger", "blossomSecret", "centerDagger", "centerSecret", "moonDagger", "moonSecret", "snowDagger", "snowSecret", "battleSword", "broadSword", "Claidheamh", "masquerade", "templar",
+        "earthNecklace", "fireNecklace", "seaNecklace", "windNecklace", "boneNecklace", "pearlChainNecklace", "phoenixNecklace",
+        "woodenBow",
+        "redJadeRing", "smallEmeraldRing", "smallSpinelRing", "amethystRing", "emeraldRing", "spinelRing",
+        "woodenShield", "bronzeShield", "leatherShield",
+        "holyDiana", "magusDiana", "magicRod", "holyKronos", "magusApollo", "magusKronos"
+    ],
     "name": "Marcelo",
     "restockIntervalHrs": 1,
     "restockPCt": 100,

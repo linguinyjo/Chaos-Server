@@ -13,7 +13,7 @@
   "skillTemplateKeys": [
     "Assail"
   ],
-  "spellIntervalMs": 10000,
+  "spellIntervalMs": 16000,
   "spellTemplateKeys": [],
   "sprite": 5,
   "statSheet": {

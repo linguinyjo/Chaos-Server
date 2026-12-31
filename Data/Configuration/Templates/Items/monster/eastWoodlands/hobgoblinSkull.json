@@ -1,0 +1,15 @@
+{
+  "buyCost": 2500,
+  "category": "monster",
+  "color": "Default",
+  "isModifiable": false,
+  "maxStacks": 50,
+  "sellValue": 2500,
+  "weight": 1,
+  "description": "",
+  "name": "Hobgoblin Skull",
+  "panelSprite": 340,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "hobgoblinSkull"
+}

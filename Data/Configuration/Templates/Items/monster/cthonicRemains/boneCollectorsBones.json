@@ -1,0 +1,15 @@
+{
+  "buyCost": 12000,
+  "category": "monster",
+  "color": "Default",
+  "isModifiable": false,
+  "maxStacks": 50,
+  "sellValue": 6000,
+  "weight": 1,
+  "description": "",
+  "name": "Bone Collector's Bones",
+  "panelSprite": 1089,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "boneCollectorsBones"
+}

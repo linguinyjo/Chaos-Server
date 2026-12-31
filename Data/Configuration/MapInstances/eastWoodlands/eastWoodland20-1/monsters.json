@@ -1,0 +1,32 @@
+[
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 600,
+    "intervalVariancePct": 5,
+    "extraLootTableKeys": [],
+    "maxAmount": 8,
+    "maxPerSpawn": 8,
+    "monsterTemplateKey": "ew20Shrieker"
+  },
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 600,
+    "intervalVariancePct": 5,
+    "extraLootTableKeys": [],
+    "maxAmount": 9,
+    "maxPerSpawn": 9,
+    "monsterTemplateKey": "ew20Wisp"
+  },
+  {
+    "blackList": [],
+    "extraScriptKeys": [],
+    "intervalSecs": 600,
+    "intervalVariancePct": 5,
+    "extraLootTableKeys": [],
+    "maxAmount": 9,
+    "maxPerSpawn": 9,
+    "monsterTemplateKey": "ew20Faerie"
+  }
+]

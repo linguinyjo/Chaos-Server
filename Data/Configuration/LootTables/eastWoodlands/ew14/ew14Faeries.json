@@ -1,0 +1,9 @@
+{
+  "key": "ew14Faeries",
+  "lootDrops": [
+    {
+      "dropChance": 0.06,
+      "itemTemplateKey": "faeriesWing"
+    }
+  ]
+}

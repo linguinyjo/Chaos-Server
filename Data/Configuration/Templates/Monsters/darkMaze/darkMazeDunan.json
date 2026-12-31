@@ -14,7 +14,7 @@
     },
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],
-    "spellIntervalMs": 45000,
+    "spellIntervalMs": 51000,
     "spellTemplateKeys": ["beag_cradh"],
     "sprite": 136,
     "statSheet": {

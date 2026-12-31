@@ -2,5 +2,7 @@
     "nodeKey": "sapphireStreamPass",
     "destination": "sapphireStreamPass:(14, 5)",
     "text": "Sapphire Stream",
+    "classes": ["Monk", "Disciple"],
+    "refusalMessage": "Only monks may enter the Sapphire Stream.",
     "screenPosition": "(80, 150)"
 }

@@ -36,6 +36,14 @@
     {
       "dropChance": 0.001,
       "itemTemplateKey": "masquerade"
+    },
+    {
+      "dropChance": 0.005,
+      "itemTemplateKey": "blossomSecret"
+    },
+    {
+      "dropChance": 0.005,
+      "itemTemplateKey": "blossomDagger"
     }
   ]
 }

@@ -1,10 +1,10 @@
 {
   "assailIntervalMs": 1500,
-  "expReward": 20770,
+  "expReward": 23890,
   "moveIntervalMs": 1500,
   "aggroRange": 12,
   "name": "Scarlet Beetle",
-  "lootTableKeys": [],
+  "lootTableKeys": ["crScarletBeetles"],
   "scriptKeys": [
     "default",
     "SetRandomElement"
@@ -14,7 +14,7 @@
   "skillTemplateKeys": [
     "Assail"
   ],
-  "spellIntervalMs": 15000,
+  "spellIntervalMs": 21000,
   "spellTemplateKeys": [
     "mor_sal",
     "mor_athar",

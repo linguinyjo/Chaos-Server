@@ -1,4 +1,9 @@
 {
   "key": "karl4Octopuses",
-  "lootDrops": []
+  "lootDrops": [
+    {
+      "dropChance": 0.08,
+      "itemTemplateKey": "liver"
+    }
+  ]
 }

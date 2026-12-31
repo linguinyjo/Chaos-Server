@@ -1,10 +1,10 @@
 {
     "assailIntervalMs": 1500,
-    "expReward": 7020,
+    "expReward": 8230,
     "moveIntervalMs": 1500,
-    "aggroRange": 12,
+    "aggroRange": 10,
     "name": "Unseelie Wisp",
-    "lootTableKeys": [],
+    "lootTableKeys": ["hmUnseelieWisps"],
     "scriptKeys": [
         "default",
         "SetRandomElement"
@@ -14,8 +14,8 @@
     "skillTemplateKeys": [
         "Assail"
     ],
-    "spellIntervalMs": 15000,
-    "spellTemplateKeys": ["sal", "athar", "creag", "srad", "cradh"],
+    "spellIntervalMs": 21000,
+    "spellTemplateKeys": ["mor_sal", "mor_athar", "mor_creag", "mor_srad", "mor_cradh"],
     "sprite": 179,
     "statSheet": {
         "level": 54,

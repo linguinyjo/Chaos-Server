@@ -1,6 +1,9 @@
 {
   "key": "karl1Glupes",
   "lootDrops": [
-    
+    {
+      "dropChance": 0.1,
+      "itemTemplateKey": "goo"
+    }
   ]
 }

@@ -355,7 +355,7 @@ public sealed class TutorialTests
         var merchants = World.Get<ISimpleCache<MerchantTemplate>>();
         merchants.ForceLoad();
         var shops = merchants.Where(merchant => merchant.ItemsToBuy.ContainsI("smallSpinelRing")).Select(merchant => merchant.TemplateKey).ToList();
-        shops.Should().HaveCount(9);
+        shops.Should().HaveCount(17);
 
         var items = World.Get<IItemFactory>();
         var map = World.CreateMap();

@@ -1,0 +1,49 @@
+{
+  "assailIntervalMs": 1500,
+  "expReward": 63030,
+  "aggroRange": 10,
+  "moveIntervalMs": 1500,
+  "minGoldDrop": 880,
+  "maxGoldDrop": 1630,
+  "name": "Shrieker",
+  "lootTableKeys": [
+    "ew14Shriekers"
+  ],
+  "scriptKeys": [
+    "default",
+    "SetRandomElement"
+  ],
+  "scriptVars": {},
+  "skillIntervalMs": 1500,
+  "skillTemplateKeys": [
+    "Assail"
+  ],
+  "spellIntervalMs": 21000,
+  "spellTemplateKeys": [
+    "mor_sal",
+    "mor_athar",
+    "mor_creag",
+    "mor_srad",
+    "mor_cradh",
+    "puinsein",
+    "pramh",
+    "suain"
+  ],
+  "sprite": 89,
+  "statSheet": {
+    "level": 82,
+    "ac": -33,
+    "maximumHp": 31350,
+    "maximumMp": 5000,
+    "physicalAttack": 332,
+    "magicAttack": 160,
+    "con": 25,
+    "dex": 22,
+    "int": 80,
+    "str": 55,
+    "wis": 80
+  },
+  "templateKey": "ew18Shrieker",
+  "type": "Normal",
+  "wanderIntervalMs": 1500
+}

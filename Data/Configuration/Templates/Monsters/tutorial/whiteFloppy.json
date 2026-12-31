@@ -2,6 +2,8 @@
   "aggroRange": 0,
   "assailIntervalMs": 2000,
   "expReward": 8,
+  "minGoldDrop": 10,
+  "maxGoldDrop": 20,
   "moveIntervalMs": 1500,
   "name": "White Floppy",
   "lootTableKeys": [],
@@ -13,7 +15,7 @@
   "skillTemplateKeys": [
     "Assail"
   ],
-  "spellIntervalMs": 10000,
+  "spellIntervalMs": 16000,
   "spellTemplateKeys": [],
   "sprite": 262,
   "statSheet": {

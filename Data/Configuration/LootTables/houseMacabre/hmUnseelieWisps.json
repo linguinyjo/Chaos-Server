@@ -1,0 +1,9 @@
+{
+  "key": "hmUnseelieWisps",
+  "lootDrops": [
+    {
+      "dropChance": 0.1,
+      "itemTemplateKey": "darkFlame"
+    }
+  ]
+}

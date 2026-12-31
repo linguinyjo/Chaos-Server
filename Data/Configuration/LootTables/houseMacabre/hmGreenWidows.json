@@ -1,0 +1,9 @@
+{
+  "key": "hmGreenWidows",
+  "lootDrops": [
+    {
+      "dropChance": 0.3,
+      "itemTemplateKey": "spidersSilk"
+    }
+  ]
+}

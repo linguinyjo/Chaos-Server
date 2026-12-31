@@ -1,10 +1,10 @@
 {
     "assailIntervalMs": 1500,
-    "expReward": 8510,
+    "expReward": 10120,
     "moveIntervalMs": 1500,
-    "aggroRange": 12,
+    "aggroRange": 10,
     "name": "Green Widow",
-    "lootTableKeys": [],
+    "lootTableKeys": ["hmGreenWidows"],
     "scriptKeys": [
         "default",
         "SetRandomElement"
@@ -14,8 +14,8 @@
     "skillTemplateKeys": [
         "Assail"
     ],
-    "spellIntervalMs": 15000,
-    "spellTemplateKeys": ["puinsein"],
+    "spellIntervalMs": 21000,
+    "spellTemplateKeys": ["mor_sal", "mor_athar", "mor_creag", "mor_srad", "mor_cradh", "puinsein"],
     "sprite": 176,
     "statSheet": {
         "level": 55,

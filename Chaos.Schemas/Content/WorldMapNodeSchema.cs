@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using Chaos.DarkAges.Definitions;
 using Chaos.Geometry;
 
 namespace Chaos.Schemas.Content;
@@ -8,6 +9,17 @@ namespace Chaos.Schemas.Content;
 /// </summary>
 public sealed record WorldMapNodeSchema
 {
+    /// <summary>
+    ///     Defaults to empty, meaning any class. If specified, only exactly these classes can use this node. An advanced
+    ///     class is not let in by its base class, so a node for "Monk" is closed to Druids unless "Druid" is listed too
+    /// </summary>
+    public List<BaseClass> Classes { get; set; } = [];
+
+    /// <summary>
+    ///     What someone of another class is told when they click this node
+    /// </summary>
+    public string? RefusalMessage { get; set; }
+
     /// <summary>
     ///     The location this node leads to when clicked
     /// </summary>

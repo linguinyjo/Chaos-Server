@@ -49,7 +49,16 @@ public class DeathScript : MonsterScriptBase
             rewardTargets = (rewardTarget.Group ?? (IEnumerable<Aisling>) [rewardTarget]).ThatAreWithinRange(rewardTarget)
                                                                                          .ToArray();
 
-        Subject.Items.AddRange(Subject.LootTable.GenerateLoot());
+        //the player who did the most decides the rates
+        var options = WorldOptions.Instance;
+        var hasRates = rewardTarget?.UserStatSheet.Level >= options.RatesFromLevel;
+
+        for (var i = 0; i < (hasRates ? options.DropRate : 1); i++)
+            Subject.Items.AddRange(Subject.LootTable.GenerateLoot());
+
+        //only its own gold is rolled again, not what players gave to it
+        for (var i = 1; i < (hasRates ? options.GoldRate : 1); i++)
+            Subject.Gold += Random.Shared.Next(Subject.Template.MinGoldDrop, Subject.Template.MaxGoldDrop + 1);
 
         var droppedGold = Subject.TryDropGold(Subject, Subject.Gold, out var money);
         var droppedItems = Subject.TryDrop(Subject, Subject.Items, out var groundItems);

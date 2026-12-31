@@ -1,0 +1,9 @@
+{
+  "key": "dcGhasts",
+  "lootDrops": [
+    {
+      "dropChance": 0.08,
+      "itemTemplateKey": "ghastsSkull"
+    }
+  ]
+}

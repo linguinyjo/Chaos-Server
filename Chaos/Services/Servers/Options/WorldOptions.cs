@@ -77,6 +77,18 @@ public sealed record WorldOptions : ServerOptions, IWorldOptions
 
     /// <inheritdoc />
     public required int BaseClassMaxLevel { get; init; }
+
+    /// <inheritdoc />
+    public int RatesFromLevel { get; init; } = 11;
+
+    /// <inheritdoc />
+    public int ExperienceRate { get; init; } = 1;
+
+    /// <inheritdoc />
+    public int GoldRate { get; init; } = 1;
+
+    /// <inheritdoc />
+    public int DropRate { get; init; } = 1;
     
     /// <inheritdoc />
     public required int AdvancedClassMaxLevel { get; init; }

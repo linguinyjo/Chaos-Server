@@ -2,7 +2,7 @@
   "key": "crypt1Rats",
   "lootDrops": [
     {
-      "dropChance": 0.35,
+      "dropChance": 0.30,
       "itemTemplateKey": "mold"
     },
     {

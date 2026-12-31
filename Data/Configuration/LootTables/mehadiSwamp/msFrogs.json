@@ -2,7 +2,7 @@
   "key": "msFrogs",
   "lootDrops": [
     {
-      "dropChance": 0.02,
+      "dropChance": 0.10,
       "itemTemplateKey": "frogLeg"
     }
   ]

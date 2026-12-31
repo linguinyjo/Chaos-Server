@@ -2,7 +2,7 @@
   "key": "vipers",
   "lootDrops": [
     {
-      "dropChance": 0.5,
+      "dropChance": 0.30,
       "itemTemplateKey": "vipersGland"
     }
   ]

@@ -36,14 +36,12 @@ public class DefaultExperienceDistributionScript(ILogger<DefaultExperienceDistri
     {
         var exp = ExperienceFormula.Calculate(killedCreature, aislings);
         foreach (var aisling in aislings)
-            if (aisling.UserStatSheet.Level > 11)
-            {
-                GiveExp(aisling, exp);
-            }
-            else
-            {
-                GiveExp(aisling, exp);
-            }
+        {
+            var options = WorldOptions.Instance;
+            var rate = aisling.UserStatSheet.Level >= options.RatesFromLevel ? options.ExperienceRate : 1;
+
+            GiveExp(aisling, exp * rate);
+        }
     }
 
     public virtual void GiveExp(Aisling aisling, long amount)

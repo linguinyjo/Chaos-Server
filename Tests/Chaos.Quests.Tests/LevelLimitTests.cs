@@ -156,7 +156,7 @@ public sealed class LevelLimitTests
     [Arguments("msMaliniViper", "vipersGland", "vipersEgg")]
     [Arguments("msAnalaViper", "vipersGland", "vipersEgg")]
     [Arguments("msChandiMukul", "magusKronos")]
-    public void MehadiMonsters_ShouldDropOnlyTheirOwnParts_AndRarely(string monsterKey, params string[] itemKeys)
+    public void MehadiMonsters_ShouldDropOnlyTheirOwnParts(string monsterKey, params string[] itemKeys)
     {
         var monster = World.Get<Chaos.Services.Factories.Abstractions.IMonsterFactory>()
                            .Create(monsterKey, World.CreateMap(), new Chaos.Geometry.Point(5, 5));
@@ -170,7 +170,19 @@ public sealed class LevelLimitTests
              .Should()
              .BeEquivalentTo(itemKeys);
 
-        drops.Count.Should().BeLessThan(20_000 * 4 / 100);
+        //parts found elsewhere drop as often as they do there, everything else stays rare
+        var expectedPercent = monsterKey switch
+        {
+            "msFrog"                         => 10,
+            "msTurtle"                       => 15,
+            "msMaliniViper" or "msAnalaViper" => 30,
+            _                                => 0
+        };
+
+        if (expectedPercent == 0)
+            drops.Count.Should().BeLessThan(20_000 * 4 / 100);
+        else
+            drops.Count.Should().BeCloseTo(20_000 * expectedPercent / 100, 20_000 * 2 / 100);
 
         //Dar buys all the creature parts
         if (monsterKey != "msChandiMukul")

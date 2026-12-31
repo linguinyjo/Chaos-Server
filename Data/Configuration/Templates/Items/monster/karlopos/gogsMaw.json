@@ -1,0 +1,15 @@
+{
+  "buyCost": 10000,
+  "category": "monster",
+  "color": "Default",
+  "isModifiable": false,
+  "maxStacks": 50,
+  "sellValue": 5000,
+  "weight": 1,
+  "description": "",
+  "name": "Gog's Maw",
+  "panelSprite": 582,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "gogsMaw"
+}

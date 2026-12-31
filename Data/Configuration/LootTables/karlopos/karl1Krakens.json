@@ -1,6 +1,13 @@
 {
   "key": "karl1Krakens",
   "lootDrops": [
-    
+    {
+      "dropChance": 0.08,
+      "itemTemplateKey": "krakensTentacle"
+    },
+    {
+      "dropChance": 0.05,
+      "itemTemplateKey": "krakensFlank"
+    }
   ]
 }

@@ -1,10 +1,10 @@
 {
     "assailIntervalMs": 1500,
-    "expReward": 9230,
+    "expReward": 10760,
     "moveIntervalMs": 1500,
-    "aggroRange": 12,
+    "aggroRange": 10,
     "name": "Nikuru",
-    "lootTableKeys": [],
+    "lootTableKeys": ["hmNikurus"],
     "scriptKeys": [
         "default",
         "SetRandomElement"
@@ -14,8 +14,8 @@
     "skillTemplateKeys": [
         "Assail"
     ],
-    "spellIntervalMs": 15000,
-    "spellTemplateKeys": ["creag", "cradh"],
+    "spellIntervalMs": 21000,
+    "spellTemplateKeys": ["mor_sal", "mor_athar", "mor_creag", "mor_srad", "mor_cradh"],
     "sprite": 178,
     "statSheet": {
         "level": 56,

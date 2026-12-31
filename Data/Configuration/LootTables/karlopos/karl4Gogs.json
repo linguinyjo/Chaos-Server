@@ -1,4 +1,13 @@
 {
   "key": "karl4Gogs",
-  "lootDrops": []
+  "lootDrops": [
+    {
+      "dropChance": 0.1,
+      "itemTemplateKey": "gogsMaw"
+    },
+    {
+      "dropChance": 0.1,
+      "itemTemplateKey": "liver"
+    }
+  ]
 }

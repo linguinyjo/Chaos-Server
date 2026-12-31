@@ -9,7 +9,7 @@
     "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],
-    "spellIntervalMs": 12000,
+    "spellIntervalMs": 18000,
     "spellTemplateKeys": ["sal", "athar", "creag", "srad", "cradh"],
     "sprite": 87,
     "statSheet": {

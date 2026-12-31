@@ -1,0 +1,9 @@
+{
+  "key": "hmLiches",
+  "lootDrops": [
+    {
+      "dropChance": 0.3,
+      "itemTemplateKey": "phylactery"
+    }
+  ]
+}

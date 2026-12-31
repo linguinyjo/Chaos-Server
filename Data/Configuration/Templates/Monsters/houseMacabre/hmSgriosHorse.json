@@ -1,8 +1,8 @@
 {
     "assailIntervalMs": 1500,
-    "expReward": 9790,
+    "expReward": 11960,
     "moveIntervalMs": 1500,
-    "aggroRange": 12,
+    "aggroRange": 10,
     "name": "Sgrios Horse",
     "lootTableKeys": [],
     "scriptKeys": [
@@ -14,8 +14,8 @@
     "skillTemplateKeys": [
         "Assail"
     ],
-    "spellIntervalMs": 15000,
-    "spellTemplateKeys": [],
+    "spellIntervalMs": 21000,
+    "spellTemplateKeys": ["mor_sal", "mor_athar", "mor_creag", "mor_srad", "mor_cradh"],
     "sprite": 144,
     "statSheet": {
         "level": 57,

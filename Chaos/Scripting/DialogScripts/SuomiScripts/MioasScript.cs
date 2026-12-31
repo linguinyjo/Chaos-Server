@@ -8,7 +8,7 @@ using Chaos.Scripting.DialogScripts.Abstractions;
 namespace Chaos.Scripting.DialogScripts.SuomiScripts;
 
 /// <summary>
-///     Mioas only teaches songs and sells instruments to Bards
+///     Mioas only teaches songs and Instrumental, and sells instruments to Bards
 /// </summary>
 public class MioasScript(Dialog subject) : DialogScriptBase(subject)
 {
@@ -20,6 +20,8 @@ public class MioasScript(Dialog subject) : DialogScriptBase(subject)
 
         Subject.InsertOption(0, "Learn a song", "generic_learnspell_initial");
         Subject.InsertOption(1, "Forget a song", "generic_forgetspell_initial");
-        Subject.InsertOption(2, "Buy an instrument", "generic_buyshop_initial");
+        Subject.InsertOption(2, "Learn a skill", "generic_learnskill_initial");
+        Subject.InsertOption(3, "Forget a skill", "generic_forgetskill_initial");
+        Subject.InsertOption(4, "Buy an instrument", "generic_buyshop_initial");
     }
 }

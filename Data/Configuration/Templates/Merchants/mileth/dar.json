@@ -4,8 +4,13 @@
     "mold", "rottenApple", "rottenGrapes", "rottenTomato", "rottenCherry", "mouldyBaguette", "spidersEye", "centipedeGland",
     "batWing", "spidersLeg", "spidersSilk", "greatBatWing", "scorpionSting",
     "vipersGland",  "mantisEye", "rawHoney", "rawWax", "beeWing", "vipersEgg",
-    "wolfTeeth", "wolfSkin", "wolfFur", "wolfLock", "goblinSkull", "koboldSkull",
-    "frogLeg", "turtleShell", "leechsTail", "mushroom", "gruesomeflyWing", "gruesomeflyAntenna"
+    "wolfTeeth", "wolfSkin", "wolfFur", "wolfLock", "goblinSkull", "hobgoblinSkull", "faeriesWing", "koboldSkull",
+    "frogLeg", "turtleShell", "leechsTail", "mushroom", "gruesomeflyWing", "gruesomeflyAntenna",
+    "anemoneAntenna", "brawlfishScale", "crabClaw", "crabShell", "liver", "goo", "krakensTentacle",
+    "krakensFlank", "sporeSac", "gogsMaw", "fiendPupasSkull", "ghastsSkull",
+    "gargoylesSkull", "gargoyleFiendsSkull", "zombisFlesh", "zombisBone", "nikurusArm",
+    "catsTail", "darkFlame", "phylactery", "qualgeistsHead", "mummysBandage",
+    "boneCollectorsBones", "scarletBeetlesAntenna"
   ],
   "name": "Dar",
   "scriptKeys": [

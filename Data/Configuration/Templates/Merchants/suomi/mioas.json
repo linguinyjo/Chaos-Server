@@ -22,7 +22,7 @@
       "dialogKey": "mioas_initial"
     }
   },
-  "skillsToTeach": [],
+  "skillsToTeach": [ "instrumental" ],
   "spellsToTeach": [ "song_of_curse",
     "cursed_tune_1",
     "oran_beatha_1",

@@ -1,0 +1,9 @@
+{
+  "key": "giantMantis",
+  "lootDrops": [
+    {
+      "dropChance": 0.25,
+      "itemTemplateKey": "mantisEye"
+    }
+  ]
+}

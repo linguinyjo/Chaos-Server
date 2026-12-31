@@ -1,4 +1,9 @@
 {
   "key": "karl3Slugs",
-  "lootDrops": []
+  "lootDrops": [
+    {
+      "dropChance": 0.05,
+      "itemTemplateKey": "liver"
+    }
+  ]
 }

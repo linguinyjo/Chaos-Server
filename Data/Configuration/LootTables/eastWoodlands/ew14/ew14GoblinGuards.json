@@ -1,0 +1,9 @@
+{
+  "key": "ew14GoblinGuards",
+  "lootDrops": [
+    {
+      "dropChance": 0.1,
+      "itemTemplateKey": "goblinSkull"
+    }
+  ]
+}

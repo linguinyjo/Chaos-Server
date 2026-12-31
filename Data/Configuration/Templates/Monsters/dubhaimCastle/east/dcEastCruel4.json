@@ -19,7 +19,7 @@
   "skillTemplateKeys": [
     "Assail"
   ],
-  "spellIntervalMs": 32000,
+  "spellIntervalMs": 38000,
   "spellTemplateKeys": [
     "cradh"
   ],

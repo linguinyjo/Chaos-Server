@@ -1,6 +1,6 @@
 {
   "assailIntervalMs": 1500,
-  "expReward": 16860,
+  "expReward": 19390,
   "moveIntervalMs": 1500,
   "aggroRange": 12,
   "name": "Dhole Larva",
@@ -14,7 +14,7 @@
   "skillTemplateKeys": [
     "Assail"
   ],
-  "spellIntervalMs": 15000,
+  "spellIntervalMs": 21000,
   "spellTemplateKeys": [
     "mor_sal",
     "mor_athar",

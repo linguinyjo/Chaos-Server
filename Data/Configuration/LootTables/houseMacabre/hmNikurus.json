@@ -1,0 +1,9 @@
+{
+  "key": "hmNikurus",
+  "lootDrops": [
+    {
+      "dropChance": 0.1,
+      "itemTemplateKey": "nikurusArm"
+    }
+  ]
+}

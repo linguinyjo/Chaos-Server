@@ -11,7 +11,7 @@
   "scriptVars": {},
   "skillIntervalMs": 1500,
   "skillTemplateKeys": [],
-  "spellIntervalMs": 10000,
+  "spellIntervalMs": 16000,
   "spellTemplateKeys": [],
   "sprite": 133,
   "statSheet": {

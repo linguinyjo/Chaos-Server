@@ -1,6 +1,6 @@
 {
     "assailIntervalMs": 1500,
-    "aggroRange": 14,
+    "aggroRange": 10,
     "expReward": 2578,
     "moveIntervalMs": 1500,
     "maxGoldDrop": 250,
@@ -11,7 +11,7 @@
     "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],
-    "spellIntervalMs": 14000,
+    "spellIntervalMs": 20000,
     "spellTemplateKeys": ["sal", "athar", "creag", "srad", "cradh","puinsein"],
     "sprite": 10,
     "statSheet": {

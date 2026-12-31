@@ -1,0 +1,49 @@
+{
+  "assailIntervalMs": 1500,
+  "expReward": 79380,
+  "aggroRange": 10,
+  "moveIntervalMs": 1000,
+  "minGoldDrop": 800,
+  "maxGoldDrop": 1490,
+  "name": "Faerie",
+  "lootTableKeys": [
+    "ew14Faeries"
+  ],
+  "scriptKeys": [
+    "default",
+    "SetRandomElement"
+  ],
+  "scriptVars": {},
+  "skillIntervalMs": 1500,
+  "skillTemplateKeys": [
+    "Assail"
+  ],
+  "spellIntervalMs": 21000,
+  "spellTemplateKeys": [
+    "mor_sal",
+    "mor_athar",
+    "mor_creag",
+    "mor_srad",
+    "mor_cradh",
+    "puinsein",
+    "pramh",
+    "suain"
+  ],
+  "sprite": 4,
+  "statSheet": {
+    "level": 88,
+    "ac": -39,
+    "maximumHp": 32850,
+    "maximumMp": 5000,
+    "physicalAttack": 414,
+    "magicAttack": 214,
+    "con": 25,
+    "dex": 22,
+    "int": 86,
+    "str": 55,
+    "wis": 86
+  },
+  "templateKey": "ew19Faerie",
+  "type": "Normal",
+  "wanderIntervalMs": 1500
+}

@@ -1,0 +1,9 @@
+{
+  "key": "hmBlackCats",
+  "lootDrops": [
+    {
+      "dropChance": 0.1,
+      "itemTemplateKey": "catsTail"
+    }
+  ]
+}

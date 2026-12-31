@@ -1,0 +1,49 @@
+{
+  "assailIntervalMs": 1500,
+  "expReward": 10370,
+  "aggroRange": 10,
+  "moveIntervalMs": 1300,
+  "minGoldDrop": 390,
+  "maxGoldDrop": 720,
+  "name": "Goblin Guard",
+  "lootTableKeys": [
+    "ew14GoblinGuards"
+  ],
+  "scriptKeys": [
+    "default",
+    "SetRandomElement"
+  ],
+  "scriptVars": {},
+  "skillIntervalMs": 1500,
+  "skillTemplateKeys": [
+    "Assail"
+  ],
+  "spellIntervalMs": 21000,
+  "spellTemplateKeys": [
+    "mor_sal",
+    "mor_athar",
+    "mor_creag",
+    "mor_srad",
+    "mor_cradh",
+    "puinsein",
+    "pramh",
+    "suain"
+  ],
+  "sprite": 16,
+  "statSheet": {
+    "level": 55,
+    "ac": -4,
+    "maximumHp": 9700,
+    "maximumMp": 5000,
+    "physicalAttack": 105,
+    "magicAttack": 46,
+    "con": 25,
+    "dex": 22,
+    "int": 53,
+    "str": 55,
+    "wis": 53
+  },
+  "templateKey": "ew14GoblinGuard",
+  "type": "Normal",
+  "wanderIntervalMs": 1500
+}

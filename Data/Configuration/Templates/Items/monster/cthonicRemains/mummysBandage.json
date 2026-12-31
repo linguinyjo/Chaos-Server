@@ -1,0 +1,15 @@
+{
+  "buyCost": 30000,
+  "category": "monster",
+  "color": "Default",
+  "isModifiable": false,
+  "maxStacks": 50,
+  "sellValue": 15000,
+  "weight": 1,
+  "description": "",
+  "name": "Mummy's Bandage",
+  "panelSprite": 1082,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "mummysBandage"
+}

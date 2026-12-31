@@ -1,0 +1,15 @@
+{
+  "buyCost": 6000,
+  "category": "monster",
+  "color": "Default",
+  "isModifiable": false,
+  "maxStacks": 50,
+  "sellValue": 3000,
+  "weight": 1,
+  "description": "",
+  "name": "Qualgeist's Head",
+  "panelSprite": 1074,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "qualgeistsHead"
+}

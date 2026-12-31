@@ -1,6 +1,7 @@
 #region
 using System.Text;
 using Chaos.Collections;
+using Chaos.DarkAges.Definitions;
 using Chaos.Extensions.Common;
 using Chaos.Models.World;
 using Chaos.Storage.Abstractions;
@@ -200,6 +201,42 @@ public sealed class RecordedPlacesTests
                 queue.Enqueue(next);
 
         seen.Should().BeEquivalentTo(Astrid.Select(name => $"astrid{name}"));
+    }
+
+    //Kyros teaches the Disciples there, so they have to be able to come back
+    [Test]
+    [Arguments(BaseClass.Monk, true)]
+    [Arguments(BaseClass.Disciple, true)]
+    [Arguments(BaseClass.Druid, false)]
+    [Arguments(BaseClass.Peasant, false)]
+    [Arguments(BaseClass.Warrior, false)]
+    [Arguments(BaseClass.Rogue, false)]
+    [Arguments(BaseClass.Wizard, false)]
+    [Arguments(BaseClass.Priest, false)]
+    public void SapphireStream_ShouldOnlyLetInMonksAndDisciples(BaseClass baseClass, bool letsIn)
+    {
+        var player = World.CreatePlayer(GetMap("suomiVillageWay"), 30, baseClass);
+        player.WalkOn("suomiVillageWay", 16, 0);
+
+        var worldMap = player.Aisling.ActiveObject.TryGet<WorldMap>()!;
+        worldMap.Nodes.Values.Single(node => node.NodeKey == "sapphireStreamPass").OnClick(player.Aisling);
+
+        if (letsIn)
+            player.WaitForMap("sapphireStreamPass");
+        else
+            Thread.Sleep(300);
+
+        (player.Aisling.MapInstance.InstanceId == "sapphireStreamPass").Should().Be(letsIn);
+        player.Events.Contains("Only monks may enter the Sapphire Stream.").Should().Be(!letsIn);
+
+        if (letsIn)
+            return;
+
+        //the world map opens a second time, and the other places on it still work
+        Moq.Mock.Get(player.Aisling.Client).Verify(client => client.SendWorldMap(worldMap), Moq.Times.Exactly(2));
+        worldMap.Nodes.Values.Single(node => node.NodeKey == "astridEntrance").OnClick(player.Aisling);
+        player.WaitForMap("astridEntrance");
+        player.Aisling.MapInstance.InstanceId.Should().Be("astridEntrance");
     }
 
     [Test]

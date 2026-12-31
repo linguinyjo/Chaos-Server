@@ -1,8 +1,8 @@
 {
     "assailIntervalMs": 1500,
     "expReward": 783,
-    "maxGoldDrop": 350,
-    "minGoldDrop": 200,
+    "maxGoldDrop": 290,
+    "minGoldDrop": 125,
     "moveIntervalMs": 1500,
     "name": "Red Floppy",
     "lootTableKeys": [],
@@ -10,7 +10,7 @@
     "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],
-    "spellIntervalMs": 15000,
+    "spellIntervalMs": 21000,
     "spellTemplateKeys": ["beag_sal", "beag_athar", "beag_creag", "beag_srad", "beag_cradh"],
     "sprite": 259,
     "statSheet": {

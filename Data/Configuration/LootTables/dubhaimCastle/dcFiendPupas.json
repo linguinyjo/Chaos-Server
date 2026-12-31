@@ -1,0 +1,9 @@
+{
+  "key": "dcFiendPupas",
+  "lootDrops": [
+    {
+      "dropChance": 0.1,
+      "itemTemplateKey": "fiendPupasSkull"
+    }
+  ]
+}

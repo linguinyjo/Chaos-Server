@@ -23,7 +23,7 @@
   "skillTemplateKeys": [
     "Assail"
   ],
-  "spellIntervalMs": 10000,
+  "spellIntervalMs": 16000,
   "spellTemplateKeys": [
     "beag_sal",
     "beag_athar",

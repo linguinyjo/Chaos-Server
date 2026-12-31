@@ -1,10 +1,10 @@
 {
     "assailIntervalMs": 1500,
-    "expReward": 7340,
+    "expReward": 9010,
     "moveIntervalMs": 1500,
-    "aggroRange": 12,
+    "aggroRange": 10,
     "name": "Zombi Carpenter",
-    "lootTableKeys": [],
+    "lootTableKeys": ["hmZombis"],
     "scriptKeys": [
         "default",
         "SetRandomElement"
@@ -14,8 +14,8 @@
     "skillTemplateKeys": [
         "Assail"
     ],
-    "spellIntervalMs": 15000,
-    "spellTemplateKeys": [],
+    "spellIntervalMs": 21000,
+    "spellTemplateKeys": ["mor_sal", "mor_athar", "mor_creag", "mor_srad", "mor_cradh"],
     "sprite": 165,
     "statSheet": {
         "level": 53,

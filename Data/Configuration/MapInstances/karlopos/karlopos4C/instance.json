@@ -6,6 +6,6 @@
   "scriptKeys": [],
   "templateKey": "4731",
   "autoDayNightCycle": true,
-    "MinimumLevel": 41,
+    "MinimumLevel": 50,
     "MaximumLevel": 70
 }

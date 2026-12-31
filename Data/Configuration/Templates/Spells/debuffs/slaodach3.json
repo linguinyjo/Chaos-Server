@@ -3,11 +3,11 @@
     "itemRequirements": [],
     "requiredGold": 250000,
     "requiredStats": {
-      "str": 3,
+      "str": 6,
       "int": 70,
       "wis": 40,
-      "con": 3,
-      "dex": 3
+      "con": 6,
+      "dex": 6
     },
     "prerequisiteSkills": [],
     "prerequisiteSpells": []

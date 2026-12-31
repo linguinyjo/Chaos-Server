@@ -291,21 +291,39 @@ public sealed class MonkPathAbilityTests
     }
 
     [Test]
-    [Arguments("karl3Octopus")]
-    [Arguments("karl4Octopus")]
-    [Arguments("mummy6")]
-    [Arguments("mummy7")]
-    [Arguments("mummy8")]
-    [Arguments("mummy9")]
-    [Arguments("mummy10")]
-    public void OctopusesAndMummies_ShouldRarelyDropAWolfClaw(string key)
+    [Arguments("karl3Octopus", 40, 125)]
+    [Arguments("karl4Octopus", 40, 125)]
+    [Arguments("mummy6", 120, 290)]
+    [Arguments("mummy7", 120, 290)]
+    [Arguments("mummy8", 120, 290)]
+    [Arguments("mummy9", 120, 290)]
+    [Arguments("mummy10", 120, 290)]
+    public void OctopusesAndMummies_ShouldRarelyDropAWolfClaw(string key, int least, int most)
     {
         var monster = CreateMonster(CreatePlayer(BaseClass.Monk).Aisling, key);
 
-        //1 in 200
+        //1 in 500 for an octopus, 1 in 200 for a mummy
         var claws = Enumerable.Range(0, 40_000)
                               .Sum(_ => monster.LootTable.GenerateLoot().Count(item => item.Template.TemplateKey == "wolfClaw"));
-        claws.Should().BeInRange(120, 290);
+        claws.Should().BeInRange(least, most);
+    }
+
+    [Test]
+    [Arguments("marlon")]
+    [Arguments("torbjorn")]
+    [Arguments("callough")]
+    [Arguments("shay")]
+    public void WeaponSellers_ShouldBuyTheWeaponsMonstersDrop(string key)
+    {
+        var player = CreatePlayer(BaseClass.Monk);
+        var merchant = World.CreateNpc(player.Aisling.MapInstance, key);
+
+        foreach (var item in (string[])
+                 [
+                     "hatchet", "moonDagger", "moonSecret", "blossomDagger", "blossomSecret", "wolfClaw", "holyKronos", "magusKronos",
+                     "magusApollo", "holyDiana", "magusDiana"
+                 ])
+            merchant.IsBuying(World.Get<IItemFactory>().Create(item)).Should().BeTrue(item);
     }
 
     private static Spell Know(Aisling aisling, string key, byte level = 0)

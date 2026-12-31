@@ -2,7 +2,7 @@
     "assailIntervalMs": 1500,
     "expReward": 2385,
     "moveIntervalMs": 1500,
-    "aggroRange": 14,
+    "aggroRange": 10,
     "maxGoldDrop": 250,
     "minGoldDrop": 100,
     "name": "Grimlock Prole",
@@ -11,7 +11,7 @@
     "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],
-    "spellIntervalMs": 14000,
+    "spellIntervalMs": 20000,
     "spellTemplateKeys": ["sal", "athar", "creag", "srad", "cradh"],
     "sprite": 8,
     "statSheet": {

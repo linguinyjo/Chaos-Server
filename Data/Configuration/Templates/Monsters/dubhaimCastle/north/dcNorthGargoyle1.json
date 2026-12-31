@@ -2,9 +2,9 @@
   "assailIntervalMs": 1500,
   "expReward": 27930,
   "moveIntervalMs": 1500,
-  "aggroRange": 12,
+  "aggroRange": 10,
   "name": "Gargoyle",
-  "lootTableKeys": [],
+  "lootTableKeys": ["dcGargoyles"],
   "scriptKeys": [
     "default",
     "SetElement"
@@ -19,7 +19,7 @@
   "skillTemplateKeys": [
     "Assail"
   ],
-  "spellIntervalMs": 32000,
+  "spellIntervalMs": 38000,
   "spellTemplateKeys": [
     "mor_cradh"
   ],

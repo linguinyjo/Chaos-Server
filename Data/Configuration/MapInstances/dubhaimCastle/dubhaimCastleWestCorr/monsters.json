@@ -19,56 +19,8 @@
     "intervalSecs": 360,
     "intervalVariancePct": 10,
     "extraLootTableKeys": [],
-    "maxAmount": 4,
-    "maxPerSpawn": 4,
+    "maxAmount": 10,
+    "maxPerSpawn": 10,
     "monsterTemplateKey": "dcWestFiendPupa1"
-  },
-  {
-    "blackList": [
-      "(0, 2)",
-      "(1, 2)",
-      "(0, 8)",
-      "(1, 8)",
-      "(0, 14)",
-      "(1, 14)",
-      "(0, 20)",
-      "(1, 20)",
-      "(0, 26)",
-      "(1, 26)",
-      "(0, 32)",
-      "(1, 32)",
-      "(5, 39)"
-    ],
-    "extraScriptKeys": [],
-    "intervalSecs": 360,
-    "intervalVariancePct": 10,
-    "extraLootTableKeys": [],
-    "maxAmount": 3,
-    "maxPerSpawn": 3,
-    "monsterTemplateKey": "dcWestGhast1"
-  },
-  {
-    "blackList": [
-      "(0, 2)",
-      "(1, 2)",
-      "(0, 8)",
-      "(1, 8)",
-      "(0, 14)",
-      "(1, 14)",
-      "(0, 20)",
-      "(1, 20)",
-      "(0, 26)",
-      "(1, 26)",
-      "(0, 32)",
-      "(1, 32)",
-      "(5, 39)"
-    ],
-    "extraScriptKeys": [],
-    "intervalSecs": 360,
-    "intervalVariancePct": 10,
-    "extraLootTableKeys": [],
-    "maxAmount": 3,
-    "maxPerSpawn": 3,
-    "monsterTemplateKey": "dcWestCruel1"
   }
 ]

@@ -4,7 +4,7 @@
     "aggroRange": 20,
     "moveIntervalMs": 1000,
     "name": "Giant Mantis",
-    "lootTableKeys": [],
+    "lootTableKeys": ["giantMantis"],
   "scriptKeys": [
     "default",
     "giantMantis",

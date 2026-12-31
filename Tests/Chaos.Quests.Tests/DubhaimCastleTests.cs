@@ -209,11 +209,28 @@ public sealed class DubhaimCastleTests
 
             var curse = key.StartsWith("dcWest") ? "beag_cradh" : key.StartsWith("dcEast") ? "cradh" : "mor_cradh";
             monster.Spells.Select(spell => spell.Template.TemplateKey).Should().Equal([curse], key);
-            monster.Template.SpellIntervalMs.Should().Be(32000);
+            monster.Template.SpellIntervalMs.Should().Be(38000);
 
             (monster.StatSheet.OffenseElement, monster.StatSheet.DefenseElement)
                 .Should().Be((Chaos.DarkAges.Definitions.Element.Darkness, Chaos.DarkAges.Definitions.Element.Darkness), key);
         }
+    }
+
+    //new kinds join along the corridor: ghasts from room 3, cruels from room 5
+    [Test]
+    [Arguments("Corr", 10, 0, 0)]
+    [Arguments("1-1", 10, 0, 0)]
+    [Arguments("2-1", 10, 0, 0)]
+    [Arguments("3-1", 6, 4, 0)]
+    [Arguments("4-1", 6, 4, 0)]
+    [Arguments("5-1", 4, 3, 3)]
+    [Arguments("6-1", 4, 3, 3)]
+    public void WestRooms_ShouldAddNewKindsOneByOne(string room, int pupas, int ghasts, int cruels)
+    {
+        var spawns = GetMap($"dubhaimCastleWest{room}").MonsterSpawns;
+        int Count(string name) => spawns.Where(spawn => spawn.MonsterTemplate.Name == name).Sum(spawn => spawn.MaxAmount);
+
+        (Count("Fiend Pupa"), Count("Ghast"), Count("Cruel")).Should().Be((pupas, ghasts, cruels));
     }
 
     [Test]

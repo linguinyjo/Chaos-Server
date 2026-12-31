@@ -1,5 +1,7 @@
 #region
+using Chaos.Collections.Common;
 using Chaos.DarkAges.Definitions;
+using Chaos.Models.Data;
 using Chaos.Models.World;
 using Chaos.Services.Factories.Abstractions;
 using Chaos.Services.Quests;
@@ -97,8 +99,52 @@ public sealed class PathOfTheBardTests
         player.Aisling.UserStatSheet.Level.Should().Be(1);
         player.Count(LETTER).Should().Be(0);
 
-        //they can play it straight away
+        //they keep it, and can play it from level 11, once they know Instrumental
+        EquipHarp(player).Should().BeFalse();
+        player.Aisling.UserStatSheet.SetLevel(11);
+        player.Aisling.UserStatSheet.AddBonus(new Attributes { Wis = 20 });
+        EquipHarp(player).Should().BeFalse();
+        player.Aisling.TryGiveGold(25_000);
+        LearnInstrumental(player, mioas).Should().BeTrue();
+        player.Aisling.Gold.Should().Be(0);
         EquipHarp(player).Should().BeTrue();
+    }
+
+    [Test]
+    [Arguments(BaseClass.Bard, 10)]
+    [Arguments(BaseClass.Bard, 11)]
+    public void Instrumental_ShouldBeTaughtByMioas_FromLevel11(BaseClass path, int level)
+    {
+        var player = World.CreatePlayer(World.CreateMap(), level, path);
+        player.Aisling.UserStatSheet.AddBonus(new Attributes { Str = 3, Int = 3, Wis = 12, Con = 3, Dex = 3 });
+        player.Aisling.TryGiveGold(25_000);
+
+        LearnInstrumental(player, World.CreateNpc(player.Aisling.MapInstance, "mioas")).Should().Be(level >= 11);
+    }
+
+    [Test]
+    public void Priests_ShouldNotBeOfferedInstrumental()
+    {
+        var player = World.CreatePlayer(World.CreateMap(), 99, BaseClass.Priest);
+        player.Click(World.CreateNpc(player.Aisling.MapInstance, "mioas"));
+        player.LastDialog.Should().NotContain("Learn a skill");
+    }
+
+    private static bool LearnInstrumental(TestPlayer player, Merchant mioas)
+    {
+        player.Click(mioas);
+        player.Pick("Learn a skill");
+        var dialog = player.Aisling.ActiveDialog.Get()!;
+        var skill = dialog.Skills.SingleOrDefault(skill => skill.Template.TemplateKey == "instrumental");
+
+        if (skill is null)
+            return false;
+
+        dialog.MenuArgs = new ArgumentCollection(dialog.MenuArgs.Append(skill.Template.Name));
+        player.Next();
+        player.Pick("Yes");
+
+        return player.Aisling.SkillBook.ContainsByTemplateKey("instrumental");
     }
 
     [Test]

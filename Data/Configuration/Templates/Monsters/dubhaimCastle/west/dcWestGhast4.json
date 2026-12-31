@@ -4,7 +4,7 @@
   "moveIntervalMs": 1500,
   "aggroRange": 8,
   "name": "Ghast",
-  "lootTableKeys": [],
+  "lootTableKeys": ["dcGhasts"],
   "scriptKeys": [
     "default",
     "SetElement"
@@ -19,7 +19,7 @@
   "skillTemplateKeys": [
     "Assail"
   ],
-  "spellIntervalMs": 32000,
+  "spellIntervalMs": 38000,
   "spellTemplateKeys": [
     "beag_cradh"
   ],

@@ -1,15 +1,15 @@
 {
     "assailIntervalMs": 1500,
-    "expReward": 9450,
+    "expReward": 10050,
     "moveIntervalMs": 1200,
-    "aggroRange": 12,
+    "aggroRange": 10,
     "name": "Crab",
     "lootTableKeys": ["karl2Crabs"],
     "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],
-    "spellIntervalMs": 15000,
+    "spellIntervalMs": 21000,
     "spellTemplateKeys": ["sal", "athar", "creag", "srad", "cradh", "puinsein"],
     "sprite": 99,
     "statSheet": {

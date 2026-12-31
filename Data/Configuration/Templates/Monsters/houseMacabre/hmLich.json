@@ -1,10 +1,10 @@
 {
     "assailIntervalMs": 1500,
-    "expReward": 10380,
+    "expReward": 11940,
     "moveIntervalMs": 1500,
-    "aggroRange": 12,
+    "aggroRange": 10,
     "name": "Lich",
-    "lootTableKeys": [],
+    "lootTableKeys": ["hmLiches"],
     "scriptKeys": [
         "default",
         "SetRandomElement"
@@ -14,7 +14,7 @@
     "skillTemplateKeys": [
         "Assail"
     ],
-    "spellIntervalMs": 15000,
+    "spellIntervalMs": 21000,
     "spellTemplateKeys": ["mor_sal", "mor_athar", "mor_creag", "mor_srad", "mor_cradh"],
     "sprite": 168,
     "statSheet": {

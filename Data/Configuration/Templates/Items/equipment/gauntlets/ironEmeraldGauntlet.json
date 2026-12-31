@@ -18,7 +18,7 @@
     "sellValue": 50000,
     "weight": 3,
     "description": "Class: All\nLevel: 41\nAc -2, Con 1",
-    "name": "Leather Emerald Gauntlet",
+    "name": "Iron Emerald Gauntlet",
     "panelSprite": 1798,
     "scriptKeys": ["Equipment"],
     "scriptVars": {

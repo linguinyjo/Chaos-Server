@@ -1,8 +1,8 @@
 {
     "assailIntervalMs": 1500,
     "expReward": 198856,
-    "minGoldDrop": 500,
-    "maxGoldDrop": 1000,
+    "minGoldDrop": 1200,
+    "maxGoldDrop": 2250,
     "moveIntervalMs": 1200,
     "name": "Pirate",
     "lootTableKeys": [],
@@ -15,7 +15,7 @@
     "skillTemplateKeys": [
         "Assail"
     ],
-    "spellIntervalMs": 15000,
+    "spellIntervalMs": 21000,
     "spellTemplateKeys": [
         "mor_cradh"
     ],

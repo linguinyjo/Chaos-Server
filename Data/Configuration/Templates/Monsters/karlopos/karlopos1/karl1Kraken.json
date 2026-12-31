@@ -1,15 +1,15 @@
 {
     "assailIntervalMs": 1500,
-    "expReward": 7540,
+    "expReward": 8020,
     "moveIntervalMs": 1200,
-    "aggroRange": 12,
+    "aggroRange": 10,
     "name": "Kraken",
     "lootTableKeys": ["karl1Krakens"],
     "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail", "assault"],
-    "spellIntervalMs": 15000,
+    "spellIntervalMs": 21000,
   "spellTemplateKeys": [
     "sal",
     "athar",

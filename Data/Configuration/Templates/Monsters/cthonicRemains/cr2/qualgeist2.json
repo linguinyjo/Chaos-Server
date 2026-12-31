@@ -1,10 +1,10 @@
 {
   "assailIntervalMs": 1500,
-  "expReward": 39050,
+  "expReward": 44910,
   "moveIntervalMs": 1500,
   "aggroRange": 12,
   "name": "Qualgeist",
-  "lootTableKeys": [],
+  "lootTableKeys": ["qualgeists"],
   "scriptKeys": [
     "default",
     "SetRandomElement"
@@ -14,7 +14,7 @@
   "skillTemplateKeys": [
     "Assail"
   ],
-  "spellIntervalMs": 15000,
+  "spellIntervalMs": 21000,
   "spellTemplateKeys": [
     "mor_sal",
     "mor_athar",

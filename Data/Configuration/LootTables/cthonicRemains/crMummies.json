@@ -1,0 +1,9 @@
+{
+  "key": "crMummies",
+  "lootDrops": [
+    {
+      "dropChance": 0.15,
+      "itemTemplateKey": "mummysBandage"
+    }
+  ]
+}

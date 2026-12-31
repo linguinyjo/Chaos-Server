@@ -207,6 +207,66 @@ public sealed partial class KarloposTests
         foreach (var area in Areas)
             (Area(area).MinimumLevel, Area(area).MaximumLevel)
                 .Should()
-                .Be(area == "karloposIsland" ? (null, null) : (41, 70), area);
+                .Be(
+                    area switch
+                    {
+                        "karloposIsland"             => (null, null),
+                        "karlopos1A" or "karlopos1B" => (41, 70),
+                        _                            => (50, 70)
+                    },
+                    area);
+    }
+
+    [Test]
+    [Arguments(49, false)]
+    [Arguments(50, true)]
+    public void TheSecondBandShouldBeForLevel50AndUp_FromBothSides(int level, bool letsIn)
+    {
+        foreach (var from in (string[])["karlopos1A", "karlopos1B", "karloposIsland"])
+        {
+            var warp = Warps().First(w => (w.From == from) && w.To.StartsWith("karlopos2", StringComparison.Ordinal));
+            var player = World.CreatePlayer(Area(from), level);
+            player.WalkOn(from, warp.Source.X, warp.Source.Y);
+
+            if (letsIn)
+                player.WaitForMap(warp.To);
+            else
+                Thread.Sleep(300);
+
+            player.Aisling.MapInstance.LoadedFromInstanceId.Should().Be(letsIn ? warp.To : from);
+        }
+    }
+
+    //the way back to the first band is closed to them, but the beach isn't
+    [Test]
+    public void OutgrowingTheIslandShouldNotTrapThePlayer()
+    {
+        var warps = Warps();
+
+        foreach (var (from, to) in (ValueTuple<string, string>[])[("karlopos4C", "karlopos3C"), ("karlopos3C", "karlopos2C"), ("karlopos2C", "karloposIsland")])
+        {
+            var warp = warps.First(w => (w.From == from) && (w.To == to));
+            var player = World.CreatePlayer(Area(from), 71);
+            player.WalkOn(from, warp.Source.X, warp.Source.Y);
+            player.WaitForMap(to);
+            player.Aisling.MapInstance.LoadedFromInstanceId.Should().Be(to);
+        }
+    }
+
+    [Test]
+    public void MonstersShouldCastMorSpells_FromTheThirdBandOn()
+    {
+        foreach (var area in Areas.Where(area => area != "karloposIsland"))
+            foreach (var monster in MonstersOf(area))
+            {
+                var spells = monster.Template.SpellTemplateKeys;
+                var nukes = area.StartsWith("karlopos1", StringComparison.Ordinal) || area.StartsWith("karlopos2", StringComparison.Ordinal)
+                    ? new[] { "sal", "athar", "creag", "srad" }
+                    : ["mor_sal", "mor_athar", "mor_creag", "mor_srad"];
+
+                spells.Where(key => key.Contains("sal") || key.Contains("athar") || key.Contains("creag") || key.Contains("srad"))
+                      .Should()
+                      .BeEquivalentTo(nukes, monster.Name);
+            }
     }
 }

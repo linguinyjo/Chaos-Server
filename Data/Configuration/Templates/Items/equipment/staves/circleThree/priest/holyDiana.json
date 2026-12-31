@@ -16,7 +16,7 @@
         "maximumMp": 350,
         "regen": 3
     },
-    "sellValue": 60000,
+    "sellValue": 125000,
     "weight": 3,
     "description": "Class: Priest, Druid\nLevel: 41\nMagic Attack 146, Wis 2, Mana 350, Regen 3\nHealing spells -1 lines",
     "name": "Holy Diana",

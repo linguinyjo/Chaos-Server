@@ -51,6 +51,14 @@ public sealed class QuestWorld : IDisposable
                                                           {
                                                               ["Options:ChaosOptions:StagingDirectory"] = RepositoryRoot
                                                           })
+                                                      //the tests check the game at its normal rates, whatever the server uses
+                                                      .AddInMemoryCollection(
+                                                          new Dictionary<string, string?>
+                                                          {
+                                                              ["Options:WorldOptions:ExperienceRate"] = "1",
+                                                              ["Options:WorldOptions:GoldRate"] = "1",
+                                                              ["Options:WorldOptions:DropRate"] = "1"
+                                                          })
                                                       .Build();
 
         if (questDirectory is not null)

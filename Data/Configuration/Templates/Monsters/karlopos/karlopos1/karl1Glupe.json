@@ -1,15 +1,15 @@
 {
     "assailIntervalMs": 1500,
-    "expReward": 6470,
+    "expReward": 6880,
     "moveIntervalMs": 1500,
-    "aggroRange": 12,
+    "aggroRange": 10,
     "name": "Glupe",
     "lootTableKeys": ["karl1Glupes"],
     "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],
-    "spellIntervalMs": 15000,
+    "spellIntervalMs": 21000,
     "spellTemplateKeys": ["sal", "athar", "creag", "srad", "cradh", "puinsein"],
     "sprite": 54,
     "statSheet": {

@@ -1,0 +1,50 @@
+{
+  "assailIntervalMs": 1500,
+  "expReward": 69910,
+  "aggroRange": 10,
+  "moveIntervalMs": 1200,
+  "minGoldDrop": 840,
+  "maxGoldDrop": 1560,
+  "name": "Hobgoblin",
+  "lootTableKeys": [
+    "ew14Hobgoblins"
+  ],
+  "scriptKeys": [
+    "default",
+    "SetRandomElement"
+  ],
+  "scriptVars": {},
+  "skillIntervalMs": 1500,
+  "skillTemplateKeys": [
+    "Assail",
+    "assault"
+  ],
+  "spellIntervalMs": 21000,
+  "spellTemplateKeys": [
+    "mor_sal",
+    "mor_athar",
+    "mor_creag",
+    "mor_srad",
+    "mor_cradh",
+    "puinsein",
+    "pramh",
+    "suain"
+  ],
+  "sprite": 14,
+  "statSheet": {
+    "level": 82,
+    "ac": -33,
+    "maximumHp": 29900,
+    "maximumMp": 5000,
+    "physicalAttack": 448,
+    "magicAttack": 120,
+    "con": 25,
+    "dex": 22,
+    "int": 80,
+    "str": 55,
+    "wis": 80
+  },
+  "templateKey": "ew18Hobgoblin",
+  "type": "Normal",
+  "wanderIntervalMs": 1500
+}

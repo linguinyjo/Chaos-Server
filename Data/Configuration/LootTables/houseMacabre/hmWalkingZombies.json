@@ -1,0 +1,9 @@
+{
+  "key": "hmWalkingZombies",
+  "lootDrops": [
+    {
+      "dropChance": 0.1,
+      "itemTemplateKey": "zombisBone"
+    }
+  ]
+}

@@ -110,7 +110,7 @@ public class EquipmentScript(Item subject) : ConfigurableItemScriptBase(subject)
     }
 
     /// <summary>
-    ///     Bows need Archery and staves need Staff Mastery
+    ///     Bows need Archery, staves need Staff Mastery and musical instruments need Instrumental
     /// </summary>
     private bool KnowsHowToUse(Aisling source, out string missingSkill)
     {
@@ -118,6 +118,7 @@ public class EquipmentScript(Item subject) : ConfigurableItemScriptBase(subject)
         {
             "bow"   => ("Archery", ["archery"]),
             "staff" => ("Staff Mastery", ["staff_mastery_priest", "staff_mastery_wizard", "staff_mastery_druid"]),
+            "harp"  => ("Instrumental", ["instrumental"]),
             _       => (string.Empty, Array.Empty<string>())
         };
 

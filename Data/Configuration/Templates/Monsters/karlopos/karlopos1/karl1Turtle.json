@@ -1,15 +1,15 @@
 {
     "assailIntervalMs": 1500,
-    "expReward": 5910,
+    "expReward": 6300,
     "moveIntervalMs": 1200,
-    "aggroRange": 12,
+    "aggroRange": 10,
     "name": "Turtle",
     "lootTableKeys": ["karl1Turtles"],
     "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,
     "skillTemplateKeys": ["Assail"],
-    "spellIntervalMs": 15000,
+    "spellIntervalMs": 21000,
     "spellTemplateKeys": ["sal", "athar", "creag", "srad", "cradh"],
     "sprite": 88,
     "statSheet": {

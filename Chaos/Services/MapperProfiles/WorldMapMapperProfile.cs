@@ -49,7 +49,11 @@ public class WorldMapMapperProfile(ISimpleCache simpleCache, ITypeMapper mapper)
             obj.NodeKey,
             obj.Destination,
             obj.ScreenPosition,
-            obj.Text);
+            obj.Text)
+        {
+            Classes = obj.Classes,
+            RefusalMessage = obj.RefusalMessage
+        };
 
     /// <inheritdoc />
     public WorldMapNode Map(WorldMapNodeInfo obj) => throw new NotImplementedException();

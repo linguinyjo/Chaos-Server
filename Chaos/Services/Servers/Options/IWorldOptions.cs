@@ -165,6 +165,26 @@ public interface IWorldOptions
     ///     level formula, if you reach this level you will stop gaining experience.
     /// </summary>
     int BaseClassMaxLevel { get; }
+
+    /// <summary>
+    ///     The player level from which <see cref="ExperienceRate" />, <see cref="GoldRate" /> and <see cref="DropRate" /> count
+    /// </summary>
+    int RatesFromLevel { get; }
+
+    /// <summary>
+    ///     How many times the normal experience a kill gives. 1 is normal
+    /// </summary>
+    int ExperienceRate { get; }
+
+    /// <summary>
+    ///     How many times monsters roll the gold they drop. 1 is normal
+    /// </summary>
+    int GoldRate { get; }
+
+    /// <summary>
+    ///     How many times monsters roll the items they drop. 1 is normal
+    /// </summary>
+    int DropRate { get; }
     
     /// <summary>
     ///     This is the level cap for players with an advanced class. Level formulas can be changed, but with the default

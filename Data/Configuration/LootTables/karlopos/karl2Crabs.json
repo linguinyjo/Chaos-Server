@@ -1,4 +1,13 @@
 {
   "key": "karl2Crabs",
-  "lootDrops": []
+  "lootDrops": [
+    {
+      "dropChance": 0.08,
+      "itemTemplateKey": "crabClaw"
+    },
+    {
+      "dropChance": 0.05,
+      "itemTemplateKey": "crabShell"
+    }
+  ]
 }

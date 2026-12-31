@@ -96,6 +96,27 @@ public sealed class ArmorDyeTests
     }
 
     [Test]
+    [Arguments("kasmaniumArmor", "Kasmanium Armor", 147, 1621, 247)]
+    [Arguments("kasmaniumHauberk", "Kasmanium Hauberk", 157, 1647, 248)]
+    public void KasmaniumShouldBeSoldInPietAndDyedInOren(string armorKey, string name, int plainIcon, int icon, int worn)
+    {
+        var (player, octavio) = Visit("octavio", armorKey);
+        var leo = World.CreateNpc(World.CreateMap(), "leo");
+
+        bool Sells(Merchant merchant)
+            => merchant.ItemsForSale.Any(item => item.Template.TemplateKey.Equals(armorKey, StringComparison.OrdinalIgnoreCase));
+
+        Sells(leo).Should().BeTrue();
+        Sells(octavio).Should().BeFalse();
+
+        ShouldLookLike(Armor(player), name, plainIcon, 17);
+        Ask(player, octavio);
+        player.LastDialog.Should().Contain("37,500 gold");
+        player.Pick(DyeOption("Oren"));
+        ShouldLookLike(Armor(player), $"Oren {name}", icon, worn);
+    }
+
+    [Test]
     public void DyedArmorShouldBeDyedAgain()
     {
         var (player, brody) = Visit("brody", "culotte");

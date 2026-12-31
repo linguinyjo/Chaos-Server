@@ -2,7 +2,7 @@
     "buyCost": 150000,
     "category": "Dagger",
     "color": "Default",
-    "displaySprite": 46,
+    "displaySprite": 6,
     "equipmentType": "Weapon",
     "gender": "Unisex",
     "isModifiable": true,
@@ -12,13 +12,13 @@
     "levelCircle": 3,
     "class": "rogue",
     "modifiers": {
-        "physicalAttack": 76
+        "physicalAttack": 146
     },
     "sellValue": 75000,
     "weight": 3,
-    "description": "Class: rogue\nLevel: 41\nP.Atk 76",
+    "description": "Class: rogue\nLevel: 41\nP.Atk 146",
     "name": "Sun Dagger",
-    "panelSprite": 518,
+    "panelSprite": 253,
     "scriptKeys": ["Equipment"],
     "scriptVars": {
         "equipment": {}

@@ -19,19 +19,31 @@
         {
             "itemTemplateKey": "earthBelt",
             "stock": 100
+        },
+        {
+            "itemTemplateKey": "kasmaniumArmor",
+            "stock": 100
+        },
+        {
+            "itemTemplateKey": "kasmaniumHauberk",
+            "stock": 100
         }
     ],
     "itemsToBuy": [
         "shirt",
-        "woodenShield", "leatherShield", "bronzeShield",
+        "dobok", "culotte", "earthGarb", "moonBodice", "elle", "mantle", "corsette", "paluten", "leatherBliaut", "leatherTunic", "cuirass", "jupe", "cotehardie", "lorica", "kasmaniumArmor", "kasmaniumHauberk", "Lorum", "stoller",
+        "earthBelt", "fireBelt", "seaBelt", "windBelt", "hybrasylBelt", "leatherBelt", "mythrilBelt",
         "boots", "greyBoots", "shagreenBoots",
-        "leatherTunic", "jupe", "dobok", "culotte", "leatherBliaut", "Cuirass", "Lorica", "Cotehardie",
-        "leatherGauntlet", "leatherBracer", "leatherEmeraldGauntlet","leatherHeartstoneGauntlet", "leatherRubyGauntlet", "leatherSapphireGauntlet",
+        "leatherBracer",
+        "berylEarrings", "silverEarrings", "coralEarrings", "goldEarrings", "rubyEarrings",
+        "leatherEmeraldGauntlet", "leatherGauntlet", "leatherHeartstoneGauntlet", "leatherRubyGauntlet", "leatherSapphireGauntlet",
         "leatherGreaves", "reinforcedLeatherGreaves",
-        "windBelt", "fireBelt", "earthBelt", "seaBelt", "hybrasylBelt", "leatherBelt", "mythrilBelt",
-        "boneNecklace", "earthNecklace", "fireNecklace", "pearlChainNecklace", "phoenixNecklace", "seaNecklace", "windNecklace",
-        "smallSpinelRing", "smallEmeraldRing", "emeraldRing", "spinelRing", "redJadeRing", "amethystRing",
-        "silverEarrings", "goldEarrings", "rubyEarrings", "coralEarrings", "berylEarrings"
+        "dirk", "eppe", "louresSabre", "stick", "wolfClaw", "curvedDagger", "blackDeath", "bramble", "longSword", "primitiveSpear", "stilla", "woodenClub", "hatchet", "blossomDagger", "blossomSecret", "centerDagger", "centerSecret", "moonDagger", "moonSecret", "snowDagger", "snowSecret", "battleSword", "broadSword", "Claidheamh", "masquerade", "templar",
+        "earthNecklace", "fireNecklace", "seaNecklace", "windNecklace", "boneNecklace", "pearlChainNecklace", "phoenixNecklace",
+        "woodenBow",
+        "redJadeRing", "smallEmeraldRing", "smallSpinelRing", "amethystRing", "emeraldRing", "spinelRing",
+        "woodenShield", "bronzeShield", "leatherShield",
+        "holyDiana", "magusDiana", "magicRod", "holyKronos", "magusApollo", "magusKronos"
     ],
     "name": "Leo",
     "restockIntervalHrs": 1,

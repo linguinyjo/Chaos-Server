@@ -1,0 +1,49 @@
+{
+  "assailIntervalMs": 1500,
+  "expReward": 10110,
+  "aggroRange": 10,
+  "moveIntervalMs": 1300,
+  "minGoldDrop": 380,
+  "maxGoldDrop": 710,
+  "name": "Goblin Warrior",
+  "lootTableKeys": [
+    "ew14GoblinWarriors"
+  ],
+  "scriptKeys": [
+    "default",
+    "SetRandomElement"
+  ],
+  "scriptVars": {},
+  "skillIntervalMs": 1500,
+  "skillTemplateKeys": [
+    "Assail"
+  ],
+  "spellIntervalMs": 21000,
+  "spellTemplateKeys": [
+    "mor_sal",
+    "mor_athar",
+    "mor_creag",
+    "mor_srad",
+    "mor_cradh",
+    "puinsein",
+    "pramh",
+    "suain"
+  ],
+  "sprite": 17,
+  "statSheet": {
+    "level": 55,
+    "ac": -4,
+    "maximumHp": 8800,
+    "maximumMp": 5000,
+    "physicalAttack": 116,
+    "magicAttack": 46,
+    "con": 25,
+    "dex": 22,
+    "int": 53,
+    "str": 55,
+    "wis": 53
+  },
+  "templateKey": "ew14GoblinWarrior",
+  "type": "Normal",
+  "wanderIntervalMs": 1500
+}

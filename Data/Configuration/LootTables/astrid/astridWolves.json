@@ -10,7 +10,7 @@
       "itemTemplateKey": "wolfFur"
     },
     {
-      "dropChance": 0.005,
+      "dropChance": 0.10,
       "itemTemplateKey": "wolfLock"
     },
     {

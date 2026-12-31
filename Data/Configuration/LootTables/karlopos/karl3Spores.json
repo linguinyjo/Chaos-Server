@@ -1,4 +1,9 @@
 {
   "key": "karl3Spores",
-  "lootDrops": []
+  "lootDrops": [
+    {
+      "dropChance": 0.1,
+      "itemTemplateKey": "sporeSac"
+    }
+  ]
 }

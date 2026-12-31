@@ -1,0 +1,25 @@
+{
+  "isAssail": false,
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 25000,
+    "requiredStats": {
+      "str": 3,
+      "int": 3,
+      "wis": 12,
+      "con": 3,
+      "dex": 3
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "class": "Bard",
+  "description": "Passive: allows you to use musical instruments.\n\nGold required: 25000\nItems required: \nLocation: Suomi Tavern",
+  "level": 11,
+  "name": "Instrumental",
+  "panelSprite": 98,
+  "templateKey": "instrumental",
+  "levelsUp": false,
+  "scriptKeys": [],
+  "scriptVars": {}
+}

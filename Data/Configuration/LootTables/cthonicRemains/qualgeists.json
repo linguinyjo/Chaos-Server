@@ -1,0 +1,9 @@
+{
+  "key": "qualgeists",
+  "lootDrops": [
+    {
+      "dropChance": 0.3,
+      "itemTemplateKey": "qualgeistsHead"
+    }
+  ]
+}

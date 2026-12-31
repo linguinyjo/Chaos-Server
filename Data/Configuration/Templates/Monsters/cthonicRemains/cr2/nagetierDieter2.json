@@ -1,6 +1,8 @@
 {
   "assailIntervalMs": 1500,
-  "expReward": 19370,
+  "expReward": 22280,
+  "minGoldDrop": 650,
+  "maxGoldDrop": 1200,
   "moveIntervalMs": 1500,
   "aggroRange": 12,
   "name": "Nagetier Dieter",
@@ -14,7 +16,7 @@
   "skillTemplateKeys": [
     "Assail"
   ],
-  "spellIntervalMs": 15000,
+  "spellIntervalMs": 21000,
   "spellTemplateKeys": [
     "mor_sal",
     "mor_athar",

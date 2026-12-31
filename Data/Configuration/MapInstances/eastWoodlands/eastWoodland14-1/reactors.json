@@ -1,0 +1,50 @@
+[
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "eastWoodlandCrossroads:(21, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(25, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "eastWoodlandCrossroads:(22, 1)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(26, 49)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "eastWoodland15-1:(25, 48)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(23, 0)"
+  },
+  {
+    "scriptKeys": [
+      "warp"
+    ],
+    "scriptVars": {
+      "warp": {
+        "destination": "eastWoodland15-1:(26, 48)"
+      }
+    },
+    "shouldBlockPathfinding": true,
+    "source": "(24, 0)"
+  }
+]

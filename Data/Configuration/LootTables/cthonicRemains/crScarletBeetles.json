@@ -1,0 +1,9 @@
+{
+  "key": "crScarletBeetles",
+  "lootDrops": [
+    {
+      "dropChance": 0.1,
+      "itemTemplateKey": "scarletBeetlesAntenna"
+    }
+  ]
+}

@@ -12,11 +12,11 @@
   "levelCircle": 3,
   "class": "monk",
   "modifiers": {
-    "physicalAttack": 112
+    "physicalAttack": 148
   },
-  "sellValue": 45000,
+  "sellValue": 95000,
   "weight": 4,
-  "description": "Class: Monk\nLevel: 41\nP.Atk 112",
+  "description": "Class: Monk\nLevel: 41\nP.Atk 148",
   "name": "Wolf Claw",
   "panelSprite": 1098,
   "scriptKeys": [

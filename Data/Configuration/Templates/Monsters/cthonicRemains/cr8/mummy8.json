@@ -1,10 +1,10 @@
 {
   "assailIntervalMs": 1500,
-  "expReward": 169171,
+  "expReward": 219920,
   "moveIntervalMs": 1100,
   "aggroRange": 12,
   "name": "Mummy",
-  "lootTableKeys": ["wolfClaw"],
+  "lootTableKeys": ["crMummies", "wolfClaw"],
   "scriptKeys": [
     "default",
     "SetRandomElement"
@@ -15,10 +15,10 @@
     "Assail",
     "duneSwipe1"
   ],
-  "spellIntervalMs": 12000,
+  "spellIntervalMs": 18000,
   "spellTemplateKeys": [
     "ard_sal",
-    "ard_sal",
+    "ard_athar",
     "ard_creag",
     "ard_srad",
     "mor_cradh",

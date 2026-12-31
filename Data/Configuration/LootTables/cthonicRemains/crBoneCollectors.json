@@ -1,0 +1,9 @@
+{
+  "key": "crBoneCollectors",
+  "lootDrops": [
+    {
+      "dropChance": 0.1,
+      "itemTemplateKey": "boneCollectorsBones"
+    }
+  ]
+}

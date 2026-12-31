@@ -15,7 +15,7 @@
         "physicalAttack": 160,
         "maximumMp": -2000
     },
-    "sellValue": 60000,
+    "sellValue": 125000,
     "weight": 18,
     "description": "Class: Warrior\nLevel: 41\nP.Atk 160",
     "name": "Stilla",

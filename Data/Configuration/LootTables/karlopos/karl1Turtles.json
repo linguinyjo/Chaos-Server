@@ -1,6 +1,9 @@
 {
   "key": "karl1Turtles",
   "lootDrops": [
-    
+    {
+      "dropChance": 0.15,
+      "itemTemplateKey": "turtleShell"
+    }
   ]
 }

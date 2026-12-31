@@ -1,0 +1,15 @@
+{
+  "buyCost": 11000,
+  "category": "monster",
+  "color": "Default",
+  "isModifiable": false,
+  "maxStacks": 50,
+  "sellValue": 5500,
+  "weight": 1,
+  "description": "",
+  "name": "Scarlet Beetle's Antenna",
+  "panelSprite": 1090,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "scarletBeetlesAntenna"
+}

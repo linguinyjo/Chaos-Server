@@ -187,8 +187,13 @@ public sealed class BardSongTests
             .Should()
             .Contain(details => details.Item.Template.TemplateKey.Equals(harpKey, StringComparison.OrdinalIgnoreCase));
 
-        //too low a level can't wear it
+        //nobody can play it without Instrumental
         player.Give(harpKey);
+        bard.Inventory.Single().Script.OnUse(bard);
+        bard.HasInstrumentEquipped().Should().BeFalse();
+        bard.SkillBook.TryAddToNextSlot(World.Get<ISkillFactory>().Create("instrumental")).Should().BeTrue();
+
+        //too low a level can't wear it
         var harp = bard.Inventory.Single();
         var before = bard.UserStatSheet.EffectiveMagicAttack;
         bard.UserStatSheet.SetLevel(level - 1);

@@ -1,0 +1,15 @@
+{
+  "buyCost": 7000,
+  "category": "monster",
+  "color": "Default",
+  "isModifiable": false,
+  "maxStacks": 50,
+  "sellValue": 3500,
+  "weight": 1,
+  "description": "",
+  "name": "Zombi's Bone",
+  "panelSprite": 589,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "zombisBone"
+}

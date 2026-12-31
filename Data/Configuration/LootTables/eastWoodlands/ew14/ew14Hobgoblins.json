@@ -1,0 +1,9 @@
+{
+  "key": "ew14Hobgoblins",
+  "lootDrops": [
+    {
+      "dropChance": 0.05,
+      "itemTemplateKey": "hobgoblinSkull"
+    }
+  ]
+}
