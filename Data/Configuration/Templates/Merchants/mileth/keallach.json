@@ -10,7 +10,7 @@
             "dialogKey": "keallach_initial"
         }
     },
-    "skillsToTeach": ["powerStrike", "assault", "rescue", "windBlade", "kick", "doublePunch", "highKick", "clobber", "wallop"],
+    "skillsToTeach": ["powerStrike", "assault", "rescue", "windBlade", "kick", "doublePunch", "highKick", "clobber", "wallop", "staff_mastery_priest", "staff_mastery_wizard", "staff_mastery_druid"],
     "spellsToTeach": ["monkTaunt", "warriorTaunt", "rogueTaunt"],
     "sprite": 93,
     "templateKey": "keallach"

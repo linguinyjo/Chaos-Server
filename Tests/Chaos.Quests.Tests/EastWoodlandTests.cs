@@ -111,6 +111,27 @@ public sealed class EastWoodlandTests
     }
 
     [Test]
+    [Arguments("5-1", 14, 15, false)]
+    [Arguments("5-1", 14, 16, true)]
+    [Arguments("5-1", 13, 16, true)]
+    [Arguments("5-1", 14, 40, true)]
+    [Arguments("5-1", 14, 41, false)]
+    [Arguments("6-1", 17, 20, false)]
+    [Arguments("6-1", 17, 21, true)]
+    public void TheEarlierTrails_ShouldOpenAtTheirLevel(string area, int x, int level, bool letsIn)
+    {
+        var player = World.CreatePlayer(GetMap(CROSSROADS), level);
+        player.WalkOn(CROSSROADS, x, 0);
+
+        if (letsIn)
+            player.WaitForMap(Key(area));
+        else
+            Thread.Sleep(300);
+
+        player.Aisling.MapInstance.LoadedFromInstanceId.Should().Be(letsIn ? Key(area) : CROSSROADS);
+    }
+
+    [Test]
     [Arguments("14-1", 55, "GoblinWarrior,GoblinGuard,Hobgoblin")]
     [Arguments("15-1", 62, "GoblinGuard,Hobgoblin,Shrieker")]
     [Arguments("16-1", 68, "GoblinGuard,Hobgoblin,Shrieker")]

@@ -69,6 +69,6 @@ You have gained 1,035 experience!
 hearts: 0, 0
 goblin armor: 0
 earned experience: 621356
-item: 2 Circle 2 Weapon Scroll
-item: 3 Circle 2 Armor Scroll
+item: 2 Weapon Scroll II
+item: 3 Armor Scroll II
 legend mark: Champion of Loures, slayed the generals of darkness, GeneralsOfDarkness, Victory, Blue, 1

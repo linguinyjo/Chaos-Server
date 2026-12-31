@@ -21,8 +21,6 @@ public class CoibhiScript(Dialog subject) : DialogScriptBase(subject)
         Subject.Type = ChaosDialogType.Menu;
         Subject.AddOption("Learn Spell", "generic_learnspell_initial");
         Subject.AddOption("Forget Spell", "generic_forgetspell_initial");
-        Subject.AddOption("Learn Skill", "generic_learnskill_initial");
-        Subject.AddOption("Forget Skill", "generic_forgetskill_initial");
         Subject.AddOption("Tell me about the Druids", "coibhi_2");
     }
 }

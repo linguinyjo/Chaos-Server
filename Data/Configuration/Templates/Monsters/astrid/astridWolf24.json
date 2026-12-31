@@ -1,0 +1,44 @@
+{
+  "assailIntervalMs": 1500,
+  "expReward": 810,
+  "aggroRange": 10,
+  "moveIntervalMs": 1500,
+  "name": "Wolf",
+  "lootTableKeys": [
+    "astridWolves"
+  ],
+  "scriptKeys": [
+    "default",
+    "SetRandomElement"
+  ],
+  "scriptVars": {},
+  "skillIntervalMs": 1500,
+  "skillTemplateKeys": [
+    "Assail"
+  ],
+  "spellIntervalMs": 26000,
+  "spellTemplateKeys": [
+    "beag_sal",
+    "beag_athar",
+    "beag_creag",
+    "beag_srad",
+    "beag_cradh"
+  ],
+  "sprite": 2,
+  "statSheet": {
+    "level": 24,
+    "ac": 66,
+    "maximumHp": 2200,
+    "maximumMp": 1000,
+    "physicalAttack": 39,
+    "magicAttack": 23,
+    "con": 4,
+    "dex": 1,
+    "int": 20,
+    "str": 20,
+    "wis": 1
+  },
+  "templateKey": "astridWolf24",
+  "type": "Normal",
+  "wanderIntervalMs": 2000
+}

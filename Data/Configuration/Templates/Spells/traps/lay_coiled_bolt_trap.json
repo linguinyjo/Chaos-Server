@@ -17,7 +17,7 @@
   "prompt": "",
   "spellType": "NoTarget",
   "class": "Rogue",
-  "description":  "Drops a trap that damages the enemy that steps on it.\n\nGold required: 50000\nLocation: Suomi Special Skill Master", 
+  "description":  "Drops a trap that damages the enemy that steps on it. The damage grows with Dex.\n\nGold required: 50000\nLocation: Suomi Special Skill Master", 
   "level": 41,
   "name": "coiled bolt trap",
   "panelSprite": 16,

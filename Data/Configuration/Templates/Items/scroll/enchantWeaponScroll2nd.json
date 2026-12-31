@@ -7,7 +7,7 @@
   "sellValue": 500,
   "weight": 1,
   "description": "A magical scroll for enchanting weapons of the second circle. Cian in Mileth can use it",
-  "name": "Circle 2 Weapon Scroll",
+  "name": "Weapon Scroll II",
   "panelSprite": 3298,
   "levelCircle": 2,
   "scriptKeys": [

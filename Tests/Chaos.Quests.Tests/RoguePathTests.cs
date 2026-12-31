@@ -353,13 +353,15 @@ public sealed class RoguePathTests
     }
 
     [Test]
-    [Arguments("devlin", BaseClass.Priest, "staff_mastery_priest")]
-    [Arguments("dar", BaseClass.Wizard, "staff_mastery_wizard")]
-    [Arguments("coibhi", BaseClass.Druid, "staff_mastery_druid")]
-    public void StaffMastery_ShouldBeTaught_FromLevel11(string trainer, BaseClass path, string key)
+    [Arguments(BaseClass.Priest, "staff_mastery_priest")]
+    [Arguments(BaseClass.Bishop, "staff_mastery_priest")]
+    [Arguments(BaseClass.Wizard, "staff_mastery_wizard")]
+    [Arguments(BaseClass.Elementalist, "staff_mastery_wizard")]
+    [Arguments(BaseClass.Druid, "staff_mastery_druid")]
+    public void StaffMastery_ShouldBeTaughtByTheMilethCombatMaster_FromLevel11(BaseClass path, string key)
     {
-        TryLearn(CreatePlayer(path, 10), trainer, key, true).Should().BeFalse();
-        TryLearn(CreatePlayer(path, 11), trainer, key, true).Should().BeTrue();
+        TryLearn(CreatePlayer(path, 10), "keallach", key, true).Should().BeFalse();
+        TryLearn(CreatePlayer(path, 11), "keallach", key, true).Should().BeTrue();
     }
 
     [Test]
@@ -555,24 +557,28 @@ public sealed class RoguePathTests
     }
 
     [Test]
-    [Arguments("lay_bolt_trap", 1000, null, 0)]
-    [Arguments("lay_spring_trap", 1500, null, 0)]
-    [Arguments("lay_maiden_trap", 2500, null, 0)]
+    [Arguments("lay_needle_trap", 35, null, 0, 4)]
+    [Arguments("lay_stiletto_trap", 220, null, 0, 8)]
+    [Arguments("lay_coiled_bolt_trap", 500, null, 0, 11)]
+    [Arguments("lay_bolt_trap", 1000, null, 0, 11)]
+    [Arguments("lay_spring_trap", 1500, null, 0, 11)]
+    [Arguments("lay_maiden_trap", 2500, null, 0, 11)]
     [Arguments("lay_greater_blind_snare", 0, "dall", 20)]
     [Arguments("lay_great_blind_snare", 0, "dall", 26)]
     [Arguments("lay_greater_sleep_snare", 0, "pramh", 14)]
     [Arguments("lay_great_sleep_snare", 0, "pramh", 20)]
     [Arguments("lay_greater_poison_snare", 0, "puinsein", 18)]
     [Arguments("lay_great_poison_snare", 0, "mor puinsein", 24)]
-    public void Traps_ShouldWork(string key, int damage, string? effect, int seconds)
+    public void Traps_ShouldWork(string key, int damage, string? effect, int seconds, int perDex = 0)
     {
         var archer = CreatePlayer(BaseClass.Archer).Aisling;
         Cast(archer, key, archer);
         var trap = archer.MapInstance.GetDistinctReactorsAtPoint(new Point(archer.X, archer.Y)).Should().ContainSingle().Subject;
-        var target = CreateMonster(archer, Direction.Left, 0);
+        //facing the same way as the player, which would be a hit from behind for an assail
+        var target = CreateMonster(archer, Direction.Right, 0);
 
         trap.OnWalkedOn(target);
-        (HP - target.StatSheet.CurrentHp).Should().Be(damage);
+        (HP - target.StatSheet.CurrentHp).Should().Be(damage + perDex * archer.StatSheet.EffectiveDex);
         archer.MapInstance.GetDistinctReactorsAtPoint(new Point(archer.X, archer.Y)).Should().BeEmpty();
 
         if (effect is null)
@@ -581,6 +587,70 @@ public sealed class RoguePathTests
         var applied = target.Effects.Should().ContainSingle().Subject;
         applied.Name.Should().BeEquivalentTo(effect);
         applied.Remaining.TotalSeconds.Should().BeApproximately(seconds, 0.1);
+    }
+
+    [Test]
+    [Arguments("moonSecret", false)]
+    [Arguments("woodenBow", false)]
+    [Arguments("moonDagger", true)]
+    [Arguments(null, true)]
+    public void MeleeAssails_ShouldNotWorkWithRangedWeapons(string? weapon, bool works)
+    {
+        foreach (var key in new[] { "assail", "rogueAssail", "slice" })
+        {
+            var rogue = CreatePlayer().Aisling;
+            var target = CreateMonster(rogue, Direction.Left);
+
+            if (weapon is not null)
+                rogue.Equipment.TryEquip(EquipmentType.Weapon, World.Get<IItemFactory>().Create(weapon), out _).Should().BeTrue();
+
+            (Hit(rogue, Know(rogue, key), target) > 0).Should().Be(works, key);
+        }
+    }
+
+    [Test]
+    public void ANewTrap_ShouldReplaceTheOneOnTheTile_WhateverKindAndWhoeverLaidIt()
+    {
+        var rogue = CreatePlayer(BaseClass.Rogue).Aisling;
+        var other = World.CreatePlayer(rogue.MapInstance, 99, BaseClass.Rogue).Aisling;
+        other.UserStatSheet.AddBonus(new Attributes { MaximumHp = HP, MaximumMp = 10_000 });
+        other.UserStatSheet.SetHp(HP);
+        var here = new Point(rogue.X, rogue.Y);
+
+        other.WarpTo(new Point(rogue.X + 1, rogue.Y));
+        Cast(other, "lay_needle_trap", other);
+        other.WarpTo(here);
+
+        foreach (var (caster, key) in new[]
+                 {
+                     (rogue, "lay_stiletto_trap"), (rogue, "lay_stiletto_trap"), (rogue, "lay_poison_snare"), (other, "lay_needle_trap")
+                 })
+        {
+            Cast(caster, key, caster);
+            var trap = rogue.MapInstance.GetEntitiesAtPoints<ReactorTile>(here).Should().ContainSingle().Subject;
+            trap.Should().BeOfType<TemplatedReactorTile>().Subject.Template.TemplateKey.Should().Be(key["lay_".Length..]);
+            trap.Owner.Should().Be(caster);
+        }
+
+        //without enough mana nothing is laid, so the old trap stays
+        rogue.UserStatSheet.SetMp(0);
+        World.Get<ISpellFactory>().Create("lay_stiletto_trap").Use(new SpellContext(rogue, rogue));
+        rogue.MapInstance.GetEntitiesAtPoints<ReactorTile>(here).Should().ContainSingle().Which.Owner.Should().Be(other);
+
+        //the trap on the next tile is untouched
+        rogue.MapInstance.GetEntitiesAtPoints<ReactorTile>(new Point(rogue.X + 1, rogue.Y)).Should().ContainSingle();
+    }
+
+    [Test]
+    public void ThrowSurigum_ShouldStillWork_NextToAMonsterAndThreeTilesAway()
+    {
+        foreach (var distance in new[] { 1, 3 })
+        {
+            var rogue = CreatePlayer(BaseClass.Rogue).Aisling;
+            var target = CreateMonster(rogue, Direction.Left, distance);
+            rogue.Equipment.TryEquip(EquipmentType.Weapon, World.Get<IItemFactory>().Create("moonSecret"), out _).Should().BeTrue();
+            Hit(rogue, Know(rogue, "throw_surigum"), target).Should().BePositive();
+        }
     }
 
     [Test]

@@ -10,7 +10,7 @@
             "dialogKey": "devlin_initial"
         }
     },
-    "skillsToTeach": ["staff_mastery_priest"],
+    "skillsToTeach": [],
     "spellsToTeach": [ "beag_deo_searg",
         "meas",
         "beag_ioc", "ioc",

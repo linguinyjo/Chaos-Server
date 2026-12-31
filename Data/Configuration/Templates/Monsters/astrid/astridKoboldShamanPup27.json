@@ -11,14 +11,9 @@
   ],
   "scriptKeys": [
     "default",
-    "SetRandomElement",
-    "shapeshift"
+    "SetRandomElement"
   ],
-  "scriptVars": {
-    "shapeshift": {
-      "trueSprite": 50
-    }
-  },
+  "scriptVars": {},
   "skillIntervalMs": 1500,
   "skillTemplateKeys": [
     "Assail"
@@ -31,11 +26,11 @@
     "beag_srad",
     "beag_cradh"
   ],
-  "sprite": 2,
+  "sprite": 50,
   "statSheet": {
     "level": 27,
     "ac": 61,
-    "maximumHp": 1900,
+    "maximumHp": 2200,
     "maximumMp": 1000,
     "physicalAttack": 30,
     "magicAttack": 37,

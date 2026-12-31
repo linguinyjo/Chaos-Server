@@ -13,7 +13,7 @@
     "prerequisiteSpells": []
   },
   "class": "Archer",
-  "description": "Drops a trap that damages the enemy that steps on it.\n\nGold required: 100000\nItems required: \nLocation: Suomi Special Skill Master",
+  "description": "Drops a trap that damages the enemy that steps on it. The damage grows with Dex.\n\nGold required: 100000\nItems required: \nLocation: Suomi Special Skill Master",
   "level": 41,
   "name": "spring trap",
   "panelSprite": 52,

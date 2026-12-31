@@ -22,7 +22,7 @@
       "dialogKey": "dar_initial"
     }
   },
-  "skillsToTeach": ["staff_mastery_wizard"],
+  "skillsToTeach": [],
   "spellsToTeach": [
     "beag_srad",
     "srad",

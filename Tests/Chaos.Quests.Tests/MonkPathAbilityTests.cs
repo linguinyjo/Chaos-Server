@@ -25,7 +25,7 @@ public sealed class MonkPathAbilityTests
         ["regeneration_1"] = 11, ["beag_root"] = 11, ["druid_creag"] = 11, ["druid_ao_puinsein"] = 11, ["druid_beag_puinsein"] = 11,
         ["druid_cradh"] = 41, ["regeneration_2"] = 41, ["grasping_roots"] = 41, ["spirit_of_wolf"] = 71, ["druid_creag_lamh"] = 41,
         ["druid_puinsein"] = 41, ["druid_pramh"] = 71, ["druid_mor_creag"] = 71, ["druid_teleport"] = 71, ["druid_creag_neart"] = 71,
-        ["druid_mor_puinsein"] = 71, ["druid_mor_cradh"] = 97, ["regeneration_3"] = 71, ["druid_ard_creag"] = 97, ["root_3"] = 71, ["staff_mastery_druid"] = 11
+        ["druid_mor_puinsein"] = 71, ["druid_mor_cradh"] = 97, ["regeneration_3"] = 71, ["druid_ard_creag"] = 97, ["root_3"] = 71
     };
 
     private static readonly Dictionary<string, int> DiscipleAbilities = new()

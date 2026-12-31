@@ -14,7 +14,10 @@
       "singleTarget": true,
       "shape": "none",
       "maxTriggers": 1,
-      "baseDamage": 150,
+      "baseDamage": 220,
+      "damageStat": "dex",
+      "damageStatMultiplier": 8,
+      "isSpell": true,
       "filter": "hostileOnly, aliveOnly, othersOnly"
     }
   },

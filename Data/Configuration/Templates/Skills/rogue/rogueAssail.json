@@ -9,6 +9,7 @@
     "scriptKeys": ["Assail"],
     "scriptVars": {
         "Assail": {
+            "excludedWeaponCategory": "Secret,Bow",
             "bodyAnimation": "assail",
             "sound": 1,
             "damageStat": "str",

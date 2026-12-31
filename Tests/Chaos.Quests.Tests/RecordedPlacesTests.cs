@@ -4,6 +4,7 @@ using Chaos.Collections;
 using Chaos.DarkAges.Definitions;
 using Chaos.Extensions.Common;
 using Chaos.Models.World;
+using Chaos.Services.Factories.Abstractions;
 using Chaos.Storage.Abstractions;
 using FluentAssertions;
 using Point = Chaos.Geometry.Point;
@@ -191,6 +192,27 @@ public sealed class RecordedPlacesTests
     }
 
     [Test]
+    [Arguments("astridKoboldShamanPup23")]
+    [Arguments("astridKoboldShaman25")]
+    [Arguments("astridKoboldShamanPup27")]
+    [Arguments("astridKoboldShaman30")]
+    public void AstridsKoboldShamans_ShouldLookLikeKobolds(string key)
+        => World.Get<IMonsterFactory>().Create(key, World.CreateMap(), new Point(5, 5)).Sprite.Should().Be(50);
+
+    [Test]
+    public void AstridSouthEast_ShouldHaveAsManyWolvesAsKobolds()
+    {
+        var map = GetMap("astridSouthEast");
+
+        foreach (var spawn in map.MonsterSpawns)
+            spawn.FullSpawn();
+
+        var names = map.GetEntities<Monster>().Select(monster => monster.Name).ToList();
+        names.Count(name => name == "Wolf").Should().Be(15);
+        names.Count(name => name.StartsWith("Kobold")).Should().Be(15);
+    }
+
+    [Test]
     public void EveryPartOfAstrid_ShouldBeReachable()
     {
         var seen = new HashSet<string> { "astridEntrance" };
@@ -263,8 +285,9 @@ public sealed class RecordedPlacesTests
     [Arguments(20, false)]
     [Arguments(21, true)]
     [Arguments(40, true)]
-    [Arguments(41, false)]
-    public void Astrid_ShouldOnlyLetInLevels21To40(int level, bool letsIn)
+    [Arguments(41, true)]
+    [Arguments(99, true)]
+    public void Astrid_ShouldLetInLevel21AndUp(int level, bool letsIn)
     {
         foreach (var to in new[] { "astridSouth", "astridSouthEast" })
         {
@@ -339,7 +362,7 @@ public sealed class RecordedPlacesTests
         foreach (var name in Astrid.Where(name => name != "Entrance"))
         {
             var map = GetMap($"astrid{name}");
-            (map.MinimumLevel, map.MaximumLevel).Should().Be((21, 40), name);
+            (map.MinimumLevel, map.MaximumLevel).Should().Be((21, null), name);
             map.MonsterSpawns.Should().NotBeEmpty(name);
 
             foreach (var spawn in map.MonsterSpawns)
@@ -365,7 +388,7 @@ public sealed class RecordedPlacesTests
 
     [Test]
     [Arguments("South", "Wolf,Kobold Pup,Kobold Shaman Pup")]
-    [Arguments("SouthEast", "Kobold,Kobold Shaman Pup,Kobold Shaman")]
+    [Arguments("SouthEast", "Wolf,Kobold,Kobold Shaman Pup,Kobold Shaman")]
     [Arguments("NorthEast", "Wolf,Kobold Pup,Kobold,Kobold Shaman Pup,Kobold Shaman")]
     [Arguments("Center", "Kobold,Kobold Shaman")]
     [Arguments("SouthWest", "Wolf,Kobold,Kobold Shaman")]
@@ -373,34 +396,6 @@ public sealed class RecordedPlacesTests
     [Arguments("NorthWest", "Goblin Warrior,Goblin Guard,Goblin Shaman")]
     public void AstridsMonsters_ShouldBeOnTheirOwnFloors(string map, string names)
         => GetMap($"astrid{map}").MonsterSpawns.Select(spawn => spawn.MonsterTemplate.Name).Should().BeEquivalentTo(names.Split(','));
-
-    [Test]
-    [Arguments("astridKoboldShaman30", true)]
-    [Arguments("astridKoboldShamanPup23", false)]
-    public void AKoboldShaman_ShouldLookLikeAWolfUntilItFights(string key, bool attacked)
-    {
-        var map = World.CreateMap();
-        var player = World.CreatePlayer(map, 29);
-        player.Aisling.UserStatSheet.AddBonus(new Chaos.Models.Data.Attributes { MaximumHp = 1000 });
-        player.Aisling.UserStatSheet.SetHp(1000);
-        var shaman = World.Get<Chaos.Services.Factories.Abstractions.IMonsterFactory>().Create(key, map, new Point(5, 5));
-        map.AddEntity(shaman, new Point(5, 5));
-
-        shaman.Script.Update(TimeSpan.FromMilliseconds(10));
-        shaman.Sprite.Should().Be(2);
-
-        if (attacked)
-            shaman.Script.OnAttacked(player.Aisling, 1);
-        else
-        {
-            //monsters notice someone after they've been close for a while
-            shaman.ApproachTime[player.Aisling] = DateTime.UtcNow.AddSeconds(-2);
-            shaman.Script.Update(TimeSpan.FromMilliseconds(300));
-            shaman.Target.Should().Be(player.Aisling);
-        }
-
-        shaman.Sprite.Should().Be(50);
-    }
 
     [Test]
     [Arguments("pietTavern", "lia", "brandy,wine", "brandy,wine")]

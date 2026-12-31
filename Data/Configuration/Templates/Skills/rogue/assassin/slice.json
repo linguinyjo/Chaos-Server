@@ -24,6 +24,7 @@
   ],
   "scriptVars": {
     "assail": {
+      "excludedWeaponCategory": "Secret,Bow",
       "bodyAnimation": "assail",
       "sound": 1,
       "damageStat": "dex",

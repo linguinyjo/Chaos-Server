@@ -233,7 +233,7 @@ public sealed class EnchantItemTests
 
         (player, cian) = Visit("culotte", WEAPON_SCROLL);
         Ask(player, cian);
-        player.LastDialog.Should().Contain("Circle 2 Armor Scroll").And.Contain("2,500 gold");
+        player.LastDialog.Should().Contain("Armor Scroll II").And.Contain("2,500 gold");
 
         (player, cian) = Visit("culotte", ARMOR_SCROLL, 16);
         Ask(player, cian);

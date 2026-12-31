@@ -121,6 +121,9 @@ public class AssailScript : ConfigurableSkillScriptBase,
     /// <inheritdoc />
     public string? WeaponCategory { get; init; }
 
+    /// <inheritdoc />
+    public string? ExcludedWeaponCategory { get; init; }
+
     public string? AbilityTemplateKey { get; init; }
     public bool? IsSpell { get; init; }
 

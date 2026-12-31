@@ -14,7 +14,7 @@
     "prerequisiteSpells": []
   },
   "class": "Priest",
-  "description": "Passive: allows you to use staves.\n\nGold required: 7500\nItems required: \nLocation: Mileth White Magic Master",
+  "description": "Passive: allows you to use staves.\n\nGold required: 7500\nItems required: \nLocation: Mileth Combat Master",
   "level": 11,
   "name": "Staff Mastery",
   "panelSprite": 32,

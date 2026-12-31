@@ -13,7 +13,7 @@
       "dialogKey": "coibhi_initial"
     }
   },
-  "skillsToTeach": ["staff_mastery_druid"],
+  "skillsToTeach": [],
   "spellsToTeach": [
     "regeneration_1",
     "beag_root",

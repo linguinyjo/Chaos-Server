@@ -1,8 +1,11 @@
 #region
+using Chaos.Extensions;
 using Chaos.Models.Data;
+using Chaos.Models.World;
 using Chaos.Scripting.Abstractions;
 using Chaos.Scripting.Components.Abstractions;
 using Chaos.Scripting.Components.Execution;
+using Chaos.Scripting.ReactorTileScripts;
 using Chaos.Services.Factories.Abstractions;
 #endregion
 
@@ -30,6 +33,13 @@ public struct LayReactorAbilityComponent : IComponent
                 point,
                 owner: context.Source,
                 sourceScript: sourceScript);
+
+            //a tile holds one trap: a new one replaces the one that is there, whichever kind it is and whoever laid it
+            if (trap.Script.Is<TrapScript>())
+                foreach (var old in map.GetEntitiesAtPoints<ReactorTile>(Point.From(point))
+                                       .Where(reactor => reactor.Script.Is<TrapScript>())
+                                       .ToList())
+                    map.RemoveEntity(old);
 
             map.SimpleAdd(trap);
         }

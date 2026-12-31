@@ -15,6 +15,9 @@
       "shape": "none",
       "maxTriggers": 1,
       "baseDamage": 500,
+      "damageStat": "dex",
+      "damageStatMultiplier": 11,
+      "isSpell": true,
       "filter": "hostileOnly, aliveOnly, othersOnly"
     }
   },
