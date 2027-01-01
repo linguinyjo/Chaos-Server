@@ -54,11 +54,11 @@ public sealed class DeathPileTests
         owner.Equipment.Should().BeEmpty();
         owner.Inventory.Should().BeEmpty();
 
-        //the dead can't drop gold, so they keep it
-        owner.Gold.Should().Be(500);
+        owner.Gold.Should().Be(0);
 
         var pile = map.GetEntities<GroundEntity>().ToList();
-        pile.Select(entity => entity.Name).Should().BeEquivalentTo("Hatchet", "Apple");
+        pile.Select(entity => entity.Name).Should().BeEquivalentTo("Hatchet", "Apple", "Gold");
+        pile.OfType<Money>().Single().Amount.Should().Be(500);
 
         foreach (var entity in pile)
         {
@@ -71,6 +71,13 @@ public sealed class DeathPileTests
         owner.UserStatSheet.SetHp(1000);
         owner.TryPickupItem(pile.OfType<GroundItem>().Single(item => item.Name == "Apple"), 1).Should().BeTrue();
         pile.RemoveAll(entity => entity.Name == "Apple");
+
+        var gold = pile.OfType<Money>().Single();
+        other.TryPickupMoney(gold);
+        other.Gold.Should().Be(0);
+        owner.TryPickupMoney(gold);
+        owner.Gold.Should().Be(500);
+        pile.Remove(gold);
 
         var weapon = pile.OfType<GroundItem>().Single(item => item.Name == "Hatchet");
         other.TryPickupItem(weapon, 1).Should().BeFalse();

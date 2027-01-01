@@ -1,0 +1,68 @@
+{
+  "templateKey": "terrorAlley",
+  "title": "The Beggar's Terror",
+  "requires": {
+    "minLevel": 21,
+    "maxLevel": 30
+  },
+  "repeatAfterMinutes": 720,
+  "start": {
+    "npc": "teague",
+    "optionText": "Give 5000 coins",
+    "gold": 5000,
+    "pages": [
+      "I thought I'd be free, but there's more. Always more. The terrors, they're like the bottles. Never just one, always another waiting. There's something else... something in the alley. I hear it scratching, whispering in the night.",
+      "The alley... it's where I sleep sometimes, when the tavern kicks me out. But now... now I can't even go near it. The shadows, they move on their own. And the whispers... oh, the whispers! They promise things, terrible things.",
+      "I saw it once, just a glimpse. All teeth and darkness. It was Laughing at old Teague's terror. The nightmares... oh how they never end!"
+    ],
+    "message": "Find the terror somewhere around the tavern in Abel"
+  },
+  "steps": [
+    {
+      "key": "killTerror",
+      "type": "Kill",
+      "monsters": [
+        {
+          "name": "Night Terror",
+          "anyOf": [
+            "nightTerror"
+          ]
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "teague",
+          "text": "I saw it once, just a glimpse. All teeth and darkness. It was Laughing at old Teague's terror. The nightmares... oh how they never end!"
+        }
+      ],
+      "rewards": {
+        "teleport": "abelPort:(15, 53)"
+      }
+    },
+    {
+      "key": "tellTeague",
+      "type": "Talk",
+      "npc": "teague",
+      "pages": [
+        "The alley... it's quiet now. No more whispers, no more shadows reaching for me. I... I thought I'd feel better, but..."
+      ]
+    }
+  ],
+  "rewards": {
+    "experience": 50000,
+    "legendMark": {
+      "key": "terrorOfTheBeggar",
+      "text": "Freed Teague from his terror",
+      "icon": "Victory",
+      "color": "Blue",
+      "accumulate": true
+    }
+  },
+  "importProgress": {
+    "enum": "TerrorQuestStatus",
+    "stages": {
+      "AlleyStarted": "killTerror",
+      "AlleySlain": "tellTeague"
+    }
+  }
+}

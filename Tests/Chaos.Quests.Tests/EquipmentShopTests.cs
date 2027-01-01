@@ -12,6 +12,19 @@ namespace Chaos.Quests.Tests;
 [NotInParallel]
 public sealed class EquipmentShopTests
 {
+    [Test]
+    [Arguments("paluten")]
+    [Arguments("corsette")]
+    public void Octavio_ShouldSellTheRogueArmour(string armour)
+    {
+        var octavio = World.CreateNpc(World.CreateMap(), "octavio");
+
+        var item = octavio.ItemsForSale.Should()
+                          .ContainSingle(item => item.Template.TemplateKey.Equals(armour, StringComparison.OrdinalIgnoreCase))
+                          .Which;
+        item.Template.BuyCost.Should().Be(75_000);
+    }
+
     private static readonly string[] Shops =
     [
         "steiner", "lowell", "torrance", "octavio", "leo", "carlos", "valdemar", "alexios",

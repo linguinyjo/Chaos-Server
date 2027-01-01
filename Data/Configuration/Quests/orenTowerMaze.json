@@ -64,7 +64,7 @@
     }
   ],
   "rewards": {
-    "experience": 50000,
+    "experience": 10000,
     "items": {
       "redPirateBandanna": 1,
       "redPirateScarf": 1

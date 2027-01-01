@@ -66,11 +66,8 @@ public class SkulledEffect(ISimpleCache simpleCache) : ContinuousAnimationEffect
             }
         }
 
-        var droppedMoney = AislingSubject.TryDropGold(currentPosition, AislingSubject.Gold, out var money);
-        if (droppedMoney && money != null)
-        {
+        if (AislingSubject.TryDropAllGold(out var money))
             money.LockToAislings(ItemLockTime, AislingSubject);
-        }
 
         if (itemsToDrop != null)
             foreach (var groundItem in itemsToDrop)

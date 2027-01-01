@@ -35,7 +35,7 @@ Already there: the Path Temple lets players at the right level pick a class and 
 
 Cian, in the magic shop in Mileth, enchants the item in the first inventory slot for a scroll and gold. Scrolls don't work from the bag any more.
 
-How it works: the scrolls, prices, chances and the level from which it's announced are in `Templates/Dialogs/mileth/cian/cian_enchant_item.json`. The limits (never fails up to +4, highest level +16) are in `ItemEnchanter.cs`.
+How it works: the scrolls, prices, chances and the level from which it's announced are in `Templates/Dialogs/mileth/cian/cian_enchant_item.json`. The limits (never fails up to +3, highest level +16) are in `ItemEnchanter.cs`.
 
 | Circle | Levels | Armour | Weapon |
 |---|---|---|---|
@@ -47,7 +47,7 @@ Circle 1 items (levels 1-10) can't be enchanted: there are no circle 1 scrolls, 
 Done on the `npc-enchanting` branch:
 
 - [x] Cian shows the price, warns that the item can shatter (without saying the chance), and asks before going ahead
-- [x] The chances are unchanged: never fails up to +4, then 66% for weapons and 60% for armour, and a failure destroys the item
+- [x] Never fails up to +3 (owner, 2027-01-01; was +4), then 66% for weapons and 60% for armour, and a failure destroys the item
 - [x] Reaching +10 or higher is announced to everyone online
 - [x] Scrolls don't work straight from the bag
 - [x] Items at +16 are refused
@@ -96,12 +96,13 @@ Done on the `armor-dyes` branch:
 To do:
 
 - [ ] Check in game that the dyes show correctly, for men and women
-- [ ] Decide what to do with Kasmanium Armor (only has an Oren dye), Lyrical and Quilas (no dyes)
+- [x] Decided: men's Kasmanium Armor only has its Oren dye
+- [ ] Decide what to do with Lyrical and Quilas (no dyes)
 - [ ] Draw the bow frames for the dyed rogue armours, like the undyed ones
 
-## Accuracy and Hit (design, not built)
+## Accuracy and Hit
 
-- [ ] Accuracy for assails: your level (counted only up to the monster's level) + Dex + 2 × Hit against the monster's level (1.5 per level to 41, 1.75 from 42 to 71, above 71 still to decide)
+- [x] Accuracy for assails: your level (counted only up to the monster's level) + Dex + 2 × Hit against the monster's level (1.5 per level to 41, 1.75 from 42 up)
 - [ ] Hit on gear from level 50 up; a little on some level 41 gear is fine (Mythril Earrings +3, Iron Ruby Gauntlet +1 today)
 
 ## Suggested order

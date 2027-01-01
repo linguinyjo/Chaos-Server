@@ -23,6 +23,14 @@
     {
       "itemTemplateKey": "Mantle",
       "stock": 100
+    },
+    {
+      "itemTemplateKey": "paluten",
+      "stock": 100
+    },
+    {
+      "itemTemplateKey": "corsette",
+      "stock": 100
     }
   ],
   "itemsToBuy": [

@@ -1,6 +1,6 @@
 {
     "assailIntervalMs": 1500,
-    "expReward": 987,
+    "expReward": 1460,
     "moveIntervalMs": 1500,
     "name": "Crab",
     "aggroRange": 10,

@@ -466,7 +466,7 @@ public sealed class MilethQuestTests
     [Test]
     [Arguments("generalsOfDarkness", true)]
     [Arguments("fromTheHeart", true)]
-    [Arguments("theBeggarsTerror", true)]
+    [Arguments("terrorCrypt", true)]
     [Arguments("spareAStick", false)]
     [Arguments("darkThings", false)]
     [Arguments("pathOfTheDruid", false)]

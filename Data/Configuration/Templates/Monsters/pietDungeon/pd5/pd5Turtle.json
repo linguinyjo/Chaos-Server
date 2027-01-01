@@ -1,6 +1,6 @@
 {
     "assailIntervalMs": 1500,
-    "expReward": 1242,
+    "expReward": 1660,
     "moveIntervalMs": 1500,
     "aggroRange": 10,
     "name": "Turtle",

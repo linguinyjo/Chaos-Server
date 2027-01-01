@@ -20,7 +20,7 @@ public static class ItemEnchanter
     /// <summary>
     ///     Enchanting up to this level never fails
     /// </summary>
-    public const int SAFE_LEVEL = 4;
+    public const int SAFE_LEVEL = 3;
 
     //the script for +1 is the first one
     private static readonly Action<Item>[] ArmorEnchants =

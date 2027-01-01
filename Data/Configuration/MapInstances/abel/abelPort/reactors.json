@@ -84,8 +84,8 @@
         "scriptVars": {
             "questWarp": {
                 "destination": "abelAlley:(1, 10)",
-                "quest": "theBeggarsTerror",
-                "step": "killAlley"
+                "quest": "terrorAlley",
+                "step": "killTerror"
             }
         },
         "shouldBlockPathfinding": false,

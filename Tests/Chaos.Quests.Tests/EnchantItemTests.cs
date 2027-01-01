@@ -119,14 +119,14 @@ public sealed class EnchantItemTests
     }
 
     [Test]
-    public void TheFirstFourLevelsShouldNeverFail()
+    public void TheFirstThreeLevelsShouldNeverFail()
     {
         for (var i = 0; i < 25; i++)
         {
             var (player, cian) = Visit("culotte", ARMOR_SCROLL);
             Ask(player, cian);
 
-            for (var level = 1; level <= 4; level++)
+            for (var level = 1; level <= 3; level++)
             {
                 player.LastDialog.Should().NotContain("fail");
                 player.Pick("Enchant it");
@@ -136,7 +136,7 @@ public sealed class EnchantItemTests
                 player.Next();
             }
 
-            player.LastDialog.Should().Contain("to +5").And.Contain("will shatter").And.NotContain("%");
+            player.LastDialog.Should().Contain("to +4").And.Contain("will shatter").And.NotContain("%");
         }
     }
 
@@ -150,7 +150,7 @@ public sealed class EnchantItemTests
 
         for (var i = 0; i < ATTEMPTS; i++)
         {
-            var (player, cian) = Visit(itemKey ?? Weapon2, scrollKey, 4);
+            var (player, cian) = Visit(itemKey ?? Weapon2, scrollKey, 3);
             Ask(player, cian);
             player.Pick("Enchant it");
             player.Count(scrollKey).Should().Be(9);
@@ -158,7 +158,7 @@ public sealed class EnchantItemTests
 
             if (First(player) is { } item)
             {
-                item.Prefix.Should().Be("+5");
+                item.Prefix.Should().Be("+4");
                 successes++;
             } else
                 player.LastDialog.Should().Contain("shattered");

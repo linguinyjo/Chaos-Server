@@ -1,0 +1,69 @@
+{
+  "templateKey": "terrorCrypt",
+  "title": "The Beggar's Terror",
+  "requires": {
+    "minLevel": 31,
+    "maxLevel": 40
+  },
+  "repeatAfterMinutes": 720,
+  "start": {
+    "npc": "teague",
+    "optionText": "Give 10000 coins",
+    "gold": 10000,
+    "pages": [
+      "There's one more, isn't there? I can feel it in me bones. It's calling to me, pulling at me soul. The crypt. I hear... voices. Voices of those long gone, begging for help. Or maybe... maybe they're hungry for company.",
+      "The crypt... it's ancient, older than the town itself, they say. Old Teague used to play there as a lad. But now... now it's different. There's a fog that never lifts, and sometimes, you can hear... it calling to you.",
+      "I saw... I saw something crawl out from a door that didn't belong. Pale, and twisted it was. It reached out, tried to drag me down into its tomb. Grinning at me.. oh the terror! The nightmares won't ever leave old Teague alone!"
+    ],
+    "message": "Bring an end to the beggars nightmares somewhere deep in Mileth crypt"
+  },
+  "steps": [
+    {
+      "key": "killTerror",
+      "type": "Kill",
+      "monsters": [
+        {
+          "name": "Crypt Terror",
+          "anyOf": [
+            "cryptTerror"
+          ]
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "teague",
+          "text": "I saw... I saw something crawl out from a door that didn't belong. Pale, and twisted it was. It reached out, tried to drag me down into its tomb. Grinning at me.. oh the terror! The nightmares won't ever leave old Teague alone!"
+        }
+      ],
+      "rewards": {
+        "teleport": "crypt5:(2, 45)"
+      }
+    },
+    {
+      "key": "tellTeague",
+      "type": "Talk",
+      "npc": "teague",
+      "pages": [
+        "You, you've done it. You slew the terror that's been haunting my dreams? I cant thank you enough Aisling. Perhaps now I can finally get some sleep...",
+        "Though still, I feel a nagging sense of dread deep inside me. You're certain it was dead...?"
+      ]
+    }
+  ],
+  "rewards": {
+    "experience": 100000,
+    "legendMark": {
+      "key": "terrorOfTheBeggar",
+      "text": "Freed Teague from his terror",
+      "icon": "Victory",
+      "color": "Blue",
+      "accumulate": true
+    }
+  },
+  "importProgress": {
+    "enum": "TerrorQuestStatus",
+    "stages": {
+      "CryptStarted": "killTerror",
+      "CryptSlain": "tellTeague"
+    }
+  }
+}

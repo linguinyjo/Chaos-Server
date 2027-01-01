@@ -24,8 +24,8 @@
         "scriptVars": {
             "questWarp": {
                 "destination": "seelieGround:(5, 14)",
-                "quest": "theBeggarsTerror",
-                "step": "killGarden"
+                "quest": "terrorGarden",
+                "step": "killTerror"
             }
         },
         "shouldBlockPathfinding": true,

@@ -850,6 +850,23 @@ public sealed class Aisling : Creature, IScripted<IAislingScript>, IDialogSource
             return false;
         }
 
+        return DropGold(point, amount, out money);
+    }
+
+    /// <summary>
+    ///     Drops all carried gold where the player stands. Meant for death, so it doesn't ask whether the player may drop gold
+    /// </summary>
+    public bool TryDropAllGold([MaybeNullWhen(false)] out Money money)
+    {
+        money = null;
+
+        return (Gold > 0) && DropGold(Point.From(this), Gold, out money);
+    }
+
+    private bool DropGold(IPoint point, int amount, [MaybeNullWhen(false)] out Money money)
+    {
+        money = null;
+
         if (!TryTakeGold(amount))
             return false;
 
