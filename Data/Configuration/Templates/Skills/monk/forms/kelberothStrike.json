@@ -33,6 +33,9 @@
             "shape": "front",
             "exclusionRange": 0,
             "pctHpDamage": 15,
+            "damageStat": "con",
+            "damageStatMultiplier": 5,
+            "PAtkMultiplier": 50,
             "filter": "hostileOnly, aliveOnly, othersOnly",
             "levelUpRate": "fast"
         },

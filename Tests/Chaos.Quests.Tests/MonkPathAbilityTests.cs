@@ -84,6 +84,45 @@ public sealed class MonkPathAbilityTests
     }
 
     [Test]
+    public void KelberothStrike_ShouldGrowWithHealthConAndPhysicalAttack()
+    {
+        var plain = Strike(1000);
+
+        //15% of the health the monk has right now
+        (Strike(5000) - plain).Should().BeCloseTo(600, 5);
+
+        //the same as Mantis Kick: 5 for each con, and one and a half times the physical attack
+        (Strike(1000, con: 40) - plain).Should().BeCloseTo(200, 5);
+        (Strike(1000, physicalAttack: 100) - plain).Should().BeCloseTo(150, 5);
+
+        return;
+
+        static int Strike(int health, int con = 0, int physicalAttack = 0)
+        {
+            var aisling = World.CreatePlayer(World.CreateMap(), 50, BaseClass.Monk).Aisling;
+            aisling.Direction = Direction.Right;
+            aisling.UserStatSheet.AddBonus(new Attributes { MaximumHp = 10_000, Con = con, PhysicalAttack = physicalAttack });
+            aisling.UserStatSheet.SetHp(health);
+            aisling.UserStatSheet.SetOffenseElement(Element.Fire);
+
+            //fire does exactly its normal damage to earth
+            var monster = CreateMonster(aisling, "common_rat");
+            monster.Direction = Direction.Left;
+            monster.StatSheet.AddBonus(new Attributes { MaximumHp = 1_000_000, Ac = -monster.StatSheet.EffectiveAc });
+            monster.StatSheet.SetHp(1_000_000);
+            monster.StatSheet.SetDefenseElement(Element.Earth);
+
+            var strike = World.Get<ISkillFactory>().Create("kelberothStrike");
+            strike.Use(new ActivationContext(aisling, aisling));
+
+            //it still costs 75% of the health
+            aisling.StatSheet.CurrentHp.Should().Be(health / 4);
+
+            return 1_000_000 - monster.StatSheet.CurrentHp;
+        }
+    }
+
+    [Test]
     [Arguments("monkAssail")]
     [Arguments("doublePunch")]
     [Arguments("tripleKick")]
