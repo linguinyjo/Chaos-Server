@@ -2,10 +2,6 @@
   "key": "ew10Kobolds",
   "lootDrops": [
     {
-      "dropChance": 0.10,
-      "itemTemplateKey": "wolfSkin"
-    },
-    {
       "dropChance": 0.1,
       "itemTemplateKey": "koboldSkull"
     },

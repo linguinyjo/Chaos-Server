@@ -3,10 +3,6 @@
   "lootDrops": [
     {
       "dropChance": 0.10,
-      "itemTemplateKey": "wolfSkin"
-    },
-    {
-      "dropChance": 0.10,
       "itemTemplateKey": "koboldSkull"
     },
     {
