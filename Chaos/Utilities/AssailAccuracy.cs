@@ -6,7 +6,7 @@ namespace Chaos.Utilities;
 /// <remarks>
 ///     Accuracy is the player's level + Dex + 2 × Hit, where the level counts only up to the monster's level: being below
 ///     a monster costs 1% per level, but out-levelling it adds nothing. The monster's level decides how much accuracy is needed: each level
-///     from 1 to 41 counts 1.5, and each level above 41 counts 1.75. Meeting the need gives 90% to hit, and every point above or below it is worth 1%.
+///     from 1 to 41 counts 1.5, each level from 42 to 70 counts 1.75, and each level from 71 counts 2. Meeting the need gives 90% to hit, and every point above or below it is worth 1%.
 ///     There is no floor, so a badly under-prepared player can miss every swing.
 /// </remarks>
 public static class AssailAccuracy
@@ -16,7 +16,8 @@ public static class AssailAccuracy
     private static readonly (int UpToLevel, decimal PerLevel)[] Bands =
     [
         (41, 1.5m),
-        (int.MaxValue, 1.75m)
+        (70, 1.75m),
+        (int.MaxValue, 2m)
     ];
 
     /// <summary>

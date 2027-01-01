@@ -29,7 +29,7 @@ public sealed class DefaultRegenFormula : IRegenFormula
 
         var percentToRegenerate = creature switch
         {
-            Aisling aisling => CalculateRegenPercentage(aisling.StatSheet.Con, BaseHpRegenPercent),
+            Aisling aisling => CalculateRegenPercentage(aisling.StatSheet.EffectiveCon, BaseHpRegenPercent),
             Monster  => 3,
             Merchant => 100,
             _        => throw new ArgumentOutOfRangeException(nameof(creature), creature, null)
@@ -74,7 +74,7 @@ public sealed class DefaultRegenFormula : IRegenFormula
 
         var percentToRegenerate = creature switch
         {
-            Aisling aisling => CalculateRegenPercentage(aisling.StatSheet.Wis, BaseMpRegenPercent),
+            Aisling aisling => CalculateRegenPercentage(aisling.StatSheet.EffectiveWis, BaseMpRegenPercent),
             Monster  => 1.5m,
             Merchant => 100,
             _        => throw new ArgumentOutOfRangeException(nameof(creature), creature, null)

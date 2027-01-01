@@ -117,8 +117,10 @@ public sealed class AssailDamageTests
     [Arguments(41, 61.5)]
     [Arguments(45, 68.5)]
     [Arguments(60, 94.75)]
-    [Arguments(71, 114)]
-    [Arguments(81, 131.5)]
+    [Arguments(70, 112.25)]
+    [Arguments(71, 114.25)]
+    [Arguments(81, 134.25)]
+    [Arguments(99, 170.25)]
     public void AccuracyNeededShouldRiseInBands(int monsterLevel, double expected)
         => AssailAccuracy.AccuracyNeeded(monsterLevel).Should().Be((decimal)expected);
 
@@ -138,7 +140,7 @@ public sealed class AssailDamageTests
     //never above 100, and no floor
     [Arguments(99, 99, 0, 1, 100)]
     [Arguments(71, 5, 0, 10, 90)]
-    [Arguments(50, 3, 0, 81, 11.5)]
+    [Arguments(50, 3, 0, 81, 8.75)]
     [Arguments(1, 3, 0, 81, 0)]
     public void HitChanceShouldFollowTheTable(int level, int dex, int hit, int monsterLevel, double expected)
         => AssailAccuracy.HitChance(level, dex, hit, monsterLevel).Should().Be((decimal)expected);
