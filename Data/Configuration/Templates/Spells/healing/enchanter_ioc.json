@@ -1,0 +1,46 @@
+{
+  "castLines": 2,
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 100000,
+    "requiredStats": {
+      "str": 3,
+      "int": 40,
+      "wis": 35,
+      "con": 3,
+      "dex": 3
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "levelsUp": true,
+  "spellType": "Targeted",
+  "spellCategory": "Heal",
+  "class": "Enchanter",
+  "description": "Applies a moderate heal to your target.\n\nGold required: 100000\nItems required: \nLocation: Suomi Black Magic Master",
+  "level": 41,
+  "name": "ioc",
+  "panelSprite": 29,
+  "scriptKeys": [
+    "heal"
+  ],
+  "scriptVars": {
+    "heal": {
+      "bodyAnimation": "priestCast",
+      "animation": {
+        "targetAnimation": 4,
+        "animationSpeed": 150
+      },
+      "healStatMultiplier": 4,
+      "manaCost": 125,
+      "sound": 8,
+      "baseHeal": 300,
+      "healStat": "wis",
+      "magicAttackMultiplier": 4,
+      "range": 8,
+      "filter": "aliveOnly",
+      "levelUpRate": "veryfast"
+    }
+  },
+  "templateKey": "enchanter_ioc"
+}

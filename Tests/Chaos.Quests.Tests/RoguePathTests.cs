@@ -4,6 +4,7 @@ using System.Text.Json;
 using Chaos.Collections;
 using Chaos.Collections.Common;
 using Chaos.DarkAges.Definitions;
+using Chaos.Definitions;
 using Chaos.Extensions.Common;
 using Chaos.Extensions.Geometry;
 using Chaos.Geometry;
@@ -94,6 +95,7 @@ public sealed class RoguePathTests
     [Arguments("midnightSlash", BaseClass.Assassin, 71, true, "baltasar")]
     [Arguments("stabTwice", BaseClass.Assassin, 71, true, "baltasar")]
     [Arguments("assassinStrike", BaseClass.Assassin, 71, true, "baltasar")]
+    [Arguments("bomb", BaseClass.Assassin, 71, false, "baltasar")]
     [Arguments("kidneyShot", BaseClass.Assassin, 97, true, "baltasar")]
     [Arguments("archery", BaseClass.Archer, 41, true, "fisk")]
     [Arguments("arrowShot1", BaseClass.Archer, 41, true, "fisk")]
@@ -235,6 +237,46 @@ public sealed class RoguePathTests
         near.Effects.Should().ContainSingle();
         near.Effects.Update(TimeSpan.FromSeconds(1.1));
         near.Effects.Should().BeEmpty();
+    }
+
+    [Test]
+    public void Bomb_ShouldHideTheAssassin_AndMakeNearbyMonstersForgetOnlyThem()
+    {
+        var player = CreatePlayer();
+        var assassin = player.Aisling;
+        var friend = World.CreatePlayer(assassin.MapInstance, 99).Aisling;
+        var near = CreateMonster(assassin, Direction.Left, 2);
+        var far = CreateMonster(assassin, Direction.Left, 9);
+
+        foreach (var monster in new[] { near, far })
+        {
+            monster.AggroList.AddAggro(assassin, 5000);
+            monster.AggroList.AddAggro(friend, 100);
+            monster.Target = assassin;
+        }
+
+        var bomb = World.Get<ISpellFactory>().Create("bomb");
+        bomb.CastLines.Should().Be(0);
+        bomb.Template.Cooldown.Should().Be(TimeSpan.FromSeconds(24));
+        bomb.Use(new SpellContext(assassin, assassin));
+
+        near.AggroList.GetAggro(assassin).Should().Be(0);
+        near.AggroList.GetAggro(friend).Should().Be(100);
+        near.Target.Should().BeNull();
+        far.AggroList.GetAggro(assassin).Should().Be(5000);
+        far.Target.Should().Be(assassin);
+
+        //hidden from the monsters that forgot, until the next attack. Another bomb hides again
+        assassin.Visibility.Should().Be(VisibilityType.Hidden);
+        near.CanSee(assassin).Should().BeFalse();
+        World.Get<ISpellFactory>().Create("bomb").Use(new SpellContext(assassin, assassin));
+        assassin.Visibility.Should().Be(VisibilityType.Hidden);
+        assassin.Effects.Should().ContainSingle(effect => effect.Name == "Hide");
+        Hit(assassin, Know(assassin, "rearStrike1"), near).Should().BePositive();
+        assassin.Visibility.Should().Be(VisibilityType.Normal);
+
+        Chaos.Extensions.ScriptExtensions.Is<Chaos.Scripting.SpellScripts.DropEnmityScript>(bomb.Script, out var script).Should().BeTrue();
+        script!.CasterAnimation!.TargetAnimation.Should().Be(76);
     }
 
     [Test]

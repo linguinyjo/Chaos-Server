@@ -4,8 +4,8 @@
     "requiredGold": 100000,
     "requiredStats": {
       "str": 4,
-      "int": 27,
-      "wis": 10,
+      "int": 46,
+      "wis": 34,
       "con": 6,
       "dex": 5
     },
@@ -14,14 +14,14 @@
   },
   "spellType": "Targeted",
   "class": "enchanter",
-  "description": "Enchants a monster to fight for you.\n\nGold required: 100000\nItems required: \nLocation: Suomi Black Magic Master",
+  "description": "Enchants a monster to fight for you. You can only have one at a time.\n\nGold required: 100000\nItems required: \nLocation: Suomi Black Magic Master",
   "level": 41,
   "castLines": 4,
   "spellCategory": "Debuff",
   "name": "seun",
   "panelSprite": 88,
-  "cooldownMs": 60000,
   "scriptKeys": [
+    "oneEnchantedMonster",
     "applyEffect"
   ],
   "scriptVars": {
@@ -35,7 +35,8 @@
       },
       "effectKey": "seun",
       "filter": "hostileOnly, aliveOnly",
-      "canResist": true
+      "canResist": true,
+      "maxChanceToLand": 75
     }
   },
   "templateKey": "seun"

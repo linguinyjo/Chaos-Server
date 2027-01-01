@@ -36,7 +36,8 @@
     "creag_lamh",
     "sal_lamh",
     "srad_lamh",
-    "dachaidh"
+    "dachaidh",
+    "enchanter_ioc"
   ],
   "sprite": 37,
   "templateKey": "hadrian"

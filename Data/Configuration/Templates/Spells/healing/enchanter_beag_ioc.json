@@ -1,0 +1,46 @@
+{
+  "castLines": 1,
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 25000,
+    "requiredStats": {
+      "str": 3,
+      "int": 18,
+      "wis": 13,
+      "con": 3,
+      "dex": 3
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "levelsUp": true,
+  "spellType": "Targeted",
+  "spellCategory": "Heal",
+  "class": "Enchanter",
+  "description": "Applies a small heal to your target.\n\nGold required: 25000\nItems required: \nLocation: Mileth Black Magic Master",
+  "level": 11,
+  "name": "beag ioc",
+  "panelSprite": 28,
+  "scriptKeys": [
+    "heal"
+  ],
+  "scriptVars": {
+    "heal": {
+      "bodyAnimation": "priestCast",
+      "animation": {
+        "targetAnimation": 4,
+        "animationSpeed": 150
+      },
+      "healStatMultiplier": 2,
+      "manaCost": 30,
+      "sound": 8,
+      "baseHeal": 150,
+      "healStat": "wis",
+      "magicAttackMultiplier": 1,
+      "range": 8,
+      "filter": "aliveOnly",
+      "levelUpRate": "veryfast"
+    }
+  },
+  "templateKey": "enchanter_beag_ioc"
+}

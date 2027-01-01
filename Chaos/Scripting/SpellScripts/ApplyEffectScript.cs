@@ -96,6 +96,9 @@ public class ApplyEffectScript : ConfigurableSpellScriptBase,
     /// <inheritdoc />
     public bool CanResist { get; init; }
 
+    /// <inheritdoc />
+    public int? MaxChanceToLand { get; init; }
+
     #endregion
 
     public string? AbilityTemplateKey { get; init; }

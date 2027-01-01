@@ -14,14 +14,14 @@
   },
   "spellType": "Targeted",
   "class": "enchanter",
-  "description": "Enchants a monster to fight for you.\n\nGold required: 250000\nItems required: \nLocation: Undine Black Magic Master",
+  "description": "Enchants a monster to fight for you. You can only have one at a time.\n\nGold required: 250000\nItems required: \nLocation: Undine Black Magic Master",
   "level": 71,
   "castLines": 4,
   "spellCategory": "Debuff",
   "name": "mor seun",
   "panelSprite": 88,
-  "cooldownMs": 60000,
   "scriptKeys": [
+    "oneEnchantedMonster",
     "applyEffect"
   ],
   "scriptVars": {
@@ -35,7 +35,8 @@
       },
       "effectKey": "morSeun",
       "filter": "hostileOnly, aliveOnly",
-      "canResist": true
+      "canResist": true,
+      "maxChanceToLand": 75
     }
   },
   "templateKey": "mor_seun"

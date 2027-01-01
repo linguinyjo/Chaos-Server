@@ -14,14 +14,14 @@
   },
   "spellType": "Targeted",
   "class": "enchanter",
-  "description": "Enchants a monster to fight for you.\n\nGold required: 25000\nItems required: \nLocation: Mileth Black Magic Master",
+  "description": "Enchants a monster to fight for you. You can only have one at a time.\n\nGold required: 25000\nItems required: \nLocation: Mileth Black Magic Master",
   "level": 11,
   "castLines": 4,
   "spellCategory": "Debuff",
   "name": "beag seun",
   "panelSprite": 88,
-  "cooldownMs": 10000,
   "scriptKeys": [
+    "oneEnchantedMonster",
     "applyEffect"
   ],
   "scriptVars": {
@@ -35,7 +35,8 @@
       "bodyAnimation": "priestcast",
       "effectKey": "beagseun",
       "filter": "hostileOnly, aliveOnly",
-      "canResist": true
+      "canResist": true,
+      "maxChanceToLand": 75
     }
   },
   "templateKey": "beag_seun"

@@ -115,6 +115,138 @@ public sealed class WizardSpellTests
         level.Should().BeInRange(earliest, latest).And.BeGreaterThan(template.Level);
     }
 
+    /// <summary>
+    ///     Without the limit, a monster without magic resistance would always be enchanted
+    /// </summary>
+    [Test]
+    [Arguments("beag_seun", 0, 75)]
+    [Arguments("seun", 0, 75)]
+    [Arguments("mor_seun", 0, 75)]
+    [Arguments("mor_seun", 35, 50)]
+    [Arguments("slaodach1", 0, 100)]
+    public void Seun_ShouldLandThreeTimesInFour_AtBest(string spellKey, int magicResistance, int expected)
+    {
+        const int CASTS = 3000;
+        var caster = CreateCaster();
+        caster.UserStatSheet.AddBonus(new Attributes { MaximumMp = 10_000_000 });
+        caster.UserStatSheet.SetMp(10_000_000);
+        var monster = CreateMonster(caster, key: "mummy6");
+        monster.StatSheet.SetLevel(20);
+        monster.StatSheet.AddBonus(new Attributes { MagicResistance = magicResistance - monster.StatSheet.EffectiveMagicResistance });
+        monster.StatSheet.EffectiveMagicResistance.Should().Be((byte)magicResistance);
+        caster.StatSheet.EffectiveHit.Should().Be(0);
+        var landed = 0;
+
+        for (var i = 0; i < CASTS; i++)
+        {
+            Cast(caster, spellKey, monster);
+
+            foreach (var effect in monster.Effects.ToList())
+            {
+                landed++;
+                monster.Effects.Terminate(effect.Name);
+            }
+        }
+
+        (100.0 * landed / CASTS).Should().BeApproximately(expected, expected == 100 ? 0 : 5);
+    }
+
+    [Test]
+    [Arguments("beag_seun")]
+    [Arguments("seun")]
+    [Arguments("mor_seun")]
+    public void Seun_ShouldOnlyControlOneMonster_WithoutACooldown(string spellKey)
+    {
+        var map = World.CreateMap();
+
+        Aisling CreateEnchanter()
+        {
+            var aisling = World.CreatePlayer(map, 99, BaseClass.Enchanter).Aisling;
+            aisling.UserStatSheet.AddBonus(new Attributes { MaximumMp = 100_000 });
+            aisling.UserStatSheet.SetMp(100_000);
+
+            return aisling;
+        }
+
+        var caster = CreateEnchanter();
+        var other = CreateEnchanter();
+        var monsters = Enumerable.Range(1, 3).Select(distance => CreateMonster(caster, distance)).ToList();
+
+        foreach (var monster in monsters)
+            monster.StatSheet.SetLevel(20);
+
+        bool CanCast(Aisling aisling, Monster target, string key) => World.Get<ISpellFactory>().Create(key).Script.CanUse(new SpellContext(aisling, target));
+
+        void Enchant(Aisling aisling, Monster target)
+        {
+            //it can miss
+            for (var i = 0; (i < 100) && !target.IsEnchanted(); i++)
+                Cast(aisling, spellKey, target);
+
+            target.IsEnchanted().Should().BeTrue();
+        }
+
+        World.Get<ISpellFactory>().Create(spellKey).Template.Cooldown.Should().BeNull();
+        CanCast(caster, monsters[0], spellKey).Should().BeTrue();
+        Enchant(caster, monsters[0]);
+
+        //not on another monster, not to refresh it, and not with another seun
+        foreach (var key in new[] { "beag_seun", "seun", "mor_seun" })
+            foreach (var monster in monsters)
+                CanCast(caster, monster, key).Should().BeFalse();
+
+        var spell = World.Get<ISpellFactory>().Create(spellKey);
+        caster.SpellBook.TryAddToNextSlot(spell).Should().BeTrue();
+        var mana = caster.UserStatSheet.CurrentMp;
+        caster.TryUseSpell(spell, monsters[1].Id).Should().BeFalse();
+        caster.UserStatSheet.CurrentMp.Should().Be(mana);
+
+        //everyone has their own
+        CanCast(other, monsters[1], spellKey).Should().BeTrue();
+        Enchant(other, monsters[1]);
+
+        //free again when it ends
+        monsters[0].Effects.Update(TimeSpan.FromMinutes(1));
+        monsters[0].IsEnchanted().Should().BeFalse();
+        CanCast(caster, monsters[2], spellKey).Should().BeTrue();
+
+        //or when the monster is gone
+        Enchant(caster, monsters[2]);
+        CanCast(caster, monsters[0], spellKey).Should().BeFalse();
+        map.RemoveEntity(monsters[2]);
+        CanCast(caster, monsters[0], spellKey).Should().BeTrue();
+    }
+
+    [Test]
+    [Arguments("dar", "enchanter_beag_ioc", "beag_ioc", 11)]
+    [Arguments("hadrian", "enchanter_ioc", "ioc", 41)]
+    public void Enchanters_ShouldLearnHeals_ThatMatchThePriests(string trainer, string spellKey, string priestKey, int level)
+    {
+        var player = World.CreatePlayer(World.CreateMap(), level, BaseClass.Enchanter);
+        var spell = World.CreateNpc(player.Aisling.MapInstance, trainer).SpellsToTeach.Single(s => s.Template.TemplateKey == spellKey).Template;
+        spell.Level.Should().Be(level);
+        spell.Class.Should().Be(BaseClass.Enchanter);
+
+        //2 points a level, and 10 carried over from before the class change
+        var stats = spell.LearningRequirements!.RequiredStats!;
+        new[] { stats.Str, stats.Int, stats.Wis, stats.Con, stats.Dex }.Sum(stat => stat - 3)
+            .Should().BeInRange(level - 1, (level - 1) * 2 + 10);
+
+        int Healed(string key)
+        {
+            var caster = CreateCaster();
+            caster.UserStatSheet.AddBonus(new Attributes { MaximumHp = 100_000 });
+            caster.UserStatSheet.SetHp(1);
+            Cast(caster, key, caster);
+
+            return caster.UserStatSheet.CurrentHp - 1;
+        }
+
+        void Cast(Aisling caster, string key, Aisling target) => World.Get<ISpellFactory>().Create(key).Use(new SpellContext(caster, target));
+
+        Healed(spellKey).Should().BePositive().And.Be(Healed(priestKey));
+    }
+
     [Test]
     [Arguments("beag_fas_nadur", 20)]
     [Arguments("fas_nadur", 30)]

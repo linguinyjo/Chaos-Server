@@ -22,7 +22,7 @@ public struct CheckResistAbilityComponent : IConditionalComponent
         {
             var shouldResist = target is Aisling ? 
                 ShouldPlayerResist(target) : 
-                ShouldMonsterResist(context.SourceAisling, target.StatSheet.EffectiveMagicResistance);
+                ShouldMonsterResist(context.SourceAisling, target.StatSheet.EffectiveMagicResistance, options.MaxChanceToLand);
             
             if (!shouldResist) continue;
             resistedTargets.Add(target);
@@ -35,9 +35,13 @@ public struct CheckResistAbilityComponent : IConditionalComponent
         return targets.Count != resistedTargets.Count;
     }
 
-    private static bool ShouldMonsterResist(Aisling? aisling, int magicResistance)
+    private static bool ShouldMonsterResist(Aisling? aisling, int magicResistance, int? maxChanceToLand)
     {
         var chanceToHit = PlayerChanceToHit(aisling?.StatSheet.EffectiveHit ?? 0, magicResistance);
+
+        if (maxChanceToLand.HasValue)
+            chanceToHit = Math.Min(chanceToHit, maxChanceToLand.Value);
+
         var random = new Random();
         var chance = random.Next(1, 101);
         Console.WriteLine($"Accuracy: {chanceToHit} You rolled: {chance}");
@@ -68,6 +72,11 @@ public struct CheckResistAbilityComponent : IConditionalComponent
     public interface ICheckResistComponentOptions
     {
         bool CanResist { get; init; }
+
+        /// <summary>
+        ///     The highest chance, in percent, to land on a monster, however low its magic resistance is. No limit if null
+        /// </summary>
+        int? MaxChanceToLand => null;
     }
 }
 

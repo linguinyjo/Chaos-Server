@@ -1,0 +1,41 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredStats": {
+      "str": 40,
+      "int": 3,
+      "wis": 3,
+      "con": 3,
+      "dex": 60
+    },
+    "requiredGold": 250000,
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "class": "Assassin",
+  "spellType": "NoTarget",
+  "castLines": 0,
+  "cooldownMs": 24000,
+  "description": "Makes all enemies within 8 tiles forget about you, and hides you.\n\nGold required: 250000\nItems required: \nLocation: Rucesion Special Skill Master",
+  "level": 71,
+  "name": "Bomb",
+  "panelSprite": 185,
+  "scriptKeys": [
+    "dropEnmity"
+  ],
+  "scriptVars": {
+    "dropEnmity": {
+      "casterEffectKey": "hide",
+      "shape": "allAround",
+      "range": 8,
+      "bodyAnimation": "assail",
+      "sound": 28,
+      "filter": "hostileOnly, aliveOnly, othersOnly",
+      "casterAnimation": {
+        "targetAnimation": 76,
+        "animationSpeed": 100
+      }
+    }
+  },
+  "templateKey": "bomb"
+}
