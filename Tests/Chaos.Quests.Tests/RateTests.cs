@@ -16,7 +16,8 @@ namespace Chaos.Quests.Tests;
 public sealed class RateTests
 {
     private const string MONSTER = "ew11GoblinWarrior";
-    private const int KILLS = 1500;
+    private const int KILLS = 12000;
+    private const int KILLS_PER_MAP = 200;
     private static QuestWorld World = null!;
 
     [Before(Class)]
@@ -56,7 +57,18 @@ public sealed class RateTests
         }
     }
 
+    //a fresh map for every batch, because drops piling up on one map make each kill slower
     private static (long Experience, long Gold, int Items) Kill(int level, int count, int givenGold = 0)
+    {
+        var batches = Enumerable.Range(0, count)
+                                .Chunk(KILLS_PER_MAP)
+                                .Select(batch => KillOnOneMap(level, batch.Length, givenGold))
+                                .ToList();
+
+        return (batches.Sum(batch => batch.Experience), batches.Sum(batch => batch.Gold), batches.Sum(batch => batch.Items));
+    }
+
+    private static (long Experience, long Gold, int Items) KillOnOneMap(int level, int count, int givenGold)
     {
         var map = World.CreateMap();
         var player = World.CreatePlayer(map, level).Aisling;

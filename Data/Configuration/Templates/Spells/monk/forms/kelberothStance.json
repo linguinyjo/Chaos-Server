@@ -2,7 +2,7 @@
     "isAssail": false,
     "learningRequirements": {
         "itemRequirements": [],
-        "requiredGold": 25000,
+        "requiredGold": 100000,
         "requiredStats": {
             "str": 30,
             "int": 4,
@@ -13,7 +13,7 @@
         "prerequisiteSkills": [],
         "prerequisiteSpells": []
     },
-    "description": "A strength and damage buff",
+    "description": "A strength and damage buff\n\nGold required: 100000\nLocation: Suomi Combat Master",
     "level": 21,
     "levelsUp": false,
     "name": "Kelberoth Stance",

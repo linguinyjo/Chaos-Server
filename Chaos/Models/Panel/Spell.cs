@@ -46,6 +46,13 @@ public sealed class Spell : PanelEntityBase, IScripted<ISpellScript>
         Script.Update(delta);
     }
 
+    /// <summary>
+    ///     Takes chant lines off what the spell normally needs, but not below the given minimum. A spell that already needs fewer
+    ///     lines than the minimum stays as it is
+    /// </summary>
+    public void ReduceCastLines(int lines, int minLines = 0)
+        => CastLines = (byte)Math.Min(Template.CastLines, Math.Max(minLines, Template.CastLines - lines));
+
     public void Use(SpellContext context)
     {
         Script.OnUse(context);

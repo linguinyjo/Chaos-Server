@@ -18,6 +18,11 @@ public class EquipStaffScript : ConfigurableItemScriptBase
 
     public SpellCategory? SpellCategory { get; init; }
 
+    /// <summary>
+    ///     The staff can't bring a spell below this number of lines
+    /// </summary>
+    public int? MinLines { get; init; }
+
     #endregion
 
     /// <inheritdoc />
@@ -27,7 +32,7 @@ public class EquipStaffScript : ConfigurableItemScriptBase
             if (spell.Template.SpellCategory == SpellCategory)
             {
                 aisling.SpellBook.Update(spell.Slot,
-                    lSpell => lSpell.CastLines = (byte)Math.Max(0, lSpell.Template.CastLines - 1));
+                    lSpell => lSpell.ReduceCastLines(1, MinLines ?? 0));
             }
     }
 

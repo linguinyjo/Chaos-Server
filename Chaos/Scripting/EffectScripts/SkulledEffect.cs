@@ -16,7 +16,8 @@ namespace Chaos.Scripting.EffectScripts;
 
 public class SkulledEffect(ISimpleCache simpleCache) : ContinuousAnimationEffectBase
 {
-    private const int ItemLockTime = 86400;
+    //how long only the player who died can pick up what they dropped, in seconds
+    private const int ItemLockTime = 3600;
 
     private const byte Sound = 6;
     protected override TimeSpan Duration { get; set; } = TimeSpan.FromMilliseconds(20000);
@@ -51,7 +52,10 @@ public class SkulledEffect(ISimpleCache simpleCache) : ContinuousAnimationEffect
         if (AislingSubject == null) return;
         AislingSubject.IsDead = true;
         DestroyPerishableItems(AislingSubject);
-        AislingSubject.TryDropAllEquipment();
+
+        foreach (var groundItem in AislingSubject.TryDropAllEquipment())
+            groundItem.LockToAislings(ItemLockTime, AislingSubject);
+
         var currentPosition = AislingSubject.GetCurrentLocation();
         var droppedInventory = AislingSubject.TryDrop(currentPosition, AislingSubject.Inventory, out var itemsToDrop);
         if (droppedInventory && itemsToDrop != null)

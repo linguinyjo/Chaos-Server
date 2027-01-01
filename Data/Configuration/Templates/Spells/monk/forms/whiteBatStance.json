@@ -2,7 +2,7 @@
     "isAssail": false,
     "learningRequirements": {
         "itemRequirements": [],
-        "requiredGold": 25000,
+        "requiredGold": 100000,
         "requiredStats": {
             "str": 12,
             "int": 10,
@@ -13,7 +13,7 @@
         "prerequisiteSkills": [],
         "prerequisiteSpells": []
     },
-    "description": "Hides the player",
+    "description": "Hides the player\n\nGold required: 100000\nLocation: Suomi Combat Master",
     "level": 21,
     "levelsUp": false,
     "name": "White Bat Stance",

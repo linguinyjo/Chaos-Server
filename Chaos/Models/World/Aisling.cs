@@ -761,15 +761,20 @@ public sealed class Aisling : Creature, IScripted<IAislingScript>, IDialogSource
                 Bank.Deposit(item);
     }
 
-    public void TryDropAllEquipment()
+    /// <summary>
+    ///     Drops everything the player wears, and returns what was dropped
+    /// </summary>
+    public IReadOnlyCollection<GroundItem> TryDropAllEquipment()
     {
         var currentPosition = new Location(MapInstance.Name, X, Y);
         TryDrop(currentPosition, Equipment, out var equipmentToDrop);
-        if (equipmentToDrop == null) return;
+        if (equipmentToDrop == null) return [];
         foreach (var groundItem in equipmentToDrop)
         {
             Equipment.RemoveByTemplateKey(groundItem.Item.Template.TemplateKey);
         }
+
+        return equipmentToDrop;
     }
 
     public bool TryDrop(

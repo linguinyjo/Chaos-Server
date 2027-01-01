@@ -226,6 +226,66 @@ public sealed class PriestTrainerTests
     }
 
     [Test]
+    [Arguments("holyKronos", "beag_ioc", 1, 1)]
+    [Arguments("holyKronos", "ioc", 2, 1)]
+    [Arguments("holyDiana", "beag_ioc", 1, 1)]
+    [Arguments("holyDiana", "ioc", 2, 1)]
+    public void AHealingStaff_ShouldNotGoBelowOneLine(string staffKey, string key, int lines, int linesWithStaff)
+    {
+        var priest = World.CreatePlayer(World.CreateMap(), 99, BaseClass.Priest).Aisling;
+        var spell = World.Get<ISpellFactory>().Create(key);
+        priest.SpellBook.TryAddToNextSlot(spell).Should().BeTrue();
+        spell.CastLines.Should().Be((byte)lines);
+
+        var staff = World.Get<IItemFactory>().Create(staffKey);
+        staff.Script.OnEquipped(priest);
+        spell.CastLines.Should().Be((byte)linesWithStaff);
+        staff.Script.OnUnEquipped(priest);
+        spell.CastLines.Should().Be((byte)lines);
+    }
+
+    [Test]
+    [Arguments("magusKronos", "beag_sal", 2, 2)]
+    [Arguments("magusKronos", "beag_srad", 2, 2)]
+    [Arguments("magusKronos", "beag_athar", 2, 2)]
+    [Arguments("magusKronos", "beag_creag", 2, 2)]
+    [Arguments("magusKronos", "beag_sal_lamh", 2, 2)]
+    [Arguments("magusKronos", "sal", 3, 2)]
+    [Arguments("magusKronos", "mor_sal", 3, 2)]
+    [Arguments("magusDiana", "beag_sal", 2, 2)]
+    [Arguments("magusDiana", "beag_srad", 2, 2)]
+    [Arguments("magusDiana", "beag_athar", 2, 2)]
+    [Arguments("magusDiana", "beag_creag", 2, 2)]
+    [Arguments("magusDiana", "beag_sal_lamh", 2, 2)]
+    [Arguments("magusDiana", "sal", 3, 2)]
+    [Arguments("magusDiana", "mor_sal", 3, 2)]
+    public void AnAttackStaff_ShouldNotGoBelowTwoLines(string staff, string key, int lines, int linesWithStaff)
+    {
+        var wizard = World.CreatePlayer(World.CreateMap(), 99, BaseClass.Wizard).Aisling;
+        var spell = World.Get<ISpellFactory>().Create(key);
+        wizard.SpellBook.TryAddToNextSlot(spell).Should().BeTrue();
+        spell.CastLines.Should().Be((byte)lines);
+
+        World.Get<IItemFactory>().Create(staff).Script.OnEquipped(wizard);
+        spell.CastLines.Should().Be((byte)linesWithStaff);
+    }
+
+    [Test]
+    public void CreagNeart_ShouldBeTaughtInMileth_AndGiveThreeStrength()
+    {
+        Offers(CreatePlayer(BaseClass.Priest, 11), "devlin").Should().Contain("creag_neart");
+
+        var priest = World.CreatePlayer(World.CreateMap(), 99, BaseClass.Priest).Aisling;
+        priest.UserStatSheet.AddBonus(new Attributes { MaximumMp = 1000 });
+        priest.UserStatSheet.SetMp(1000);
+        priest.UserStatSheet.SetHp(100);
+        var strength = priest.StatSheet.EffectiveStr;
+
+        World.Get<ISpellFactory>().Create("creag_neart").Use(new SpellContext(priest, priest));
+        priest.StatSheet.EffectiveStr.Should().Be((byte)(strength + 3));
+    }
+
+    [Test]
     public void DescribedPrices_ShouldBeThePricesTrainersAsk()
     {
         var folder = Path.Combine(QuestWorld.RepositoryRoot, "Data", "Configuration", "Templates");

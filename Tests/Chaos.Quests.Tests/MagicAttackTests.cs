@@ -67,7 +67,8 @@ public sealed class MagicAttackTests
     }
 
     [Test]
-    [Arguments("beag_sal", 1)]
+    [Arguments("beag_sal", 0.5)]
+    [Arguments("beag_sal_lamh", 0.5)]
     [Arguments("sal", 1.5)]
     [Arguments("mor_sal", 2)]
     [Arguments("ard_sal", 3)]
@@ -75,9 +76,9 @@ public sealed class MagicAttackTests
     {
         var without = Cast(spellKey, 0);
         var with = Cast(spellKey, 1200);
-        var beag = Cast("beag_sal", 1200) - Cast("beag_sal", 0);
+        var normal = (Cast("sal", 1200) - Cast("sal", 0)) / 1.5;
 
         without.Should().BePositive();
-        ((double)(with - without) / beag).Should().BeApproximately(times, 0.02);
+        ((double)(with - without) / normal).Should().BeApproximately(times, 0.02);
     }
 }

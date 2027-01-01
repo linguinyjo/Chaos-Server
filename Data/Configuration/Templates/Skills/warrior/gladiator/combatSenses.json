@@ -19,7 +19,7 @@
     "name": "Combat senses",
     "class": "gladiator",
     "panelSprite": 10,
-    "cooldownMs": 15000,
+    "cooldownMs": 8000,
     "scriptKeys": ["sense"],
     "scriptVars": {
         "sense": {

@@ -19,14 +19,15 @@
     },
     "sellValue": 125000,
     "weight": 3,
-    "description": "Class: Peasant Level: 41\nMagic Attack 146, Int 2, Mana 350, Dmg 5\nElemental spells -1 lines",
+    "description": "Class: Peasant Level: 41\nMagic Attack 146, Int 2, Mana 350, Dmg 5\nElemental spells -1 line (minimum 2)",
     "name": "Magus Diana",
     "panelSprite": 185,
     "scriptKeys": ["Equipment", "EquipStaff"],
     "scriptVars": {
         "equipment": {},
         "equipStaff": {
-            "spellCategory": "Damage"
+            "spellCategory": "Damage",
+            "minLines": 2
         }
     },
     "templateKey": "magusDiana"

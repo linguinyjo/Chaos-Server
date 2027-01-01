@@ -13,7 +13,7 @@
         "prerequisiteSkills": [],
         "prerequisiteSpells": []
     },
-    "description": "Inflicts blind to targets in a line",
+    "description": "Inflicts blind to targets in a line\n\nLearned together with White Bat Stance.\nLocation: Suomi Combat Master",
     "level": 21,
     "levelsUp": true,
     "name": "Dark Spear",

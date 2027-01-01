@@ -16,7 +16,7 @@ public sealed class CreagNeartBuffEffect : EffectBase
     /// <inheritdoc />
     public override string Name => "creag neart";
 
-    private static int StrengthBuff => 5;
+    private static int StrengthBuff => 3;
 
     public override void OnTerminated()
     {

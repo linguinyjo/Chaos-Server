@@ -19,7 +19,7 @@
     "name": "martial awareness",
     "class": "monk",
     "panelSprite": 10,
-    "cooldownMs": 15000,
+    "cooldownMs": 8000,
     "scriptKeys": ["sense"],
     "scriptVars": {
         "sense": {

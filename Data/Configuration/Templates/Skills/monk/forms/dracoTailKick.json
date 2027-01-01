@@ -13,7 +13,7 @@
         "prerequisiteSkills": [],
         "prerequisiteSpells": []
     },
-    "description": "Deals Moderate damage to surrounding enemies",
+    "description": "Deals Moderate damage to surrounding enemies\n\nLearned together with Draco Stance.\nLocation: Suomi Combat Master",
     "level": 21,
     "levelsUp": true,
     "name": "Draco Tail Kick",

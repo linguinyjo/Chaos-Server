@@ -42,6 +42,7 @@
                 "animationSpeed": 100
             },
             "useMatk": true,
+            "matkMultiplier": 0.5,
             "canResist": true,
             "levelUpRate": "veryfast"
         }

@@ -22,7 +22,7 @@ public static class TrapMastery
             return;
 
         var reduction = aisling.SkillBook.ContainsByTemplateKey(SKILL_KEY) ? 1 : 0;
-        spell.CastLines = (byte)Math.Max(0, spell.Template.CastLines - reduction);
+        spell.ReduceCastLines(reduction);
     }
 
     /// <summary>
