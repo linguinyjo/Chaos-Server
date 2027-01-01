@@ -286,6 +286,37 @@ public sealed class PriestTrainerTests
     }
 
     [Test]
+    [Arguments("kelberothStance", "fas_deireas")]
+    [Arguments("fas_deireas", "kelberothStance")]
+    [Arguments("kelberothStance", "creag_neart")]
+    [Arguments("creag_neart", "kelberothStance")]
+    public void KelberothStance_ShouldWorkTogetherWithPriestBuffs(string first, string second)
+    {
+        var monk = World.CreatePlayer(World.CreateMap(), 99, BaseClass.Monk).Aisling;
+        monk.UserStatSheet.AddBonus(new Attributes { MaximumMp = 1000 });
+        monk.UserStatSheet.SetMp(1000);
+        monk.UserStatSheet.SetHp(100);
+        var strength = monk.StatSheet.EffectiveStr;
+
+        foreach (var key in new[] { first, second })
+            World.Get<ISpellFactory>().Create(key).Use(new SpellContext(monk, monk));
+
+        monk.Effects.Contains("Kelberoth Stance").Should().BeTrue();
+        monk.Effects.Contains(first == "creag_neart" || second == "creag_neart" ? "creag neart" : "Fas Deireas").Should().BeTrue();
+
+        //casting the stance again while it's on doesn't add its bonus a second time
+        World.Get<ISpellFactory>().Create("kelberothStance").Use(new SpellContext(monk, monk));
+        monk.Effects.Terminate("Kelberoth Stance");
+        monk.Effects.Terminate("creag neart");
+        monk.StatSheet.EffectiveStr.Should().Be(strength);
+        monk.StatSheet.EffectiveDmg.Should().Be(0);
+
+        //and it can be renewed while the priest's buff is still there
+        World.Get<ISpellFactory>().Create("kelberothStance").Use(new SpellContext(monk, monk));
+        monk.Effects.Contains("Kelberoth Stance").Should().BeTrue();
+    }
+
+    [Test]
     public void DescribedPrices_ShouldBeThePricesTrainersAsk()
     {
         var folder = Path.Combine(QuestWorld.RepositoryRoot, "Data", "Configuration", "Templates");

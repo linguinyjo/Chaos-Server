@@ -16,7 +16,7 @@
     "level": 41,
     "levelCircle": 3,
     "notMonk": true,
-    "sellValue": 60000,
+    "sellValue": 40000,
     "weight": 1,
     "description": "Class: All except monk\nLevel: 41\nInt 1, Wis 1, Regen 1",
     "name": "Silk Boots",

@@ -24,8 +24,8 @@
         "scriptVars": {
             "questWarp": {
                 "destination": "shroudedCrypt:(1, 4)",
-                "quest": "terrorCrypt",
-                "step": "killTerror"
+                "quest": "theBeggarsTerror",
+                "step": "killCrypt"
             }
         },
         "shouldBlockPathfinding": false,

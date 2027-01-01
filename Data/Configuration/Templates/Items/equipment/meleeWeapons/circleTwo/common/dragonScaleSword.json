@@ -17,7 +17,7 @@
         "magicResistance": 10,
         "ac": -1
     },
-    "sellValue": 75000,
+    "sellValue": 50000,
     "weight": 10,
     "description": "Level: 20\nP.Atk 60\nA sword made from the scales of a dragon. Very durable.",
     "name": "Dragon Scale Sword",

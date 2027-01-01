@@ -17,7 +17,7 @@
         "maximumMp": 350,
         "dmg": 5
     },
-    "sellValue": 125000,
+    "sellValue": 66666,
     "weight": 3,
     "description": "Class: Peasant Level: 41\nMagic Attack 146, Int 2, Mana 350, Dmg 5\nElemental spells -1 line (minimum 2)",
     "name": "Magus Diana",

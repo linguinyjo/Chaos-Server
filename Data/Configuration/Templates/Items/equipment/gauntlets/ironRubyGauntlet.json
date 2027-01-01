@@ -1,5 +1,5 @@
 {
-    "buyCost": 100000,
+    "buyCost": 75000,
     "category": "Gauntlet",
     "color": "Default",
     "isDyable": true,
@@ -16,7 +16,7 @@
     "class": "peasant",
     "level": 41,
     "levelCircle": 3,
-    "sellValue": 50000,
+    "sellValue": 25000,
     "weight": 3,
     "description": "Class: All\nLevel: 41\nAc -2, Int 1, hit 1",
     "name": "Iron Ruby Gauntlet",

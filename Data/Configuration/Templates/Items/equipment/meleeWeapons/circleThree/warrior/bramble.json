@@ -15,7 +15,7 @@
         "physicalAttack": 80,
         "maximumMp": -1500
     },
-    "sellValue": 125000,
+    "sellValue": 66666,
     "weight": 14,
     "description": "Class: Warrior\nLevel: 41\nP.Atk 80",
     "name": "Bramble",

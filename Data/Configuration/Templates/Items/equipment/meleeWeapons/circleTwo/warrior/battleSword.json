@@ -15,7 +15,7 @@
         "physicalAttack": 48,
         "maximumMp": -750
     },
-    "sellValue": 22500,
+    "sellValue": 15000,
     "weight": 10,
     "description": "Class: warrior\nLevel: 11\nP.Atk 48",
     "name": "Battle Sword",

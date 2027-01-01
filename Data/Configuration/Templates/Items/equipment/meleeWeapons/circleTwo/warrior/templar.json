@@ -15,7 +15,7 @@
         "physicalAttack": 62,
         "maximumMp": -750
     },
-    "sellValue": 30000,
+    "sellValue": 20000,
     "weight": 10,
     "description": "Class: warrior\nLevel: 11\nP.Atk 62",
     "name": "Templar",

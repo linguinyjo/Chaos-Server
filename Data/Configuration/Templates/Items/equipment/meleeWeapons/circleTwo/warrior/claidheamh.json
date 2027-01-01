@@ -14,7 +14,7 @@
         "physicalAttack": 32,
         "maximumMp": -750
     },
-    "sellValue": 7500,
+    "sellValue": 5000,
     "class": "warrior",
     "weight": 8,
     "description": "Class: warrior\nLevel: 11\nP.Atk 32",

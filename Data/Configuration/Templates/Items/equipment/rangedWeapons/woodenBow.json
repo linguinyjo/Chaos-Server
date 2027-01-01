@@ -13,7 +13,7 @@
     "modifiers": {
         "physicalAttack": 76
     },
-    "sellValue": 75000,
+    "sellValue": 50000,
     "class": "rogue",
     "weight": 3,
     "description": "Class: rogue\nLevel: 41\nP.Atk 76",

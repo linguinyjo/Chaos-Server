@@ -16,7 +16,7 @@
         "int": 2,
         "maximumMp": 250
     },
-    "sellValue": 50000,
+    "sellValue": 33333,
     "weight": 3,
     "description": "Class: Peasant\nLevel: 11\nMagic Attack 72, Int 2, Mana 250\nElemental spells -1 line (minimum 2)",
     "name": "Magus Kronos",

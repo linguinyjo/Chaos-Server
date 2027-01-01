@@ -11,7 +11,6 @@ using Chaos.Scripting.EffectScripts.Abstractions;
 namespace Chaos.Scripting.EffectScripts.monkEffects;
 
 public sealed class KelberothStanceEffect : EffectBase,
-    NonOverwritableEffectComponent.INonOverwritableEffectComponentOptions,
     GetTargetsAbilityComponent<Creature>.IGetTargetsComponentOptions,
     AnimationAbilityComponent.IAnimationComponentOptions,
     SoundAbilityComponent.ISoundComponentOptions
@@ -47,13 +46,7 @@ public sealed class KelberothStanceEffect : EffectBase,
     public Animation? Animation { get; init; }
 
     /// <inheritdoc />
-    public List<string> ConflictingEffectNames { get; init; } =
-    [
-        "Fas Deireas",
-    ];
-
-    /// <inheritdoc />
-    public override byte Icon => 13;
+    public override byte Icon => 36;
 
     /// <inheritdoc />
     public override string Name => "Kelberoth Stance";
@@ -78,16 +71,6 @@ public sealed class KelberothStanceEffect : EffectBase,
         Subject.StatSheet.AddBonus(new Attributes { Str = StrengthBuff });
 
         AislingSubject?.Client.SendAttributes(StatUpdateType.Full);
-    }
-
-    /// <inheritdoc />
-    public override bool ShouldApply(Creature source, Creature target)
-    {
-        var execution = new ComponentExecutor(source, target)
-            .WithOptions(this)
-            .ExecuteAndCheck<NonOverwritableEffectComponent>();
-
-        return execution is not null;
     }
 
     /// <inheritdoc />
