@@ -1,0 +1,13 @@
+{
+  "options": [
+    {
+      "dialogKey": "close",
+      "optionText": "Close"
+    }
+  ],
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "dislaidir_initial",
+  "text": "You saw me. Most people only do when it is too late.",
+  "type": "Menu"
+}

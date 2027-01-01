@@ -285,9 +285,8 @@ public sealed class RoguePathTests
     }
 
     [Test]
-    [Arguments("I want to become an Assassin", BaseClass.Assassin)]
     [Arguments("I want to become an Archer", BaseClass.Archer)]
-    public void Keefe_ShouldMakeMasterRogues_AssassinsAndArchers(string choice, BaseClass expected)
+    public void Keefe_ShouldMakeMasterRogues_Archers(string choice, BaseClass expected)
     {
         var player = CreatePlayer(BaseClass.Rogue);
         player.Click(World.CreateNpc(player.Aisling.MapInstance, "keefe"));

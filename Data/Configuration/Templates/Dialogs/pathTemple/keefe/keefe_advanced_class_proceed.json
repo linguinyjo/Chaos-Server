@@ -1,10 +1,6 @@
 {
   "options": [
     {
-      "dialogKey": "select_assassin",
-      "optionText": "I want to become an Assassin"
-    },
-    {
       "dialogKey": "select_archer",
       "optionText": "I want to become an Archer"
     }

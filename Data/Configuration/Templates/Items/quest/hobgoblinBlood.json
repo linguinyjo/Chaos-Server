@@ -1,0 +1,17 @@
+{
+  "accountBound": true,
+  "buyCost": 1,
+  "category": "quest",
+  "color": "Default",
+  "description": "Thick and dark, and it smells of the forest.",
+  "isModifiable": false,
+  "maxStacks": 1,
+  "name": "Hobgoblin Blood",
+  "noTrade": true,
+  "panelSprite": 2252,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "sellValue": 1,
+  "templateKey": "hobgoblinBlood",
+  "weight": 1
+}

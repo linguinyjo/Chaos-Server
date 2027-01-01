@@ -1,0 +1,17 @@
+{
+  "accountBound": true,
+  "buyCost": 1,
+  "category": "quest",
+  "color": "Default",
+  "description": "It should have dried up centuries ago.",
+  "isModifiable": false,
+  "maxStacks": 1,
+  "name": "Lich Blood",
+  "noTrade": true,
+  "panelSprite": 2252,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "sellValue": 1,
+  "templateKey": "lichBlood",
+  "weight": 1
+}

@@ -1,0 +1,17 @@
+{
+  "accountBound": true,
+  "buyCost": 1,
+  "category": "quest",
+  "color": "Default",
+  "description": "Clean, for now. Dislaidir wants it back full.",
+  "isModifiable": false,
+  "maxStacks": 1,
+  "name": "Empty Bottle",
+  "noTrade": true,
+  "panelSprite": 2253,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "sellValue": 1,
+  "templateKey": "emptyBloodBottle",
+  "weight": 1
+}

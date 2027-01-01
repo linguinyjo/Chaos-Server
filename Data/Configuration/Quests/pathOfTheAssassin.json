@@ -1,0 +1,373 @@
+{
+  "templateKey": "pathOfTheAssassin",
+  "title": "Path of the Assassin",
+  "requires": {
+    "classes": [
+      "Rogue"
+    ],
+    "minLevel": 50
+  },
+  "start": {
+    "npc": "keefe",
+    "dialog": "keefe_advanced_class_proceed",
+    "optionText": "I want to become an Assassin",
+    "pages": [
+      "Any rogue can hide. An Assassin is never seen at all, and that is more than I can teach you. If you change your mind before you are done, come back to me."
+    ],
+    "choices": [
+      {
+        "text": "I will walk in the shadows",
+        "outcome": "Continue",
+        "pages": [
+          "Then go and find a teacher. Who they are, and where, is for you to discover."
+        ]
+      },
+      {
+        "text": "I need more time",
+        "outcome": "Stop"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "findDislaidir",
+      "type": "Talk",
+      "npc": "dislaidir",
+      "pages": [
+        "You walked right up to me. Brave, or careless. We will find out which.",
+        "An Assassin moves in the shadows and kills before the prey can react. Talking about it proves nothing. Blood does.",
+        "I will name four monsters, one at a time. Kill one of each, and bring me its blood while it is fresh.",
+        "First, a {=sMimic{=a, from the ninth level of the Mileth Crypt. It kills by surprise. Surprise it first. Here is a bottle."
+      ],
+      "reminders": [
+        {
+          "npc": "keefe",
+          "text": "You are still looking for a teacher. I can't help you with that."
+        }
+      ],
+      "rewards": {
+        "items": {
+          "emptyBloodBottle": 1
+        }
+      }
+    },
+    {
+      "key": "killMimic",
+      "type": "Kill",
+      "monsters": [
+        {
+          "name": "Mimic",
+          "count": 1,
+          "anyOf": [
+            "crypt9Mimic"
+          ]
+        }
+      ],
+      "message": "You fill the bottle with Mimic blood. Return to Dislaidir.",
+      "rewards": {
+        "takeItems": [
+          "emptyBloodBottle"
+        ],
+        "items": {
+          "mimicBlood": 1
+        }
+      },
+      "reminders": [
+        {
+          "npc": "dislaidir",
+          "replaceItem": "emptyBloodBottle",
+          "text": "A {=sMimic{=a. They wait in the ninth level of the Mileth Crypt. Bring me its blood. If you have lost the bottle, here is another."
+        },
+        {
+          "npc": "keefe",
+          "text": "You found them, then? Good. Do as they ask."
+        }
+      ]
+    },
+    {
+      "key": "bringMimicBlood",
+      "type": "Bring",
+      "npc": "dislaidir",
+      "items": [
+        {
+          "item": "mimicBlood",
+          "count": 1,
+          "droppedBy": [
+            "crypt9Mimic"
+          ]
+        }
+      ],
+      "pages": [
+        "A hunter that looks like a harmless chest until you reach for it. Remember how well it waited.",
+        "Next, a {=sHobgoblin{=a. You will find them in the East Woodland, from the fourteenth part onwards. They have sharp ears and many friends. Here is a clean bottle."
+      ],
+      "rewards": {
+        "items": {
+          "emptyBloodBottle": 1
+        }
+      },
+      "reminders": [
+        {
+          "npc": "dislaidir",
+          "text": "You killed it, and lost the blood? Careless. Kill another. A {=sMimic{=a. They wait in the ninth level of the Mileth Crypt."
+        },
+        {
+          "npc": "keefe",
+          "text": "You found them, then? Good. Do as they ask."
+        }
+      ]
+    },
+    {
+      "key": "killHobgoblin",
+      "type": "Kill",
+      "monsters": [
+        {
+          "name": "Hobgoblin",
+          "count": 1,
+          "anyOf": [
+            "ew14Hobgoblin",
+            "ew15Hobgoblin",
+            "ew16Hobgoblin",
+            "ew17Hobgoblin",
+            "ew18Hobgoblin"
+          ]
+        }
+      ],
+      "message": "You fill the bottle with Hobgoblin blood. Return to Dislaidir.",
+      "rewards": {
+        "takeItems": [
+          "emptyBloodBottle"
+        ],
+        "items": {
+          "hobgoblinBlood": 1
+        }
+      },
+      "reminders": [
+        {
+          "npc": "dislaidir",
+          "replaceItem": "emptyBloodBottle",
+          "text": "A {=sHobgoblin{=a. They live in the East Woodland, from the fourteenth part onwards. Bring me its blood. If you have lost the bottle, here is another."
+        },
+        {
+          "npc": "keefe",
+          "text": "You found them, then? Good. Do as they ask."
+        }
+      ]
+    },
+    {
+      "key": "bringHobgoblinBlood",
+      "type": "Bring",
+      "npc": "dislaidir",
+      "items": [
+        {
+          "item": "hobgoblinBlood",
+          "count": 1,
+          "droppedBy": [
+            "ew14Hobgoblin",
+            "ew15Hobgoblin",
+            "ew16Hobgoblin",
+            "ew17Hobgoblin",
+            "ew18Hobgoblin"
+          ]
+        }
+      ],
+      "pages": [
+        "Did its friends hear anything? No? Good.",
+        "Now a {=sBrawlfish{=a, from the sixth or seventh level of the Piet Dungeon. They love a fight, so don't give them one. Be done before it starts."
+      ],
+      "rewards": {
+        "items": {
+          "emptyBloodBottle": 1
+        }
+      },
+      "reminders": [
+        {
+          "npc": "dislaidir",
+          "text": "You killed it, and lost the blood? Careless. Kill another. A {=sHobgoblin{=a. They live in the East Woodland, from the fourteenth part onwards."
+        },
+        {
+          "npc": "keefe",
+          "text": "You found them, then? Good. Do as they ask."
+        }
+      ]
+    },
+    {
+      "key": "killBrawlfish",
+      "type": "Kill",
+      "monsters": [
+        {
+          "name": "Brawlfish",
+          "count": 1,
+          "anyOf": [
+            "pd6Brawlfish",
+            "pd7Brawlfish"
+          ]
+        }
+      ],
+      "message": "You fill the bottle with Brawlfish blood. Return to Dislaidir.",
+      "rewards": {
+        "takeItems": [
+          "emptyBloodBottle"
+        ],
+        "items": {
+          "brawlfishBlood": 1
+        }
+      },
+      "reminders": [
+        {
+          "npc": "dislaidir",
+          "replaceItem": "emptyBloodBottle",
+          "text": "A {=sBrawlfish{=a. Look in the sixth and seventh levels of the Piet Dungeon. Bring me its blood. If you have lost the bottle, here is another."
+        },
+        {
+          "npc": "keefe",
+          "text": "You found them, then? Good. Do as they ask."
+        }
+      ]
+    },
+    {
+      "key": "bringBrawlfishBlood",
+      "type": "Bring",
+      "npc": "dislaidir",
+      "items": [
+        {
+          "item": "brawlfishBlood",
+          "count": 1,
+          "droppedBy": [
+            "pd6Brawlfish",
+            "pd7Brawlfish"
+          ]
+        }
+      ],
+      "pages": [
+        "Still cold. You were quick.",
+        "One bottle left. Everything so far was alive, and anyone can kill what is alive. Bring me the blood of a {=sLich{=a. They keep to the deepest cellars of House Macabre, and the last yard before the house."
+      ],
+      "rewards": {
+        "items": {
+          "emptyBloodBottle": 1
+        }
+      },
+      "reminders": [
+        {
+          "npc": "dislaidir",
+          "text": "You killed it, and lost the blood? Careless. Kill another. A {=sBrawlfish{=a. Look in the sixth and seventh levels of the Piet Dungeon."
+        },
+        {
+          "npc": "keefe",
+          "text": "You found them, then? Good. Do as they ask."
+        }
+      ]
+    },
+    {
+      "key": "killLich",
+      "type": "Kill",
+      "monsters": [
+        {
+          "name": "Lich",
+          "count": 1,
+          "anyOf": [
+            "hmLich"
+          ]
+        }
+      ],
+      "message": "You fill the bottle with Lich blood. Return to Dislaidir.",
+      "rewards": {
+        "takeItems": [
+          "emptyBloodBottle"
+        ],
+        "items": {
+          "lichBlood": 1
+        }
+      },
+      "reminders": [
+        {
+          "npc": "dislaidir",
+          "replaceItem": "emptyBloodBottle",
+          "text": "A {=sLich{=a. They keep to the deepest cellars of House Macabre, and the last yard before the house. Bring me its blood. If you have lost the bottle, here is another."
+        },
+        {
+          "npc": "keefe",
+          "text": "You found them, then? Good. Do as they ask."
+        }
+      ]
+    },
+    {
+      "key": "bringLichBlood",
+      "type": "Bring",
+      "npc": "dislaidir",
+      "items": [
+        {
+          "item": "lichBlood",
+          "count": 1,
+          "droppedBy": [
+            "hmLich"
+          ]
+        }
+      ],
+      "pages": [
+        "Dislaidir holds the bottle up to the light. \"It ran from death for centuries, and you caught up with it in an afternoon.\"",
+        "No monster is safe from your blade now. Take this letter to {=sAoife{=a, at the entrance of the Temple of Paths. We never met."
+      ],
+      "rewards": {
+        "items": {
+          "rogueLetterOfRecommendation": 1
+        }
+      },
+      "reminders": [
+        {
+          "npc": "dislaidir",
+          "text": "You killed it, and lost the blood? Careless. Kill another. A {=sLich{=a. They keep to the deepest cellars of House Macabre, and the last yard before the house."
+        },
+        {
+          "npc": "keefe",
+          "text": "You found them, then? Good. Do as they ask."
+        }
+      ]
+    },
+    {
+      "key": "bringLetter",
+      "type": "Bring",
+      "npc": "aoife",
+      "items": [
+        {
+          "item": "rogueLetterOfRecommendation",
+          "count": 1
+        }
+      ],
+      "pages": [
+        "I did not see anyone put this letter on my table. Dislaidir, then. You have earned the path of the {=sAssassin{=a.",
+        "You will begin again from the first insight, and anything you are wearing will be sent to your bank. Are you ready?"
+      ],
+      "choices": [
+        {
+          "text": "I am ready",
+          "outcome": "Continue",
+          "pages": [
+            "Then rise, Assassin."
+          ]
+        },
+        {
+          "text": "Not yet",
+          "outcome": "Stop"
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "aoife",
+          "text": "You wish to become an Assassin? I will need a letter of recommendation from Dislaidir."
+        },
+        {
+          "npc": "dislaidir",
+          "replaceItem": "rogueLetterOfRecommendation",
+          "text": "Take my letter to Aoife, at the entrance of the Temple of Paths. If you've lost it, I'll write you another."
+        },
+        {
+          "npc": "keefe",
+          "text": "You have done well. Aoife is waiting for your letter."
+        }
+      ]
+    }
+  ],
+  "script": "pathOfTheAssassin"
+}

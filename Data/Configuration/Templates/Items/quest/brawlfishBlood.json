@@ -1,0 +1,17 @@
+{
+  "accountBound": true,
+  "buyCost": 1,
+  "category": "quest",
+  "color": "Default",
+  "description": "Cold as the water it came from.",
+  "isModifiable": false,
+  "maxStacks": 1,
+  "name": "Brawlfish Blood",
+  "noTrade": true,
+  "panelSprite": 2252,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "sellValue": 1,
+  "templateKey": "brawlfishBlood",
+  "weight": 1
+}

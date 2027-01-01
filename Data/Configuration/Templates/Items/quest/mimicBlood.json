@@ -1,0 +1,17 @@
+{
+  "accountBound": true,
+  "buyCost": 1,
+  "category": "quest",
+  "color": "Default",
+  "description": "It clings to the glass as if it were still pretending to be something else.",
+  "isModifiable": false,
+  "maxStacks": 1,
+  "name": "Mimic Blood",
+  "noTrade": true,
+  "panelSprite": 2252,
+  "scriptKeys": [],
+  "scriptVars": {},
+  "sellValue": 1,
+  "templateKey": "mimicBlood",
+  "weight": 1
+}
