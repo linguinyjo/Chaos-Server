@@ -1,0 +1,13 @@
+{
+  "options": [
+    {
+      "dialogKey": "close",
+      "optionText": "Close"
+    }
+  ],
+  "scriptKeys": [],
+  "scriptVars": {},
+  "templateKey": "faePrincess_initial",
+  "text": "Greetings Aisling. I am the princess fae of Shinewood Forest. Many faeries inhabit Shinewood, so be kind and do not hurt them.",
+  "type": "Menu"
+}

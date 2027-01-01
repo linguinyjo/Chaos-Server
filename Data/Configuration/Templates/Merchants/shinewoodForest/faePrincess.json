@@ -1,0 +1,20 @@
+{
+  "itemsForSale": [],
+  "itemsToBuy": [],
+  "name": "Fae Princess",
+  "scriptKeys": [
+    "showdialog",
+    "defaultBehaviors"
+  ],
+  "scriptVars": {
+    "showdialog": {
+      "dialogKey": "faePrincess_initial",
+      "greeting": "greetings",
+      "greetingHint": "She turns away. A princess expects to be addressed with greetings."
+    }
+  },
+  "skillsToTeach": [],
+  "spellsToTeach": [],
+  "sprite": 492,
+  "templateKey": "faePrincess"
+}

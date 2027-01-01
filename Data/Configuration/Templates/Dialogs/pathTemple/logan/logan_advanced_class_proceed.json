@@ -1,10 +1,5 @@
 {
-  "options": [
-    {
-      "dialogKey": "select_enchanter",
-      "optionText": "I want to become an Enchanter"
-    }
-  ],
+  "options": [],
   "scriptKeys": [],
   "scriptVars": {},
   "templateKey": "logan_advanced_class_proceed",

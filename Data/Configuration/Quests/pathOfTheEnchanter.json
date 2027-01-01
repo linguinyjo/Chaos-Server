@@ -1,0 +1,153 @@
+{
+  "templateKey": "pathOfTheEnchanter",
+  "title": "Path of the Enchanter",
+  "requires": {
+    "classes": [
+      "Wizard"
+    ],
+    "minLevel": 50
+  },
+  "start": {
+    "npc": "logan",
+    "dialog": "logan_advanced_class_proceed",
+    "optionText": "I want to become an Enchanter",
+    "pages": [
+      "Any wizard can destroy. An Enchanter decides who moves, who sleeps and who suffers, and that is more than I can teach you. If you change your mind before you are done, come back to me."
+    ],
+    "choices": [
+      {
+        "text": "I will master the mind",
+        "outcome": "Continue",
+        "pages": [
+          "The true masters of enchantment are the faeries. They are a reclusive bunch, and often choose to spend their time hidden in amongst the trees. Go and find a teacher. Who they are, and where, is for you to discover."
+        ]
+      },
+      {
+        "text": "I need more time",
+        "outcome": "Stop"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "findPrincess",
+      "type": "Talk",
+      "npc": "faePrincess",
+      "pages": [
+        "A wizard who greets before asking. Then I will listen, and you will too.",
+        "My faeries used to sing in these trees. Now vipers sleep in our beds, and mantises and centipedes hunt what is left of us.",
+        "I could enchant every one of them. They would adore me, and the next morning they would be hungry again. An Enchanter must know when a spell is not enough.",
+        "Clear my forest. Kill {=s20 Vipers{=a, {=s20 Mantises{=a and {=s20 Centipedes{=a, from this part of the forest and the two before it. Then greet me again."
+      ],
+      "reminders": [
+        {
+          "npc": "logan",
+          "text": "You are still looking for a teacher. I can't help you with that."
+        }
+      ]
+    },
+    {
+      "key": "clearTheForest",
+      "type": "Kill",
+      "monsters": [
+        {
+          "name": "Viper",
+          "count": 20,
+          "anyOf": [
+            "sw7Viper"
+          ]
+        },
+        {
+          "name": "Mantis",
+          "count": 20,
+          "anyOf": [
+            "sw7Mantis"
+          ]
+        },
+        {
+          "name": "Centipede",
+          "count": 20,
+          "anyOf": [
+            "sw7Centipede"
+          ]
+        }
+      ],
+      "message": "The forest is quiet again. Return to the Fae Princess.",
+      "reminders": [
+        {
+          "npc": "faePrincess",
+          "text": "I still hear them. {=s20 Vipers{=a, {=s20 Mantises{=a and {=s20 Centipedes{=a, from this part of the forest and the two before it."
+        },
+        {
+          "npc": "logan",
+          "text": "You found them, then? Good. Do as they ask."
+        }
+      ]
+    },
+    {
+      "key": "returnToPrincess",
+      "type": "Talk",
+      "npc": "faePrincess",
+      "pages": [
+        "Listen. Nothing is crawling. I had forgotten how that sounds.",
+        "Somewhere between the trees, small voices begin to sing. The princess closes her eyes for a moment.",
+        "You have earned my craft. Carry this letter to {=sAoife{=a, at the entrance of the Temple of Paths. And keep your manners. They open more doors than any spell."
+      ],
+      "rewards": {
+        "items": {
+          "wizardLetterOfRecommendation": 1
+        }
+      },
+      "reminders": [
+        {
+          "npc": "logan",
+          "text": "Go back to your teacher and tell them what you've done."
+        }
+      ]
+    },
+    {
+      "key": "bringLetter",
+      "type": "Bring",
+      "npc": "aoife",
+      "items": [
+        {
+          "item": "wizardLetterOfRecommendation",
+          "count": 1
+        }
+      ],
+      "pages": [
+        "This letter is humming. It can only be from the Fae Princess. You have earned the path of the {=sEnchanter{=a.",
+        "You will begin again from the first insight, and anything you are wearing will be sent to your bank. Are you ready?"
+      ],
+      "choices": [
+        {
+          "text": "I am ready",
+          "outcome": "Continue",
+          "pages": [
+            "Then rise, Enchanter."
+          ]
+        },
+        {
+          "text": "Not yet",
+          "outcome": "Stop"
+        }
+      ],
+      "reminders": [
+        {
+          "npc": "aoife",
+          "text": "You wish to become an Enchanter? I will need a letter of recommendation from the Fae Princess."
+        },
+        {
+          "npc": "faePrincess",
+          "replaceItem": "wizardLetterOfRecommendation",
+          "text": "Take my letter to Aoife, at the entrance of the Temple of Paths. If you've lost it, I'll write you another."
+        },
+        {
+          "npc": "logan",
+          "text": "You have done well. Aoife is waiting for your letter."
+        }
+      ]
+    }
+  ],
+  "script": "pathOfTheEnchanter"
+}

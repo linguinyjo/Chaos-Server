@@ -2,8 +2,8 @@
   {
     "blackList": [],
     "extraScriptKeys": [],
-    "intervalSecs": 600,
-    "intervalVariancePct": 5,
+    "intervalSecs": 240,
+    "intervalVariancePct": 15,
     "extraLootTableKeys": [],
     "maxAmount": 3,
     "maxPerSpawn": 3,
@@ -12,8 +12,8 @@
   {
     "blackList": [],
     "extraScriptKeys": [],
-    "intervalSecs": 600,
-    "intervalVariancePct": 5,
+    "intervalSecs": 240,
+    "intervalVariancePct": 15,
     "extraLootTableKeys": [],
     "maxAmount": 3,
     "maxPerSpawn": 3,
@@ -22,8 +22,8 @@
   {
     "blackList": [],
     "extraScriptKeys": [],
-    "intervalSecs": 600,
-    "intervalVariancePct": 5,
+    "intervalSecs": 240,
+    "intervalVariancePct": 15,
     "extraLootTableKeys": [],
     "maxAmount": 3,
     "maxPerSpawn": 3,

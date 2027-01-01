@@ -111,6 +111,7 @@ public sealed class PathOfTheElementalistTests
     [Arguments(BaseClass.Priest, "erin", "Bishop", "cormac")]
     [Arguments(BaseClass.Priest, "erin", "Bard", "mioas")]
     [Arguments(BaseClass.Wizard, "logan", "Elementalist", "chandra")]
+    [Arguments(BaseClass.Wizard, "logan", "Enchanter", "faePrincess")]
     [Arguments(BaseClass.Rogue, "keefe", "Assassin", "dislaidir")]
     [Arguments(BaseClass.Monk, "donnan", "Druid", "coibhi")]
     [Arguments(BaseClass.Monk, "donnan", "Disciple", "kyros")]
@@ -123,7 +124,7 @@ public sealed class PathOfTheElementalistTests
         player.Click(npc);
         player.Pick("I want to dedicate myself to the path");
         player.Pick("I have made my decision");
-        player.Pick($"I want to become a{(path is "Elementalist" or "Assassin" ? "n" : string.Empty)} {path}");
+        player.Pick($"I want to become a{(path is "Elementalist" or "Enchanter" or "Assassin" ? "n" : string.Empty)} {path}");
         player.Aisling.ActiveDialog.Get()!.Next(player.Aisling, 1);
         player.LastDialog.Should().Contain("is for you to discover");
 
@@ -132,13 +133,17 @@ public sealed class PathOfTheElementalistTests
         player.Pick($"Path of the {path}");
         player.LastDialog.Should().Contain("I can't help you with that");
 
-        string[] hints = [teacher, "Tagor", "Loures", "Mileth", "Suomi", "Mehadi", "church", "tavern", "castle", "swamp", "circle", "garden", "Woodland", "Shinewood", "Sapphire", "stream", "Karlopos", "Macabre"];
+        string[] hints = [teacher, "Tagor", "Loures", "Mileth", "Suomi", "Mehadi", "church", "tavern", "castle", "swamp", "circle", "garden", "Woodland", "Shinewood", "Sapphire", "stream", "Karlopos", "Macabre", "forest", "princess"];
 
         foreach (var hint in hints)
             player.Dialogs.Should().NotContain(dialog => dialog.Contains(hint, StringComparison.OrdinalIgnoreCase), hint);
 
         //the teacher still knows what to do with them
-        player.Click(World.CreateNpc(map, teacher));
+        if (teacher == "faePrincess")
+            World.CreateNpc(map, teacher).Script.OnPublicMessage(player.Aisling, "Greetings");
+        else
+            player.Click(World.CreateNpc(map, teacher));
+
         //Coibhi has no menu, and starts talking about the quest straight away
         player.LastDialog.Should().Contain(teacher == "coibhi" ? "You walked a long way to find this circle" : $"<Path of the {path}>");
     }
