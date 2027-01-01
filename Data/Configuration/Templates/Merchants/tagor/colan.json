@@ -9,7 +9,7 @@
     }
   },
   "skillsToTeach": ["groundStomp", "powerStrike", "charge", "crasher", "duneSwipe1", "twoHandedAttack", "shield_bash_2", "shield_charge", "longStrike", "championLongStrike", "sneakAttack", "beag_suain", "combatSenses", "championCombatSenses"],
-  "spellsToTeach": ["frenzy_2", "aegis_sphere_2", "aura_of_hate_2", "warcry"],
+  "spellsToTeach": ["frenzy_2", "frenzy_3", "aegis_sphere_2", "aura_of_hate_2", "warcry"],
   "sprite": 93,
   "templateKey": "colan"
 }

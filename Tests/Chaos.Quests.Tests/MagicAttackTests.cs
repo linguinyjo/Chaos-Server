@@ -26,11 +26,11 @@ public sealed class MagicAttackTests
     [After(Class)]
     public static void DisposeWorld() => World.Dispose();
 
-    private static int Cast(string spellKey, int magicAttack, byte spellLevel = 0)
+    private static int Cast(string spellKey, int magicAttack, byte spellLevel = 0, int intelligence = 100)
     {
         var map = World.CreateMap();
         var aisling = World.CreatePlayer(map, 50).Aisling;
-        aisling.UserStatSheet.AddBonus(new Attributes { Int = 97, MagicAttack = magicAttack, MaximumMp = 10_000 });
+        aisling.UserStatSheet.AddBonus(new Attributes { Int = intelligence - aisling.StatSheet.EffectiveInt, MagicAttack = magicAttack, MaximumMp = 10_000 });
         aisling.UserStatSheet.SetMp(10_000);
         aisling.UserStatSheet.SetHp(100);
 
@@ -80,5 +80,43 @@ public sealed class MagicAttackTests
 
         without.Should().BePositive();
         ((double)(with - without) / normal).Should().BeApproximately(times, 0.02);
+    }
+
+    [Test]
+    public void IntShouldRaiseMagicAttackTwiceAsMuch_ForPlayersAsForMonsters()
+    {
+        //1% for each int: magic attack counts 3 times at 200 int and twice at 100 int
+        Gain(Cast("sal", 1000, 0, 200), Cast("sal", 0, 0, 200), Cast("sal", 1000), Cast("sal", 0)).Should().BeApproximately(3 / 2.0, 0.01);
+
+        //0.5% for each int: twice at 200 int and 1.5 times at 100 int
+        Gain(CastByMonster(1000, 200), CastByMonster(0, 200), CastByMonster(1000, 100), CastByMonster(0, 100))
+            .Should().BeApproximately(2 / 1.5, 0.01);
+
+        static double Gain(int highWith, int highWithout, int lowWith, int lowWithout)
+            => (highWith - highWithout) / (double)(lowWith - lowWithout);
+
+        static int CastByMonster(int magicAttack, int intelligence)
+        {
+            var map = World.CreateMap();
+            var target = World.CreatePlayer(map, 50).Aisling;
+            target.UserStatSheet.AddBonus(new Attributes { MaximumHp = 100_000, Ac = -target.StatSheet.EffectiveAc });
+            target.UserStatSheet.SetHp(100_000);
+
+            var monster = World.Get<IMonsterFactory>().Create("common_rat", map, new Point(target.X + 1, target.Y));
+            map.SimpleAdd(monster);
+
+            monster.StatSheet.AddBonus(
+                new Attributes
+                {
+                    Int = intelligence - monster.StatSheet.EffectiveInt,
+                    MagicAttack = magicAttack - monster.StatSheet.EffectiveMagicAttack,
+                    MaximumMp = 10_000
+                });
+            monster.StatSheet.SetMp(10_000);
+
+            monster.TryUseSpell(World.Get<ISpellFactory>().Create("sal"), target.Id).Should().BeTrue();
+
+            return 100_000 - target.StatSheet.CurrentHp;
+        }
     }
 }

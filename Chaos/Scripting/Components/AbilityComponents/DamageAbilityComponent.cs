@@ -26,6 +26,10 @@ public struct DamageAbilityComponent : IComponent
     //assails get twice the weapon bonus, because accuracy means players can't put everything into strength
     private const decimal ASSAIL_WEAPON_BONUS_PER_STAT = 0.01m;
 
+    //the same for magic attack. Monsters get less, so that only players gain from it
+    private const decimal PLAYER_MAGIC_BONUS_PER_STAT = 0.01m;
+    private const decimal MONSTER_MAGIC_BONUS_PER_STAT = 0.005m;
+
     /// <inheritdoc />
     public void Execute(ActivationContext context, ComponentVars vars)
     {
@@ -146,11 +150,13 @@ public struct DamageAbilityComponent : IComponent
         bool isAssail)
     {
         decimal statMultiplier = 1;
+        decimal magicMultiplier = 1;
         if (components.DamageStat != null)
         {
             var stat = source.StatSheet.GetEffectiveStat(components.DamageStat.Value);
             var bonusPerStat = isAssail ? ASSAIL_WEAPON_BONUS_PER_STAT : WEAPON_BONUS_PER_STAT;
             statMultiplier = 1 + (stat * bonusPerStat);
+            magicMultiplier = 1 + (stat * (source is Aisling ? PLAYER_MAGIC_BONUS_PER_STAT : MONSTER_MAGIC_BONUS_PER_STAT));
         }
 
         // Apply physical attack bonus
@@ -166,7 +172,7 @@ public struct DamageAbilityComponent : IComponent
         if (components.UseMatk.HasValue)
         {
             currentDamage += Convert.ToInt32(
-                source.StatSheet.EffectiveMagicAttack * statMultiplier * (components.MatkMultiplier ?? 1));
+                source.StatSheet.EffectiveMagicAttack * magicMultiplier * (components.MatkMultiplier ?? 1));
         }
 
         // Apply fist bonus for unarmed Aisling. A shield takes a hand too

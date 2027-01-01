@@ -1,20 +1,20 @@
 {
   "learningRequirements": {
     "itemRequirements": [],
-    "requiredGold": 250000,
+    "requiredGold": 100000,
     "requiredStats": {
-      "con": 42,
-      "dex": 26,
+      "con": 28,
+      "dex": 18,
       "int": 3,
-      "str": 76,
+      "str": 54,
       "wis": 3
     },
     "prerequisiteSkills": [],
     "prerequisiteSpells": []
   },
   "class": "gladiator",
-  "description": "Take 30% more damage, but deal 20% more damage\n\nGold required: 250000\nItems required: \nLocation: Tagor Warrior Trainer",
-  "level": 71,
+  "description": "Take 30% more damage, but deal 20% more damage\n\nGold required: 100000\nItems required: \nLocation: Tagor Warrior Trainer",
+  "level": 41,
   "castLines": 1,
   "name": "Frenzy 2",
   "panelSprite": 135,

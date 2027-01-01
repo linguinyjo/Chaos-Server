@@ -1,0 +1,40 @@
+{
+  "learningRequirements": {
+    "itemRequirements": [],
+    "requiredGold": 250000,
+    "requiredStats": {
+      "con": 42,
+      "dex": 26,
+      "int": 3,
+      "str": 76,
+      "wis": 3
+    },
+    "prerequisiteSkills": [],
+    "prerequisiteSpells": []
+  },
+  "class": "gladiator",
+  "description": "Take 40% more damage, but deal 30% more damage\n\nGold required: 250000\nItems required: \nLocation: Tagor Warrior Trainer",
+  "level": 71,
+  "castLines": 1,
+  "name": "Frenzy 3",
+  "panelSprite": 135,
+  "cooldownMs": 10000,
+  "scriptKeys": [
+    "applyEffect"
+  ],
+  "scriptVars": {
+    "applyEffect": {
+      "bodyAnimation": "priestCast",
+      "animation": {
+        "targetAnimation": 73,
+        "animationSpeed": 150
+      },
+      "sound": 5,
+      "manaCost": 0,
+      "effectKey": "frenzy3Buff",
+      "filter": "selfOnly, aliveOnly"
+    }
+  },
+  "spellType": "NoTarget",
+  "templateKey": "frenzy_3"
+}

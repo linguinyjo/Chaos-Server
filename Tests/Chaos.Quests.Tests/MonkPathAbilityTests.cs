@@ -435,6 +435,7 @@ public sealed class MonkPathAbilityTests
     [Test]
     [Arguments("frenzy_1", 20, 10)]
     [Arguments("frenzy_2", 30, 20)]
+    [Arguments("frenzy_3", 40, 30)]
     public void Frenzy_ShouldTradeAcForDamage(string key, int ac, int damage)
     {
         var sheet = CreatePlayer(BaseClass.Gladiator).Aisling;

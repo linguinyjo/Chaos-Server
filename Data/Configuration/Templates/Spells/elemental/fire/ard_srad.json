@@ -2,11 +2,11 @@
     "learningRequirements": {
         "itemRequirements": [],
         "requiredStats": {
-            "str": 17,
-            "int": 7,
-            "wis": 3,
-            "con": 6,
-            "dex": 3
+            "str": 54,
+            "int": 32,
+            "wis": 12,
+            "con": 19,
+            "dex": 12
         },
         "requiredGold": 250000,
         "prerequisiteSkills": [],

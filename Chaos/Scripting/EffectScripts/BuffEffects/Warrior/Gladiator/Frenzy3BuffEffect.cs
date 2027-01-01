@@ -18,7 +18,7 @@ public sealed class Frenzy3BuffEffect : EffectBase,
     /// <inheritdoc />
     protected override TimeSpan Duration { get; set; } = TimeSpan.FromMinutes(5);
 
-    private int AcDebuff => 50;
+    private int AcDebuff => 40;
     private int DmgBuff => 30;
 
     /// <inheritdoc />
