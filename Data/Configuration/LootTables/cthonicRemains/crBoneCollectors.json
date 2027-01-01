@@ -4,6 +4,22 @@
     {
       "dropChance": 0.1,
       "itemTemplateKey": "boneCollectorsBones"
+    },
+    {
+      "dropChance": 0.003,
+      "itemTemplateKey": "hybrasylEarrings"
+    },
+    {
+      "dropChance": 0.003,
+      "itemTemplateKey": "mythrilEarrings"
+    },
+    {
+      "dropChance": 0.002,
+      "itemTemplateKey": "ironSapphireGauntlet"
+    },
+    {
+      "dropChance": 0.003,
+      "itemTemplateKey": "longSword"
     }
   ]
 }

@@ -4,7 +4,7 @@
     "moveIntervalMs": 1500,
     "aggroRange": 12,
     "name": "Walking Zombie",
-    "lootTableKeys": ["hmWalkingZombies"],
+    "lootTableKeys": ["hmWalkingZombies", "enchantScrolls3rd45"],
     "scriptKeys": [
         "default",
         "SetRandomElement"

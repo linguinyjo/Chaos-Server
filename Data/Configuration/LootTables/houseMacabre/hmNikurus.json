@@ -4,6 +4,14 @@
     {
       "dropChance": 0.1,
       "itemTemplateKey": "nikurusArm"
+    },
+    {
+      "dropChance": 0.005,
+      "itemTemplateKey": "primitiveSpear"
+    },
+    {
+      "dropChance": 0.002,
+      "itemTemplateKey": "ironRubyGauntlet"
     }
   ]
 }

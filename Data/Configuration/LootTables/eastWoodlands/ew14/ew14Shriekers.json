@@ -4,6 +4,14 @@
     {
       "dropChance": 0.01,
       "itemTemplateKey": "mushroom"
+    },
+    {
+      "dropChance": 0.005,
+      "itemTemplateKey": "ironBracer"
+    },
+    {
+      "dropChance": 0.005,
+      "itemTemplateKey": "CordovanBoots"
     }
   ]
 }

@@ -4,7 +4,7 @@
     "moveIntervalMs": 1500,
     "aggroRange": 12,
     "name": "Zombi Beggar",
-    "lootTableKeys": ["hmZombis"],
+    "lootTableKeys": ["hmZombis", "enchantScrolls3rd45"],
     "scriptKeys": [
         "default",
         "SetRandomElement"

@@ -15,9 +15,9 @@
         "physicalAttack": 116,
         "maximumMp": -1500
     },
-    "sellValue": 133333,
+    "sellValue": 133000,
     "weight": 11,
-    "description": "Class: Warrior\nLevel: 41\nP.Atk 116",
+    "description": "Class: Warrior\nLevel: 71\nP.Atk 116",
     "name": "Two-Handed Claidhmore",
     "panelSprite": 175,
     "scriptKeys": ["Equipment"],

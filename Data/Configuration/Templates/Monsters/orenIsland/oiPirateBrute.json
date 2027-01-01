@@ -5,7 +5,7 @@
     "maxGoldDrop": 2250,
     "moveIntervalMs": 1200,
     "name": "Pirate",
-    "lootTableKeys": [],
+    "lootTableKeys": ["enchantScrolls3rd67"],
     "scriptKeys": [
         "default",
         "SetRandomElement"

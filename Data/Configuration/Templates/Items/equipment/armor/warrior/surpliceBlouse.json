@@ -1,0 +1,31 @@
+{
+  "buyCost": 300000,
+  "category": "Armor F",
+  "color": "Default",
+  "isDyable": false,
+  "displaySprite": 22,
+  "equipmentType": "Armor",
+  "gender": "Female",
+  "maxDurability": 30000,
+  "maxStacks": 1,
+  "modifiers": {
+    "ac": -36,
+    "dex": -1
+  },
+  "class": "warrior",
+  "pantsColor": "Black",
+  "level": 56,
+  "levelCircle": 3,
+  "sellValue": 100000,
+  "weight": 30,
+  "description": "Class: Female Warrior\nLevel: 56\nAc -36\nDex -1",
+  "name": "Surplice Blouse",
+  "panelSprite": 162,
+  "scriptKeys": [
+    "Equipment"
+  ],
+  "scriptVars": {
+    "equipment": {}
+  },
+  "templateKey": "surpliceBlouse"
+}

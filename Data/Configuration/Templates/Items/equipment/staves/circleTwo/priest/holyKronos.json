@@ -15,7 +15,7 @@
         "wis": 2,
         "maximumMp": 250
     },
-    "sellValue": 33333,
+    "sellValue": 33000,
     "weight": 3,
     "description": "Class: Peasant\nLevel: 11\nMagic Attack 72, Wis 2, Mana 250, Healing spells -1 line (minimum 1)",
     "name": "Holy Kronos",

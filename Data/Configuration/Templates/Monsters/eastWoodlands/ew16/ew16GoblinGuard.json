@@ -7,7 +7,7 @@
   "maxGoldDrop": 970,
   "name": "Goblin Guard",
   "lootTableKeys": [
-    "ew14GoblinGuards"
+    "ew14GoblinGuards", "enchantScrolls3rd67"
   ],
   "scriptKeys": [
     "default",

@@ -11,7 +11,7 @@
     "modifiers": {
         "ac": -5,
         "dmg": 5,
-        "maximumMp": -250
+        "maximumMp": -500
     },
     "class": "peasant",
     "pantsColor": "Black",

@@ -4,7 +4,7 @@
   "moveIntervalMs": 1500,
   "aggroRange": 8,
   "name": "Gargoyle",
-  "lootTableKeys": ["dcGargoyles"],
+  "lootTableKeys": ["dcGargoyles", "enchantScrolls3rd67"],
   "scriptKeys": [
     "default",
     "SetElement"

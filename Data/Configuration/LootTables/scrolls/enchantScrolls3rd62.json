@@ -1,0 +1,13 @@
+{
+  "key": "enchantScrolls3rd62",
+  "lootDrops": [
+    {
+      "dropChance": 0.009,
+      "itemTemplateKey": "enchantArmorScroll3rd"
+    },
+    {
+      "dropChance": 0.009,
+      "itemTemplateKey": "enchantWeaponScroll3rd"
+    }
+  ]
+}

@@ -15,7 +15,7 @@
         "physicalAttack": 40,
         "maximumMp": -750
     },
-    "sellValue": 8333,
+    "sellValue": 8000,
     "weight": 9,
     "description": "Class: warrior\nLevel: 11\nP.Atk 40",
     "name": "Broad Sword",

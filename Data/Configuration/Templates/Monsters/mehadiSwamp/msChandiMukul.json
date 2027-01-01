@@ -4,7 +4,7 @@
     "moveIntervalMs": 1500,
     "aggroRange": 12,
     "name": "Chandi Mukul",
-    "lootTableKeys": ["msChandiMukuls"],
+    "lootTableKeys": ["msChandiMukuls", "enchantScrolls3rd56"],
     "scriptKeys": [
         "default",
         "SetRandomElement"

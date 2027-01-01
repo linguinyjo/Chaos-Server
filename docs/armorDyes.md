@@ -26,6 +26,7 @@ To let another NPC dye armour, add `"dyeArmor": { "town": "Mileth" }` to the `sc
 | Jupe | Men | 102 / 7 | 372 / 44 | 373 / 45 | 374 / 46 | 371 / 43 | - |
 | Lorica | Men | 107 / 12 | 376 / 84 | 375 / 83 | 377 / 85 | 378 / 86 | 1622 / 248 |
 | Kasmanium Armor | Men | 147 / 17 | - | - | - | - | 1621 / 247 |
+| Chainmail | Men | 152 / 22 | 755 / 143 | 756 / 144 | 758 / 146 | 757 / 145 | - |
 | Leather Bliaut | Women | 116 / 2 | 430 / 66 | 428 / 64 | 429 / 65 | 427 / 63 | 1645 / 246 |
 | Cuirass | Women | 121 / 7 | 431 / 43 | 433 / 45 | 432 / 44 | 434 / 46 | - |
 | Cotehardie | Women | 126 / 12 | 437 / 85 | 436 / 84 | 438 / 86 | 435 / 83 | - |

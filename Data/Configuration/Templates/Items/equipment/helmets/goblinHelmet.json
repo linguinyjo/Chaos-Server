@@ -1,0 +1,32 @@
+{
+  "buyCost": 10000,
+  "category": "Helmet",
+  "color": "Default",
+  "isDyable": false,
+  "displaySprite": 129,
+  "equipmentType": "Helmet",
+  "gender": "Unisex",
+  "isModifiable": true,
+  "maxDurability": 10000,
+  "maxStacks": 1,
+  "modifiers": {
+    "ac": -2,
+    "int": -1,
+    "maximumMp": -100
+  },
+  "class": "warrior",
+  "level": 50,
+  "levelCircle": 3,
+  "sellValue": 3000,
+  "weight": 2,
+  "description": "Class: Warrior\nLevel: 50\nAc -2, Int -1",
+  "name": "Goblin Helmet",
+  "panelSprite": 531,
+  "scriptKeys": [
+    "Equipment"
+  ],
+  "scriptVars": {
+    "equipment": {}
+  },
+  "templateKey": "goblinHelmet"
+}

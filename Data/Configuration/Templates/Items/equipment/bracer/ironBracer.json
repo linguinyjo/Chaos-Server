@@ -1,5 +1,5 @@
 {
-    "buyCost": 15000,
+    "buyCost": 50000,
     "category": "Bracer",
     "color": "Default",
     "isDyable": true,
@@ -17,7 +17,7 @@
     "pantsColor": "Black",
     "level": 41,
     "levelCircle": 3,
-    "sellValue": 5000,
+    "sellValue": 16000,
     "weight": 2,
     "description": "Class: Monk\nLevel: 11\nAc -2, Con 1, Dex 1",
     "name": "Iron Bracer",

@@ -4,7 +4,7 @@
   "moveIntervalMs": 1500,
   "aggroRange": 8,
   "name": "Cruel",
-  "lootTableKeys": [],
+  "lootTableKeys": ["enchantScrolls3rd62"],
   "scriptKeys": [
     "default",
     "SetElement"

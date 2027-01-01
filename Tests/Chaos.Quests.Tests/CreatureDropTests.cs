@@ -14,6 +14,75 @@ public sealed class CreatureDropTests
 {
     private static QuestWorld World = null!;
 
+    [Test]
+    [Arguments("hmNikuru", "primitiveSpear 0.005, ironRubyGauntlet 0.002")]
+    [Arguments("hmNagetier", "lightDagger 0.005, ironRubyGauntlet 0.002")]
+    [Arguments("hmLich", "paddedGauntlet 0.003, silkBoots 0.003")]
+    [Arguments("nagetierdieter1", "longSword 0.003, sunDagger 0.003, ironRubyGauntlet 0.002")]
+    [Arguments("nagetierdieter5", "longSword 0.003, sunDagger 0.003, ironRubyGauntlet 0.002")]
+    [Arguments("qualgeist10", "magusDiana 0.003, holyDiana 0.003, paddedGauntlet 0.003, silkBoots 0.003, ironSapphireGauntlet 0.002")]
+    [Arguments("mummy10", "stilla 0.002, royalSilverRing 0.002, spikedGreaves 0.003, silkBoots 0.003, wolfClaw 0.005")]
+    [Arguments("boneCollector9", "longSword 0.003, hybrasylEarrings 0.003, mythrilEarrings 0.003, ironSapphireGauntlet 0.002")]
+    [Arguments("scarletbeetle1", "ironSapphireGauntlet 0.002")]
+    [Arguments("karl3Octopus", "saffianBoots 0.005, ironHeartstoneGauntlet 0.002, wolfClaw 0.002")]
+    [Arguments("karl4Gog", "ironShield 0.003, saffianBoots 0.005, ironHeartstoneGauntlet 0.002")]
+    [Arguments("ew14GoblinWarrior", GOBLIN_GEAR)]
+    [Arguments("ew16GoblinGuard", GOBLIN_GEAR)]
+    [Arguments("ew18Hobgoblin", "woodenClub 0.005, " + GOBLIN_GEAR)]
+    [Arguments("ew20Shrieker", "ironBracer 0.005, cordovanBoots 0.005")]
+    [Arguments("ew20Wisp", "")]
+    [Arguments("ew20Faerie", "")]
+    public void Creatures_ShouldDropEquipment(string monsterKey, string expected)
+    {
+        var monster = World.Get<IMonsterFactory>()
+                           .Create(monsterKey, World.CreateMap(), new Point(5, 5));
+        var items = World.Get<IItemFactory>();
+
+        monster.Template
+               .LootTables
+               .SelectMany(table => table.LootDrops)
+               .Where(drop => items.Create(drop.ItemTemplateKey).Template.EquipmentType is not null)
+               .Select(drop => $"{drop.ItemTemplateKey} {drop.DropChance:0.###}".ToLowerInvariant())
+               .Should()
+               .BeEquivalentTo(expected.ToLowerInvariant().Split(", ", StringSplitOptions.RemoveEmptyEntries));
+    }
+
+    [Test]
+    public void EveryMonsterFromLevel45_ShouldDropCircle3Scrolls()
+    {
+        var monsters = World.Get<Chaos.Storage.Abstractions.ISimpleCache<Chaos.Models.Templates.MonsterTemplate>>();
+        monsters.ForceLoad();
+        var checkedMonsters = 0;
+
+        foreach (var monster in monsters)
+        {
+            decimal? expected = monster.StatSheet.Level switch
+            {
+                >= 67 => 0.01m,
+                >= 62 => 0.009m,
+                >= 56 => 0.008m,
+                >= 45 => 0.007m,
+                _     => null
+            };
+
+            var drops = monster.LootTables.SelectMany(table => table.LootDrops).ToList();
+
+            foreach (var scroll in new[] { "enchantArmorScroll3rd", "enchantWeaponScroll3rd" })
+                drops.Where(drop => drop.ItemTemplateKey.Equals(scroll, StringComparison.OrdinalIgnoreCase))
+                     .Select(drop => (decimal)drop.DropChance)
+                     .Should()
+                     .Equal(expected is null ? [] : [expected.Value], $"{monster.TemplateKey} {scroll}");
+
+            if (expected is not null)
+                checkedMonsters++;
+        }
+
+        checkedMonsters.Should().BeGreaterThan(100);
+    }
+
+    private const string GOBLIN_GEAR =
+        "ironShield 0.003, goblinHelmet 0.002, ironGauntlet 0.005, ironBracer 0.005, cordovanBoots 0.005, ironEmeraldGauntlet 0.002";
+
     [Before(Class)]
     public static void CreateWorld() => World = new QuestWorld();
 

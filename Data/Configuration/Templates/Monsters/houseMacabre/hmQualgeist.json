@@ -4,7 +4,7 @@
   "moveIntervalMs": 1500,
   "aggroRange": 12,
   "name": "Qualgeist",
-  "lootTableKeys": ["qualgeists"],
+  "lootTableKeys": ["qualgeists", "enchantScrolls3rd67"],
   "scriptKeys": [
     "default",
     "SetRandomElement"

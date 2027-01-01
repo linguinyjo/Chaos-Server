@@ -4,6 +4,14 @@
     {
       "dropChance": 0.3,
       "itemTemplateKey": "phylactery"
+    },
+    {
+      "dropChance": 0.003,
+      "itemTemplateKey": "paddedGauntlet"
+    },
+    {
+      "dropChance": 0.003,
+      "itemTemplateKey": "silkBoots"
     }
   ]
 }

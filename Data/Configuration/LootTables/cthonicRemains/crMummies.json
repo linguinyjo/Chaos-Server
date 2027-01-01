@@ -4,6 +4,22 @@
     {
       "dropChance": 0.15,
       "itemTemplateKey": "mummysBandage"
+    },
+    {
+      "dropChance": 0.002,
+      "itemTemplateKey": "royalSilverRing"
+    },
+    {
+      "dropChance": 0.003,
+      "itemTemplateKey": "spikedGreaves"
+    },
+    {
+      "dropChance": 0.003,
+      "itemTemplateKey": "silkBoots"
+    },
+    {
+      "dropChance": 0.002,
+      "itemTemplateKey": "stilla"
     }
   ]
 }

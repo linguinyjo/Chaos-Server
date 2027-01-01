@@ -4,7 +4,7 @@
     "moveIntervalMs": 1200,
     "aggroRange": 14,
     "name": "Centipede",
-    "lootTableKeys": ["sw7Centipedes"],
+    "lootTableKeys": ["sw7Centipedes", "enchantScrolls3rd45"],
     "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,

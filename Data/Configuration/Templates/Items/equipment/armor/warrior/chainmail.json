@@ -1,0 +1,49 @@
+{
+  "buyCost": 300000,
+  "category": "Armor M",
+  "color": "Default",
+  "isDyable": true,
+  "displaySprite": 22,
+  "dyes": {
+    "Mileth": {
+      "panelSprite": 755,
+      "displaySprite": 143
+    },
+    "Rucesion": {
+      "panelSprite": 756,
+      "displaySprite": 144
+    },
+    "Loures": {
+      "panelSprite": 758,
+      "displaySprite": 146
+    },
+    "Suomi": {
+      "panelSprite": 757,
+      "displaySprite": 145
+    }
+  },
+  "equipmentType": "Armor",
+  "gender": "Male",
+  "maxDurability": 30000,
+  "maxStacks": 1,
+  "modifiers": {
+    "ac": -36,
+    "dex": -1
+  },
+  "class": "warrior",
+  "pantsColor": "Black",
+  "level": 56,
+  "levelCircle": 3,
+  "sellValue": 100000,
+  "weight": 30,
+  "description": "Class: Male Warrior\nLevel: 56\nAc -36\nDex -1",
+  "name": "Chainmail",
+  "panelSprite": 152,
+  "scriptKeys": [
+    "Equipment"
+  ],
+  "scriptVars": {
+    "equipment": {}
+  },
+  "templateKey": "chainmail"
+}

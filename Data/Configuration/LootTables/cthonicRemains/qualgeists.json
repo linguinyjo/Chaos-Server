@@ -4,6 +4,26 @@
     {
       "dropChance": 0.3,
       "itemTemplateKey": "qualgeistsHead"
+    },
+    {
+      "dropChance": 0.003,
+      "itemTemplateKey": "magusDiana"
+    },
+    {
+      "dropChance": 0.003,
+      "itemTemplateKey": "holyDiana"
+    },
+    {
+      "dropChance": 0.003,
+      "itemTemplateKey": "paddedGauntlet"
+    },
+    {
+      "dropChance": 0.003,
+      "itemTemplateKey": "silkBoots"
+    },
+    {
+      "dropChance": 0.002,
+      "itemTemplateKey": "ironSapphireGauntlet"
     }
   ]
 }

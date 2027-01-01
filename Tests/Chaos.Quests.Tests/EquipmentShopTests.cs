@@ -13,6 +13,29 @@ namespace Chaos.Quests.Tests;
 public sealed class EquipmentShopTests
 {
     [Test]
+    [Arguments("steiner")]
+    [Arguments("lowell")]
+    public void Level11RogueArmour_ShouldBeForSale(string shop)
+        => World.CreateNpc(World.CreateMap(), shop)
+                .ItemsForSale
+                .Select(item => item.Template.TemplateKey)
+                .Should()
+                .Contain(["dwarvishLeather", "brigandine"]);
+
+    [Test]
+    public void TheLevel56WarriorArmours_ShouldBeEqual_AndSoldInLoures()
+    {
+        var armours = World.CreateNpc(World.CreateMap(), "lowell")
+                           .ItemsForSale
+                           .Select(item => item.Template)
+                           .Where(template => template.TemplateKey.ToLowerInvariant() is "chainmail" or "surpliceblouse")
+                           .ToList();
+
+        armours.Select(armour => armour.Gender).Should().BeEquivalentTo([Chaos.DarkAges.Definitions.Gender.Male, Chaos.DarkAges.Definitions.Gender.Female]);
+        armours.Should().OnlyContain(armour => (armour.BuyCost == 300_000) && (armour.Level == 56) && (armour.Modifiers!.Ac == -36) && (armour.Modifiers.Dex == -1));
+    }
+
+    [Test]
     [Arguments("paluten")]
     [Arguments("corsette")]
     public void Octavio_ShouldSellTheRogueArmour(string armour)
@@ -33,7 +56,8 @@ public sealed class EquipmentShopTests
 
     private static readonly string[] Level41Armors =
     [
-        "earthGarb", "moonBodice", "mantle", "elle", "paluten", "corsette", "lorum", "stoller", "kasmaniumArmor", "kasmaniumHauberk"
+        "earthGarb", "moonBodice", "mantle", "elle", "paluten", "corsette", "lorum", "stoller", "kasmaniumArmor", "kasmaniumHauberk",
+        "brigandine", "dwarvishLeather", "chainmail", "surpliceBlouse", "ironShield", "goblinHelmet", "silkBoots", "sunDagger", "royalSilverRing", "jeweledSeaBelt"
     ];
 
     private static QuestWorld World = null!;

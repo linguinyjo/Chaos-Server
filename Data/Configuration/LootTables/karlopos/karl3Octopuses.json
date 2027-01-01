@@ -4,6 +4,14 @@
     {
       "dropChance": 0.08,
       "itemTemplateKey": "liver"
+    },
+    {
+      "dropChance": 0.005,
+      "itemTemplateKey": "saffianBoots"
+    },
+    {
+      "dropChance": 0.002,
+      "itemTemplateKey": "ironHeartstoneGauntlet"
     }
   ]
 }

@@ -4,7 +4,7 @@
     "moveIntervalMs": 1200,
     "aggroRange": 12,
     "name": "Turtle",
-    "lootTableKeys": ["karl2Turtles"],
+    "lootTableKeys": ["karl2Turtles", "enchantScrolls3rd45"],
     "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,

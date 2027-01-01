@@ -16,15 +16,15 @@
   "maxDurability": 8000,
   "maxStacks": 1,
   "modifiers": {
-    "ac": -12
+    "ac": -20
   },
   "class": "rogue",
   "pantsColor": "default",
   "level": 11,
   "levelCircle": 2,
-  "sellValue": 1500,
+  "sellValue": 1000,
   "weight": 6,
-  "description": "Class: Female Rogue\nLevel: 11\nAc -12",
+  "description": "Class: Female Rogue\nLevel: 11\nAc -20",
   "name": "Brigandine",
   "panelSprite": 123,
   "scriptKeys": [

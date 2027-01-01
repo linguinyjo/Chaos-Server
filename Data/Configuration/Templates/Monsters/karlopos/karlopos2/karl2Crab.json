@@ -4,7 +4,7 @@
     "moveIntervalMs": 1200,
     "aggroRange": 12,
     "name": "Crab",
-    "lootTableKeys": ["karl2Crabs"],
+    "lootTableKeys": ["karl2Crabs", "enchantScrolls3rd56"],
     "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,

@@ -6,7 +6,7 @@
   "moveIntervalMs": 1500,
   "aggroRange": 12,
   "name": "Nagetier Dieter",
-  "lootTableKeys": [],
+  "lootTableKeys": ["crNagetierDieters", "enchantScrolls3rd62"],
   "scriptKeys": [
     "default",
     "SetRandomElement"

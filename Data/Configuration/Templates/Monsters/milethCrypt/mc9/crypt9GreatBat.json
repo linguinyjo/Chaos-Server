@@ -4,7 +4,7 @@
     "moveIntervalMs": 1300,
     "aggroRange": 8,
     "name": "Great Bat",
-    "lootTableKeys": ["cryptGreatBats"],
+    "lootTableKeys": ["cryptGreatBats", "enchantScrolls3rd45"],
     "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,

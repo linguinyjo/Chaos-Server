@@ -7,7 +7,7 @@
   "maxGoldDrop": 960,
   "name": "Shrieker",
   "lootTableKeys": [
-    "ew14Shriekers"
+    "ew14Shriekers", "enchantScrolls3rd62"
   ],
   "scriptKeys": [
     "default",

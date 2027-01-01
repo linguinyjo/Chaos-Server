@@ -4,7 +4,7 @@
     "moveIntervalMs": 1500,
     "aggroRange": 12,
     "name": "Unseelie Wisp",
-    "lootTableKeys": ["hmUnseelieWisps"],
+    "lootTableKeys": ["hmUnseelieWisps", "enchantScrolls3rd45"],
     "scriptKeys": [
         "default",
         "SetRandomElement"

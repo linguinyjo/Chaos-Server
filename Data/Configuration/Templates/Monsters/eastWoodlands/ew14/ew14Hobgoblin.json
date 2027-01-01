@@ -7,7 +7,7 @@
   "maxGoldDrop": 770,
   "name": "Hobgoblin",
   "lootTableKeys": [
-    "ew14Hobgoblins"
+    "ew14Hobgoblins", "enchantScrolls3rd45"
   ],
   "scriptKeys": [
     "default",

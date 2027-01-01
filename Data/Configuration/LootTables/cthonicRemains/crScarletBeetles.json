@@ -4,6 +4,10 @@
     {
       "dropChance": 0.1,
       "itemTemplateKey": "scarletBeetlesAntenna"
+    },
+    {
+      "dropChance": 0.002,
+      "itemTemplateKey": "ironSapphireGauntlet"
     }
   ]
 }

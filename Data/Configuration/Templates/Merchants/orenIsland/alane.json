@@ -23,6 +23,26 @@
     {
       "itemTemplateKey": "kannaFireNecklace",
       "stock": 100
+    },
+    {
+      "itemTemplateKey": "jeweledEarthBelt",
+      "stock": 100
+    },
+    {
+      "itemTemplateKey": "jeweledFireBelt",
+      "stock": 100
+    },
+    {
+      "itemTemplateKey": "jeweledSeaBelt",
+      "stock": 100
+    },
+    {
+      "itemTemplateKey": "jeweledWindBelt",
+      "stock": 100
+    },
+    {
+      "itemTemplateKey": "pearlEarrings",
+      "stock": 100
     }
   ],
   "itemsToBuy": [

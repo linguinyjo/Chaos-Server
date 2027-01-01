@@ -7,7 +7,7 @@
   "maxGoldDrop": 1740,
   "name": "Faerie",
   "lootTableKeys": [
-    "ew14Faeries"
+    "ew14Faeries", "enchantScrolls3rd67"
   ],
   "scriptKeys": [
     "default",

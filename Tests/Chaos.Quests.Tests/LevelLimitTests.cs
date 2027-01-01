@@ -163,6 +163,8 @@ public sealed class LevelLimitTests
 
         var drops = Enumerable.Range(0, 20_000)
                               .SelectMany(_ => monster.LootTable!.GenerateLoot())
+                              //every monster from level 45 drops these as well
+                              .Where(item => !item.Template.TemplateKey.EndsWith("Scroll3rd", StringComparison.OrdinalIgnoreCase))
                               .ToList();
 
         drops.Select(item => item.Template.TemplateKey)

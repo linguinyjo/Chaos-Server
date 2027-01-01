@@ -4,7 +4,7 @@
   "moveIntervalMs": 1100,
   "aggroRange": 12,
   "name": "Mummy",
-  "lootTableKeys": ["crMummies", "wolfClaw"],
+  "lootTableKeys": ["crMummies", "wolfClaw", "enchantScrolls3rd67"],
   "scriptKeys": [
     "default",
     "SetRandomElement"

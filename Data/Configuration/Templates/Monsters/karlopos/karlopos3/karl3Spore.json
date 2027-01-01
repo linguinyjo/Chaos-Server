@@ -4,7 +4,7 @@
     "moveIntervalMs": 1500,
     "aggroRange": 12,
     "name": "Spore",
-    "lootTableKeys": ["karl3Spores"],
+    "lootTableKeys": ["karl3Spores", "enchantScrolls3rd56"],
     "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,

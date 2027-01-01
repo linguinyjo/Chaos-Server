@@ -9,6 +9,14 @@
             "stock": 100
         },
         {
+            "itemTemplateKey": "dwarvishLeather",
+            "stock": 100
+        },
+        {
+            "itemTemplateKey": "brigandine",
+            "stock": 100
+        },
+        {
             "itemTemplateKey": "lorica",
             "stock": 100
         },
@@ -19,9 +27,25 @@
         {
             "itemTemplateKey": "Cotehardie",
             "stock": 100
+        },
+        {
+            "itemTemplateKey": "chainmail",
+            "stock": 100
+        },
+        {
+            "itemTemplateKey": "surpliceBlouse",
+            "stock": 100
         }
     ],
     "itemsToBuy": [
+        "brigandine", "dwarvishLeather", "chainmail", "surpliceBlouse",
+        "jeweledEarthBelt", "jeweledFireBelt", "jeweledSeaBelt", "jeweledWindBelt",
+        "CordovanBoots", "saffianBoots", "silkBoots",
+        "hybrasylEarrings", "mythrilEarrings", "pearlEarrings",
+        "ironBracer", "ironGauntlet", "ironEmeraldGauntlet", "ironHeartstoneGauntlet", "ironRubyGauntlet", "ironSapphireGauntlet", "paddedGauntlet",
+        "ironGreaves", "spikedGreaves",
+        "lightDagger", "sunDagger",
+        "royalSilverRing", "ironShield", "goblinHelmet",
         "shirt",
         "dobok", "culotte", "earthGarb", "moonBodice", "elle", "mantle", "corsette", "paluten", "leatherBliaut", "leatherTunic", "cuirass", "jupe", "cotehardie", "lorica", "kasmaniumArmor", "kasmaniumHauberk", "Lorum", "stoller",
         "earthBelt", "fireBelt", "seaBelt", "windBelt", "hybrasylBelt", "leatherBelt", "mythrilBelt",

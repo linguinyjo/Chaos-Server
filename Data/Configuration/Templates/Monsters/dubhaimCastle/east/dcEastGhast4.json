@@ -4,7 +4,7 @@
   "moveIntervalMs": 1500,
   "aggroRange": 8,
   "name": "Ghast",
-  "lootTableKeys": ["dcGhasts"],
+  "lootTableKeys": ["dcGhasts", "enchantScrolls3rd56"],
   "scriptKeys": [
     "default",
     "SetElement"

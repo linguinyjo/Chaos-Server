@@ -7,7 +7,7 @@
     "minGoldDrop": 2000,
     "name": "Dragon",
     "lootTableKeys": [
-        "sw8Dragon"
+        "sw8Dragon", "enchantScrolls3rd45"
     ],
     "scriptKeys": [
         "default",

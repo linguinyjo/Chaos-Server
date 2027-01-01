@@ -232,7 +232,7 @@ public sealed class ArmorDyeTests
 
         var dyeable = cache.Where(template => template.Dyes.Count > 0)
                            .ToList();
-        dyeable.Should().HaveCount(33);
+        dyeable.Should().HaveCount(34);
 
         foreach (var template in dyeable)
         {

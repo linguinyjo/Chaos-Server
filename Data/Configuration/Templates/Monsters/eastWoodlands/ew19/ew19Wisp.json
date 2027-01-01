@@ -6,7 +6,7 @@
   "minGoldDrop": 940,
   "maxGoldDrop": 1740,
   "name": "Wisp",
-  "lootTableKeys": [],
+  "lootTableKeys": ["enchantScrolls3rd67"],
   "scriptKeys": [
     "default",
     "SetRandomElement"

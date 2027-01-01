@@ -4,7 +4,7 @@
     "moveIntervalMs": 1500,
     "aggroRange": 10,
     "name": "Brawlfish",
-    "lootTableKeys": ["pdBrawlfish"],
+    "lootTableKeys": ["pdBrawlfish", "enchantScrolls3rd45"],
     "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,

@@ -1,0 +1,13 @@
+{
+  "key": "hmNagetiers",
+  "lootDrops": [
+    {
+      "dropChance": 0.005,
+      "itemTemplateKey": "lightDagger"
+    },
+    {
+      "dropChance": 0.002,
+      "itemTemplateKey": "ironRubyGauntlet"
+    }
+  ]
+}

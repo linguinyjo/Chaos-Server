@@ -4,6 +4,34 @@
     {
       "dropChance": 0.05,
       "itemTemplateKey": "hobgoblinSkull"
+    },
+    {
+      "dropChance": 0.005,
+      "itemTemplateKey": "woodenClub"
+    },
+    {
+      "dropChance": 0.005,
+      "itemTemplateKey": "ironBracer"
+    },
+    {
+      "dropChance": 0.003,
+      "itemTemplateKey": "ironShield"
+    },
+    {
+      "dropChance": 0.002,
+      "itemTemplateKey": "goblinHelmet"
+    },
+    {
+      "dropChance": 0.005,
+      "itemTemplateKey": "ironGauntlet"
+    },
+    {
+      "dropChance": 0.005,
+      "itemTemplateKey": "CordovanBoots"
+    },
+    {
+      "dropChance": 0.002,
+      "itemTemplateKey": "ironEmeraldGauntlet"
     }
   ]
 }

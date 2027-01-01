@@ -4,7 +4,7 @@
     "moveIntervalMs": 1200,
     "aggroRange": 12,
     "name": "Kraken",
-    "lootTableKeys": ["karl1Krakens"],
+    "lootTableKeys": ["karl1Krakens", "enchantScrolls3rd45"],
     "scriptKeys": ["default", "SetRandomElement"],
     "scriptVars": {},
     "skillIntervalMs": 1500,

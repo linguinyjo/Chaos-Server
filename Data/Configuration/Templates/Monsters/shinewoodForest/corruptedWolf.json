@@ -4,7 +4,7 @@
   "aggroRange": 14,
   "moveIntervalMs": 1000,
   "name": "Corrupted Wolf",
-  "lootTableKeys": [],
+  "lootTableKeys": ["enchantScrolls3rd45"],
   "scriptKeys": [
     "default",
     "SetRandomElement"
