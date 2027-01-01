@@ -15,7 +15,7 @@
   "spellType": "Targeted",
   "castLines": 3,
   "class": "Bard",
-  "description": "Puts the enemy to sleep for 12 seconds. The skill/spell that breaks it deals double damage. \n\nGold required: 100000\nItems required: \nLocation: Suomi Tavern",
+  "description": "Puts the enemy to sleep for 13 seconds. The skill/spell that breaks it deals double damage. \n\nGold required: 100000\nItems required: \nLocation: Suomi Tavern",
   "level": 41,
   "levelsUp": true,
   "name": "oran cadail 2",

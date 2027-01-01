@@ -1,9 +1,9 @@
 {
     "buyCost": 50000,
     "category": "Boots",
-    "color": "Brown",
+    "color": "Carrot",
     "isDyable": true,
-    "displaySprite": 11,
+    "displaySprite": 1,
     "equipmentType": "Boots",
     "gender": "Unisex",
     "maxDurability": 10000,
@@ -18,7 +18,7 @@
     "weight": 2,
     "description": "Class: All except monk\nLevel: 41\nDex 3",
     "name": "Cordovan Boots",
-    "panelSprite": 1780,
+    "panelSprite": 77,
     "scriptKeys": ["Equipment"],
     "scriptVars": {
         "equipment": {}

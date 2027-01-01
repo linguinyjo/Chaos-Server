@@ -17,7 +17,7 @@
     "weight": 2,
     "description": "Class: All except monk",
     "name": "Boots",
-    "panelSprite": 95,
+    "panelSprite": 76,
     "scriptKeys": ["Equipment"],
     "scriptVars": {
         "equipment": {}

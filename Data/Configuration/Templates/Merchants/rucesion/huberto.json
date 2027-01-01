@@ -19,6 +19,14 @@
         {
             "itemTemplateKey": "benusta",
             "stock": 100
+        },
+        {
+            "itemTemplateKey": "scoutLeather",
+            "stock": 100
+        },
+        {
+            "itemTemplateKey": "cotte",
+            "stock": 100
         }
     ],
     "itemsToBuy": ["galuchatCoat", "dobok", "culotte",  "cowl", "benusta",  "magiSkirt"],

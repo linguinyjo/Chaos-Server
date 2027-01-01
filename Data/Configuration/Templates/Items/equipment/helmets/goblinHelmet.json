@@ -15,11 +15,11 @@
     "maximumMp": -100
   },
   "class": "warrior",
-  "level": 50,
+  "level": 41,
   "levelCircle": 3,
   "sellValue": 3000,
   "weight": 2,
-  "description": "Class: Warrior\nLevel: 50\nAc -2, Int -1",
+  "description": "Class: Warrior\nLevel: 41\nAc -2, Int -1",
   "name": "Goblin Helmet",
   "panelSprite": 531,
   "scriptKeys": [

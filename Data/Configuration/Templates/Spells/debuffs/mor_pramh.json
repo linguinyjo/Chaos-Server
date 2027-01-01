@@ -15,7 +15,7 @@
   "spellType": "Targeted",
   "castLines": 3,
   "class": "enchanter",
-  "description": "Puts the enemy to sleep for 15 seconds. The skill/spell that breaks it deals double damage.\n\nGold required: 250000\nItems required: \nLocation: Undine Black Magic Master",
+  "description": "Puts the enemy to sleep for 16 seconds. The skill/spell that breaks it deals double damage.\n\nGold required: 250000\nItems required: \nLocation: Undine Black Magic Master",
   "level": 71,
   "name": "mor pramh",
   "spellCategory": "Debuff",

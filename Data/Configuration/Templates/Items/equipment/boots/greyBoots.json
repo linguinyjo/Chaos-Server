@@ -19,7 +19,7 @@
     "weight": 2,
     "description": "Class: All except monk\nLevel: 11\nDex 1",
     "name": "Grey Boots",
-    "panelSprite": 95,
+    "panelSprite": 112,
     "scriptKeys": ["Equipment"],
     "scriptVars": {
         "equipment": {}

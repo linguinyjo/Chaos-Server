@@ -47,10 +47,13 @@ foreach (var key in templateKeys)
     var template = JsonDocument.Parse(File.ReadAllText(templatePath)).RootElement;
     var picture = Path.Combine(output, $"{key}.webp");
 
-    if (File.Exists(picture) && (File.GetLastWriteTimeUtc(picture) > File.GetLastWriteTimeUtc(lod)))
+    var width = template.GetProperty("width").GetInt32();
+    var height = template.GetProperty("height").GetInt32();
+
+    if (File.Exists(picture) && (File.GetLastWriteTimeUtc(picture) > File.GetLastWriteTimeUtc(lod)) && HasRightSize(picture, width, height))
         continue;
 
-    todo.Add((key, template.GetProperty("width").GetInt32(), template.GetProperty("height").GetInt32(), lod, picture));
+    todo.Add((key, width, height, lod, picture));
 }
 
 Console.WriteLine($"{templateKeys.Count} maps, {todo.Count} to draw");
@@ -79,7 +82,7 @@ var tasks = Enumerable.Range(0, workers)
                               try
                               {
                                   var mapFile = MapFile.FromFile(map.Lod, map.Width, map.Height);
-                                  using var image = Graphics.RenderMap(mapFile, seo, ia);
+                                  using var image = Draw(mapFile, seo, ia);
                                   using var data = image.Encode(SKEncodedImageFormat.Webp, 85);
                                   var temp = map.Picture + ".tmp";
                                   File.WriteAllBytes(temp, data.ToArray());
@@ -103,6 +106,63 @@ foreach (var failure in failed)
     Console.WriteLine("Couldn't draw " + failure);
 
 return failed.IsEmpty ? 0 : 1;
+
+static bool HasRightSize(string picture, int width, int height)
+{
+    using var codec = SKCodec.Create(picture);
+
+    return codec?.Info.Width == (width + height) * 28;
+}
+
+// the first 12 pictures of each set only mark invisible walls: the game never draws them
+static bool IsInvisibleWall(int foreground) => foreground is (> 0 and <= 12) or (>= 10000 and <= 10012);
+
+// DALib only draws square maps right: others get cut off or moved. So those are drawn as part of a square, then cut to size
+static SKImage Draw(MapFile map, DataArchive seo, DataArchive ia)
+{
+    for (var x = 0; x < map.Width; x++)
+        for (var y = 0; y < map.Height; y++)
+        {
+            var tile = map.Tiles[x, y];
+
+            map.Tiles[x, y] = new MapTile
+            {
+                Background = tile.Background,
+                LeftForeground = IsInvisibleWall(tile.LeftForeground) ? 0 : tile.LeftForeground,
+                RightForeground = IsInvisibleWall(tile.RightForeground) ? 0 : tile.RightForeground
+            };
+        }
+
+    if (map.Width == map.Height)
+        return Graphics.RenderMap(map, seo, ia);
+
+    const int STEP = 28;
+    const int HEADROOM = 512;
+    var side = Math.Max(map.Width, map.Height);
+    var square = new MapFile(side, side);
+
+    for (var x = 0; x < side; x++)
+        for (var y = 0; y < side; y++)
+            square.Tiles[x, y] = (x < map.Width) && (y < map.Height) ? map.Tiles[x, y] : new MapTile();
+
+    using var full = Graphics.RenderMap(square, seo, ia);
+    var width = (map.Width + map.Height) * STEP;
+    var bottom = HEADROOM + (map.Width + map.Height) * STEP / 2;
+    using var surface = SKSurface.Create(new SKImageInfo(width, bottom));
+
+    // leave out the empty tiles that fill up the square: everything below the two lower edges of the floor
+    using var outline = new SKPath();
+    outline.MoveTo(0, 0);
+    outline.LineTo(width, 0);
+    outline.LineTo(width, HEADROOM + map.Width * STEP / 2);
+    outline.LineTo(map.Width * STEP, bottom);
+    outline.LineTo(0, HEADROOM + map.Height * STEP / 2);
+    outline.Close();
+    surface.Canvas.ClipPath(outline);
+    surface.Canvas.DrawImage(full, -(side - map.Height) * STEP, 0);
+
+    return surface.Snapshot();
+}
 
 static string FindRepo(string start)
 {

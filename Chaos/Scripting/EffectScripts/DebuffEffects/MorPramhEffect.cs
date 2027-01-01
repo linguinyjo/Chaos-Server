@@ -8,7 +8,7 @@ namespace Chaos.Scripting.EffectScripts.DebuffEffects;
 public class MorPramhEffect : ContinuousAnimationEffectBase
 {
     /// <inheritdoc />
-    protected override TimeSpan Duration { get; set; } = TimeSpan.FromMilliseconds(15000);
+    protected override TimeSpan Duration { get; set; } = TimeSpan.FromMilliseconds(16000);
 
     /// <inheritdoc />
     protected override Animation Animation { get; } = new()

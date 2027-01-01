@@ -284,19 +284,26 @@ public sealed class WizardSpellTests
     }
 
     [Test]
-    public void Mesmerize_ShouldLastTwentySeconds()
+    [Arguments("beag_pramh", "beag pramh", 10)]
+    [Arguments("pramh", "pramh", 13)]
+    [Arguments("mor_pramh", "mor pramh", 16)]
+    [Arguments("mesmerize", "mesmerize", 20)]
+    public void SleepSpells_ShouldLastLonger_TheStrongerTheyAre(string spellKey, string effectName, int seconds)
     {
         var caster = CreateCaster();
         var monster = CreateMonster(caster);
-        Cast(caster, "mesmerize", monster);
+
+        //it can miss
+        for (var i = 0; (i < 100) && !monster.IsAsleep(out _); i++)
+            Cast(caster, spellKey, monster);
 
         monster.IsAsleep(out var effect).Should().BeTrue();
-        effect.Should().Be("mesmerize");
-        monster.Effects.Single().Remaining.Should().BeCloseTo(TimeSpan.FromSeconds(20), TimeSpan.FromSeconds(1));
+        effect.Should().Be(effectName);
+        monster.Effects.Single().Remaining.Should().Be(TimeSpan.FromSeconds(seconds));
     }
 
     [Test]
-    public void CeoPramh_ShouldOnlyReachTwoTiles_AndHaveACooldown()
+    public void CeoPramh_ShouldBeABeagPramhAroundTheCaster_EveryTenMinutes()
     {
         var caster = CreateCaster();
         var monsters = Enumerable.Range(1, 3).Select(distance => CreateMonster(caster, distance)).ToList();
@@ -305,10 +312,11 @@ public sealed class WizardSpellTests
 
         caster.TryUseSpell(spell).Should().BeTrue();
 
-        monsters.Select(monster => monster.IsAsleep(out _)).Should().Equal(true, true, false);
+        monsters.Select(monster => monster.IsAsleep(out _)).Should().Equal(true, false, false);
+        monsters[0].Effects.Single().Remaining.Should().Be(TimeSpan.FromSeconds(10));
         caster.IsAsleep(out _).Should().BeFalse();
         caster.TryUseSpell(spell).Should().BeFalse();
-        spell.Cooldown.Should().Be(TimeSpan.FromMinutes(1));
+        spell.Cooldown.Should().Be(TimeSpan.FromMinutes(10));
     }
 
     [Test]

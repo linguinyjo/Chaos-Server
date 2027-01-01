@@ -8,7 +8,7 @@ namespace Chaos.Scripting.EffectScripts.DebuffEffects;
 public class PramhEffect : ContinuousAnimationEffectBase
 {
     /// <inheritdoc />
-    protected override TimeSpan Duration { get; set; } = TimeSpan.FromMilliseconds(12000);
+    protected override TimeSpan Duration { get; set; } = TimeSpan.FromMilliseconds(13000);
 
     /// <inheritdoc />
     protected override Animation Animation { get; } = new()

@@ -15,7 +15,7 @@
   "spellType": "Targeted",
   "castLines": 3,
   "class": "Druid",
-  "description": "Puts the enemy to sleep for 12 seconds. The skill/spell that breaks it deals double damage.\n\nGold required: 250000\nItems required: \nLocation: Druid Circle",
+  "description": "Puts the enemy to sleep for 13 seconds. The skill/spell that breaks it deals double damage.\n\nGold required: 250000\nItems required: \nLocation: Druid Circle",
   "level": 71,
   "name": "pramh",
   "spellCategory": "Debuff",
