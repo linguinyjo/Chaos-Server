@@ -1,6 +1,6 @@
 {
   "assailIntervalMs": 1500,
-  "expReward": 64060,
+  "expReward": 59310,
   "moveIntervalMs": 1500,
   "aggroRange": 12,
   "name": "Qualgeist",
@@ -26,8 +26,8 @@
   "sprite": 185,
   "statSheet": {
     "level": 76,
-    "ac": -29,
-    "maximumHp": 25123,
+    "ac": -33,
+    "maximumHp": 28000,
     "maximumMp": 5000,
     "physicalAttack": 330,
     "magicAttack": 93,

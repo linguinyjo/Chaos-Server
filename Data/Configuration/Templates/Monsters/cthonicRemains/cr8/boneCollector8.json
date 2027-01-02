@@ -1,6 +1,6 @@
 {
   "assailIntervalMs": 1500,
-  "expReward": 62480,
+  "expReward": 57850,
   "moveIntervalMs": 1500,
   "aggroRange": 12,
   "name": "Bone Collector",
@@ -25,8 +25,8 @@
   "sprite": 169,
   "statSheet": {
     "level": 76,
-    "ac": -28,
-    "maximumHp": 22123,
+    "ac": -38,
+    "maximumHp": 29500,
     "maximumMp": 5000,
     "physicalAttack": 380,
     "magicAttack": 127,

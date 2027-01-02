@@ -37,8 +37,9 @@ public sealed class SpellTierExperienceTests
     [Arguments("hmLich", 1.2, 2, 1.15)]
     [Arguments("hmNikuru", 1.2, 2, 1.15)]
     [Arguments("hmWalkingZombie", 1.2, 2, 1.15)]
-    [Arguments("scarletbeetle10", 1.35, 3, 1.3)]
-    [Arguments("qualgeist8", 1.35, 3, 1.3)]
+    //tougher on purpose since 2027-01-02 without more experience, so below the usual 1.25 of Cthonic Remains
+    [Arguments("scarletbeetle10", 1.18, 3, 1.3)]
+    [Arguments("qualgeist8", 1.154, 3, 1.3)]
     public void StrongerSpells_ShouldGiveMoreExperience(string monsterKey, double areaBonus, double spellMultiplier, double tier)
     {
         var monster = World.Get<ISimpleCache>().Get<MonsterTemplate>(monsterKey);
@@ -109,5 +110,21 @@ public sealed class SpellTierExperienceTests
         var monster = World.Get<ISimpleCache>().Get<MonsterTemplate>(monsterKey);
         monster.AggroRange.Should().Be(aggroRange);
         monster.SpellIntervalMs.Should().Be(spellSeconds * 1000);
+    }
+
+    [Test]
+    [Arguments("qualgeist", 5)]
+    [Arguments("scarletbeetle", 5)]
+    [Arguments("bonecollector", 6)]
+    public void CthonicMonsters_ShouldGetTougherEveryFloor(string monster, int firstFloor)
+    {
+        for (var floor = firstFloor; floor < 10; floor++)
+        {
+            var current = World.Get<ISimpleCache>().Get<MonsterTemplate>($"{monster}{floor}").StatSheet;
+            var next = World.Get<ISimpleCache>().Get<MonsterTemplate>($"{monster}{floor + 1}").StatSheet;
+
+            next.MaximumHp.Should().BeGreaterThan(current.MaximumHp, $"{monster} {floor + 1} should have more health");
+            next.Ac.Should().BeLessThan(current.Ac, $"{monster} {floor + 1} should have better armor");
+        }
     }
 }
