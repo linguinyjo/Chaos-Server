@@ -1,6 +1,6 @@
 {
   "assailIntervalMs": 1500,
-  "expReward": 2740,
+  "expReward": 3350,
   "moveIntervalMs": 1500,
   "aggroRange": 8,
   "name": "Ghast",

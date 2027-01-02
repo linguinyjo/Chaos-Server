@@ -37,9 +37,16 @@ public sealed class SpellTierExperienceTests
     [Arguments("hmLich", 1.2, 2, 1.15)]
     [Arguments("hmNikuru", 1.2, 2, 1.15)]
     [Arguments("hmWalkingZombie", 1.2, 2, 1.15)]
-    //tougher on purpose since 2027-01-02 without more experience, so below the usual 1.25 of Cthonic Remains
-    [Arguments("scarletbeetle10", 1.18, 3, 1.3)]
-    [Arguments("qualgeist8", 1.154, 3, 1.3)]
+    [Arguments("scarletbeetle6", 1.25, 3, 1.3)]
+    [Arguments("scarletbeetle10", 1.25, 3, 1.3)]
+    [Arguments("qualgeist6", 1.25, 3, 1.3)]
+    [Arguments("qualgeist8", 1.25, 3, 1.3)]
+    [Arguments("qualgeist10", 1.25, 3, 1.3)]
+    [Arguments("bonecollector6", 1.25, 3, 1.3)]
+    [Arguments("bonecollector10", 1.25, 3, 1.3)]
+    [Arguments("sw7Viper", 1.0, 1.5, 1.0)]
+    [Arguments("sw7Mantis", 1.0, 1.5, 1.0)]
+    [Arguments("sw7Centipede", 1.0, 1.5, 1.0)]
     public void StrongerSpells_ShouldGiveMoreExperience(string monsterKey, double areaBonus, double spellMultiplier, double tier)
     {
         var monster = World.Get<ISimpleCache>().Get<MonsterTemplate>(monsterKey);

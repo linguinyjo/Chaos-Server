@@ -17,8 +17,8 @@
       "(9, 21)"
     ],
     "extraScriptKeys": [],
-    "intervalSecs": 360,
-    "intervalVariancePct": 10,
+    "intervalSecs": 180,
+    "intervalVariancePct": 15,
     "extraLootTableKeys": [],
     "maxAmount": 4,
     "maxPerSpawn": 4,
@@ -42,8 +42,8 @@
       "(9, 21)"
     ],
     "extraScriptKeys": [],
-    "intervalSecs": 360,
-    "intervalVariancePct": 10,
+    "intervalSecs": 180,
+    "intervalVariancePct": 15,
     "extraLootTableKeys": [],
     "maxAmount": 4,
     "maxPerSpawn": 4,
@@ -67,8 +67,8 @@
       "(9, 21)"
     ],
     "extraScriptKeys": [],
-    "intervalSecs": 360,
-    "intervalVariancePct": 10,
+    "intervalSecs": 180,
+    "intervalVariancePct": 15,
     "extraLootTableKeys": [],
     "maxAmount": 2,
     "maxPerSpawn": 2,

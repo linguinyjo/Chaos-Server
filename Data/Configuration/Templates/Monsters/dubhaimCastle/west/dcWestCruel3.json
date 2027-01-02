@@ -1,6 +1,6 @@
 {
   "assailIntervalMs": 1500,
-  "expReward": 730,
+  "expReward": 900,
   "moveIntervalMs": 1500,
   "aggroRange": 8,
   "name": "Cruel",

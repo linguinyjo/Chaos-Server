@@ -167,9 +167,9 @@ public sealed class DubhaimCastleTests
     }
 
     [Test]
-    [Arguments("West", 0.9, 21, 41)]
-    [Arguments("East", 0.9, 50, 70)]
-    [Arguments("North", 1.0, 71, 99)]
+    [Arguments("West", 1.1, 21, 41)]
+    [Arguments("East", 1.1, 50, 70)]
+    [Arguments("North", 1.1, 71, 99)]
     public void Monsters_ShouldCoverTheLevels_WithExperienceForTheAreaBonus(string wing, double areaBonus, int lowest, int highest)
     {
         var map = World.CreateMap();

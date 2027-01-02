@@ -19,6 +19,7 @@ public sealed class RespawnTests
     [Arguments("eastWoodlands", 360)]
     [Arguments("pravatCaves", 360)]
     [Arguments("shinewoodForest", 360)]
+    [Arguments("dubhaimCastle", 180)]
     public void Monsters_ShouldComeBackInTime(string area, int seconds)
     {
         var folder = Path.Combine(QuestWorld.RepositoryRoot, "Data", "Configuration", "MapInstances", area);
